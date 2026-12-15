@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\usepackage{xeCJK}\xeCJKsetup{CJKspace=true}\setCJKmainfont{Noto Serif CJK KR}[Scale=.93,ItalicFont={Noto Serif CJK KR}]\setCJKsansfont{Noto Sans CJK KR}[Scale=.94]\linespread{1.085}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={역수 보간의 절점에서 소수 잔차를 표본화하는 비용},pdfsubject={Information-based complexity, R10   /   II},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad R10   /   II}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{개정판 목록}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/rh-formal/R10/Human_Analytic_Proof_R10_KO.pdf}}{원문 PDF}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}윤종석 \quad / \quad 2026년 12월 16일 \quad / \quad 정보기반복잡도 확장판 · 심사 전 원고}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}초록\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{정리}
+\newtheorem{lemma}[theorem]{보조정리}
+\newtheorem{proposition}[theorem]{명제}
+\newtheorem{corollary}[theorem]{따름정리}
+\newtheorem{remark}[theorem]{주석}
+\newtheorem{example}[theorem]{예}
+\renewcommand{\proofname}{증명}\renewcommand{\refname}{참고문헌}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{역수 보간의 절점에서 소수 잔차를 표본화하는 비용}
+\Summary{유계 구간에서는 합동 조건을 이용해 로그항을 보정한 잔차가 역수 좌표에서 구간별 일차식이 되는 격자를 구성할 수 있다. 이 보간 구조를 갖는 함수 전체에 대하여 정확한 정보 차원, 절점 관측의 오차가 만드는 최소 복원 오차, 균등 복원에 필요한 최소 정밀도 비용을 구한다.}
+\Keywords{Reciprocal interpolation, sampling, optimal recovery, noisy information, prime residuals}
+
+\section{계수의 지지집합이 정하는 격자}
+이어지는 원논문 식 (A1)–(A3)의 법 $q$, 비틀림 $d$와 중심화 상수를 고정한다. $\kappa=1/\varphi(q)$로 둔다. 정수 $1\le A<B$에 대해 두 끝점과 $(A,B)$ 안에서 법 $q$로 1과 합동인 모든 정수를 오름차순으로 나열하여 $x_0,\ldots,x_{p-1}$이라 쓰면
+\[
+ p=2+\left\lfloor\frac{B-2}{q}\right\rfloor-
+       \left\lfloor\frac{A-1}{q}\right\rfloor
+\]
+이다. $\lambda_{q,d}(n)=0$임을 이미 아는 내부 절점은 생략하고 $p$를 조정해도 된다. 이웃한 절점 사이의 구간 $[a,b]$에서 $R_{q,d}(y)+\kappa\log y$는 상수와 $1/y$의 상수배의 합이다. 구간 내부에서는 계수가 모두 0이고 $b$에서 처음 등장하는 항도 그 점에서 0이기 때문이다.
+
+정보 문제의 입력으로는 각 구간에서 $F(y)+\kappa\log y$가 $1/y$의 일차식인 연속 실함수 $F$ 전체를 허용한다. 목표는 $[A,B]$에서 $F$를 복원하는 것이며 절대오차의 최댓값을 사용한다. 보조정리 A.1a의 식 (A10a)에서와 같이 $a\le y\le b$에서
+\[
+ \theta=\frac{1/a-1/y}{1/a-1/b},\qquad
+ F(y)=(1-\theta)F(a)+\theta F(b)
+       +\kappa\big((1-\theta)\log a+\theta\log b-\log y\big)
+\]
+이다. 이 항등식은 보정한 함수를 보간하여 얻는다. 따라서 절점 벡터 $u=(F(x_i))_{i=0}^{p-1}$는 임의로 정할 수 있다. 두 함수의 차에서는 로그 보정항이 소거된다. 가중치가 볼록결합을 이루고 절점에서 등호에 도달하므로
+\[
+ \|F_u-F_v\|_{\infty,[A,B]}=\|u-v\|_{\infty}
+\]
+이다.
+
+\section{정보 차원과 정밀도}
+\begin{theorem}
+$u$에 대한 정확한 실수 선형 관측 횟수가 $p$ 미만이면 결정론적으로 관측을 적응 선택해도 최악 오차는 무한대이다. 절점 값 $p$개면 오차 없이 복원할 수 있다. 각 절점에서 한 번씩 관측하고 절대오차가 $\delta_i\ge0$ 이하라면 최소 최악 오차는 $\max_i\delta_i$이다. 지정한 점 $y\in[a,b]$에서의 최소 최악 오차는 $(1-\theta)\delta_a+\theta\delta_b$이다. 여기서 아래첨자 $a,b$는 해당 절점을 뜻한다.
+\end{theorem}
+\begin{proof}
+응답이 모두 0인 경로에서 $p$개 미만의 선형 범함수는 공통 영공간에 영이 아닌 벡터 $w$를 갖는다. 임의의 $t>0$에 대하여 입력 $\pm tw$는 관측값이 같고 두 목표 함수 사이의 거리는 $2t\|w\|_\infty$이다. 따라서 첫 주장이 성립한다. 정확한 절점 값 또는 오차가 포함된 값을 보간식에 대입하면 각각의 상계를 얻는다. 역으로 모든 좌표의 부호를 같게 한 두 벡터 $(\delta_i)_i$와 $(-\delta_i)_i$는 모두 관측값 0과 양립한다. 두 목표 함수의 거리는 균등 노름과 각 지정점에서 제시한 오차의 두 배이다.
+\end{proof}
+
+\newpage
+\begin{corollary}
+절점 $i$에서 정수 정밀도 $k\ge0$인 질의의 비용이 $c_i+w_i k$이고 오차가 $D_i2^{-k}$ 이하라고 하자. $D_i,c_i,w_i>0$이다. $\varepsilon>0$에 대하여 균등 오차 $\varepsilon$ 이하를 보장하는 최소 최악 비용은
+\[
+ \sum_{i=0}^{p-1}\left(c_i+w_i
+        \max\{0,\lceil\log_2(D_i/\varepsilon)\rceil\}\right)
+\]
+이다.
+\end{corollary}
+\begin{proof}
+제시한 정밀도로 각 절점을 한 번씩 읽으면 충분하다. 관측값이 모두 0인 경로에서는 모든 절점을 질의해야 한다. 한 절점에서 가장 작은 오차 상계도 $\varepsilon$보다 크다면 그 절점에서만 $\varepsilon$보다 크고 모든 상계 이내인 크기로 부호를 달리한 두 입력을 구별할 수 없다. 따라서 반복 질의로도 이 비용을 줄일 수 없다.
+\end{proof}
+
+\begin{example}
+$q=5$, $d=3$, $A=2$, $B=17$이면 합동 격자는 $2,6,11,16,17$이다. 연속한 정수 열여섯 개에서 다섯 개로 줄어든다. 모든 $D_i,c_i,w_i$가 1이고 $\varepsilon=1/8$이면 이 격자에서 비용은 $5(1+3)=20$이다. $6$과 $11$ 사이의 $y=8$에서 오른쪽 가중치는 $11/20$이다.
+\end{example}
+
+\paragraph{적용 범위}
+이 격자는 주어진 잔차의 표본 수에 상계를 준다. 하계의 대상은 더 넓은 보간 함수족이다. 예에서는 (A1)의 일반적인 법을 사용했으며 (MT3)의 더 강한 법에 관한 가정은 적용하지 않았다. 관측 비용은 잔차 값에 접근할 수 있다고 전제하며 소수로부터 그 값을 계산하는 비용은 제외한다. 유한 구간의 자료만으로는 원논문의 전 척도 산술 가정과 모멘트 및 높이 가정을 확보할 수 없다.
+\end{document}

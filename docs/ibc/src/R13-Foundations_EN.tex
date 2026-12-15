@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\linespread{1.035}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={Optimal noisy coefficient selection for a theta value},pdfsubject={Information-based complexity, R13   /   II},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad R13   /   II}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{Research collection}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/rh-formal/R13/Internal_Proof_Supplement_R13_EN.pdf}}{Original manuscript}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}Yun Jong Seok \quad / \quad 16 December 2026 \quad / \quad Extended edition · Preprint}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}Abstract\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{Optimal noisy coefficient selection for a theta value}
+\Summary{The finite theta expansion gives an exact recovery problem for one point value. Under a weighted energy bound and coordinatewise errors, the optimal observations are the translates with largest weighted magnitudes at that point. A scalar equation gives the minimax error and an estimator attaining it.}
+\Keywords{Theta functions, coefficient selection, minimax recovery, deterministic noise}
+
+\section{From the finite expansion to scalar measurements}
+Fix representatives in the quotient $Y$ of (CF13) in the accompanying supplement, with $|Y|=M=b^{2r}$. The expansion (CF15) reads
+\[
+ MP_0T_yS=c_y\Theta_0,\qquad
+ S(z)=\frac1M\sum_{y\in Y} c_y(T_{-y}\Theta_0)(z).
+\]
+We keep its sign and normalizing factor. The $M$ translates span by this formula and are a basis by the dimension statement in Theorem CF.4. Fix $z_0$ and positive scales $w_y$. Consider the ellipsoid of coefficient vectors $c_y=w_y x_y$ with $\sum_y |x_y|^2\le1$. Our target and known weights are
+\[
+ S(z_0)=\sum_y \alpha_y x_y,\qquad
+ \alpha_y=\frac{w_y}{M}(T_{-y}\Theta_0)(z_0),\qquad a_y=|\alpha_y|.
+\]
+A unit-cost observation is $d_y=x_y+\nu_y$ with complex error $|\nu_y|\le\eta$ for a known $\eta\ge0$. No independence of the errors is assumed. Computing the weights is outside the query count. Loss is absolute error in the complex target.
+
+\section{A threshold estimator with a matching lower bound}
+\begin{theorem}
+For $0\le n\le M$, an optimal deterministic strategy, even among adaptive ones, observes the $n$ largest $a_y$ (ties arbitrary). For any fixed observed set $J$ the minimum worst-case error is
+\[
+ R(J)=\max\left\{\sum_y a_y r_y:
+        r_y\ge0,\quad \sum_y r_y^2\le1,\quad r_y\le\eta\ (y\in J)\right\}.
+\]
+If all positive weights lie in $J$ and $\eta^2\,\#\{y:a_y>0\}\le1$, then $R(J)=\eta\sum_y a_y$. Otherwise choose $t>0$ solving
+\[
+ \sum_{y\notin J}(a_y/t)^2+
+ \sum_{y\in J}\min\{\eta,a_y/t\}^2=1.
+\]
+Then, with $u_+=\max\{u,0\}$,
+\[
+ R(J)=t+\eta\sum_{y\in J}(a_y-t\eta)_+,\qquad
+ \widehat S=\sum_{\substack{y\in J\\ a_y>0}}
+       \alpha_y(1-t\eta/a_y)_+\,d_y
+\]
+attains that error.
+\end{theorem}
+\begin{proof}
+For any admissible radii put $x_y=r_y\overline{\alpha_y}/a_y$ when $a_y>0$, and zero otherwise. Both $x$ and $-x$ allow zero replies on $J$. Half their target separation is $\sum a_y r_y$. In the first case the bound is attained by taking every positive-weight radius equal to $\eta$; direct substitution of $d_y$ in the measured sum gives the matching upper bound.
+
+In the remaining cases the left side of the scalar equation is continuous on $(0,\infty)$, has limit greater than one at zero (possibly infinite), and tends to zero at infinity. Take $r_y=a_y/t$ off $J$ and $r_y=\min\{\eta,a_y/t\}$ on $J$. The vector of residual coefficient magnitudes after applying the estimator to noiseless data is exactly $(tr_y)_y$. Cauchy--Schwarz bounds this part of the error by $t$; noise contributes at most $\eta\sum_{J}(a_y-t\eta)_+$. Equality in the lower bound follows from
+\[
+ \sum_y a_y r_y=t\sum_y r_y^2+\eta\sum_{y\in J}(a_y-t\eta)_+ .
+\]
+
+Finally, suppose a smaller weight is observed and a larger one is not. Move the cap $\eta$ to the larger weight. Each feasible vector after the move either was already feasible, or its smaller-weight radius exceeds $\eta$. In the latter case swapping these two radii restores the original constraints without decreasing the objective. Thus the move cannot increase $R$. Repetition proves the ordering rule. Along the zero-reply path of any adaptive algorithm the same opposite inputs yield the lower bound for its queried set. Adding queries cannot increase $R$, so adaptivity does not improve the ordered design.
+\end{proof}
+
+\begin{example}
+For normalized magnitudes $(3,2,1,1)$, $n=2$ and $\eta=1/2$, the equation gives $t=2$. The minimax error is $2+(2+1)/2=7/2$. With exact readings of the same two coordinates the error drops to $\sqrt2$, the Euclidean norm of the omitted weights.
+\end{example}
+
+\paragraph{Scope.}
+The ellipsoid and noise scale are explicit extra assumptions for point evaluation. They provide neither an integrality assertion for the $c_y$ nor a uniform approximation theorem over $z$. The arithmetic constructions and hypotheses in H7--H11 are unchanged.
+\end{document}

@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\linespread{1.035}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={Coordinate complexity of a smoothed divisor sum},pdfsubject={Information-based complexity, PAPER 09},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad PAPER 09}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{Research collection}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/papers/09/Prime_Congruence_Mellin_20261210_EN.pdf}}{Original manuscript}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}Yun Jong Seok \quad / \quad 16 December 2026 \quad / \quad Extended edition · Preprint}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}Abstract\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{Coordinate complexity of a smoothed divisor sum}
+\Summary{A short outer summation can conceal a large number of independent coefficients. For a bounded squarefree coefficient class, we determine the exact deterministic coordinate error of the truncated sum and its limiting profile at every linear sampling density. The critical density equals the measure of the nonzero kernel set divided by the zeta value at two.}
+\Keywords{coordinate information, squarefree density, smoothing kernel, optimal recovery}
+
+\section{The cost of reading the inner coefficients}
+Fix an integer $A\ge1$ and $x\ge4$. Use the cutoff $D_A(x)$ in (3.7) and the kernel $k(v)=Q(1/v)$ of Lemma 3.4 in the accompanying article. Put
+\[
+ I_x=\{d\in\mathbb N:D_A(x)<d\le512x,\ \mu(d)^2=1\},\qquad
+ S_x(z)=\sum_{d\in I_x}z_d k(d/x),\quad z\in[-1,1]^{I_x}.
+\]
+The arithmetic choice $z_d=\mu(d)$ gives $T_A(x)$ in (1.2). In the variable family one exact coordinate costs one unit. The index set and the kernel values are supplied. Let $e_n(x)$ be the minimal worst-case absolute error with at most $n$ deterministic, possibly adaptive, queries. Write $K=\|k\|_\infty$ and $u_+=\max(u,0)$.
+
+\begin{theorem}
+Order $s_d=|k(d/x)|$, $d\in I_x$, as $s_{(1)}\ge s_{(2)}\ge\cdots$, padding by zeros. Then
+\[
+ e_n(x)=\sum_{j>n}s_{(j)}
+       =\max_{0\le t\le K}\left(\sum_{d\in I_x}\min(s_d,t)-nt\right).
+\]
+Uniformly for $\alpha\ge0$, as $x\to\infty$,
+\[
+ \frac{e_{\lfloor\alpha x\rfloor}(x)}x=
+ \max_{0\le t\le K}\left\{\frac1{\zeta(2)}
+ \int_0^{512}\min(|k(v)|,t)\,dv-\alpha t\right\}
+ +O_k(x^{-1/2}).
+\]
+The limiting error is positive precisely when
+\[
+ \alpha<\alpha_*:=\frac{|\{v\in[0,512]:k(v)\ne0\}|}{\zeta(2)},
+\]
+where the bars denote Lebesgue measure.
+\end{theorem}
+\begin{proof}
+Query the largest weights and replace all other coefficients by zero. Conversely answer all queries with zero. On the unread coordinates assign the signs of $k(d/x)$ or their simultaneous negatives. These feasible inputs force an error at least the sum of the unread weights. For any $t$, the first $n$ clipped weights sum to at most $nt$ and the rest sum to at most the tail. Taking $t=s_{(n+1)}$ attains equality.
+
+Set $f_t(v)=\min(|k(v)|,t)$. The full squarefree count up to $u\ge1$ is $u/\zeta(2)+O(\sqrt u)$, by summing $\mu(d)^2=\sum_{r^2\mid d}\mu(r)$ and bounding the tail of $\sum_r r^{-2}$. Each $f_t$ is bounded by $K$ and has variation at most $\int_0^{512}|k'(v)|\,dv$ by Lemma 3.4. Partial summation therefore gives
+\[
+ \sum_{d\le512x}\mu(d)^2 f_t(d/x)
+ =\frac{x}{\zeta(2)}\int_0^{512} f_t(v)\,dv+O_k(\sqrt x)
+\]
+with a common constant for all $t$. The deleted part $d\le D_A(x)$ contributes at most $x^{-A}$ by the absolute estimate (3.8). Replacing $\lfloor\alpha x\rfloor$ by $\alpha x$ costs at most $K$ before normalization. A uniform error bound survives maximization.
+
+Finally $f_t/t\le\mathbf1_{\{k\ne0\}}$ for $t>0$ and converges to this indicator as $t\downarrow0$. Dominated convergence proves positivity below the threshold. At and above it the expression is nonpositive and vanishes at $t=0$.
+\end{proof}
+
+\section{A necessary sampling density}
+Taking $t=K$ and using $\int k=B(1)>0$ from (3.10) gives the explicit estimate
+\[
+ e_n(x)\ge xB(1)/\zeta(2)-nK-O_k(\sqrt x).
+\]
+In particular any sequence of procedures with uniform error $o(x)$ must have $\liminf n(x)/x\ge\alpha_*>0$. The quasi-logarithmic count in Theorem 3.3 refers to the complementary index $m$ in (3.9). Reading a whole inner sum as one datum is a different operation. The lower bound uses independent variation of the coefficients and leaves open the cost of exploiting the arithmetic relations among the actual M\"obius values. The Mellin criteria of Section 4 retain their original arithmetic input.
+\end{document}

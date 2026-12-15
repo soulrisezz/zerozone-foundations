@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\linespread{1.035}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={Prime reflections with faulty channels},pdfsubject={Information-based complexity, CENTRAL BALANCE},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad CENTRAL BALANCE}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{Research collection}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/papers/final/Prime_Genesis_Central_Balance_EN.pdf}}{Original manuscript}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}Yun Jong Seok \quad / \quad 16 December 2026 \quad / \quad Extended edition · Preprint}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}Abstract\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{Prime reflections with faulty channels}
+\Summary{We determine the worst-case displacement error when a fixed family of prime reflections can suffer both bounded noise and arbitrary corruption of several channels. The decisive quantity is the Euclidean norm of the smallest surviving amplitudes after twice the corruption budget has been removed. The same quantity determines the exact cost of adaptive precision requests.}
+\Keywords{prime zeta function, robust recovery, corrupted information, variable precision}
+
+\section{Reflection measurements and unknown faults}
+Let $0<a<1/2$. The input is $h\in[-a,a]$, and the loss is absolute error in $h$. Fix $s$ channels
+\[
+ F_j(h)=2\sum_p c_{jp}\sinh(2h\log p),\qquad
+ c_{jp}\ge0,\qquad 0<\sum_p c_{jp}p^{2a}<\infty\quad (1\le j\le s),
+\]
+where $p$ runs over primes. The series converge uniformly. Taking $c_{1p}=p^{-2}$ gives $-B_P$ from (7.2)--(7.3) of the accompanying article. Taking $c_{2p}=p^{-3/2}K(1/p)$ gives $-\Delta$ by Theorem 7.4. Positivity and convergence for this second channel follow from (7.5). Channels can share primes, and repeated channels are allowed.
+
+Given an integer $0\le k<s/2$ and a bound $\delta\ge0$, a reading $y\in\mathbb R^s$ is feasible at $h$ if some unknown set $J$ of at least $s-k$ channels satisfies $\|y_J-F_J(h)\|_2\le\delta$. Other entries are arbitrary. Define
+\[
+ D_k(r)=\min_{|I|=s-2k}\|F_I(r)\|_2,\qquad 0\le r\le a .
+\]
+This is the norm of the $s-2k$ smallest amplitudes at $r$. Each candidate norm increases strictly and continuously from zero, so the finite minimum does too.
+
+\begin{theorem}
+The minimal worst-case error over all estimators using one reading is
+\[
+ r_\delta=D_k^{-1}\big(\min\{\delta,D_k(a)\}\big).
+\]
+An optimal estimate is the midpoint of the smallest closed interval containing all compatible displacements.
+\end{theorem}
+\begin{proof}
+The compatible set is a finite union of compact sets. For $u<v$ in that set put $r=(v-u)/2$ and $m=(v+u)/2$. Their two good sets share at least $s-2k$ indices. Choose $I$ of that size in the intersection. For $j\in I$,
+\[
+ F_j(v)-F_j(u)
+ =4\sum_p c_{jp}\cosh(2m\log p)\sinh(2r\log p)
+ \ge 2F_j(r)\ge0 .
+\]
+Therefore $2D_k(r)\le\|F_I(v)-F_I(u)\|_2\le2\delta$. The extreme compatible displacements are at most $2r_\delta$ apart, proving the upper bound.
+
+Choose $I$ attaining the minimum at $r_\delta$ and partition its complement into two sets $P,M$ of size $k$. Use $y_I=0$, $y_P=F_P(r_\delta)$ and $y_M=F_M(-r_\delta)$. At $r_\delta$ take $I\cup P$ as good and at $-r_\delta$ take $I\cup M$. Both residual norms equal $D_k(r_\delta)\le\delta$ by oddness. This common reading gives the lower bound.
+\end{proof}
+
+\section{The price of precision}
+A query at integer precision $b\ge1$ costs $b$ units and supplies the entire vector under the preceding model with $\delta=2^{-b}$. Errors and faults may change between calls. For $0<\epsilon<a$, the minimum worst-case cost of deterministic recovery to error at most $\epsilon$ is
+\[
+ C(\epsilon)=\max\{1,\lceil\log_2(1/D_k(\epsilon))\rceil\}.
+\]
+Indeed one query at this precision suffices. With a positive integer budget $B<C(\epsilon)$ all queries have precision at most $B$. Repeating the common reading constructed for $\delta=2^{-B}$ remains feasible for both $\pm r_{2^{-B}}$ at every requested precision. Their separation exceeds $2\epsilon$. With no information the optimal error is $a$. If $2k\ge s$, two disjoint good sets of size $s-k$ are possible for $k\le s$, so even exact good readings cannot distinguish the endpoints.
+
+\begin{example}
+Let $a=1/4$ and use three copies of the prime $2$ contribution to $-B_P$, each equal to $\tfrac12\sinh(2h\log 2)$. At $\epsilon=\log(5/4)/(2\log 2)$ each amplitude is $9/80$. With one faulty channel $D_1(\epsilon)=9/80$ costs four units. With none, $D_0(\epsilon)=9\sqrt3/80$ costs three.
+\end{example}
+
+The model charges for supplied precision and leaves series evaluation and inversion outside the cost. A displacement attached to a zeta zero is not thereby known to yield a zero reading. The deduction in Theorem 8.7 retains the arithmetic and twist-selection hypotheses in Theorem 8.2.
+\end{document}

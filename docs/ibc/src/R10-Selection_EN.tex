@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\linespread{1.035}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={How many translates must be tested to certify a dimension gain?},pdfsubject={Information-based complexity, R10   /   I},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad R10   /   I}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{Research collection}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/rh-formal/R10/Focused_Article_R10_EN.pdf}}{Original manuscript}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}Yun Jong Seok \quad / \quad 16 December 2026 \quad / \quad Extended edition · Preprint}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}Abstract\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{How many translates must be tested to certify a dimension gain?}
+\Summary{A lower bound for an average guarantees that some translate enlarges a span. Locating a witness costs information. Centering the projection in the trace estimate improves the guaranteed mean and gives an exact deterministic search budget when only a range and a mean bound are available.}
+\Keywords{Translation selection, information complexity, trace inequalities, sampling without replacement}
+
+\section{A sharper mean from the same two moments}
+Consider one step of Theorem 2.1 of the accompanying paper. Let a finite group $G$ of order $N$ act unitarily by $\rho$ on $V$ of dimension $v$. Let $J:X\to V$ be a nonzero contraction with the same image as $Y:X\to V$. For an existing span $W$ let $P$ project orthogonally onto $W^\perp$ and set $t=\operatorname{rank}(P)/v$. In the notation of (P3) define
+\[
+ \tau=\operatorname{tr}(JJ^*),\qquad
+ M=\frac1N\sum_{g\in G}\rho(g)JJ^*\rho(g)^*,\qquad
+ \kappa=\frac v{\tau^2}\left\|M-\frac{\tau}{v}I\right\|_{\rm HS}^2 .
+\]
+A query at $g$ returns the exact score $s_g=\|P\rho(g)J\|_{\rm HS}^2$ at unit cost. The count excludes forming $J$ and computing a score from matrix entries.
+
+\begin{proposition}
+With $B=\min\{\tau,vt\}$, the scores belong to $[0,B]$ and
+\[
+ \frac1N\sum_g s_g\ \ge\
+ \mu:=\tau\max\{0,\,t-\sqrt{\kappa t(1-t)}\}.
+\]
+Consequently a positive mean is guaranteed whenever $t>\kappa/(1+\kappa)$.
+\end{proposition}
+\begin{proof}
+Projection cannot increase the squared Hilbert--Schmidt norm. The singular values of $P\rho(g)J$ are at most one, and its rank is at most $vt$. Its rank equals the gain in dimension on adjoining $\rho(g)Y(X)$. For $D=M-\tau I/v$ one has $\operatorname{tr}D=0$, so the average is
+\[
+ \operatorname{tr}(PM)=t\tau+\operatorname{tr}((P-tI)D).
+\]
+Since $\|P-tI\|_{\rm HS}^2=vt(1-t)$, Cauchy--Schwarz gives the claim. For $t>0$, squaring $t>\sqrt{\kappa t(1-t)}$ gives the stated threshold.
+\end{proof}
+
+The centered estimate replaces the loss $\tau\sqrt{\kappa t}$ in (P5) by $\tau\sqrt{\kappa t(1-t)}$. Its threshold cannot in general be lowered. Take a trivial group, $X=V$ and $J=Y$ an orthogonal projection of rank $k$ with $0<k<v$. For $W=\operatorname{im}J$, one has $\kappa=(v-k)/k$ and $t=\kappa/(1+\kappa)$, yet all scores vanish.
+
+\newpage
+\section{Exact search complexity under a mean constraint}
+Fix $0<h\le\mu$ with $h<B$. Allow any table of $N$ real scores in $[0,B]$ with average at least $\mu$. A certificate is a queried index with score at least $h$. The loss is zero for a valid certificate and one otherwise. The arithmetic tables above form a subclass, so any upper bound applies to them.
+
+\begin{theorem}
+Put
+\[
+ b_*=\max\left\{0,\left\lceil \frac{N(B-\mu)}{B-h}\right\rceil-1\right\}.
+\]
+The minimum worst-case number of queries for a deterministic certificate is $b_*+1$. For $1\le m\le N$ the minimum worst-case failure probability with at most $m$ randomized queries is
+\[
+ \frac{\binom{b_*}{m}}{\binom{N}{m}},
+ \qquad \binom{b_*}{m}=0 \quad(m>b_*).
+\]
+\end{theorem}
+\begin{proof}
+If $b>0$ scores are below $h$, then $N\mu<bh+(N-b)B$, hence $b\le b_*$. For $b_*>0$, the strict inequality at $b=b_*$ allows exactly $b_*$ scores equal to $h-\epsilon$ for sufficiently small $\epsilon>0$, and all others equal to $B$. For $b_*=0$ use the constant table $B$.
+
+Distinct queries therefore suffice within $b_*+1$ steps. Conversely the first $b_*$ distinct queries of a deterministic procedure can all be assigned the low value before the remaining entries are filled. A certificate requires at least one query even if all scores are high.
+
+Uniform sampling without replacement misses all high entries with at most the displayed probability. For the converse distribute the $b_*$ low entries uniformly over all placements. After any string of low answers the remaining placements are uniform. Every strategy, conditional on its random seed, therefore fails with probability at least the displayed ratio, since repeating queries or stopping early cannot help. Some fixed placement attains at least this average failure probability.
+\end{proof}
+
+\begin{example}
+Let the cyclic group of order eight shift the coordinates of $\mathbb C^8$ and let $J=Y$ embed $\mathbb C^2$ into the first two coordinates. Then $M=I/4$, $\tau=2$, and $\kappa=0$. For a rank-four projection $P$ we have $\mu=1$ and $B=2$. Taking $h=1/2$ gives $b_*=5$. Six tests guarantee a gain of at least one dimension, and three random tests fail with probability at most $10/56$.
+\end{example}
+
+\paragraph{Scope.}
+For $h=B=\mu$ every entry equals $B$ and one query suffices. For $\mu=0$ the mean constraint alone guarantees no positive gain. The lower bounds concern the table class; particular group actions can reveal additional information. Restriction to $S\subset X$ still costs up to $\operatorname{codim}_X S$ dimensions per selected translate as in (P9). The actual-map and same-family hypotheses in Sections 3 and 4 remain necessary for the stated arithmetic application.
+\end{document}

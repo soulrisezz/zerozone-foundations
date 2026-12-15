@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\linespread{1.035}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={Certifying a common Gram determinant bound from matrix actions},pdfsubject={Information-based complexity, R13   /   I},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad R13   /   I}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{Research collection}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/rh-formal/R13/Human_Analytic_Proof_R13_EN.pdf}}{Original manuscript}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}Yun Jong Seok \quad / \quad 16 December 2026 \quad / \quad Extended edition · Preprint}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}Abstract\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{Certifying a common Gram determinant bound from matrix actions}
+\Summary{The covolume comparison requires a single upper bound valid for all conjugate Gram determinants. Given spectral bounds, we determine the exact cost of approximating their largest logarithm in a family of independent positive matrices. The observed columns also yield a sharp interval for each determinant.}
+\Keywords{Gram determinant, matrix query, minimax recovery, Schur complement, covolume}
+
+\section{The information needed for a common bound}
+In Lemma C.15 and Proposition C.16 of the accompanying paper, $c$ bounds the logarithmic Gram determinant of the selected family at every coordinate conjugate. An upper bound for the largest such logarithm suffices. Each matrix here is a Hermitian Gram matrix of a conjugated family, so its determinant represents a \emph{squared} volume. The mixed determinant of (C38) is handled separately by Lemma C.15.
+
+Consider $L\ge1$ matrices $A_1,\ldots,A_L$ of size $n\ge1$. Allow all tuples satisfying the supplied bounds $0<aI\preceq A_j\preceq bI$, $a<b$. At unit cost one may choose $j$ and a vector $x\in\mathbb C^n$ and observe $A_jx$ exactly. All processing of the answers is free. The scalar target is
+\[
+ C=\max_{1\le j\le L}\log\det A_j.
+\]
+We minimize worst-case absolute error among deterministic, possibly adaptive algorithms.
+
+\begin{theorem}
+With a total budget of $m\ge0$ queries, set $r=\min\{n,\lfloor m/L\rfloor\}$. The minimum error is
+\[
+ e_m=\frac{n-r}{2}\log(b/a).
+\]
+For an output required to be at least $C$, the minimum worst-case excess is $2e_m$.
+\end{theorem}
+\begin{proof}
+Probe $r$ orthonormal directions per matrix. In a basis beginning with those directions write
+\[
+ A_j=\begin{pmatrix}R&Y^*\\Y&W\end{pmatrix},\qquad
+ D=W-YR^{-1}Y^*.
+\]
+Both $R$ and $Y$ are known. The quadratic form of $D$ at $z$ is the minimum of that of $A_j$ at $(u,z)$ over $u$. The lower spectral bound and the choice $u=0$ give $aI\preceq D\preceq bI$. Block elimination gives $\det A_j=\det R\det D$. Thus the logarithm belongs to the interval
+\[
+ \big[\log\det R+(n-r)\log a,\ \log\det R+(n-r)\log b\big].
+\]
+Empty determinants equal one. Taking maxima of the lower and upper endpoints preserves this interval length. The midpoint and upper endpoint give the two upper bounds.
+
+If $r<n$, answer every query by $ax$. Some matrix has a queried span of dimension $s\le r$. Let $P$ project onto this span. For that matrix both $aI$ and $aP+b(I-P)$ yield the same transcript, with all others fixed at $aI$. Their targets differ by $(n-s)\log(b/a)$. Every estimate incurs at least half this difference on one input, and every certified upper estimate incurs the full difference on the smaller input. For $r=n$ the matrices are known exactly.
+\end{proof}
+
+\section{Sharp bounds after the observations}
+\begin{proposition}
+For a nonempty proper queried block satisfying $aI\prec R\prec bI$, the smallest and largest possible unseen blocks in the positive semidefinite order are
+\[
+ W_- = aI+Y(R-aI)^{-1}Y^*,\qquad
+ W_+ = bI-Y(bI-R)^{-1}Y^*.
+\]
+Substitution of $W_-$ and $W_+$ gives the exact endpoints of the conditional log-determinant interval.
+\end{proposition}
+\begin{proof}
+Completing the square in $A_j-aI$ and $bI-A_j$ gives exactly $W_-\preceq W\preceq W_+$. Consistent data ensure $W_-\preceq W_+$. Both endpoints are feasible. Increasing $W$ increases the Schur complement $D$ in the same order. Its determinant is monotone, since for $0<D_1\preceq D_2$ all eigenvalues of $D_1^{-1/2}D_2D_1^{-1/2}$ are at least one. Continuity along the segment gives every intermediate value.
+\end{proof}
+
+\begin{example}
+Take $a=1$, $b=4$ and observed first column $(2,1)^\top$ in dimension two. Then $2\le W\le7/2$ and the determinant lies in $[3,6]$. The conditional logarithmic radius is $\tfrac12\log 2$, whereas the one-matrix worst-case radius after one probe is $\tfrac12\log 4$.
+\end{example}
+
+\paragraph{Application and limits.}
+If the list exhausts the distinct conjugate Gram matrices and the spectral enclosure is established for all of them, the largest upper endpoint is an admissible $c$ in (C39). All other inputs, including the factor $2\delta$ for the index, remain in force. The lower bound treats independent matrices; arithmetic conjugates can be correlated. The query count excludes constructing the family, obtaining the spectral enclosure and realizing the arithmetic inputs in H7--H11.
+\end{document}

@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\linespread{1.035}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={A sharp precision threshold for signed sums on a logarithmic grid},pdfsubject={Information-based complexity, PAPER 05},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad PAPER 05}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{Research collection}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/papers/05/Prime_Generation_RH_EN.pdf}}{Original manuscript}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}Yun Jong Seok \quad / \quad 16 December 2026 \quad / \quad Extended edition · Preprint}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}Abstract\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{A sharp precision threshold for signed sums on a logarithmic grid}
+\Summary{Polylogarithmically many sample points can preserve a Mellin pole, but cumulative errors depend also on the precision of each reading. For the positive quadrature weights of the integer sampling criterion we obtain the exact minimax radius of every prefix. A logarithmic correction to the precision determines whether all prefixes have bounded error. We give a finite convolution order that meets the resulting tolerance.}
+\Keywords{positive quadrature, information radius, precision, Mellin transform, prime sums}
+
+\section{Repeated integers and a uniform error criterion}
+
+Fix the integers $A,h\geq1$ of Section 10 in the accompanying article. Equation (28) places finitely many nodes $t_i$ in each $(j,j+1)$, $j\geq2$, with positive weights $\omega_i$ summing to one on that interval. Each node uses $N_i=\lfloor e^{t_i}\rfloor$. The number of nodes through $\log X$ is bounded in (31). The target in (29) is
+\[
+ C_x(t)=\sum_{t_i\leq t}\omega_i e^{-t_i/2}x_{N_i},
+ \qquad x_N=T_{A,h}(N)
+\]
+for the arithmetic application. For the error analysis let $x_N$ vary freely over the reals. At each distinct integer a single reading $y_N$ satisfies $|y_N-x_N|\leq d_N$, with $0\leq d_N<\infty$. All occurrences reuse that reading. We seek the smallest worst-case absolute error for a prefix, allowing arbitrary reconstruction.
+
+\begin{theorem}
+The exact radius at $t$ is
+\[
+ R(t)=\sum_{t_i\leq t}\omega_i e^{-t_i/2}d_{N_i}.
+\]
+The estimate $C_y(t)$ is optimal simultaneously for every prefix. Consequently a uniform finite error bound is possible exactly when $R(\infty)=\lim_{t\to\infty}R(t)<\infty$.
+\end{theorem}
+\begin{proof}
+The triangle inequality supplies the upper bound. For any data, both $x_N=y_N+d_N$ and $x_N=y_N-d_N$ are compatible. Positivity makes their prefix targets differ by $2R(t)$ for every $t$, including when several nodes share an integer. No estimate can reduce the larger error below $R(t)$.
+\end{proof}
+
+For the fixed arithmetic sequence the same upper bound holds. It is sharp for direct substitution, since the errors can all have the same sign. The lower bound for arbitrary reconstruction uses the larger input class.
+
+\section{The borderline precision}
+
+Use the accuracy convention $d_N=N2^{-b_N}$, charging $b_N$ precision units once per distinct integer. For fixed $q\in\mathbb R$ set
+\[
+ b_N=\max\{0,\lceil\tfrac12\log_2 N+q\log_2(\log N)\rceil\},\qquad N\ge7 .
+\]
+The cost through $t$ is $\sum_{N\in\{N_i:t_i\le t\}}b_N$, counting distinct integers. This measures requested precision relative to scale $N$.
+
+\begin{corollary}
+For this schedule the uniform radius is finite exactly when $q>1$. At $q=1$ one has $R(t)\asymp\log t$ as $t\to\infty$.
+\end{corollary}
+\begin{proof}
+For large $j$ and $j<t_i<j+1$, one has $N_i/e^{t_i}\in[1-e^{-j},1]$ and $\log N_i=j+O(1)$. Rounding the growing precision changes its error scale by a factor between $1/2$ and $1$. Hence
+\[
+ e^{-t_i/2}d_{N_i}\asymp_q
+ (N_i/e^{t_i})^{1/2}(\log N_i)^{-q}\asymp_q j^{-q}.
+\]
+The weights sum to one in each block. Summing over complete blocks and bounding the last partial block by a full block gives both assertions.
+\end{proof}
+
+For $q>1$ the signed boundedness criterion in Theorem 10.5 and its growth exponent (34) survive direct substitution of the noisy arithmetic samples. Indeed the change in either signed positive part is bounded by $R(\infty)$, so the change in its logarithm after adding one is at most $\log(1+R(\infty))$. Likewise the perturbation of (32) is absolutely and locally uniformly convergent on $\Re z>0$, by comparison with $R(\infty)$. It preserves the poles there. When $q\leq1$, same-sign errors can make the perturbation of the cumulative sums unbounded.
+
+\begin{example}
+For $q=2$ and an integer $J\geq3$, the total error from all nodes beyond $J$ is at most $1/(J-2)$. Indeed, on block $j\ge J$ one has $\log N_i\ge j-1$ and $e^{-t_i/2}d_{N_i}\le (j-1)^{-2}$. Sum the bounds using $\sum_{k\ge J-1}k^{-2}\le \int_{J-2}^\infty v^{-2}\,dv$.
+\end{example}
+
+\section{An explicit kernel approximation}
+
+For the finite sum (26) put $D=D_{A,h}(N)$ and
+\[
+ W_N=\sum_{\substack{m\geq2,\ d>D\\ N\leq dm\leq1024N}}
+              |\mu(d)|\log m .
+\]
+Proposition 10.6 bounds the uniform error of the mean-shifted convolution with $L$ variable widths by $34/(L+1)$. Thus choosing
+$L=\max\{1,\lceil68W_N/d_N\rceil\}$ bounds its contribution by $d_N/2$. The remaining half is available for arithmetic rounding. Keeping the same finite summation range is essential. This sufficient order may be large. Neither the precision charge nor the node count in (31) includes the work of evaluating the convolutions.
+\end{document}

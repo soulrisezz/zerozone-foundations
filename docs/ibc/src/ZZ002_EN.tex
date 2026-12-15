@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\linespread{1.035}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={The cost of estimating partial-sum energy from Fourier measurements},pdfsubject={Information-based complexity, 002},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad 002}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{Research collection}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/ZZ002/article/Boundary_Coupled_Fourier_EN.pdf}}{Original manuscript}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}Yun Jong Seok \quad / \quad 16 December 2026 \quad / \quad Extended edition · Preprint}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}Abstract\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{The cost of estimating partial-sum energy from Fourier measurements}
+\Summary{We determine the least worst-case error for estimating the energy of centered partial sums from a boundary coefficient and a prescribed number of Fourier coefficients. For arbitrary positive weights the optimal radius is the root of a scalar minimization problem. Adaptive choice of coordinates gives no improvement. At equal total cost $k$ in the sparse cyclic regime, the error for coordinates exceeds the optimal error for linear measurements by a factor asymptotic to $2\sqrt{k/3}$. One weighted measurement in place of one coordinate recovers the optimal leading constant. We give a finite-dimensional equality for this design and quantify its sensitivity to noise in the extra measurement.}
+\Keywords{information complexity, optimal recovery, Fourier coefficients, quadratic functional, adaptive information}
+
+\section{The scalar target and the price of information}
+
+Let $n\ge1$, $E,\eta>0$, and $w_j>0$ for $1\le j\le n$. The input class and target are
+\[
+ F=\left\{B\in\mathbb C^{n+1}:\eta|B_0|^2+\sum_{j=1}^n|B_j|^2\le E\right\},
+ \qquad S(B)=\sum_{j=1}^n w_j|B_j-B_0|^2 .
+\]
+For $M=n+1$ and $w_j=(4\sin^2(\pi j/M))^{-1}$, take $B$ to be the unnormalized discrete Fourier transform of the increments of a sequence of partial sums $y_r$. By Theorem~3.1 of the accompanying paper,
+\[
+ S(B)=M\sum_{r=0}^{M-1}|y_r-\bar y|^2,\qquad
+ \bar y=M^{-1}\sum_{r=0}^{M-1} y_r .
+\]
+Thus mean squared deviation and its absolute estimation error both use the factor $M^{-2}$ relative to the present normalization.
+
+One exact complex linear reading costs one unit. A deterministic procedure may choose its next question from previous answers. Its transcript $N(B)$ includes the questions and answers. With arbitrary real-valued decoders $\phi$, put
+\[
+ r(N)=\inf_\phi\sup_{B\in F}|S(B)-\phi(N(B))|,\qquad
+ e_k=\inf_{N:\,\mathrm{cost}\le k}r(N).
+\]
+The cost bound holds on every path. The information complexity at tolerance $\varepsilon\ge0$ is the least admissible $k$ with $e_k\le\varepsilon$. The coordinate class reads $B_0$ first and then at most $m=k-1$ of the other coordinates. The linear class may use all $k$ readings freely. Computing a reading from raw increments has a separate cost.
+
+For fixed data, the midpoint of the extreme feasible energies attains half their difference as absolute error. Taking the supremum of these half-widths gives $r(N)$. Theorem~6.1 of the accompanying paper gives the endpoints for fixed coordinates. Here we optimize over the data and over the queries. The one-sided inequality in its Theorem~4.1 has a different objective.
+
+\section{An exact radius from two scalar parameters}
+
+Fix a set of observed nonreference coordinates and let $H$ consist of the omitted indices. If $H$ is empty the error is zero. Otherwise put $w_*=\max_{j\in H}w_j$, $W=(\sum_{j\in H}w_j^2)^{1/2}$. For $t>w_*$ define
+\[
+ g(t)=\min_{w_*<a\le t} f_t(a),\qquad
+ f_t(a)=\sum_{j\in H}\frac{w_j^2}{(a-w_j)(t-a+w_j)}.
+\]
+
+\begin{theorem}
+There is a unique $t>w_*$ with $g(t)=\eta$. The radius of these observations is $r_H=Et/2$. In particular,
+\[
+ \frac{EW}{\sqrt\eta}\ \le\ r_H\ \le\
+ E\sqrt{\frac{W^2}{\eta}+\frac{w_*^2}{4}} .
+\]
+\end{theorem}
+
+\begin{proof}
+The identity
+\[
+ t f_t(a)=\sum_{j\in H} w_j^2\left(\frac1{a-w_j}+\frac1{t-a+w_j}\right)
+\]
+gives strict convexity in $a$ and divergence at the open endpoint. The minimum is continuous in $t$: near each fixed $t>w_*$ the minimizers stay a positive distance from $w_*$ by the divergence, and one can parametrize the remaining closed interval by $[0,1]$. Increasing $t$ strictly decreases the value at the old minimizer. The term with weight $w_*$ is at least $w_*^2/((t-w_*)t)$, while the choice $a=t/2$ for $t>2w_*$ gives a bound tending to zero. This proves the root assertion.
+
+At the root let $a$ minimize $f_t$ and set $c=t-a$. Suppose that two inputs give the same readings, with common reference $b$ and omitted vectors $x,z$. Completing squares yields
+\[
+\begin{aligned}
+ \Delta&=\sum_{j\in H}w_j\bigl(|x_j-b|^2-|z_j-b|^2\bigr)\\
+ &= a\|x\|^2+c\|z\|^2+t\eta |b|^2\\
+ &\quad-\sum_{j\in H}\left[
+ (a-w_j)\left|x_j+\frac{w_j b}{a-w_j}\right|^2+
+ (c+w_j)\left|z_j-\frac{w_j b}{c+w_j}\right|^2\right]\le tE.
+\end{aligned}
+\]
+For equality set every observed nonreference coordinate to zero and take
+\[
+ x_j=-\frac{w_j b}{a-w_j},\qquad z_j=\frac{w_j b}{c+w_j},
+ \qquad b=\left(\frac{E}{\eta+\sum_{j\in H} w_j^2/(a-w_j)^2}\right)^{1/2}.
+\]
+Indeed, $tf_t'(a)=(\|z\|^2-\|x\|^2)/b^2$ vanishes for $a<t$ and is nonpositive at a minimizing right endpoint. Therefore $z$ is feasible and, if $c>0$, exhausts its budget as well. The diameter is exactly $tE$.
+
+Each denominator is at most $t^2/4$, proving the lower estimate. For the upper one put $p=\sqrt{W^2/\eta+w_*^2/4}$. At $t'=2p$ take $a'=p+w_*/2$. Each denominator is then $p^2-(w_j-w_*/2)^2\ge W^2/\eta$, so $g(t')\le\eta$.
+\end{proof}
+
+\begin{corollary}
+At total cost $k=m+1$, $0\le m\le n$, reading the $m$ largest weights after $B_0$ is optimal among deterministic coordinate procedures, including adaptive ones.
+\end{corollary}
+
+\begin{proof}
+Fix $b$ and give zero answers to every additional coordinate query. For the remaining ball $\|x\|^2,\|z\|^2\le E-\eta|b|^2$, the maximum of $\Delta$ is symmetric and nondecreasing in the omitted weights. In a maximizing pair no summand can be negative, since replacing the corresponding $x_j,z_j$ by zero would increase $\Delta$. Thus retaining the $n-m$ smallest weights in the omitted set minimizes the diameter for each $b$. Shorter paths can be padded to $m$ distinct queries. All completions on the resulting omitted set follow the same original path. Choosing the extremal $b$ of the preceding proof for the smallest omitted weights gives the lower bound for every procedure. The fixed design attains it. The full observation case is immediate.
+\end{proof}
+
+\section{Linear information and one additional weighted sum}
+
+Use $u=(\sqrt{\eta}B_0,B_1,\dots,B_n)$ and define $Tu=(\sqrt{w_j}(B_j-B_0))_{j=1}^n$. Write $\lambda_1\ge\cdots\ge\lambda_{n+1}=0$ for the eigenvalues of $T^*T$ and $w_{(1)}\ge\cdots\ge w_{(n)}$ for the ordered weights.
+
+\begin{proposition}
+For $0\le k\le n$ the minimal error of arbitrary linear information is
+\[
+ e_k^{\rm lin}=\tfrac12 E\lambda_{k+1}.
+\]
+For $0\le m\le n-2$, consider procedures reading $B_0$, at most $m$ other coordinates and one arbitrary linear functional, with total cost $m+2$. Their minimal error satisfies
+\[
+ \tfrac12 E w_{(m+2)}\le e_{m+2}^{\rm mix}\le\tfrac12 E w_{(m+1)}.
+\]
+The bounds coincide when the first two omitted weights are equal after observing the $m$ largest.
+\end{proposition}
+
+\begin{proof}
+Read the first $k$ coordinates $u_j'$ in an orthonormal eigenbasis and add $\lambda_{k+1}(E-\sum_{j\le k}|u'_j|^2)/2$ to their known energy. The unobserved contribution lies between zero and twice this correction. Conversely, along the all-zero path, the common kernel of the questions meets the first $k+1$ eigenmodes in a nonzero vector. Scaling it to norm $\sqrt E$ and comparing it with zero proves the lower bound.
+
+For the mixed lower bound set $B_0=0$ and restrict to the first $m+2$ weight coordinates. On the zero path there are at most $m+1$ effective constraints. The same kernel argument gives the claim. For the upper bound observe the $m$ largest weights and read
+\[
+ \ell_H(B)=W^{-1}\sum_{j\in H}w_jB_j .
+\]
+The omitted energy is
+\[
+ |B_0|^2\sum_{j\in H}w_j-2W\operatorname{Re}(\overline{B_0}\ell_H(B))
+     +\sum_{j\in H}w_j|B_j|^2.
+\]
+Only the last term is unknown. Its range lies in $[0,Ew_*]$, so adding the midpoint suffices.
+\end{proof}
+
+\begin{example}
+Take cyclic weights with $M=5$ and $E=\eta=1$. At cost four, coordinates leave one weight $w_*=(5-\sqrt5)/10$. Its radius is $w_*$ by $t=2w_*$, $a=t$ in the scalar test and the lower estimate. The mixed design reads $B_0,B_1,B_4$ and $\ell_{\{2,3\}}$, with error $w_*/2$. Four unrestricted linear readings suffice for zero error because the target matrix has rank four.
+\end{example}
+
+\newpage
+\section{The sparse cyclic limit and precision}
+
+Suppose $\eta=1$ and $k\to\infty$ with $k/M\to0$. For $m=2K$ observed nonreference coordinates the omitted cyclic distances start at $K+1$. Uniformly up to $L=\lfloor\sqrt{KM}\rfloor$, $\sin(\pi j/M)\sim\pi j/M$. Beyond $L$ and up to $M/2$, $\sin(\pi j/M)\ge2j/M$. Summing the two ends, with at most one unpaired central frequency, gives
+\[
+ W^2\sim\frac{M^4}{8\pi^4}\sum_{j>K}j^{-4}
+       \sim \frac{M^4}{3\pi^4m^3},\qquad
+ w_*\sim\frac{M^2}{\pi^2m^2}.
+\]
+The discarded tail is $O(M^4/L^3)$ for $W^2$. Odd budgets are squeezed between adjacent even ones. Theorem~15.2 of the accompanying paper gives $\lambda_j=(4\sin^2(\pi j/(2M)))^{-1}$ for $1\le j<M$. Applying the bounds with $m=k-1$ for coordinates and $m=k-2$ for the mixed design yields
+\[
+ e_k^{\rm coord}\sim\frac{EM^2}{\sqrt3\,\pi^2k^{3/2}},
+ \qquad e_k^{\rm mix}\sim e_k^{\rm lin}\sim\frac{EM^2}{2\pi^2k^2}.
+\]
+At equal cost, the weighted sum removes the leading uncertainty from the cross term.
+
+For this fixed mixed design, let only the normalized last reading have adversarial absolute error at most $\delta$. Its radius $r_\delta$ satisfies
+\[
+ W\min\{E,\sqrt{2E}\,\delta\}\le r_\delta
+ \le Ew_*/2+2W\sqrt E\,\delta .
+\]
+Indeed, the upper estimate follows by substitution. For the lower one, set $B_0=\sqrt{E/2}$, all observed nonreference coordinates to zero and $B_j=\pm\min\{\delta,\sqrt{E/2}\}\,w_j/W$ on $H$ with a common sign. Both inputs permit last reading zero. Half their energy difference yields the bound. Consequently the order $EM^2/k^2$ persists precisely for $\delta=O(\sqrt{E/k})$ in this regime, using also the noiseless lower bound.
+
+\section{Relation to earlier results}
+
+Magaril-Il'yaev and Osipenko study linear recovery from inaccurate Fourier data and the choice of the observed spectrum \cite{mo02,mo12}. Here the common boundary enters a quadratic target and one weighted sum reveals its entire linear cross term. Foucart \cite{foucart} studies globally optimal quadratic estimators for fixed linear observations. The two-parameter formula above determines the radius for this particular class of observations and compares different choices at equal cost. Joint noise on all channels, real conjugacy constraints and the arithmetic applications in the accompanying paper require their respective models. The comparison here uses complex inputs and gives no inference about a particular prime sequence.
+
+\begin{thebibliography}{3}
+\bibitem{foucart}
+S.~Foucart, \href{https://foucart.github.io/publi/OR_QuadraticQ_v3.pdf}{Worst-case-optimal estimation of a quadratic form by quadratic functionals of its linear observations}, author manuscript.
+\bibitem{mo02}
+G.~G.~Magaril-Il'yaev and K.~Yu.~Osipenko, Optimal recovery of functions and their derivatives from Fourier coefficients prescribed with an error, \emph{Sb. Math.} 193 (2002), 387--407.
+\href{https://doi.org/10.1070/SM2002v193n03ABEH000637}{doi:10.1070/SM2002v193n03ABEH000637}.
+\bibitem{mo12}
+G.~G.~Magaril-Il'yaev and K.~Yu.~Osipenko, How best to recover a function from its inaccurately given spectrum? \emph{Math. Notes} 92 (2012), 51--58.
+\href{https://doi.org/10.1134/S0001434612070061}{doi:10.1134/S0001434612070061}.
+\end{thebibliography}
+\end{document}

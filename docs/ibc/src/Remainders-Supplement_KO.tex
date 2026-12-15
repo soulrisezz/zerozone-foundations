@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\usepackage{xeCJK}\xeCJKsetup{CJKspace=true}\setCJKmainfont{Noto Serif CJK KR}[Scale=.93,ItalicFont={Noto Serif CJK KR}]\setCJKsansfont{Noto Sans CJK KR}[Scale=.94]\linespread{1.085}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={국소 거듭제곱의 동시 역상과 최적 입력 정밀도},pdfsubject={Information-based complexity, SUPPLEMENT},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad SUPPLEMENT}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{개정판 목록}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/rh-final/Technical_Supplement/Technical_Supplement_KO.pdf}}{원문 PDF}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}윤종석 \quad / \quad 2026년 12월 16일 \quad / \quad 정보기반복잡도 확장판 · 심사 전 원고}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}초록\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{정리}
+\newtheorem{lemma}[theorem]{보조정리}
+\newtheorem{proposition}[theorem]{명제}
+\newtheorem{corollary}[theorem]{따름정리}
+\newtheorem{remark}[theorem]{주석}
+\newtheorem{example}[theorem]{예}
+\renewcommand{\proofname}{증명}\renewcommand{\refname}{참고문헌}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{국소 거듭제곱의 동시 역상과 최적 입력 정밀도}
+\Summary{0 근방에서 \(x\)의 잉여류를 알 때 \(m\) 이하의 각 지수에 대해 \(1+x\)의 근을 얼마나 정확히 선택할 수 있는가? \(p\)진 체의 대수적 폐포에서 결정론적 최소 오차를 계산한다. 필요한 입력 정밀도는 조각선형 함수로 주어지며 그 기울기는 단위근 사이의 거리로 결정된다.}
+\Keywords{local fields, optimal recovery, ramification, precision, roots of unity}
+
+\section{여러 지수에 대한 정밀도 모형}
+소수 \(p\)와 정수 \(m\ge1\)을 고정하고 \(K=\overline{\mathbb Q}_p\)에서 \(v(p)=1\), \(v(0)=+\infty\), \(|z|_p=p^{-v(z)}\)로 둔다. \(v(x)>0\)인 입력에 대해
+\[
+ R_j(x)=\{y\in K:(1+y)^j=1+x\}\qquad(1\le j\le m)
+\]
+로 정의한다. 뒤에 실은 보론의 보조정리 1.4에 따르면 \(v(x)\ge r>0\)일 때 \(v(y)\ge r/p^{v(j)}\)인 근이 적어도 하나 존재한다. 미확정 입력 자릿수의 영향을 측정하기 위해 유리수 정밀도 \(s>0\)의 관측은 \(\{z:v(z)\ge s\}\)를 법으로 하는 \(x\)의 잉여류를 준다고 하자. 정밀도가 높으면 낮은 정밀도의 잉여류를 모두 결정하므로 유한 번 관측할 때 비용은 정밀도의 최댓값으로 둔다. 출력 \(u\in K^m\)의 오차는
+\[
+                  \mathcal E(u,x)=\max_{1\le j\le m}\min_{y\in R_j(x)}|u_j-y|_p
+\]
+이다. 이 모형에서는 정밀도에만 비용을 부과하며 잉여류의 대표원 선택과 대수적 근의 계산은 자유롭다. 한 번의 관측으로 가능한 응답의 집합은 무한일 수 있다.
+
+\begin{theorem}
+\(A=\lfloor\log_p m\rfloor\)라 하고 정수 \(a\ge0\)에 대해 다음과 같이 정의하자.
+\[
+ H_a(t)=t+\sum_{b=1}^{a}\min\{p^{b-1}(p-1)t,1\}\qquad(t\ge0).
+\]
+유리수 예산 \(r>0\)에서 모든 적응적 결정론적 방법에 대한 최소 최악 오차는 \(p^{-H_A^{-1}(r)}\)이다. 동치로, 유리수 \(t>0\)에 대해 오차를 \(p^{-t}\) 이하로 만드는 데 필요한 최소 정밀도는 \(H_A(t)\)이다.
+\end{theorem}
+
+\begin{proof}
+각 \(H_a\)는 0에서 출발하여 무한대로 엄격히 증가하는 연속함수이다. 서로 다른 두 허용 입력 \(x,x'\)를 택한다. \(1+x'\)의 \(j\)제곱근 \(z'\)를 하나 고정하고 \(1+x\)의 \(j\)제곱근 중 \(z'\)에 가장 가까운 \(z\)를 택한다. 둘 다 단위이다. \(T=v(z'-z)\ge0\)라 하면 모든 \(\zeta^j=1\)에 대해
+\[
+                  v(z'-z\zeta)=\min\{T,v(1-\zeta)\}.
+\]
+우변의 두 부치가 다르면 강삼각부등식의 등호 조건으로 성립한다. 두 부치가 같으면 \(T\)의 최대성으로 반대 부등식도 얻는다. 최고차항 계수가 1인 다항식을 근으로 분해한 뒤 \(z'\)에서 값의 부치를 구하면
+\[
+ v(x'-x)=\sum_{\zeta^j=1}\min\{T,v(1-\zeta)\}=H_{v(j)}(T).
+\]
+실제로 위수에 \(p\)와 서로소인 1보다 큰 인수가 있는 단위근은 잉여체에서 1이 될 수 없다. \(p\nmid d\)이고 \(\xi\)가 잉여체에서 1이면 \(1+\cdots+\xi^{d-1}\)이 단위여서 \(\xi^d=1\)은 \(\xi=1\)을 강제하기 때문이다. 원시 \(p^b\)제곱 단위근에 대해서는 따름정리 1.5의 원분 항등식으로 부치 \(1/(p^{b-1}(p-1))\)을 얻는다. 이러한 근이 \(p^{b-1}(p-1)\)개이고 단위근 1의 기여는 \(T\)이다.
+
+정밀도 \(r\)에서 관측한 잉여류의 대표원 \(x'\)를 택하고, \(1+x'\)의 임의의 \(j\)제곱근 \(z'_j\)에 대해 \(z'_j-1\)을 출력한다. \(x=x'\)이면 오차는 0이다. 그렇지 않으면 \(v(x'-x)\ge r\)이고 \(H_{v(j)}\le H_A\)이므로 정리의 상계가 성립한다.
+
+하계를 위해 \(x=0\)과 \(v(x')=r\)인 \(x'\)를 택한다. \(r\)이 유리수이므로 이러한 선택이 가능하다. 정밀도 \(r\) 이하의 모든 관측은 같은 응답을 준다. \(j=p^A\)에서 위 계산에 따르면 두 근 집합 사이의 최소 거리는 \(p^{-H_A^{-1}(r)}\)이다. 강삼각부등식에 의해 한 출력이 두 집합에 동시에 이보다 가까울 수 없다.
+\end{proof}
+
+\section{낮은 정밀도와 높은 정밀도}
+\(H_A(t)\le p^At\)이므로 \(H_A^{-1}(r)\ge r/p^A\)이고 보조정리 1.4의 균일 반경을 얻는다. \(A\ge1\)일 때 \(0<r\le p/(p-1)\)이면 등호가 성립한다. 반대쪽에서는 \(t\ge1/(p-1)\)일 때 \(H_A(t)=t+A\)이다. 따라서 정밀도가 충분히 높으면 부치의 손실은 일정한 차이로 나타난다.
+
+\begin{example}
+\(p=2\), \(m=4\)이면 \(H_2(t)=t+\min(t,1)+\min(2t,1)\)이다. 정밀도 \(r=3\)에서 균일 하계는 \(3/4\)이고, 정확한 공식은 오차의 부치가 적어도 1임을 보장한다. 구별할 수 없는 두 입력 \(0\)과 \(8\)이 이 값의 최적성을 보인다.
+\end{example}
+
+각 지수마다 임의의 근을 선택할 수 있다. 체나 지수 사이의 양립 조건은 부과하지 않았으며, 정리 1.3에서 가정한 동시 산술 구성과 비틀림 선택은 별도로 필요하다.
+\end{document}

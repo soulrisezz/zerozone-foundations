@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\linespread{1.035}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={How precisely must divisor ratios be measured to certify cancellation?},pdfsubject={Information-based complexity, PAPER 07},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad PAPER 07}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{Research collection}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/papers/07/Prime_Arithmetic_Chain_EN.pdf}}{Original manuscript}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}Yun Jong Seok \quad / \quad 16 December 2026 \quad / \quad Extended edition · Preprint}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}Abstract\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{How precisely must divisor ratios be measured to certify cancellation?}
+\Summary{The signed cross term in a sparse prime sum can be much smaller than the variation of its divisor ratios. We determine when every admissible noisy reading of the individual ratios certifies the sign of their sum. The exact threshold converts the cancellation exponent into an asymptotic precision requirement.}
+\Keywords{relative error, sign certification, divisor ratios, total variation, Mellin transform}
+
+\section{The information in a rounded sum}
+
+Equation (28) of the accompanying article groups the cumulative cross term $C_N$ by coprime ratios $r:s$. At any finite $N$ there are only finitely many relevant pairs. Write $x_i=C_N^{(r,s)}$ for these components, so that
+\[
+ C(x)=\sum_{i=1}^m x_i=C_N,\qquad V(x)=\sum_{i=1}^m |x_i|=V_N .
+\]
+We ask what a reader can establish from approximate component values alone. The input class for this question is $\mathbb R^m$. An instrument returns
+$y_i=(1+u_i)x_i$, with $|u_i|\leq\delta<1$ independently in each coordinate. One reading of each coordinate is available. At integer precision $b\geq 1$ the error bound is $\delta=2^{-b}$. We charge $b$ per coordinate for precision and leave the exponent range unspecified.
+
+\begin{proposition}
+Given $y$, the set of possible sums is exactly
+\[
+ \left[\frac{C(y)-\delta V(y)}{1-\delta^2},
+       \frac{C(y)+\delta V(y)}{1-\delta^2}\right].
+\]
+Its midpoint minimizes worst-case absolute error, whose value is $\delta V(y)/(1-\delta^2)$. A strict sign is certified precisely when $|C(y)|>\delta V(y)$.
+\end{proposition}
+\begin{proof}
+For a nonnegative reading $y_i$ the endpoints are $y_i/(1+\delta)$ and $y_i/(1-\delta)$. A negative reading reverses their order. All intermediate values are possible, including the singleton for $y_i=0$. The independent intervals add, and any estimate has error at least half the distance between the two extreme sums.
+\end{proof}
+
+\section{The threshold before a reading is made}
+
+A certificate must be valid on the entire input class. It may abstain whenever a strict sign cannot be inferred. For a fixed input $x$ with $C(x)\ne0$, we ask for the least precision at which every allowed reading forces the correct strict sign.
+
+\begin{theorem}
+Put $r=|C(x)|/V(x)$. Every reading certifies the sign if and only if
+\[
+ r>\frac{2\delta}{1+\delta^2},
+ \qquad\text{equivalently}\qquad
+ \delta<\frac{r}{1+\sqrt{1-r^2}}.
+\]
+Thus the least integer precision per component is
+\[
+ b_*(x)=1+\left\lfloor\log_2\frac{1+\sqrt{1-r^2}}{r}\right\rfloor .
+\]
+\end{theorem}
+\begin{proof}
+Negate $x$ if necessary to obtain $C(x)>0$. Write $P_+$ for the positive mass and $P_-$ for the absolute negative mass. The smallest possible value of $C(y)-\delta V(y)$ is
+$(1-\delta)^2P_+-(1+\delta)^2P_-$, attained by shrinking all positive terms and enlarging all negative ones. It is positive precisely when $(1+\delta^2)(P_+-P_-)>2\delta(P_++P_-)$. At equality zero is a compatible sum. Solving the strict inequality for $0\leq\delta<1$ and rounding the precision upwards gives the formulas.
+\end{proof}
+
+\begin{example}
+For $x=(9,-7)$, $r=1/8$. The boundary is $1/(8+\sqrt{63})$. At $b=3$ some readings admit both signs. At $b=4$ the smallest possible numerator is $(9\cdot15^2-7\cdot17^2)/16^2=1/128>0$.
+\end{example}
+
+\section{Precision along the sparse grid}
+
+Take $P=4k$ in the notation of the article and let $\Theta$ denote the supremum of the real parts of the nontrivial zeta zeros. Theorem 10.8 gives eventual nonvanishing and the limit of $\log(|C_N|/V_N)/\log(N+1)$. Since the correction to $\log_2(1/r)$ in $b_*$ is bounded by two, the theorem yields
+\[
+ \lim_{N\to\infty}\frac{b_*(x_N)}{\log_2(N+1)}
+       =2P(1-\Theta).
+\]
+For $P=12$ the critical-line condition corresponds to a limit of $12$. Theorem 11.2 gives a complementary estimate. At fixed $0<\delta<1$ the absolute radius of a reading lies between $\delta V_N/(1+\delta)$ and $\delta V_N/(1-\delta)$, with $V_N\sim V_{K,P}(N+1)^{2P+1}$.
+
+The lower bound concerns certificates based solely on the specified component readings. Arithmetic relations among the components, direct evaluation of the ungrouped energy, or access to extra measurements change the available information. The precision limit alone supplies neither an algorithm to compute the ratios nor a finite test of the critical-line condition.
+\end{document}

@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\usepackage{xeCJK}\xeCJKsetup{CJKspace=true}\setCJKmainfont{Noto Serif CJK KR}[Scale=.93,ItalicFont={Noto Serif CJK KR}]\setCJKsansfont{Noto Sans CJK KR}[Scale=.94]\linespread{1.085}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={행렬 관측을 통한 공통 그람 행렬식 상계의 인증},pdfsubject={Information-based complexity, R13   /   I},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad R13   /   I}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{개정판 목록}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/rh-formal/R13/Human_Analytic_Proof_R13_KO.pdf}}{원문 PDF}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}윤종석 \quad / \quad 2026년 12월 16일 \quad / \quad 정보기반복잡도 확장판 · 심사 전 원고}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}초록\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{정리}
+\newtheorem{lemma}[theorem]{보조정리}
+\newtheorem{proposition}[theorem]{명제}
+\newtheorem{corollary}[theorem]{따름정리}
+\newtheorem{remark}[theorem]{주석}
+\newtheorem{example}[theorem]{예}
+\renewcommand{\proofname}{증명}\renewcommand{\refname}{참고문헌}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{행렬 관측을 통한 공통 그람 행렬식 상계의 인증}
+\Summary{공부피 비교에는 모든 켤레 그람 행렬식에 동시에 적용되는 상계가 필요하다. 스펙트럼 구간이 주어졌을 때 독립적으로 변할 수 있는 양의 정부호 행렬족에서 로그 행렬식의 최댓값을 근사하는 정확한 비용을 구한다. 관측한 열을 이용하면 각 행렬식의 가능한 범위도 정확히 정할 수 있다.}
+\Keywords{Gram determinant, matrix query, minimax recovery, Schur complement, covolume}
+
+\section{공통 상계에 필요한 정보}
+이어지는 원논문의 보조정리 C.15와 명제 C.16에서 $c$는 선택한 형식족의 모든 좌표 켤레에 대한 로그 그람 행렬식의 상계이다. 이 로그값의 최댓값을 위에서 추정하면 충분하다. 여기서 각 행렬은 켤레를 취한 형식족의 에르미트 그람 행렬이므로 그 행렬식은 부피의 제곱이다. 식 (C38)의 혼합 행렬식에는 별도로 보조정리 C.15가 적용된다.
+
+크기 $n\ge1$인 행렬 $A_1,\ldots,A_L$을 생각하자. $L\ge1$이며 주어진 범위 $0<aI\preceq A_j\preceq bI$, $a<b$를 만족하는 모든 행렬족을 허용한다. 비용 1로 $j$와 벡터 $x\in\mathbb C^n$을 선택하여 $A_jx$를 정확하게 관측한다. 관측값의 후처리 비용은 0으로 둔다. 목표량은
+\[
+ C=\max_{1\le j\le L}\log\det A_j
+\]
+이다. 적응적 선택을 허용하는 결정론적 알고리즘 중에서 최악 절대오차를 최소화한다.
+
+\begin{theorem}
+총 질의 한도가 $m\ge0$일 때 $r=\min\{n,\lfloor m/L\rfloor\}$라 두면 최소 오차는
+\[
+ e_m=\frac{n-r}{2}\log(b/a)
+\]
+이다. 출력이 반드시 $C$ 이상이어야 한다면 최악 초과량의 최솟값은 $2e_m$이다.
+\end{theorem}
+\begin{proof}
+각 행렬에서 정규직교 방향 $r$개를 질의한다. 이 방향들을 앞에 배치한 정규직교 기저에서
+\[
+ A_j=\begin{pmatrix}R&Y^*\\Y&W\end{pmatrix},\qquad
+ D=W-YR^{-1}Y^*
+\]
+라 쓰면 $R,Y$는 이미 알려져 있다. $z$에서 $D$의 이차형식 값은 $(u,z)$에서 $A_j$의 이차형식 값을 $u$에 관해 최소화한 값이다. 스펙트럼 하계와 $u=0$을 대입한 상계로부터 $aI\preceq D\preceq bI$이다. 블록 소거에 의해 $\det A_j=\det R\det D$이므로 로그 행렬식은
+\[
+ \big[\log\det R+(n-r)\log a,\ \log\det R+(n-r)\log b\big]
+\]
+에 속한다. 빈 행렬의 행렬식은 1로 둔다. 왼쪽 끝점과 오른쪽 끝점의 최댓값을 각각 취하여도 구간 길이는 유지된다. 중점과 오른쪽 끝점으로 두 오차 상계를 얻는다.
+
+$r<n$인 경우 모든 질의에 $ax$로 응답하자. 적어도 한 행렬에서 질의 벡터들이 생성하는 공간의 차원은 $s\le r$이다. 이 공간으로의 직교사영을 $P$라 하자. 나머지 행렬을 $aI$로 고정하면 해당 행렬을 $aI$와 $aP+b(I-P)$ 중 어느 것으로 두어도 관측 기록은 같다. 두 목표량의 차이는 $(n-s)\log(b/a)$이다. 어떤 추정값도 한쪽 입력에서 이 차이의 절반 이상의 오차를 낸다. 상계를 보장하면 작은 입력에서 차이 전부를 초과량으로 감수해야 한다. $r=n$이면 모든 행렬을 정확히 안다.
+\end{proof}
+
+\section{관측 결과를 반영한 최적 구간}
+\begin{proposition}
+관측한 블록의 크기가 0보다 크고 $n$보다 작으며 $aI\prec R\prec bI$라고 하자. 양의 준정부호 순서에서 미관측 블록의 최솟값과 최댓값은
+\[
+ W_- = aI+Y(R-aI)^{-1}Y^*,\qquad
+ W_+ = bI-Y(bI-R)^{-1}Y^*
+\]
+이다. $W_-$와 $W_+$를 대입하면 관측 조건 아래 로그 행렬식 구간의 양 끝점을 정확히 얻는다.
+\end{proposition}
+\begin{proof}
+$A_j-aI$와 $bI-A_j$의 이차형식을 각각 완전제곱으로 정리하면 $W_-\preceq W\preceq W_+$를 얻으며 역도 성립한다. 관측값이 실제로 가능하면 $W_-\preceq W_+$이고 두 끝점도 모두 가능하다. $W$가 증가하면 슈어 여행렬 $D$도 같은 순서로 증가한다. $0<D_1\preceq D_2$이면 $D_1^{-1/2}D_2D_1^{-1/2}$의 모든 고윳값이 1 이상이므로 행렬식도 단조 증가한다. 두 끝점을 잇는 선분에서 연속성에 의해 모든 중간값이 실현된다.
+\end{proof}
+
+\begin{example}
+$a=1$, $b=4$이고 2차원에서 첫째 열 $(2,1)^\top$을 관측했다고 하자. 그러면 $2\le W\le7/2$이며 행렬식은 $[3,6]$에 속한다. 이 관측에서의 로그 오차 반경은 $\tfrac12\log 2$이다. 행렬 하나에 한 번 질의할 때의 최악 오차 반경은 $\tfrac12\log 4$이다.
+\end{example}
+
+\paragraph{적용과 한계}
+모든 서로 다른 켤레 그람 행렬이 목록에 있고 전체에 대한 스펙트럼 범위를 확보했다면 오른쪽 끝점의 최댓값을 (C39)의 $c$로 사용할 수 있다. 지수에 따른 $2\delta$를 포함한 나머지 전제는 그대로 유지된다. 하계는 독립적으로 변하는 행렬족에 관한 것이며 산술적 켤레 사이에는 제약이 있을 수 있다. 질의 수에는 형식족 구성, 스펙트럼 범위 확보, H7–H11의 산술 입력 실현 비용이 포함되지 않는다.
+\end{document}
