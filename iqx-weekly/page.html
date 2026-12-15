@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ko">
+<!-- IQX 3.2 © 2026 윤종석 · ZEROZONE. Personal non-commercial use only. No redistribution. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101531">
+<meta name="description" content="IQX 시간제한 직감 검사의 주간 순위표입니다. 30문항과 300문항에서 기록을 겨뤄 보세요.">
+<meta name="robots" content="noindex, noarchive, nosnippet">
+<title>IQX · 주간 랭킹</title>
+<style>
+:root{color-scheme:light;--ink:#101531;--muted:#57607a;--blue:#3345df;--pale:#eef1ff;--lime:#d1ff66;--edge:#dfe4f0;--red:#b0223b;--paper:#f2f5fd;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;color:var(--ink);letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,fieldset,legend,ul{margin:0;padding:0}body{background:var(--paper)}[hidden]{display:none!important}a,button,input,summary{font:inherit;letter-spacing:inherit;color:inherit;touch-action:manipulation}a{text-underline-offset:4px}svg{display:block;flex:none}.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}button,a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;cursor:pointer;color:inherit;min-height:44px;font-weight:700;text-decoration:none;padding:0;line-height:1.38;transition:background .18s,color .18s,transform .18s}button:disabled,.btn[aria-disabled=true]{opacity:.5;cursor:default}button:not(:disabled):active,.btn:active{transform:scale(.975)}:focus-visible{outline:3px solid #5086ff;outline-offset:3px}#member:focus,main:focus{outline:none}.hero :focus-visible{outline-color:#fff}.shell{width:min(1120px,92%);margin-inline:auto}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.grow{flex:1}.muted,small{color:var(--muted)}small,.mini{font-size:.875rem;line-height:1.58}h1,h2,h3{letter-spacing:-.06em;line-height:1.28}h2{font-size:1.35rem}h3{font-size:1.08rem}.code{font:700 .8rem/1.5 var(--mono);letter-spacing:.08em}.digits{font-variant-numeric:tabular-nums}.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip:focus{position:absolute;background:white;color:var(--blue);padding:12px;z-index:20;left:10px;top:10px}
+header{background:white;border-bottom:1px solid var(--edge)}header .shell{height:70px}.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:1000 1.55rem/1 Arial,sans-serif;letter-spacing:-.075em;min-height:44px}.brand svg{width:31px;height:31px}.brand small{padding-left:12px;border-left:1px solid var(--edge);font:700 .9rem/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.03em}.nav{gap:24px;color:var(--muted);font-size:.94rem}.nav .account{max-width:180px;gap:7px;font-weight:750;padding:9px 15px;border:1px solid #ccd4e9;color:var(--ink);border-radius:13px}.ellipsis{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.nav .account span{min-width:0}
+main{padding-top:26px;min-height:calc(100dvh - 154px)}.hero{background:radial-gradient(ellipse 53% 130% at 83% 75%,#414de5 0%,#19256c 61%,transparent 95%),var(--ink);color:white;isolation:isolate;position:relative;overflow:hidden;border-radius:26px;padding:32px clamp(23px,4.5vw,53px) 35px}.hero .season{justify-content:flex-start;gap:13px;color:var(--lime)}.season .code{display:flex;align-items:center;gap:8px}.season .code:before{content:'';width:8px;height:8px;background:currentColor;border-radius:50%;box-shadow:0 0 0 4px #d1ff6615}.season time{display:inline-block;padding-left:13px;border-left:1px solid #7d88b8;color:#dee4ff;font-size:.9rem;line-height:1.15}.hero h1{font-size:clamp(2.2rem,4.6vw,3.45rem);letter-spacing:-.072em;margin:12px 0 7px}.hero h1 span{color:var(--lime)}.hero p{color:#d8dffa}.hero .action{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.hero .action .btn,.primary,.secondary{padding:12px 19px;min-height:50px;border-radius:14px}.hero .action .start{color:#111932;background:var(--lime)}.hero .action .demo{color:white;border:1px solid #ffffff50}.cup{position:absolute;right:0;top:50%;width:min(50%,545px);transform:translateY(-50%);z-index:-1;pointer-events:none}.sparkle{transform-box:fill-box;transform-origin:center;animation:shine 3.2s ease-in-out infinite}.sparkle:nth-child(2){animation-delay:-1.1s}@keyframes shine{50%{transform:scale(.66) rotate(-15deg);opacity:.6}}@keyframes appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 332px;gap:20px;margin:20px 0 16px;align-items:start}.panel{min-width:0;padding:24px;border:1px solid var(--edge);background:white;border-radius:22px;box-shadow:0 6px 24px #27317c03}.boardhead{margin-bottom:17px}.boardhead h2{display:flex;align-items:center;gap:10px}.boardhead h2 svg{color:var(--blue);width:24px;height:24px}.refresh{padding:0 11px;border:1px solid var(--edge);border-radius:12px;color:var(--muted);font-size:.89rem}.refresh svg{width:18px;height:18px}.refresh.busy svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.controls,.segments{display:flex;align-items:center;justify-content:space-between}.controls{gap:16px;flex-wrap:wrap}.segments{border-radius:13px;padding:4px;gap:2px;background:var(--paper)}.segments button{border-radius:10px;padding:8px 14px;min-height:40px;color:#525c79;font-size:.94rem;gap:7px;flex:none;white-space:nowrap}.segments button[aria-pressed=true]{background:#fff;box-shadow:0 1px 6px #23307320;color:var(--blue)}.segments.length button[aria-pressed=true]{background:var(--blue);color:white}.segments .icon{width:19px;height:19px}.boardnote{margin:20px 0 8px}.boardnote b{font-weight:750;font-size:.95rem}.boardnote small{font-variant-numeric:tabular-nums}.boardnote strong{color:var(--blue)}.empty{padding:33px 6px 40px;text-align:center;animation:appear .28s ease-out}.empty svg{margin:0 auto 16px;width:151px;height:auto}.empty p{margin:8px auto 0;color:var(--muted);font-size:.93rem;max-width:360px}.emptystatus{padding:44px 0;color:var(--muted);text-align:center}.tablewrap{min-height:225px}table{border-collapse:collapse;table-layout:fixed;width:100%;font-variant-numeric:tabular-nums;text-align:right;line-height:1.5}th{font-weight:650;font-size:.875rem;padding:12px 6px;color:var(--muted);background:#f5f7fd}th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}td{padding:14px 6px;border-bottom:1px solid #e9edf6;font-size:.96rem}th:first-child,td:first-child{width:63px;text-align:center}th:nth-child(2),td:nth-child(2){text-align:left;padding-left:10px}th:nth-child(3),td:nth-child(3){width:85px}th:nth-child(4),td:nth-child(4){width:91px}th:last-child,td:last-child{width:105px;padding-right:12px}.pname{font-weight:700;word-break:break-word}.pname small{display:inline-block;color:#2846cd;font-size:.77rem;margin-left:5px}.place{width:30px;display:inline-flex;align-items:center;justify-content:center;font:700 1rem/30px var(--mono);border-radius:10px}.p1{color:#7a4700;background:#ffde79}.p2{color:#354363;background:#e0e6f4}.p3{color:#80371a;background:#ffd2ad}.score{font-weight:850;font-size:1.1rem;color:#253bcb}.mine{background:#f2f6ff}.mine td:first-child{box-shadow:inset 3px 0 0 var(--blue)}.pager{margin-top:15px;display:flex;align-items:center;justify-content:center;gap:20px;font-size:.91rem}.pager button{padding-inline:12px;border-radius:10px;border:1px solid var(--edge);gap:3px}.footnote{margin-top:12px;border-top:1px solid var(--edge);padding-top:15px;color:var(--muted);font-size:.88rem}
+.accountpanel{scroll-margin-top:16px;display:grid;gap:16px}.accountpanel:target{border-color:#7685ed}.accountpanel .badge,.roundicon{display:flex;align-items:center;justify-content:center;width:43px;height:43px;flex:none;background:var(--pale);border-radius:14px;color:var(--blue)}.accountpanel .badge svg{width:24px;height:24px}.content{display:grid;gap:14px;min-width:0}.content>*{min-width:0}.primary,a.primary{display:flex;background:var(--blue);color:white;width:100%;border-radius:13px;min-height:50px;padding:13px 14px}.secondary,a.secondary{width:100%;border:1px solid #c3cde4;border-radius:13px;padding:12px 14px;color:#253766}.primary:hover:not(:disabled){background:#2637c5}.secondary:hover:not(:disabled){background:var(--paper)}.info{padding:14px 15px;background:#f2f5ff;border-radius:13px;color:#3f4f7c}.info strong{display:block;color:#243973;margin-bottom:5px}.smalllink{font-size:.9rem;color:var(--blue);min-height:44px}.divider{border-top:1px solid var(--edge);padding-top:15px}.fineprint{font-size:.875rem;line-height:1.6;color:var(--muted)}.fineprint a,.check a,.inlinehelp{color:#263acb;text-decoration:underline}.accountpanel h2{font-size:1.24rem;word-break:break-word}.accountpanel .label{display:block;font-size:.91rem;font-weight:750;margin-bottom:6px}.accountpanel .hint{color:var(--muted);font-size:.875rem;line-height:1.5;margin-top:5px}.field{display:block;min-width:0}.field input{padding:11px 12px;border-radius:11px;border:1px solid #b8c3db;width:100%;min-width:0;display:block;font-size:1rem;color:var(--ink);background:white;line-height:1.4}.field input::placeholder{color:#737e9c}.field input:focus{border-color:var(--blue)}.check{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:.92rem;line-height:1.55}.check input{width:20px;height:20px;accent-color:var(--blue);margin:2px 0 0;flex:none}.consent{padding:13px;border:1px solid #d3dafa;border-radius:13px;background:#f5f7ff}.consent small{display:block;margin-top:6px;line-height:1.55}.consent .check{font-weight:700}.profileTag{color:#365070;font-size:.875rem}.profileTag b{color:#3345c4}.tagline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vis{display:inline-flex;align-items:center;gap:5px;font-size:.875rem;color:#58647d;font-weight:650}.vis.on{color:#0f6e55}.vis svg{width:17px;height:17px}.state{padding:17px 15px;background:#f1f4ff;border-radius:15px;color:#293875}.state h3{font-size:1rem;letter-spacing:-.04em}.state .summary{display:flex;align-items:baseline;margin:7px 0 1px;gap:8px;font-weight:750;color:var(--blue)}.state .summary b{font:800 2.12rem/1.3 Arial,sans-serif;letter-spacing:-.045em}.quiet{font-size:.87rem;color:var(--muted);font-weight:600;text-decoration:underline;text-underline-offset:4px}.danger{color:var(--red)}.destructive{background:#ba2342;color:white;min-height:50px;border-radius:13px;padding:12px 14px}.error,.success{font-size:.91rem;line-height:1.5;font-weight:650;border-radius:12px;padding:12px}.error{background:#fff2f5;color:var(--red)}.success{color:#105846;background:#e2faf2}.error:empty,.success:empty{display:none}.token{background:#161f43;color:white;border-radius:12px;display:block;width:100%;font:500 1rem/1.5 var(--mono);padding:13px;border:0;letter-spacing:0;resize:vertical;overflow-wrap:anywhere;word-break:break-all}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair button{font-size:.9375rem}.explain{padding-block:20px;margin-top:17px}.explain summary{font-weight:750;font-size:1.04rem;color:var(--ink);cursor:pointer;min-height:32px;padding:3px 0}.explain ul{padding-left:1.28em;margin-top:12px;color:var(--muted);display:grid;gap:8px}.explain li::marker{color:var(--blue)}.explain a{color:var(--blue)}footer{padding:22px 0 max(28px,env(safe-area-inset-bottom));font-size:.875rem;color:var(--muted);flex-wrap:wrap;gap:5px 20px}footer nav{gap:15px;flex-wrap:wrap}footer a{min-height:44px;display:flex;align-items:center}
+@media(hover:hover){.hero .start:hover{background:#e2ff9f}.hero .demo:hover{background:#ffffff20}.nav .btn:hover,.smalllink:hover,.refresh:hover:not(:disabled){color:var(--blue)}.nav .account:hover,.refresh:hover:not(:disabled){background:var(--pale)}.segments button[aria-pressed=false]:hover{color:var(--blue);background:#ffffff80}tbody tr:not(.mine):hover{background:#f8faff}.pager button:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}}
+@media(max-width:1060px){.layout{grid-template-columns:minmax(0,1fr) 305px;gap:14px}.panel{padding:20px}.segments button{padding-inline:12px}.footnote{font-size:.875rem}.controls{gap:9px}.cup{right:-4%;width:49%}th:first-child,td:first-child{width:50px}th:nth-child(2),td:nth-child(2){padding-left:6px}th:nth-child(3),td:nth-child(3){width:69px}th:nth-child(4),td:nth-child(4){width:77px}th:last-child,td:last-child{width:90px;padding-right:8px}}
+@media(max-width:909px){.shell{width:min(92%,760px)}.layout{grid-template-columns:1fr;gap:15px;margin-top:16px}.panel{padding:24px}.hero{padding:27px}.cup{right:-4%;width:51%}.hero p{max-width:60%}.accountpanel .row .grow{flex:1}.nav{gap:14px}.accountpanel{padding:clamp(20px,4vw,32px)}.accountpanel .wideform{grid-template-columns:1fr 1fr;gap:14px}.accountpanel .wideform .check,.accountpanel .wideform .consent,.accountpanel .wideform button,.accountpanel .wideform .full{grid-column:1/-1}.hero h1{font-size:clamp(2.1rem,5.4vw,2.85rem)}.tablewrap{min-height:0}.empty{padding:26px 5px}.empty svg{width:120px}.hero .season time{font-size:.875rem}}
+@media(max-width:660px){main{padding-top:16px}header .shell{height:60px}.brand{gap:7px;font-size:1.38rem}.brand small{display:none}.brand svg{width:27px;height:27px}.nav{gap:13px}.nav .btn{font-size:.88rem}.nav .account{max-width:130px;padding:8px 10px}.hero{border-radius:21px;padding:21px 19px}.hero .season{gap:9px}.hero .season time{padding-left:9px}.hero .season .code{font-size:.75rem;letter-spacing:.02em}.hero h1{font-size:clamp(1.85rem,6.6vw,2.35rem);margin:14px 0 10px}.hero p{font-size:.93rem;max-width:59%}.cup{width:48%;right:-7%;top:48%}.hero .action{margin-top:19px;gap:9px}.hero .action .btn{padding:10px 15px;font-size:.95rem;min-height:48px}.panel{padding:18px;border-radius:18px}.boardhead h2{font-size:1.24rem}.boardhead{margin-bottom:13px}.boardnote{margin-top:15px;gap:6px;flex-wrap:wrap}.boardnote b{font-size:.915rem}.boardnote small{font-size:.84rem}.segments{flex:1;padding:3px;gap:0}.segments button{flex:1;padding-inline:9px;min-height:43px;font-size:.89rem}.controls{gap:8px}.segments .icon{display:none}.accountpanel .wideform{grid-template-columns:1fr}.empty p{font-size:.9rem}.empty{padding:23px 4px}.empty svg{width:114px}.tablewrap{margin-inline:-4px}th,td{padding-inline:4px}.place{width:27px;font-size:.93rem;line-height:28px}th:first-child,td:first-child{width:39px}th:nth-child(3),td:nth-child(3){width:61px}th:nth-child(4),td:nth-child(4){width:66px}th:last-child,td:last-child{width:81px;padding-right:7px}.score{font-size:1rem}td{font-size:.905rem}.explain{padding-block:16px}.row.links{justify-content:flex-start}.explain ul{font-size:.945rem}.logo small{display:none}footer{justify-content:flex-start!important;gap:3px!important}.links{gap:15px}}
+@media(max-width:494px){.nav .sp{display:none}.cup{width:51%;top:48%;right:-9%}.hero p{max-width:65%}.hero .action .btn{padding-inline:13px}.hero h1{font-size:clamp(1.69rem,7vw,2rem)}th:last-child,td:last-child{display:none}th:nth-child(4),td:nth-child(4){padding-right:7px;width:69px}th:nth-child(4){border-radius:0 10px 10px 0}.recordtime{display:block;font-size:.8rem;line-height:1.4;font-weight:500;margin-top:3px;color:var(--muted)}td{padding-block:12px}.panel.board{padding-inline:14px}.tablewrap{margin-inline:-2px}.accountpanel{scroll-margin-top:9px}.segments button{padding-inline:7px}}
+@media(min-width:495px){.recordtime{display:none}}
+@media(max-width:376px){.hero{padding-inline:16px}.hero p{font-size:.89rem}.cup{top:48%;width:48%}.hero h1{font-size:1.58rem}.hero .season{gap:7px}.hero .season .code{font-size:.69rem}.hero .season time{font-size:.8rem}.hero .action .btn{font-size:.9rem;padding-inline:11px}.segments button{padding-inline:5px;font-size:.865rem}.panel.board{padding-inline:12px}.controls{gap:5px}.segments{padding:2px}.shell{width:94%}.nav{gap:7px}.nav .account{max-width:122px}.nav .btn{font-size:.86rem}.boardhead h2{gap:6px;font-size:1.13rem}.refresh{font-size:.85rem;gap:5px;padding-inline:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.sparkBar{background:#fff;border-bottom:1px solid #e1e6f2}
+.sparkMenu{width:min(1120px,92%);display:flex;align-items:center;justify-content:flex-start;min-height:74px;gap:clamp(15px,2.6vw,32px);margin:auto;flex-wrap:nowrap;letter-spacing:-.034em}
+.sparkMenu a{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:44px;line-height:1.35;color:#515d77;font-size:.96rem;font-weight:650;text-decoration:none;transition:color .18s}
+.sparkMenu a:hover{color:#2b46ee;text-decoration:none}
+.sparkMenu .sparkBrand{font:1000 1.68rem/1 Arial,sans-serif;letter-spacing:-.064em;gap:8px;margin-right:auto;color:#10152b;-webkit-text-stroke:.7px}
+.sparkBrand svg{width:34px;height:34px}.sparkBrand b{color:#354dff;font-weight:inherit;margin-left:-.15em}
+.sparkMenu .sActive{position:relative;align-self:stretch;color:#2b46ee}
+.sparkMenu .sActive:after{position:absolute;content:"";inset:auto 0 -1px;height:3px;background:#354dff;border-radius:3px}
+.sparkMenu .sparkAccount{min-width:0;max-width:170px;padding:8px 14px;border:1px solid #ccd4e9;border-radius:13px;gap:7px;color:#10152b;font-weight:750;font-size:.92rem}
+.sparkMenu .sparkAccount:hover{background:#f5f7ff}
+.sparkMenu .sparkAccount span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gameon .sparkBar{display:none}
+
+@media(max-width:790px){
+.sparkMenu{display:grid;grid-template-columns:repeat(4,auto);grid-template-rows:58px 44px;justify-content:space-between;gap:0;align-items:center}
+.sparkMenu a{font-size:.9rem}.sparkMenu .sparkBrand{grid-column:1/3;grid-row:1;font-size:1.43rem;gap:6px}
+.sparkMenu .sparkAccount{grid-column:3/5;grid-row:1;justify-self:end;padding:6px 10px;font-size:.87rem;max-width:min(42vw,180px)}
+.sparkBrand svg{width:28px;height:28px}
+}
+@media(max-width:378px){.sparkMenu a{font-size:.81rem}.sparkMenu .sparkBrand{font-size:1.26rem}}
+</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.5"/><path d="M9 2h6m-3 0v3m0 9 4-4m2-3 2-2"/></symbol>
+<symbol id="robot" viewBox="0 0 24 24"><path d="M12 7V3m-1 0h2M3 14H1m22 0h-2M9 13v2m6-2v2"/><rect x="3" y="7" width="18" height="13" rx="4"/></symbol>
+<symbol id="reload" viewBox="0 0 24 24"><path d="M20.6 10A9 9 0 1 0 18 19M21 4v6h-6"/></symbol>
+<symbol id="award" viewBox="0 0 24 24"><path d="M6 4h12v5a6 6 0 0 1-12 0V4Zm0 2H2v1a5 5 0 0 0 5 5m11-6h4v1a5 5 0 0 1-5 5m-5 3v5m-5 1h10"/></symbol>
+<symbol id="visible" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="hidden" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="m3 7 9 7 9-7"/></symbol>
+</svg>
+<a href="#board" class="skip">순위표로 건너뛰기</a>
+<div class="sparkBar"><nav class="sparkMenu" aria-label="주 메뉴"><a class="sparkBrand" href="/spark/" aria-label="SPARK Q 처음으로"><svg viewBox="0 0 42 42" aria-hidden="true"><path stroke="#354dff" stroke-linecap="round" stroke-width="6.4" d="M21 4V38 M4 21H38 M9 9L33 33 M9 33L33 9"/></svg>SPARK<b>Q</b></a>
+<a href="/spark/">측정하기</a>
+<a href="/spark/timed.html">시간제한 연습</a>
+<a href="/spark/#ranking" id="sparkBoard">주간 랭킹</a>
+<a href="/agent">AI 참가</a>
+<a class="sparkAccount" id="sparkAccount" href="#member"><svg class="icon" aria-hidden="true"><use href="#user"/></svg><span class="ellipsis" id="accountText">내 정보</span></a></nav></div>
+<main class="shell" id="main">
+<section class="hero" aria-labelledby="tit">
+<svg class="cup" viewBox="0 0 540 320" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="rim" x1="0" x2=".99" y1="0" y2=".12"><stop stop-color="#eaffaf"/><stop offset=".15" stop-color="#ceff62"/><stop offset=".4" stop-color="#f7ffe9"/><stop offset=".6" stop-color="#c4f760"/><stop offset="1" stop-color="#aaf23f"/></linearGradient>
+<linearGradient id="metal" x1=".05" x2=".76" y1="0" y2=".8"><stop stop-color="#fcffdf"/><stop offset=".28" stop-color="#e4ff99"/><stop offset=".55" stop-color="#c4fb4f"/><stop offset=".88" stop-color="#85d52b"/><stop offset="1" stop-color="#b4f950"/></linearGradient>
+<linearGradient id="podium" x1=".32" y1=".1" x2=".8" y2=".92"><stop stop-color="#b7c4ff"/><stop offset=".25" stop-color="#6a7bfa"/><stop offset=".95" stop-color="#3347d6"/></linearGradient>
+<linearGradient id="foot" x1="0" x2="1"><stop stop-color="#8498ff"/><stop offset=".48" stop-color="#4551ed"/><stop offset="1" stop-color="#1d2d96"/></linearGradient>
+<pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.1" fill="#bacbff" opacity=".5"/></pattern>
+</defs>
+<path fill="url(#dots)" d="M46 46h164v170H46zm306 54h151v166H352z" opacity=".53"/>
+<g stroke="#b7c5ff"><circle cx="278" cy="164" r="132" opacity=".19"/><circle cx="278" cy="164" r="146" opacity=".21" stroke-dasharray="1 7" stroke-width="8"/><circle cx="278" cy="164" r="170" opacity=".16"/><path d="M41 252C168 292 480 145 494 72" stroke-width="2" opacity=".6"/></g>
+<path d="M130 205a154 154 0 0 0 39 69M416 94a154 154 0 0 0-50-55" stroke="#b5c1ff" stroke-width="5" stroke-linecap="round"/>
+<path d="m98 303 105-45 155 2 93 48v40H98z" fill="#25339e" opacity=".48"/>
+<path d="m196 236 82-19 82 19v85H196z" fill="url(#foot)"/>
+<path d="m196 236 82-19 82 19-82 19z" fill="#8d9cff"/>
+<path d="m278 255 82-19v85h-82" fill="#202f9c"/>
+<ellipse cx="278" cy="236" rx="61" ry="11" fill="#222e95" opacity=".7"/>
+<path d="M224 80h-44q0 68 58 68m94-68h44q0 68-58 68" stroke="#91d827" stroke-width="13" stroke-linejoin="round"/>
+<path d="M224 76h-44q0 68 58 68m94-68h44q0 68-58 68" stroke="url(#rim)" stroke-width="9" stroke-linejoin="round"/>
+<path d="M264 155h28v32q0 17 28 22v8h-84v-8q28-5 28-22z" fill="url(#metal)"/><path d="M279 165v36l34 9-22-15v-30" fill="#64a424" opacity=".5"/>
+<path d="M213 61h130v26q0 89-65 89t-65-89z" fill="url(#metal)"/><path d="M224 71h11q0 77 29 91-39-9-40-91" fill="#fff" opacity=".57"/>
+<path d="M313 71h24q0 81-44 94 29-25 20-94" fill="#679f0d" opacity=".25"/>
+<rect x="206" y="54" width="144" height="17" rx="7" fill="url(#rim)"/><path d="M213 71h130" stroke="#68a20d" stroke-width="4" opacity=".35"/>
+<path d="m278 85 8 16 18 3-13 13 3 18-16-9-16 9 3-18-13-13 18-3z" fill="#78b92c"/><path d="m278 89 7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#fffedf"/>
+<rect x="228" y="209" width="100" height="28" rx="7" fill="url(#podium)"/><rect x="252" y="216" width="52" height="14" rx="3" fill="url(#rim)"/>
+<g fill="#d5ff77"><path class="sparkle" d="M405 147q0 25 24 25-24 0-24 25 0-25-24-25 24 0 24-25"/><path class="sparkle" d="M150 41q0 15 15 15-15 0-15 15 0-15-15-15 15 0 15-15"/></g>
+<path d="m127 142-8 17m232 39 13-8m61-117 12-10M176 206l-10-13" stroke="#e3eaff" stroke-width="6" stroke-linecap="round"/>
+</svg>
+<div class="row season"><span class="code" id="week">IQX WEEKLY</span><time id="close">월요일 09시 갱신</time></div>
+<h1>이번 주 <span>IQX 랭킹</span></h1>
+<p>한 문제에 3~10초. 여섯 가지 패턴을 읽고 기록을 겨뤄 보세요.</p>
+<div class="action"><a class="btn start" id="challenge" href="#member">순위전 참가하기</a><a class="btn demo" href="/spark/timed.html">연습하기</a></div>
+</section>
+<div class="layout">
+<section class="panel board" id="board" aria-labelledby="boardTitle" tabindex="-1">
+ <div class="row boardhead"><h2 id="boardTitle"><svg class="icon" aria-hidden="true"><use href="#award"/></svg>주간 순위표</h2>
+ <button id="refresh" class="refresh"><svg class="icon" aria-hidden="true"><use href="#reload"/></svg>새로고침</button></div>
+ <div class="controls">
+  <div class="segments" role="group" aria-label="참가 부문">
+   <button data-track="human" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#user"/></svg>직접 풀기</button>
+   <button data-track="ai" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#robot"/></svg>AI</button>
+  </div>
+  <div class="segments length" role="group" aria-label="문항 수">
+   <button data-n="30" aria-pressed="true">30문항</button><button data-n="300" aria-pressed="false">300문항</button>
+  </div>
+ </div>
+ <div class="row boardnote"><b id="count" role="status">순위 확인 중</b><small id="qualify"></small></div>
+ <div class="tablewrap" id="standings" aria-busy="true"></div>
+ <nav class="pager" aria-label="순위 페이지" id="pager" hidden><button id="prev">이전</button><span id="pages" class="digits"></span><button id="next">다음</button></nav>
+ <p class="footnote" id="note">서버가 채점한 공개 기록만 집계합니다. 점수가 같으면 공동 순위입니다.</p>
+</section>
+<section id="member" class="panel accountpanel" tabindex="-1" aria-label="내 참가 정보">
+ <div id="message" role="status" class="success"></div>
+ <div id="profile" class="content"><p class="muted">참가 정보 확인 중</p></div>
+ <div id="error" role="alert" class="error"></div>
+</section>
+</div>
+<details class="panel explain" id="rules">
+ <summary>순위와 점수는 어떻게 정하나요?</summary>
+ <ul>
+ <li>매주 월요일 오전 9시(한국 시간)에 새 라운드가 열립니다. 각 부문과 문항 수 조합별로 주 1회 응시할 수 있습니다. 동시에 한 시험만 진행할 수 있습니다.</li>
+ <li>30문항은 20개 이상, 300문항은 200개 이상을 시간 안에 제출해야 순위에 오릅니다. 연습 결과는 집계하지 않습니다.</li>
+ <li>정답 수, 보기 수와 난이도에 따라 우연히 맞힐 가능성을 반영하고, 응답 속도와 선택적으로 제출한 확신도를 반영해 0~100점으로 환산합니다. 지각과 미응답은 오답으로 처리합니다.</li>
+ <li>IQX는 이 과제에서의 수행 지수입니다. 인간 IQ나 연령별 백분위로 해석할 수 없습니다. 기기와 통신 환경도 기록에 영향을 줍니다.</li>
+ <li>직접 풀기와 <a href="/agent">AI 참가</a> 순위는 따로 집계합니다. 참가 방식은 본인 신고에 의존합니다. 공개 이름을 변경하거나 공개 동의를 철회하려면 <a href="#member">내 참가 정보</a>를 이용하세요.</li>
+ </ul>
+</details>
+</main>
+<footer class="shell row"><span>© 2026 윤종석 · ZEROZONE　무단 상업 이용 및 재배포 금지</span>
+<nav class="row links" aria-label="이용 안내"><a href="/privacy">개인정보 처리방침</a><a href="/spark/LICENSE.txt">이용 조건</a></nav>
+</footer>
+<noscript>순위표를 보려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s??'').replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t]));
+const icon=id=>`<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
+const num=x=>Number.isFinite(x)?x.toLocaleString('ko-KR'):'—',points=x=>Number.isFinite(x)?x.toFixed(1):'—';
+const time=x=>Number.isFinite(x)?(x/1000).toFixed(2)+'초':'—';
+const per=x=>Number.isFinite(x)?(100*x).toFixed(1)+'%':'—';
+const qs=new URLSearchParams(location.search),startAccount=qs.get('account')==='1'||location.hash==='#member';
+let track=qs.get('track')==='ai'?'ai':'human',n=qs.get('n')==='300'?300:30,page=1,me=null,view='',boardId=0,accountId=0,busy=false;
+const params=()=>'?n='+n+'&track='+track;
+const signin=()=>'/signin-with-chatgpt?return_to='+encodeURIComponent('/'+params()+'&account=1');
+const signout='<a class="btn quiet" href="/signout-with-chatgpt?return_to=%2F" target="_top">로그아웃</a>';
+const license='/spark/LICENSE.txt';
+const profile=$('#profile'),member=$('#member'),error=$('#error'),message=$('#message');
+const attempt=()=>me?.attempts?.find(t=>t.track===track&&t.n===n);
+const running=()=>me?.attempts?.find(t=>t.status==='active');
+const tabName=(mode=track,size=n)=>(mode==='ai'?'AI':'직접 풀기')+' · '+size+'문항';
+function tell(text='',failure=false){
+ error.textContent=failure?text:'';message.textContent=failure?'':text;
+}
+function focusMember(){member.focus({preventScroll:true});member.scrollIntoView({block:'start'})}
+async function api(path,data){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ try{
+  const headers={'X-IQX':'1','Accept':'application/json'};
+  if(data)headers['Content-Type']='application/json';
+  const r=await fetch('/api/'+path,{method:data?'POST':'GET',cache:'no-store',credentials:'same-origin',redirect:'error',headers,body:data?JSON.stringify(data):undefined,signal:controller.signal});
+  const res=await r.json();
+  if(!r.ok)throw Object.assign(new Error(res.error?.message||'요청을 완료하지 못했습니다.'),{known:true,status:r.status});
+  return res;
+ }catch(e){
+  if(e.known)throw e;
+  throw new Error('서버에 연결할 수 없습니다. 잠시 후 새로고침하세요.');
+ }finally{clearTimeout(timer)}
+}
+function controls(){
+ $('#sparkBoard').href='/spark/#ranking'+params();
+ all('[data-track]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.track===track)));
+ all('[data-n]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.n)===n)));
+ $('#qualify').textContent=(n===30?'20':'200')+'개 이상 정시 응답';
+ const action=$('#challenge'),current=attempt(),active=running();
+ action.href='#member';action.textContent='순위전 참가하기';
+ if(track==='ai'){action.textContent=me?.profile?'AI 참가 키 관리':'AI 순위전 참가하기'}
+ else if(me?.profile){
+  if(active?.track==='human'){action.href='/play?n='+active.n;action.textContent=active.n+'문항 이어 풀기'}
+  else if(active||current)action.textContent='내 기록 보기';
+  else{action.href='/play?n='+n;action.textContent=n+'문항 도전하기'}
+ }
+ $('#accountText').textContent=me?.profile?.name||(me?.signed_in?'가입하기':'이메일 가입');
+}
+const podium=`<svg viewBox="0 0 182 102" fill="none" aria-hidden="true">
+<ellipse cx="91" cy="94" rx="80" ry="7" fill="#e9efff"/><path d="M22 57h47v37H22zM113 68h47v26h-47z" fill="#c9d5ff"/>
+<path d="M19 58q0-5 5-5h41v9H19zm98 6h41q5 0 5 5v4h-46z" fill="#adbdff"/><path d="M63 39q0-6 6-6h44q6 0 6 6v56H63z" fill="#4658e7"/><rect x="59" y="30" width="64" height="11" rx="5" fill="#7084fc"/><path d="m91 0 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#aadb34"/>
+<path d="m84 61 9-6v24" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="m21 28 6 6m28-13 3-7m79 24 7-8" stroke="#697bea" stroke-width="4" stroke-linecap="round"/><circle cx="155" cy="49" r="3.7" fill="#b7dc45"/><circle cx="41" cy="39" r="3" fill="#a9b9fd"/></svg>`;
+function renderTable(result){
+ const list=result.entries,box=$('#standings'),count=result.total,more=Math.max(1,Math.ceil(count/20));
+ $('#week').textContent=result.week;
+ const end=new Date(result.closes_at);
+ if(Number.isFinite(end.getTime())){
+  $('#close').dateTime=result.closes_at;
+  $('#close').textContent=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(end)+' KST 마감';
+ }
+ $('#count').innerHTML='공개 기록 <strong>'+num(count)+'</strong>명';
+ const head=`<table><caption class="sr">${tabName()} 주간 순위</caption><thead><tr><th scope="col">순위</th><th scope="col">이름</th><th scope="col">IQX</th><th scope="col">정답률</th><th scope="col">응답 시간</th></tr></thead>`;
+ const rows=list.map(r=>`<tr class="${r.mine?'mine':''}"><td><span class="place ${[1,2,3].includes(r.rank)?'p'+r.rank:''}">${num(r.rank)}</span></td><td class="pname">${esc(r.name)}${r.mine?'<small>나</small>':''}<span class="recordtime">${time(r.median_rt_ms)}</span></td><td class="score">${points(r.iqx)}</td><td>${per(r.accuracy)}</td><td>${time(r.median_rt_ms)}</td></tr>`).join('');
+ box.innerHTML=head+'<tbody>'+rows+'</tbody></table>'+(count?'':`<div class="empty">${podium}<h3>첫 기록의 주인공이 되어 보세요</h3><p>${tabName()} 부문에 아직 공개된 기록이 없습니다.</p></div>`);
+ $('#note').textContent='서버 채점 기록만 집계합니다. 같은 점수는 공동 순위이며, 응답 시간은 제한 시간 안에 제출한 답변의 중앙값입니다.';
+ $('#pages').textContent=page+' / '+more;
+ $('#prev').disabled=page<=1;$('#next').disabled=page>=more;$('#pager').hidden=more===1;
+}
+async function board(){
+ const id=++boardId,box=$('#standings'),refresh=$('#refresh');
+ refresh.disabled=true;refresh.classList.add('busy');box.setAttribute('aria-busy','true');
+ $('#count').textContent='순위 확인 중';$('#pager').hidden=true;
+ box.innerHTML='<div class="emptystatus">기록을 불러오고 있습니다.</div>';
+ try{
+  const r=await api('board'+params()+'&page='+page);
+  if(id!==boardId)return;
+  if(!r.entries.length&&page>1){page=1;return board()}
+  renderTable(r)
+ }catch(e){
+  if(id!==boardId)return;
+  $('#count').textContent='순위 조회 실패';
+  box.innerHTML=`<div class="emptystatus"><p>${esc(e.message)}</p><button class="smalllink" data-act="retry-board">다시 불러오기</button></div>`;
+ }finally{if(id===boardId){refresh.disabled=false;refresh.classList.remove('busy');box.setAttribute('aria-busy','false')}}
+}
+function switchTab(t,size){
+ if(busy||t===track&&size===n)return;
+ track=t;n=size;page=1;
+ history.replaceState(null,'','/'+params());
+ controls();board();
+ if(!view||view==='account'||view==='guest')draw();
+ else if($('#loginLink'))$('#loginLink').href=signin()
+}
+all('[data-n]').forEach(b=>b.onclick=()=>switchTab(track,Number(b.dataset.n)));
+all('[data-track]').forEach(b=>b.onclick=()=>switchTab(b.dataset.track,n));
+$('#prev').onclick=()=>{if(page>1){page--;board();$('#board').focus()}};
+$('#next').onclick=()=>{page++;board();$('#board').focus()};
+function title(label,ico='user',small=''){
+ return `<div class="row"><span class="badge">${icon(ico)}</span><div class="grow"><h2>${esc(label)}</h2>${small?`<small>${esc(small)}</small>`:''}</div></div>`
+}
+const btn=(a,label,cls='primary')=>`<button type="button" data-act="${a}" class="${cls}">${label}</button>`;
+const cancel=btn('cancel','돌아가기','secondary');
+function form(joining){
+ const p=me.profile;
+ return title(joining?'IQX 회원 가입':'참가 정보 수정','user',me.email_hint||'')+
+ `<form id="update" class="content wideform" autocomplete="on" method="post" action="/api/${joining?'join':'profile'}">
+ ${joining?`<label class="field"><span class="label">이메일</span><input name="email" type="email" required maxlength="254" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="로그인한 계정의 이메일"><span class="hint">ChatGPT 로그인 이메일과 일치하는지 확인합니다. 이메일은 순위표에 표시되지 않습니다.</span></label>`:''}
+ <label class="field"><span class="label">참가 이름</span><input type="text" name="name" autocomplete="nickname" value="${esc(p?.name)}" placeholder="이름 또는 별명" required minlength="2" maxlength="20" pattern="[가-힣A-Za-z0-9 _\\-]{2,20}" title="한글, 영문, 숫자, 공백, 밑줄, 붙임표를 사용해 2~20자로 입력하세요."><span class="hint">2~20자 · 한글, 영문, 숫자, 공백, _ 및 - 사용 가능. 글자가 하나 이상 필요하며, 연락처와 운영자 명칭은 사용할 수 없습니다.</span></label>
+ ${joining?`<label class="check"><input type="checkbox" name="adult" required><span>만 14세 이상입니다. (필수)</span></label>
+ <label class="check"><input type="checkbox" name="terms" required><span><a target="_blank" rel="noopener" href="${license}">이용 조건</a>과 <a target="_blank" rel="noopener" href="/privacy">개인정보 처리방침</a>을 확인했고 회원 가입과 점수 관리에 필요한 정보 수집·이용에 동의합니다. (필수)</span></label>`:''}
+ <div class="consent"><label class="check"><input type="checkbox" name="visible" ${p?.visible?'checked':''}><span>이름과 기록 공개에 동의합니다. (선택)</span></label>
+ <small>동의하면 누구나 주간 순위표에서 이름, 부문, 점수, 정답 수·정답률과 응답 시간을 볼 수 있습니다. 공개하지 않아도 응시할 수 있으며, 설정에서 언제든 숨길 수 있습니다.</small></div>
+ <button type="submit" class="primary">${joining?'회원 가입 완료':'변경 사항 저장'}</button>
+ ${joining?signout:cancel}
+ </form>`
+}
+function mine(){
+ const p=me.profile,a=attempt(),active=running(),ai=track==='ai';
+ let summary=`<div class="state"><h3>${tabName()}</h3>`;
+ if(a&&a.status!=='active'){
+  summary+=`<div class="summary"><b>${points(a.iqx)}</b> IQX</div><p class="mini">${a.status==='expired'?'시간 종료 · ':''}정답 ${num(a.n_hit)}개 · 정시 응답 ${num(a.n_answered)}개</p><p class="mini">${!a.qualified?'정시 응답 수가 부족해 순위에서 제외됐습니다.':!p.visible?'나만 보는 기록입니다.':a.rank?num(a.rank)+'위':'순위 집계 중'}</p>`
+ }else if(a)summary+='<p class="mini">응시 중입니다. 제한 시간이 계속 흐릅니다.</p>';
+ else summary+='<p class="mini">이번 주 이 부문에 아직 참여하지 않았습니다.</p>';
+ summary+='</div>';
+ if(active?.track==='ai')summary+='<label class="field"><span class="label">진행 중인 AI 세션 ID</span><input id="resumeID" readonly spellcheck="false" autocomplete="off" value="'+esc(active.session_id)+'"></label>'+btn('copy-id','세션 ID 복사','secondary');
+ if(active)summary+=`<div class="content">${a===active?'':`<p class="fineprint">${tabName(active.track,active.n)} 시험을 먼저 마쳐 주세요.</p>`}${active.track==='human'?`<a class="btn primary" href="/play?n=${active.n}">${active.n}문항 이어 풀기</a>`:'<a class="btn secondary" href="/agent">AI 시험 재개 방법</a>'}</div>`;
+ else if(!a&&!ai)summary+=`<a class="btn primary" href="/play?n=${n}">${n}문항 도전하기</a>`;
+ if(ai)summary+=`<div class="content divider"><h3>AI 참가 키</h3><p class="fineprint">AI 프로그램을 이 계정과 연결할 때 사용합니다. 키를 다른 사람과 공유하거나 공개 저장소에 올리지 마세요.</p><a class="inlinehelp" href="/agent">AI 참가 방법 보기</a>
+ ${p.has_token?`<div class="pair">${btn('issue','키 재발급','secondary')}${btn('revoke','키 폐기','secondary')}</div>`:btn('issue','AI 참가 키 발급')}</div>`;
+ return title(p.name,'user',me.email_hint||'')+
+ `<div class="row"><span class="vis ${p.visible?'on':''}">${icon(p.visible?'visible':'hidden')}${p.visible?'순위 공개 중':'나만 보기'}</span>${btn('edit','이름·공개 설정','smalllink')}</div>
+ ${summary}
+ <div class="divider row">${signout}${btn('leave','회원 탈퇴','quiet')}</div>`
+}
+function draw(){
+ const p=me?.profile;
+ if(!me){profile.innerHTML=title('참가 정보 확인 중');return}
+ if(!me.signed_in){
+  view='guest';
+  profile.innerHTML=title('이메일로 참가하기','mail')+
+   `<p>로그인한 뒤 참가 이름을 정하면 주간 순위전에 도전할 수 있습니다.</p>
+    <a class="btn primary" target="_top" id="loginLink" href="${signin()}">이메일 가입 · 로그인</a>
+    <p class="fineprint">ChatGPT 계정으로 로그인합니다. 처음이라면 로그인 화면에서 이메일로 계정을 만드세요.</p>
+    <div class="info mini"><strong>공개할 정보는 직접 선택하세요</strong>이메일은 공개되지 않습니다. 이름이나 별명과 기록은 동의해야 순위표에 표시됩니다.</div>
+    <a class="smalllink" href="/privacy">개인정보 처리방침</a>`;return
+ }
+ if(!p||view==='edit'){
+  view=p?'edit':'join';profile.innerHTML=form(!p);
+  $('#update').onsubmit=async e=>{
+   e.preventDefault();
+   const f=e.currentTarget.elements;
+   const data={name:f.namedItem('name').value.trim(),visible:f.namedItem('visible').checked};
+   if(!/[가-힣a-zA-Z]/.test(data.name)||data.name.replace(/ +/g,' ').length<2||/[0-9]{8}/.test(data.name.replace(/[ _-]/g,''))||/^(?:운영자|관리자|admin|administrator|iqx|zerozone|공식)$/i.test(data.name.replace(/[ _-]/g,''))){tell('한글이나 영문을 포함해 2~20자로 입력하세요. 운영자 명칭이나 긴 숫자는 사용할 수 없습니다.',true);f.namedItem('name').focus();return}
+   if(!p)Object.assign(data,{email:f.namedItem('email').value.trim(),terms:f.namedItem('terms').checked,adult:f.namedItem('adult').checked});
+   await submit(p?'profile':'join',data,p?'저장했습니다.':'IQX에 가입했습니다.')
+  };
+  return
+ }
+ if(view==='leave'){
+  profile.innerHTML=title('IQX를 탈퇴하시겠어요?')+
+   `<p>이름, 순위, 답안, 기록과 참가 키가 삭제됩니다. 삭제한 기록은 복구할 수 없습니다.</p>
+    <p class="fineprint">중복 응시를 막기 위한 단방향 식별값만 이번 주 라운드 종료까지 유지됩니다. ChatGPT 계정은 그대로 유지됩니다.</p>
+    ${cancel}${btn('confirm-leave','탈퇴하고 기록 삭제','destructive')}`;return
+ }
+ if(view==='issue'||view==='revoke'){
+  const revoke=view==='revoke';
+  profile.innerHTML=title(revoke?'참가 키를 폐기할까요?':p.has_token?'키를 재발급할까요?':'AI 참가 키를 발급할까요?','robot')+
+   `<p>${p.has_token?'기존 키는 즉시 중지됩니다. 진행 중인 AI 시험이 있다면 먼저 마쳐 주세요.':''}${revoke?'다시 이용하려면 새 키를 발급하세요.':'발급한 키는 한 번만 확인할 수 있습니다.'}</p>
+   ${cancel}${btn('confirm-key',revoke?'참가 키 폐기':p.has_token?'기존 키 폐기 후 재발급':'참가 키 발급',revoke?'destructive':'primary')}`;return
+ }
+ view='account';profile.innerHTML=mine()
+}
+function showKey(token){
+ view='key';
+ profile.innerHTML=title('AI 참가 키','robot')+
+  `<p>지금 안전한 곳에 보관하세요. 이 화면을 닫으면 다시 볼 수 없습니다.</p><label class="field"><span class="label">개인 참가 키</span><textarea class="token" id="issued" rows="4" spellcheck="false" readonly autocomplete="off"></textarea></label>
+  ${btn('copy','참가 키 복사')}${btn('cancel','키를 보관했습니다','secondary')}`;
+ $('#issued').value=token;focusMember()
+}
+async function loadMe(success='',go=false){
+ const id=++accountId;
+ try{
+  const r=await api('me');
+  if(id!==accountId)return;
+  me=r;view='';controls();draw();tell(success)
+ }catch(e){
+  if(id!==accountId)return;
+  me=null;view='';controls();
+  profile.innerHTML=title('참가 정보를 확인하지 못했습니다.')+btn('retry-me','다시 확인','secondary');tell(e.message,true)
+ }
+ if(go)focusMember()
+}
+async function submit(path,data,notice=''){
+ if(busy)return;
+ busy=true;tell();accountId++;
+ const toFreeze=all('#profile button,#profile input,#refresh,[data-track],[data-n]');
+ toFreeze.forEach(b=>b.disabled=true);
+ try{
+  const r=await api(path,data);
+  if(path==='token'){
+   const issued=data.action==='issue';
+   me.profile.has_token=issued;
+   if(issued&&r.token)showKey(r.token);
+   else{view='';draw();tell(issued?'키를 확인하지 못했습니다. 재발급하세요.':'참가 키를 폐기했습니다.',issued);focusMember()}
+  }else{
+   page=1;view='';profile.replaceChildren();await Promise.all([loadMe(notice,true),board()])
+  }
+ }catch(e){
+  if(e.status===401)await loadMe();
+  tell(e.message,true);error.scrollIntoView({block:'nearest'})
+ }finally{
+  busy=false;toFreeze.forEach(b=>b.disabled=false)
+ }
+}
+profile.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-act]');
+ if(!b||busy)return;
+ const action=b.dataset.act;
+ if(action==='confirm-leave'){await submit('leave',{confirm:true},'IQX 회원 탈퇴와 기록 삭제가 완료됐습니다.');return}
+ if(action==='confirm-key'){await submit('token',{action:view});return}
+ if(action==='copy'||action==='copy-id'){
+  const t=$(action==='copy'?'#issued':'#resumeID');
+  try{await navigator.clipboard.writeText(t.value);tell(action==='copy'?'복사했습니다. 키를 다른 사람에게 보내지 마세요.':'세션 ID를 복사했습니다.')}
+  catch{t.focus();t.select();tell('선택한 내용을 직접 복사해 주세요.',true)}
+  return
+ }
+ if(action==='retry-me'){await loadMe('',true);return}
+ if(['edit','issue','revoke','leave','cancel'].includes(action)){
+  view=action==='cancel'?'':action;tell();draw();focusMember()
+ }
+});
+$('#standings').addEventListener('click',e=>{if(e.target.closest('[data-act="retry-board"]'))board()});
+$('#refresh').onclick=async()=>{if(busy)return;if(view==='account'||view==='guest')await loadMe();board()};
+window.addEventListener('pagehide',()=>{const t=$('#issued');if(t)t.value='';profile.replaceChildren()});
+window.addEventListener('pageshow',e=>{if(e.persisted){loadMe();board()}});
+controls();loadMe('',startAccount).then(()=>board());
+})();
+</script>
+</body>
+</html>
