@@ -119,6 +119,7 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 @media(max-width:1023px){.wrap{width:calc(100% - 64px)}.hero-inner{min-height:unset;padding:56px 0}.hero-art .art-meta span{letter-spacing:0}.section{padding:66px 0}}
 @media(max-width:760px){.top-inner{flex-wrap:wrap;justify-content:space-between;padding:13px 0 0;gap:0;min-height:0}.top .brand{order:0}.languages{order:1}.top nav{order:2;width:100%;justify-content:space-between;margin-top:10px}.top nav a{padding:11px 0}.top nav a+a{margin-left:8px}.brand svg{width:32px;height:32px}.brand{font-size:13px}.hero-inner,.release,.principle,.theorem-grid,.research-grid{grid-template-columns:1fr}.hero-inner{gap:36px;padding:44px 0 42px}.hero-art{max-width:480px;width:100%;margin:auto}.hero h1{font-size:clamp(40px,10vw,66px)}.hero p.lede{max-width:37ch}.section{padding:48px 0}.release{gap:32px}.release .cover{max-width:270px;min-height:350px}.research-grid{gap:26px}.section-header{align-items:end}.experiment{padding:22px}.wrap{width:calc(100% - 40px)}.file-row a{margin-left:8px;padding:0 10px}.theorem-grid{gap:20px}}
 @media(max-width:380px){.wrap{width:calc(100% - 32px)}.hero h1{font-size:39px}.cta{padding:8px 12px;font-size:14px}.file-row a{padding:0 7px;font-size:12px}.section-header small{font-size:9px}.art-meta span{font-size:10px}.cover{padding:21px}.top nav{font-size:12px}}
+.fourier-cover .fourier-equation{font-family:Cambria Math,Georgia,serif;font-size:clamp(17px,2.2vw,24px);line-height:1.6;color:var(--ice);padding:15px 0;border-top:1px solid var(--tint);border-bottom:1px solid var(--tint);overflow-wrap:anywhere}.fourier-cover .cover-title{word-break:keep-all}.fourier-cover{gap:20px}
 </style>
 </head>
 <body>
@@ -142,7 +143,7 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 <h1><span lang="ko">없음은 없다</span><span lang="en">Nothingness<br>does not exist</span></h1>
 <p class="lede" lang="ko">관측의 영점에서 잔여를 읽고, 구조가 어떻게 복원되는지를 수학으로 탐구합니다.</p>
 <p class="lede" lang="en">From a zero reading to what remains unseen. A mathematical study of structure and recovery.</p>
-<div class="actions"><a class="cta primary" href="#release"><span lang="ko">제1호 논문 읽기</span><span lang="en">Read paper 001</span><span aria-hidden="true">↗</span></a><a class="cta" href="ZZ001/Explore.html"><span lang="ko">인터랙티브 해설</span><span lang="en">Interactive guide</span><span aria-hidden="true">→</span></a></div>
+<div class="actions"><a class="cta primary" href="#release"><span lang="ko">제1호 논문 읽기</span><span lang="en">Read paper 001</span><span aria-hidden="true">↗</span></a><a class="cta" href="ZZ001/Explore.html"><span lang="ko">인터랙티브 해설</span><span lang="en">Interactive guide</span><span aria-hidden="true">→</span></a><a class="cta" href="#fourier"><span lang="ko">제2호 푸리에 논문</span><span lang="en">Read paper 002</span><span aria-hidden="true">↗</span></a></div>
 </div>
 <div class="hero-art">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="35 -41 270 270" role="img" aria-label="Twelve rotated ellipses surrounding five concentric circles and a central point">
@@ -172,6 +173,27 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 <p class="note" lang="ko">본 자료는 연구자의 검토용 원고입니다. 독립 동료심사를 거치지 않았으며, 정리의 유효 범위는 논문에 명시된 가정으로 제한됩니다.</p><p class="note" lang="en">These are author manuscripts for research review. They have not undergone independent peer review. Theorems are restricted to their stated hypotheses.</p>
 </div>
 </div></section>
+
+<section class="section section-alt" id="fourier"><div class="wrap">
+<div class="section-header"><h2 lang="ko">경계 결합 푸리에 관측</h2><h2 lang="en">Boundary-Coupled Fourier Observations</h2><small>RESEARCH / 002</small></div>
+<div class="release">
+<div class="cover fourier-cover"><div class="cover-top">ZEROZONE / RESEARCH 002</div>
+<div><div class="cover-title" lang="ko">최적 관측과<br>에너지 복원</div><div class="cover-title" lang="en">Optimal observation<br>&amp; energy recovery</div>
+<p class="fourier-equation">R<sub>m</sub><sup>2</sup> = min<sub>a ≥ λ<sub>m+1</sub></sub> [Ea + δ<sup>2</sup>/Q · Σ(λ<sub>i</sub> − a)<sub>+</sub>]</p>
+<div class="cover-sub" lang="ko">랭크·정밀도 예산 아래의 최악 복원오차</div><div class="cover-sub" lang="en">Worst-case recovery under rank and precision budgets</div></div>
+<div class="cover-bottom"><span>JONG SEOK YUN</span><span>VOL. 02</span></div></div>
+<div><p class="edition-kicker" lang="ko">연구 제2호 · 한국어 및 영어 · 2026.12.15</p><p class="edition-kicker" lang="en">Research 002 · Korean and English · 2026.12.15</p>
+<h3 lang="ko">경계 결합 푸리에 관측의 최적 설계, 에너지 복원 및 잡음 안정성</h3><h3 lang="en">Optimal Design, Energy Recovery, and Noise Stability for Boundary-Coupled Fourier Observations</h3>
+<p lang="ko">경계 계수를 보존하는 푸리에 에너지, 채널수와 정밀도에 따른 최적 관측, 잡음 아래의 복원구간 및 개별 잔여 판정을 연구합니다.</p><p lang="en">Exact Fourier energy, optimal measurements under rank and precision budgets, noise-robust recovery intervals, and individual residual estimates.</p>
+<div class="files">
+<div class="file-row"><span lang="ko">학술 논문 (PDF)</span><span lang="en">Research paper (PDF)</span><a href="ZZ002/article/Boundary_Coupled_Fourier_KO.pdf" aria-label="제2호 한국어 논문 PDF">한국어 ↗</a><a href="ZZ002/article/Boundary_Coupled_Fourier_EN.pdf" aria-label="Paper 002 English PDF">English ↗</a></div>
+<div class="file-row"><span lang="ko">시각 해설</span><span lang="en">Visual guide (Korean)</span><a href="ZZ002/guide/Fourier_Visual_Guide_KO.pdf">PDF ↗</a><a href="ZZ002/guide/Fourier_Visual_Guide_KO.html">HTML ↗</a></div>
+<div class="file-row"><span lang="ko">재현 코드 및 결과</span><span lang="en">Reproduction</span><a href="https://github.com/soulrisezz/zerozone-foundations/tree/main/docs/ZZ002/reproduction">GitHub ↗</a></div>
+<div class="file-row"><span lang="ko">전체 공개자료</span><span lang="en">All public materials</span><a href="ZZ002/ZEROZONE_002_Fourier_Public_20261215.zip" download>ZIP ↓</a></div>
+</div>
+<a class="text-link link-arrow" href="ZZ002/"><span lang="ko">제2호 연구 전용 페이지</span><span lang="en">Paper 002 research page</span></a>
+<p class="note" lang="ko">동료심사 전 원고입니다. 정리의 가정과 조건부 산술 판정을 구분하며, 리만 가설의 무조건 증명을 주장하지 않습니다.</p><p class="note" lang="en">Preprint. The theorems retain their stated hypotheses; conditional arithmetic criteria are not an unconditional proof of the Riemann hypothesis.</p>
+</div></div></div></section>
 <section class="section section-alt" id="experiment">
 <div class="wrap principle">
 <div class="math-copy"><p class="kicker" style="color:var(--muted)">01 / THE PRINCIPLE OF PARTITION</p>
