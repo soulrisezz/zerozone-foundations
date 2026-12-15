@@ -1,4 +1,4 @@
-/*! SPARK Q 4.1 · © 2026 윤종석 · ZEROZONE · LICENSE.txt */
+/*! SPARK Q 4.2 · © 2026 윤종석 · ZEROZONE · LICENSE.txt */
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),el=$('#app');
@@ -145,8 +145,8 @@ function home(){
   <section class="hero" aria-labelledby="first-title">
    <div class="copy">
     <div class="eyebrow">${icon('spark',20)} 6개 분야 &nbsp;·&nbsp; 5단계 &nbsp;·&nbsp; 최대 300문항</div>
-    <h1 id="first-title">내 AI는 <span>언제${under}</span><br>답을 바꿀까?</h1>
-    <p>새 단서가 나왔을 때 더 정확하게 판단할까요?<br>AI에게 물어보거나 직접 풀고, 두 결과를 비교해 보세요.</p>
+    <h1 id="first-title">내 AI의 <span>능력은?${under}</span></h1>
+    <p>새로운 단서를 주면 AI의 답은 더 정확해질까요?<br>직접 풀어 보고 AI와 분야별 결과를 비교해 보세요.</p>
     ${active?btn('resume','진행 중인 검사 이어 풀기 '+icon('tick',20),'resume4'):''}
     <div class="row">${btn('ai',icon('bot',24)+'AI 측정하기')}${btn('human',icon('game',24)+'직접 풀기','soft')}</div>
     <div class="qweekly"><a href="#ranking">${trophy} IQX 주간 랭킹</a><a href="#timed">시간제한 연습하기</a></div>

@@ -6,7 +6,19 @@
  const serif='"Times New Roman",Georgia,"Noto Serif CJK KR","AppleMyungjo","Batang",serif';
  const plain='Arial,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif';
  const mono='"Courier New",Consolas,monospace';
- function engraving(g,data){
+ // Convert only a canonical UTC timestamp. Keep KST independent of the viewer's time zone.
+ function recordTime(record){
+  if(record==null)return null;
+  const {track,n,finishedAt,attempts,iqx,qualified}=record;
+  const ms=Date.parse(finishedAt);
+  if(!['ai','human'].includes(track)||![30,300].includes(n)||
+     !Number.isSafeInteger(attempts)||attempts<1||typeof qualified!=='boolean'||
+     !Number.isFinite(iqx)||iqx<0||iqx>100||typeof finishedAt!=='string'||
+     !Number.isFinite(ms)||new Date(ms).toISOString()!==finishedAt)
+   throw Error('검사 기록을 확인해 주세요.');
+  return new Date(ms+9*3600000).toISOString().slice(0,19).replace('T',' ')
+ }
+ function engraving(g,data,when){
   const lines=[];
   function stroke(tint,w){g.strokeStyle=tint;g.lineWidth=w;g.stroke()}
   function edge(x,y,X,Y,col=gold,w=.55){
@@ -93,20 +105,40 @@
    g.fillStyle='#814734';g.fillRect(W-201,69,127,23);
    title('견본  /  SAMPLE',W-137.5,85,10,plain,'#ffffff',700,1);
   }
-  spark(C-57,85,10,navy);
-  title('SPARK Q',C+15,91,18,plain,navy,700,3);
-  title('회원 인증서',C,166,46,serif,navy,700,7);
-  title('CERTIFICATE OF MEMBERSHIP',C,198,14,serif,'#835c19',400,3.9);
+  spark(C-52,73,9,navy);
+  title('SPARK Q',C+14,79,16,plain,navy,700,2.7);
+  title('회원 인증서',C,133,40,serif,navy,700,6);
+  title('CERTIFICATE OF MEMBERSHIP',C,158,12,serif,'#835c19',400,3.4);
   for(const s of [-1,1]){
-   edge(C+s*14,225,C+s*126,225,gold,.5);diamond(C+s*10,225,1.8,gold);
+   edge(C+s*14,176,C+s*126,176,gold,.5);diamond(C+s*10,176,1.8,gold);
    edge(C+s*105,498,C+s*286,498,gold,.55)
   }
-  diamond(C,225,4,gold);
-  title(data.name,C,291,36,serif,navy,700,1.5,575);
-  const rl=Math.min(296,Math.max(188,lines[lines.length-1].width/2+18));
-  edge(C-rl,309,C+rl,309,'#ac915c',.65);
-  title('위 사람은 SPARK Q의 등록 회원임을 증명합니다.',C,348,16,serif,navy,400,.65);
-  title('This certifies that the above-named individual is a registered member of SPARK Q.',C,371,12.5,serif,'#44556a');
+  diamond(C,176,4,gold);
+  title(data.name,C,218,31,serif,navy,700,1.5,575);
+  title('위 사람은 SPARK Q의 등록 회원임을 증명합니다.',C,246,14,serif,navy,400,.5);
+  const r=data.record;
+  const band=r?(r.track==='ai'?'AI':'직접 풀기')+' 순위전  ·  '+r.n+'문항'+(r.qualified?'':'  ·  순위 제외'):data.division?(data.division.track==='ai'?'AI':'직접 풀기')+' 순위전  ·  '+data.division.n+'문항':'순위전 검사 기록';
+  title(band,C,280,13,plain,r&&!r.qualified?'#833521':navy,700,.6);
+  const gap=lines[lines.length-1].width/2+17;
+  for(const s of [-1,1]){
+   edge(C+s*gap,275,C+s*306,275,gold,.72);
+   diamond(C+s*gap,275,2.15,gold);
+   diamond(C+s*306,275,2.15,gold)
+  }
+  edge(C-306,361,C+306,361,gold,.72);
+  if(r){
+   for(const x of [350,513])edge(x,298,x,346,'#b59965',.55);
+   title('검사 일시  /  KST',232,310,11,plain,'#805b25',700,.8);
+   title(when,232,338,16,mono,navy,700,.25,215);
+   title('시도 횟수',431.5,310,11,plain,'#805b25',700,.8);
+   title(r.attempts.toLocaleString('ko-KR')+'회',431.5,341,22,plain,navy,700,0,145);
+   title('IQX 점수',620,310,11,plain,'#805b25',700,.8);
+   title(r.iqx.toFixed(1)+' / 100',620,341,22,plain,navy,700,0,190);
+   title('시도 횟수는 가입 후 이 점수를 받기까지 같은 부문·문항 수로 시작한 순위전을 셉니다. 시간 만료도 포함합니다.',C,382,10.5,plain,'#344861',400,0,608);
+  }else{
+   title('최근 30일간 채점된 순위전 기록이 없습니다.',C,315,16,serif,navy,700,.5);
+   title('회원 자격만 확인합니다.',C,339,12,plain,'#44556a')
+  }
   const Y=465;
   function pair(x,subtitle,value,y){
    title(subtitle,x,y,10,plain,'#805b25',700,.75);
@@ -194,6 +226,7 @@
   if(!data||typeof data.name!=='string'||!data.name.trim()||Array.from(data.name).length>20||
     ['serial','memberNo','joined','issued'].some(k=>typeof data[k]!=='string'||!data[k]||data[k].length>40))
      throw Error('회원증 정보를 확인해 주세요.');
+  const when=recordTime(data.record);
   if(document.fonts?.ready)await document.fonts.ready;
   for(const width of [3508,2339]){
    const canvas=document.createElement('canvas');
@@ -202,7 +235,7 @@
     const g=canvas.getContext('2d',{alpha:false});
     if(!g)continue;
     g.scale(width/W,canvas.height/H);
-    const lines=engraving(g,data);
+    const lines=engraving(g,data,when);
     const image=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.965));
     if(!image||image.type!=='image/jpeg')continue;
     const bytes=new Uint8Array(await image.arrayBuffer());

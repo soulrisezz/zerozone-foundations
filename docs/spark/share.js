@@ -1,4 +1,4 @@
-/*! SPARK Q 4.1 · © 2026 윤종석 · ZEROZONE · LICENSE.txt */
+/*! SPARK Q 4.2 · © 2026 윤종석 · ZEROZONE · LICENSE.txt */
 (() => {
  'use strict';
  const home = 'https://soulrisezz.github.io/zerozone-foundations/spark/';
@@ -25,7 +25,7 @@
   const weekLabel = typeof week==='string' && /^20\d\d-W(?:0[1-9]|[1-4]\d|5[0-3])$/.test(week) ? week+' · ' : '';
   const title = board ? 'SPARK Q · IQX 주간 랭킹' : 'SPARK Q · 추론과 판단 갱신';
   const intro = board ? '이번 주 IQX 랭킹에 도전해 보세요. '+lane+' 부문에서 만나요!' :
-    '새로운 단서를 보면 내 AI는 답을 바꿀까? SPARK Q에서 AI의 판단과 내 판단을 비교해 보세요.';
+    '내 AI의 능력은? SPARK Q에서 AI의 판단과 내 판단을 비교해 보세요.';
   const dialog=document.createElement('dialog');
   dialog.id='sq-share';
   dialog.setAttribute('aria-labelledby','sq-share-title');

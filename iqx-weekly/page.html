@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko">
-<!-- SPARK Q 4.1 · IQX © 2026 윤종석 · ZEROZONE. Personal non-commercial use only. No redistribution. -->
+<!-- SPARK Q 4.2 · IQX © 2026 윤종석 · ZEROZONE. Personal non-commercial use only. No redistribution. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -53,6 +53,10 @@ main{padding-top:26px;min-height:calc(100dvh - 154px)}.hero{background:radial-gr
 .accountpanel [data-cert-status]{color:var(--muted);font-size:.9rem}
 .accountpanel [data-cert-status]:empty{display:none}
 .accountpanel button[data-certificate]{background:linear-gradient(110deg,#121d44 20%,#243880);color:#fff0ca;border:1px solid #15265a}
+.accountpanel button[data-certificate]{height:auto;white-space:normal;padding:17px 12px}
+.accountpanel .member-data{display:grid;gap:.24rem;text-align:left;line-height:1.55}
+.accountpanel .member-data span{font-size:.88rem;font-weight:500;color:#fff;font-variant-numeric:tabular-nums}
+.accountpanel .member-data strong{padding-top:.5rem;margin-top:.38rem;border-top:1px solid #ffffff4d}
 .accountpanel button[data-certificate]:before{content:"✦";font-size:1.15rem;color:#ffdc87}
 .accountpanel button[data-certificate]:hover:not(:disabled){background:#213883;color:white}
 .accountpanel .ranklink{display:flex;min-height:44px;align-items:center;justify-content:space-between;color:var(--blue);font-weight:750;text-decoration:none;border-top:1px solid #d3dbfb;margin-top:10px;padding-top:9px}
@@ -338,6 +342,15 @@ function form(joining){
  ${joining?signout:cancel}
  </form>`
 }
+function passMarkup(){
+ const r=me.records?.find(v=>v.track===track&&v.n===n);
+ const key=r?JSON.stringify([r.track,r.n,r.finishedAt,r.attempts,r.iqx,r.qualified]):'';
+ const when=r?new Date(Date.parse(r.finishedAt)+9*3600000).toISOString().slice(0,19).replace('T',' '):'';
+ const label=r?`<b>${tabName()} · ${points(r.iqx)} / 100 IQX</b><span>시도 횟수 ${num(r.attempts)}회${r.qualified?'':' · 순위 제외'}</span><span>검사 일시 ${esc(when)} KST</span>`:
+  `<b>${tabName()}</b><span>최근 30일간 채점된 기록이 없습니다.</span>`;
+ return `<button type="button" data-certificate data-track="${track}" data-n="${n}" data-record-key="${esc(key)}" class="btn secondary">
+ <span class="member-data">${label}<strong>회원증 · PDF 내려받기</strong></span></button><div data-cert-status role="status"></div>`;
+}
 function mine(){
  const p=me.profile,a=attempt(),active=running(),ai=track==='ai';
  let summary=`<div class="state"><h3>${tabName()}</h3>`;
@@ -353,11 +366,12 @@ function mine(){
  ${p.has_token?`<div class="pair">${btn('issue','키 재발급','secondary')}${btn('revoke','키 폐기','secondary')}</div>`:btn('issue','AI 참가 키 발급')}</div>`;
  return title(p.name,'user','SPARK Q · IQX 회원')+
  `<div class="row"><span class="vis ${p.visible?'on':''}">${icon(p.visible?'visible':'hidden')}${p.visible?'순위 공개 중':'나만 보기'}</span>${btn('edit','이름·공개 설정','smalllink')}</div>
- <button type="button" data-certificate class="btn secondary">회원증 · PDF 내려받기</button><div data-cert-status role="status"></div>
+ ${passMarkup()}
  ${summary}
  <div class="divider row">${signout}${btn('leave','회원 탈퇴','quiet')}</div>`
 }
 function draw(){
+ window.dispatchEvent(new Event('spark-identity-reset'));
  const p=me?.profile;
  if(!me){profile.innerHTML=title('참가 정보 확인 중');return}
  if(!me.signed_in){
