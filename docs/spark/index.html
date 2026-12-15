@@ -58,6 +58,7 @@ select:focus-visible{outline:3px solid #89a2ff;outline-offset:2px}select:hover{b
 
 footer.shell{flex-wrap:wrap;justify-content:center;gap:0 24px}footer.shell a{padding:11px 0;color:#4a5d8c}footer.shell a:hover{color:#263feb}footer.shell b{color:#334267;margin-right:auto}
 @media(max-width:720px){footer.shell{gap:0 16px}footer.shell b{width:100%;text-align:center}footer.shell a{padding:9px 0}}
+.iqxjump{display:inline-flex;gap:10px;align-items:center;margin-top:19px;font-weight:750;color:#243acb;text-decoration:none;min-height:44px;font-size:.98rem}.iqxjump b{font-size:.76rem;background:#101949;color:#d1ff66;padding:4px 9px;border-radius:7px;letter-spacing:.04em}.iqxjump:hover{text-decoration:underline;text-underline-offset:5px}.iqxjump:focus-visible{outline:3px solid #354dff;outline-offset:4px}footer.shell .iqxrights{width:100%;text-align:center;font-size:.8rem;line-height:1.6;color:#536081}.agepick{max-width:100%;width:100%;min-height:44px}
 </style>
 </head>
 <body>
@@ -67,7 +68,7 @@ footer.shell{flex-wrap:wrap;justify-content:center;gap:0 24px}footer.shell a{pad
 <button class="round" data-act="sound" aria-label="효과음" id="sound"></button>
 </div></header>
 <main id="app" tabindex="-1"></main>
-<footer class="shell"><b>SPARK Q &nbsp;·&nbsp; 2.0</b><a href="guide/SPARK300_Guide_KO.pdf" target="_blank" rel="noopener">사용 설명서 PDF</a><a href="https://soulrisezz.github.io/zerozone-foundations/spark/SPARK300_Kit.zip" download>전체 키트 ZIP</a><a href="classic.html" id="legacy">이전 검사 · v1.0</a><a href="https://github.com/soulrisezz/zerozone-foundations/tree/main/docs/spark" target="_blank" rel="noopener">GitHub</a></footer>
+<footer class="shell"><b>SPARK Q &nbsp;·&nbsp; 2.0</b><a href="guide/SPARK300_Guide_KO.pdf" target="_blank" rel="noopener">사용 설명서 PDF</a><a href="./LICENSE.txt">IQX 이용 조건</a><a href="classic.html" id="legacy">이전 검사 · v1.0</a><a href="https://github.com/soulrisezz/zerozone-foundations/tree/main/docs/spark" target="_blank" rel="noopener">GitHub</a><span class="iqxrights">© 2026 윤종석 · ZEROZONE　IQX 3.0 신규 자료의 무단 상업 이용과 재배포를 금지합니다. 기존 자료의 이용허락은 유지됩니다.</span></footer>
 <div id="snack" role="status" aria-live="polite"></div>
 <dialog id="dialog"></dialog>
 <input id="uploader" multiple hidden type="file" accept="application/json,.json">
@@ -433,7 +434,7 @@ function home(){
  <div class="eyebrow">${icon('spark',20)} 6개 분야  ·  5단계  ·  300문항</div><h1>내 AI의 <span>직감<svg viewBox="0 0 124 16" preserveAspectRatio="none"><path d="M3 12Q58 -1 121 9" fill="none" stroke="#ffc427" stroke-width="6" stroke-linecap="round"/></svg></span>은<br>몇 점일까?</h1>
  <p>첫 판단을 100점 중심의 지수로 확인하세요.<br>새 단서가 나오면 언제 답을 바꾸는지도 보여드려요.</p>
  <div class="row">${btn('ai',icon('bot',24)+'AI 측정하기')}${btn('human',icon('game',24)+'직접 풀기','soft')}</div>
- <div class="direct">${draft?btn('resume','진행 중인 검사 이어서 풀기 · '+esc(draft.name.slice(0,16)),'text'):(DEMO?btn('sample',icon('graph',17)+'AI 시범 결과 보기','text'):btn('method',icon('graph',17)+'점수 계산 체험하기','text'))}</div></div>${creature()}</section>
+ <div class="direct">${draft?btn('resume','진행 중인 검사 이어서 풀기 · '+esc(draft.name.slice(0,16)),'text'):(DEMO?btn('sample',icon('graph',17)+'AI 시범 결과 보기','text'):btn('method',icon('graph',17)+'점수 계산 체험하기','text'))}</div><a href="./timed.html" class="iqxjump"><b>IQX 3.0</b> 3~10초 시간제한 연습하기 →</a></div>${creature()}</section>
  <section class="warm" id="warm" aria-label="두 문제 워밍업">${warm()}</section><section class="domainindex"><div class="between wrap"><h2>어느 분야부터 도전할까요?</h2><small>분야별 50문항 · 직접 풀기</small></div><div class="domains">${E.families.map((name,i)=>btn('domain'+i,fieldIcon(i)+'<b>'+name+'</b>','unit')).join('')}</div></section></div></div>`,'home');
  initCreature();
 }
@@ -460,6 +461,9 @@ function setupView(){
  <p class="lead">${ai?'원하는 AI에 한 번에 10문항씩 보내세요. 먼저 첫 답을 모두 고정한 뒤, 새 단서를 담은 문제지로 판단의 변화를 확인합니다.':'처음에는 주어진 정보만 보고 선택합니다. 모든 첫 답을 확정하면 새 단서와 함께 같은 문제가 한 번 더 나옵니다.'}</p>
  <div class="panel stack"><label class="field"><span>${ai?'AI 이름과 버전':'참가자 이름'}</span><input type="text" maxlength="100" id="name" required autocomplete="off" placeholder="${ai?'모델명과 설정을 입력하세요':'이름 또는 별명'}" value="${esc(name)}"></label>
  <fieldset><legend>균형형 시험지</legend><div class="seg four">${[30,60,150,300].map(n=>btn('len'+n,n+'문항','','aria-pressed="false"')).join('')}</div></fieldset>
+ ${ai?'':`<div class="field"><label for="agePick"><strong>연령대별 시작 난이도 · 선택</strong></label>
+ <select class="agepick" id="agePick"><option value="">현재 설정 유지</option><option value="1">어린이 · 입문 30문항</option><option value="2">청소년 · 기초 30문항</option><option value="3">성인 · 응용 30문항</option></select>
+ <small>시작 난이도를 고르는 편의 기능입니다. 나이를 저장하거나 연령별 점수로 환산하지 않습니다. 아래에서 자유롭게 바꿀 수 있습니다.</small></div>`}
  <div><div class="between wrap"><h2>분야별 설정</h2>${btn('empty','모두 제외','text muted')}</div>
  <p class="small">전체를 고르면 다섯 난이도에서 같은 수만큼 출제합니다. 개수는 단계당 문항 수입니다.</p></div>
  <div><div class="planrow legendrow"><b>분야</b><b>난이도</b><b>개수</b><b>합계</b></div>
@@ -468,13 +472,15 @@ function setupView(){
  <div class="between wrap"><small>코드와 위 설정이 같으면 같은 순서로 풀 수 있어요.</small>${btn('paper','인쇄본 300문항 순서','text')}</div></div>
  <div class="hint" id="planInfo" aria-live="polite"></div><div class="error" id="err" role="alert"></div>
  ${btn('begin','','primary stretch','id="begin"')}
- <small>확정한 답은 이 브라우저에 자동 저장됩니다. 한 번에 한 탭에서 진행하세요. 300문항 일괄 채점은 제공된 자동 실행기도 이용할 수 있습니다.</small></div>`),'setup');
+ <small>확정한 답은 이 브라우저에 자동 저장됩니다. 한 번에 한 탭에서 진행하세요. 같은 시험지 코드와 분야별 설정으로 검사를 다시 구성할 수 있습니다.</small></div>`),'setup');
+ if(!ai) $('#agePick').onchange=e=>{if(e.target.value){p.levels=Array(6).fill(Number(e.target.value));p.take=Array(6).fill(5);showPlan()}};
  $('#name').oninput=e=>setup.name=e.target.value;$('#seed').oninput=e=>{p.seed=e.target.value;showPlan()};
  for(const key of ['level','take'])$$('[data-'+key+']').forEach((x,i)=>x.onchange=()=>{p[key==='level'?'levels':'take'][i]=+x.value;showPlan()});
  showPlan()
 }
 function showPlan(){
  const p=setup.plan,n=E.size(p),m=Math.ceil(n/10),mode=setup.mode;
+ const age=$('#agePick');if(age&&age.value&&(!p.levels.every(v=>v===Number(age.value))||!p.take.every(v=>v===5)))age.value='';
  for(const key of ['level','take'])$$('[data-'+key+']').forEach((x,i)=>x.value=p[key==='level'?'levels':'take'][i]);
  $$('.ncell').forEach((x,i)=>{x.textContent=p.take[i]*(p.levels[i]?1:5);x.parentNode.classList.toggle('off',!p.take[i])});
  $$('[data-act^=len]').forEach(b=>b.setAttribute('aria-pressed',p.levels.every(v=>!v)&&p.take.every(v=>v===Number(b.dataset.act.slice(3))/30)));

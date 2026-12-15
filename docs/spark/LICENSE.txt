@@ -1,0 +1,40 @@
+SPARK Q · IQX 이용허락 조건 1.0
+2026년 12월 16일 시행 | 운영 및 이용허락 문의  윤종석 · ZEROZONE
+공식 주소  https://soulrisezz.github.io/zerozone-foundations/spark/
+
+1. 적용 범위
+이 조건은 별도 표시한 IQX 시간제한 연습판 3.0의 신규 프로그램·문항 표현·화면·설명,
+새로 작성한 연동 자료와 운영자용 서버 패키지에 대해 권리자가 보유한 권리 범위에서 적용합니다.
+저장소 최상위의 GPL-3.0과 구별해 독립적으로 작성한 신규 저작물의 이용 조건입니다.
+이전 SPARK Q 1·2 버전 및 기존 IQX v2 자료에 종전부터 적용되던 라이선스와 이미 부여된
+권리는 그대로 유지됩니다. 제3자 구성 요소에는 각자의 라이선스가 적용됩니다.
+이 조건은 아이디어, 수학 공식, 사실 자체 또는 법률이 허용하는 이용을 제한하지 않습니다.
+
+2. 허용되는 이용
+공식 주소에서 개인이 비상업적 학습·연구·평가를 위해 직접 실행할 수 있습니다.
+그 실행에 필요한 일시적 복제와 본인 응답·결과의 개인 보관을 허용합니다.
+측정 대상 AI에 풀이에 필요한 문항만 비공개로 제시할 수 있습니다.
+정답·문항·프로그램을 포함하지 않는 본인 점수 요약과 공식 URL은 비상업적으로 공유할 수 있습니다.
+GitHub 서비스 약관이 허용하는 서비스 내 열람·포크 등의 권리는 보장됩니다.
+
+3. 사전 서면 허가가 필요한 이용
+상업적 사용, 판매·유료 제공·광고 수익화, 기업 업무 또는 상용 제품·서비스에의 탑재,
+제3자에게 파일·복사본·문항 모음·정답표를 전달하거나 재게시하는 행위, 미러링·재호스팅,
+다른 앱이나 사이트에 삽입하는 행위, 변형판·번역본의 배포와 재허락은 허용하지 않습니다.
+문항을 대량 수집해 데이터셋을 만들거나 학습용으로 재사용하는 행위 및 의도적인
+권리 표시 제거와 접근제한 우회도 허용하지 않습니다. 제1·2항의 예외가 우선합니다.
+
+4. 운영과 문의
+이용허락은 비독점·양도 불가입니다. 위 조건을 위반하면 해당 이용에 대한 허락이 종료됩니다.
+변경 조건은 이후 제공하는 판에 적용합니다. 별도 허가는 공식 저장소의 운영자에게
+용도·대상·기간·공개 범위를 알려 서면으로 받으세요. 공개 문의에 개인정보나 비밀키를 쓰지 마세요.
+문의  https://github.com/soulrisezz/zerozone-foundations/issues
+점수는 실험적 측정 결과이며 인간 지능의 진단이나 선발 인증에 사용할 수 없습니다.
+
+English summary • The Korean terms above govern the new, independently authored IQX 3.0
+materials and server package to the extent of the rights held. Personal, non-commercial
+use on the official service is permitted. Share the official link or a question-free
+personal score summary. Commercial use, redistribution, republishing, mirrors, embedding,
+distribution of adaptations and bulk reuse require prior written permission. Existing
+licences, third-party rights, statutory exceptions and GitHub platform rights are preserved.
+© 2026 윤종석 (Yun Jong Seok) · ZEROZONE. All rights reserved to the extent applicable.

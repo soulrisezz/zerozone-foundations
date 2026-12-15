@@ -6,6 +6,7 @@
 
 - [공식 홈페이지 / Research website](https://soulrisezz.github.io/zerozone-foundations/)
 - [SPARK Q · AI 문제해결 직감 검사 300 / Try the AI intuition test](https://soulrisezz.github.io/zerozone-foundations/spark/)
+- [IQX 3.0 · 시간제한 직감 연습 / Timed practice](https://soulrisezz.github.io/zerozone-foundations/spark/timed.html) · [별도 이용 조건 / Personal non-commercial use only, no redistribution](docs/spark/LICENSE.txt)
 - [제1호 없음은 없다 / Paper 001](https://soulrisezz.github.io/zerozone-foundations/#research)
 - [기여 및 수학적 검토 정책 / Contribution and review policy](CONTRIBUTING.md)
 - [Research feedback](https://github.com/soulrisezz/zerozone-foundations/issues)
@@ -91,3 +92,5 @@ The open research project includes mathematical foundations, reproducible finite
 Publication on GitHub does not imply independent peer review or journal acceptance. See each manuscript for assumptions, proof, attribution, and research status.
 
 Existing repository license: [GPL-3.0](LICENSE). No separate licensing or copyright assignment for the manuscripts is asserted by this README.
+
+The independently authored IQX 3.0 practice files `docs/spark/timed.html` and `docs/spark/lab.js` are governed by the [IQX terms](docs/spark/LICENSE.txt). Prior grants for existing materials remain in effect.
