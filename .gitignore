@@ -1,0 +1,41 @@
+# Private and unpublished materials
+/private/
+/drafts/
+/internal/
+/source-archive/
+/raw-research/
+/research-private/
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Build artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+/build/
+/dist/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+.lake/
