@@ -5,9 +5,9 @@
 제로존의 기초 수학 연구와 시각 해설을 제공하는 공개 연구 저장소입니다.
 
 - [공식 홈페이지 / Research website](https://soulrisezz.github.io/zerozone-foundations/)
-- [SPARK Q · AI 문제해결 직감 검사 300 / Try the AI intuition test](https://soulrisezz.github.io/zerozone-foundations/spark/)
+- [SPARK Q 4 · AI와 사람의 추론과 판단 갱신 / Reasoning and belief revision](https://soulrisezz.github.io/zerozone-foundations/spark/)
 - [SPARK Q 통합 앱 / Full app](https://iqx-weekly.sooasim.chatgpt.site/spark/) · [주간 랭킹 / Weekly ranking](https://soulrisezz.github.io/zerozone-foundations/spark/#ranking) · [통합 운영 코드](iqx-weekly/) · [이메일 가입](https://iqx-weekly.sooasim.chatgpt.site/?account=1) · [AI 참가](https://iqx-weekly.sooasim.chatgpt.site/agent)
-- [IQX 3.0 · 시간제한 직감 연습 / Timed practice](https://soulrisezz.github.io/zerozone-foundations/spark/timed.html) · [별도 이용 조건 / Personal non-commercial use only, no redistribution](docs/spark/LICENSE.txt)
+- [SPARK Q 4 · 시간제한 검사 / Timed assessment](https://soulrisezz.github.io/zerozone-foundations/spark/timed.html) · [별도 이용 조건 / Personal non-commercial use only, no redistribution](docs/spark/LICENSE.txt)
 - [제1호 없음은 없다 / Paper 001](https://soulrisezz.github.io/zerozone-foundations/#research)
 - [기여 및 수학적 검토 정책 / Contribution and review policy](CONTRIBUTING.md)
 - [Research feedback](https://github.com/soulrisezz/zerozone-foundations/issues)
@@ -94,4 +94,4 @@ Publication on GitHub does not imply independent peer review or journal acceptan
 
 Existing repository license: [GPL-3.0](LICENSE). No separate licensing or copyright assignment for the manuscripts is asserted by this README.
 
-The independently authored IQX practice and ranking files `docs/spark/timed.html`, `docs/spark/lab.js`, `docs/spark/ranking.js`, `docs/spark/ranking.css` and `iqx-weekly/` are governed by the [IQX terms](docs/spark/LICENSE.txt). Prior grants for existing materials remain in effect.
+The independently authored SPARK Q 4 and IQX service files in `docs/spark/` and `iqx-weekly/` are governed by the [IQX terms](docs/spark/LICENSE.txt). Prior grants for existing materials remain in effect.

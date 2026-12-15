@@ -1,4 +1,4 @@
-/*! IQX 3.2 · © 2026 윤종석 · ZEROZONE · 개인 비상업적 사용, 무단 재배포 금지. LICENSE.txt */
+/*! SPARK Q 4.0 · IQX · © 2026 윤종석 · ZEROZONE · 개인 비상업적 사용, 무단 재배포 금지. LICENSE.txt */
 (() => {
  'use strict';
  const host = 'https://iqx-weekly.sooasim.chatgpt.site';
@@ -229,7 +229,7 @@
  function enter() {
   if (!route()) return leave();
   if (weekly.hidden) {
-   const hold = !!app.querySelector('#raw,#conf,#seed,#paperRows');
+   const hold = !!app.querySelector('.exam,#raw,#conf,#seed,#paperRows');
    before = {tab:document.querySelector('.top nav .active'),scroll:window.scrollY,hold};
    current(before.tab,false);
    current(tab,true);
