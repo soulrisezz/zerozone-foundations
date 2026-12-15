@@ -159,6 +159,15 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 </section>
 <div class="strip"><div class="wrap strip-inner"><span class="author">윤종석 · Yun Jong Seok</span><span lang="ko">기초 연구 제1호 · 2026.12.15 · 동료심사 전 원고</span><span lang="en">Foundations 001 · 2026.12.15 · Pre-peer-review manuscript</span></div></div>
 
+<section class="section wrap" id="rh-formal-guide">
+<div class="section-header"><h2 lang="ko">리만 가설 형식증명 해설서</h2><h2 lang="en">A Guide to the Lean 4 Formalization of RH</h2><small>LEAN 4 / 2026.12.15</small></div>
+<div class="release"><div><h3 lang="ko">소수의 흔들림과 영점의 경계</h3><h3 lang="en">Prime Fluctuations and the Boundary of Zeros</h3>
+<p lang="ko">소수의 거듭제곱을 세는 일은 어떻게 영점의 위치를 알려 줄까요? 윤종석의 13쪽 해설서에서 Lean 4 원전의 수학을 따라갑니다. R10은 같은 격자의 부피를 비교하는 방법을, R13은 선택과 기저 보완의 비용에서 영점 판정까지 이어지는 과정을 설명합니다.</p><p lang="en">How can counting prime powers help locate zeros? Yun Jong Seok’s illustrated guide follows the mathematics of the Lean 4 source. R10 focuses on lattice volume estimates. R13 balances selection and completion costs and traces the argument through to the zero criterion.</p>
+<a class="cta" style="background:var(--teal);color:white" href="rh-formal/"><span lang="ko">형식증명 해설과 두 논문 보기</span><span lang="en">Read the guide and compare the papers</span> <span aria-hidden="true">↗</span></a></div>
+<div class="files" style="margin-top:0"><div class="file-row"><span lang="ko">해설서 HTML</span><span lang="en">Online guide</span><a href="rh-formal/Guide/Prime_Fluctuations_Research_Guide_KO.html">KO</a><a href="rh-formal/Guide/Prime_Fluctuations_Research_Guide_EN.html">EN</a></div>
+<div class="file-row"><span lang="ko">해설서 PDF</span><span lang="en">Guide PDF</span><a href="rh-formal/Guide/Prime_Fluctuations_Research_Guide_KO.pdf">KO · 13p</a><a href="rh-formal/Guide/Prime_Fluctuations_Research_Guide_EN.pdf">EN · 13p</a></div>
+<div class="file-row"><span lang="ko">한영 논문과 보론</span><span lang="en">Papers and supplements</span><a href="rh-formal/R10/R10_Papers_KO_EN.zip">R10 ZIP</a><a href="rh-formal/R13/R13_Papers_KO_EN.zip">R13 ZIP</a></div>
+<p lang="ko">해설 원고의 전체 산술 적용에는 H7–H11에 명시한 조건이 남아 있습니다.</p><p lang="en">The written reconstruction still requires the arithmetic inputs in H7–H11.</p></div></div></section>
 <section class="section wrap" id="rh-final-research">
 <div class="section-header"><h2 lang="ko">리만 가설 최종 연구 원고</h2><h2 lang="en">Final Riemann hypothesis manuscript</h2><small>NEW / 2026.12.15</small></div>
 <div class="release" style="grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)">
@@ -276,7 +285,7 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 const root=document.documentElement, $=id=>document.getElementById(id);
 let lang=root.lang;
 function setLanguage(next){
- lang=next;root.lang=lang;root.dataset.lang=lang;document.querySelectorAll('a[href^=papers],a[href="rh-final/"],a[href^="rh-final/?"]').forEach(a=>{const h=a.getAttribute('href').split('?')[0];a.setAttribute('href',h+(lang==='en'?'?lang=en':''));});
+ lang=next;root.lang=lang;root.dataset.lang=lang;document.querySelectorAll('a[href^=papers],a[href="rh-formal/"],a[href^="rh-formal/?"],a[href="rh-final/"],a[href^="rh-final/?"]').forEach(a=>{const h=a.getAttribute('href').split('?')[0];a.setAttribute('href',h+(lang==='en'?'?lang=en':''));});
  ['ko','en'].forEach(key=>$(key).setAttribute('aria-pressed',String(key===lang)));
  $('theorem-paper').href=lang==='en'?'ZZ001/Paper_EN.pdf':'ZZ001/Paper_KO.pdf';
  document.title=lang==='ko'?'ZEROZONE Research · 없음은 없다':'ZEROZONE Research · Nothingness does not exist';

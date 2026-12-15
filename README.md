@@ -9,6 +9,18 @@
 - [기여 및 수학적 검토 정책 / Contribution and review policy](CONTRIBUTING.md)
 - [Research feedback](https://github.com/soulrisezz/zerozone-foundations/issues)
 
+## 리만 가설 형식증명 해설서 · A Reader’s Guide to the Lean 4 Formalization of RH
+
+**소수의 흔들림과 영점의 경계 · Prime Fluctuations and the Boundary of Zeros** — 윤종석 · Yun Jong Seok
+
+[한국어 안내](https://soulrisezz.github.io/zerozone-foundations/rh-formal/?lang=ko) · [English overview](https://soulrisezz.github.io/zerozone-foundations/rh-formal/?lang=en) · [해설서 한국어 PDF](docs/rh-formal/Guide/Prime_Fluctuations_Research_Guide_KO.pdf) · [Guide in English](docs/rh-formal/Guide/Prime_Fluctuations_Research_Guide_EN.pdf) · [원논문과 보론 / Papers and supplements](docs/rh-formal/)
+
+- **R10**은 같은 격자의 부피를 비교할 때 공통 주항이 차원 손실을 어떻게 흡수하는지 보여 줍니다. R10 retains the common term to remove the dimension-ratio denominator.
+- **R13**은 벡터 선택과 기저 보완 비용의 균형을 조절하고 소수 잔차에서 영점 판정까지 전개합니다. R13 balances the two costs and follows the argument through to the zero criterion.
+
+[인용된 Lean 4 원전 / Pinned Lean 4 source](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207) · 이 해설 원고의 전체 산술 적용에는 H7–H11의 조건이 남아 있습니다. The written reconstruction retains the arithmetic hypotheses in H7–H11. No new Lean kernel check was performed for this edition.
+
+
 ## NEW — Final Riemann hypothesis research manuscript · 2026-12-15
 
 **부호 있는 소수 잔여와 비공명 뫼비우스 에너지: 네제곱 판정과 명시적 상계**  
