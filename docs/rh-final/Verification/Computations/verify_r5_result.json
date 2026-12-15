@@ -1,0 +1,36 @@
+{
+  "rational_comparisons": {
+    "e^2<8": true,
+    "log H<29": true,
+    "log2<1": true,
+    "derivative local zero count": true,
+    "kernel constant": true,
+    "convolution row sum": true,
+    "sum square bin bound": true,
+    "tail coefficient": true,
+    "high norm at 2^83": true,
+    "low norm": true,
+    "energy coefficient": true,
+    "large-scale Cnr coefficient": true
+  },
+  "integer_identity_counts": {
+    "maximum power identity": 3300,
+    "sum power identity": 3300,
+    "uniform radius comparison": 3300,
+    "maximum normalized valuation": 3300
+  },
+  "total": 13212,
+  "all_passed": true,
+  "H": 3000000000000,
+  "finite_energy_range": [
+    4096,
+    9671406556917033397649408
+  ],
+  "dyadic_range": [
+    12,
+    83
+  ],
+  "high_tail_coefficient": 17418912000,
+  "high_squared_norm_upper_at_endpoint": 0.006268504249853633,
+  "scope": "Arithmetic comparisons and finite power identities only. The analytical proof is in the manuscript. No new zero enumeration, kernel replay, or specialist existence verification."
+}

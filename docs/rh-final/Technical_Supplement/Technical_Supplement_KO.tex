@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb,mathtools,booktabs,geometry}
+
+\usepackage[no-math]{fontspec}
+\setmainfont[ItalicFont=Noto Serif CJK KR,SmallCapsFont=Noto Serif CJK KR]{Noto Serif CJK KR}
+\setsansfont{Noto Sans CJK KR}
+\setmonofont{DejaVu Sans Mono}
+\renewcommand{\abstractname}{초록}
+\renewcommand{\datename}{작성일}
+\renewcommand{\keywordsname}{주제어}
+\renewcommand{\subjclassname}{2020 수학 주제 분류}
+\renewcommand{\tablename}{표}
+\renewcommand{\proofname}{증명}
+\renewcommand{\refname}{참고문헌}
+\renewcommand{\appendixname}{부록}
+\usepackage[unicode,hidelinks]{hyperref}
+\geometry{a4paper,textwidth=14.4cm,top=26mm,bottom=27mm}
+\allowdisplaybreaks[2]
+\emergencystretch=4em
+\tolerance=1800
+\raggedbottom
+\linespread{1.08}
+\newtheorem{theorem}{정리}[section]
+\newtheorem{lemma}[theorem]{보조정리}
+\newtheorem{corollary}[theorem]{따름정리}
+\newtheorem{proposition}[theorem]{명제}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{주석}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Lp}{\mathcal L}
+\newcommand{\Cn}{C_{\mathrm{nr}}}
+\newcommand{\Az}{A_\zeta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\title{조건부 산술 높이 비교와 국소 거듭제곱 역상}
+\author{윤종석 (Yun Jong Seok)}
+\date{2026년 12월 15일}
+\subjclass[2020]{11M26, 11N37, 11S15}
+\begin{document}
+\begin{abstract}국소 손실의 정량 상계, 조건부 높이 및 해석적 전달 정리, 동시 거듭제곱 역상의 초등 개선을 제시한다. 산술 구성과 유한 높이 비틀림 선택에 필요한 가정을 명시한다.\end{abstract}
+\maketitle
+\section{국소 손실을 줄인 산술 높이 비교}\label{sec:height}
+산술 높이 비교를 별도로 연구하고 필요한 정량 비교 부등식을 가정으로 명시한다. 이 보충 논문의 조건부 결과는 동반 논문의 정확한 산술 동치 증명에는 사용되지 않는다.
+
+\begin{proposition}[희소 합동류의 국소 손실]\label{prop:loss}
+ $0<\eta<1/100$을 고정한다. 큰 $x$, $a=xb$, $\ell=\log b=x^\eta+O(1)$, $\sqrt x$ 이상 최소 2의 거듭제곱 $m$, $f\ge1$을 둔다. $x_1\ge2$, $L_1=\log x_1\le\ell^{1/6}$이고 소수 $N>x_1$에 대해 $\log N\le30m\ell$이라 하자. $p\le x_1$인 소수의 임의 부분집합에 다음 손실을 배정한다.
+\[
+ e_p=2fa\ell^2 c_p/p,\qquad c_p=\begin{cases}m,&p\equiv\pm1\pmod m,\\1,&\text{그 밖의 경우}.\end{cases}
+\]
+ $N$에서 $e_N=2mfb$, 다른 곳에서는 $e_p=0$으로 둔다. 그러면 $S_e:=\sum_p e_p\log p$는
+\begin{align}
+ S_e&\le fa\ell^3\omega_{\rm BT},\label{eq:loss}\\
+ \omega_{\rm BT}&=\frac{44(1+L_1)+16\log m(1+\log(m+1))}{\ell}
+                       +\frac{240}{\ell^2}=O_\eta(\ell^{-5/6}).\notag
+\end{align}
+\end{proposition}
+\begin{proof}
+초등 Chebyshev 상계 $\psi(t)\le6t$를 쓰면 일반 부분은 $\sum_{p\le x_1}\log p/p\le6(1+L_1)$이다. 두 합동류 $p\equiv\pm1\pmod m$에서 $p=mj\pm1\le m^2$이면 $1\le j\le m+1$, $m/p\le2/j$, $\log p\le2\log m$이다. 두 류를 합하면 $m\sum\log p/p$에 최대 $8\log m(1+\log(m+1))$을 기여한다. 일반 부분 또는 겹치는 합동류를 중복 계산해도 상계는 커질 뿐이다. $t\ge m^2$에서 Brun--Titchmarsh는 $h=\pm1$에 대해 $\pi(t;m,h)\le2t/(\varphi(m)\log(t/m))$를 준다. $\varphi(m)=m/2$, $\log(t/m)\ge\log t/2$이므로 $m\theta(t;m,h)\le8t$이다. 부분합으로 각 합동류의 $m^2$ 초과 기여를 $8(1+L_1)$로 제한한다. 따라서 $2fa\ell^2$를 곱하기 전의 작은 소수 전체 기여는 $22(1+L_1)+8\log m(1+\log(m+1))$ 이하이다. 레벨 소수 비용은 $m^2\le4x$에 의해 $2mfb\log N\le240fa\ell$이다. 명시 상계가 성립한다. 마지막으로 $\log m=O_\eta(\log\ell)$, $L_1\le\ell^{1/6}$에서 표시한 차수가 따른다.
+\end{proof}
+
+\begin{theorem}[가정하 높이 전달]\label{thm:height}
+명제 \ref{prop:loss}의 양을 사용하고 $E_0=fa\ell^3$, $E_*=fa\ell^4$라 두자. 산술 구성이 \emph{동일한} 자료 위에 실수량과 차원 $H_D\ge0$, $r_D$, $u>0$, $n$, $d_X,d_0$, 번역족 $\mathcal J$, $V,\Delta$를 제공한다고 하자. 다음을 가정한다.
+\begin{align}
+ &(1-4/b^2)u\le n\le u,\quad |\mathcal J|d_0\le5u\log(1+2b^2),\quad d_X\le2d_0,\notag\\
+ &V\le n(H_D-mr_D+2E_0+2S_e+x^{99}+2b),\notag\\
+ &\Delta\le|\mathcal J|d_X S_e,\quad u(H_D-E_*-2b)\le V+2\Delta.\label{eq:heightinputs}
+\end{align}
+그러면 모든 충분히 큰 $x$에 대해
+\begin{equation}\label{eq:heightconclusion}
+ mr_D\le (1+O_\eta(\ell^{-5/6}))fa\ell^4.
+\end{equation}
+\end{theorem}
+\begin{proof}
+식 \eqref{eq:heightinputs}의 하부 비교에서 $V$의 상계를 빼고 $(n-u)H_D\le0$을 제거한다. 결국 $x^{99}\le b$이므로 $nE_*$로 나누고 \eqref{eq:loss}를 적용하면
+\[
+ \frac{mr_D}{E_*}\le\frac{2+2\omega_{\rm BT}}{\ell}+\frac3{fx\ell^4}
+ +\frac{1+2/(fx\ell^4)+20\ell^{-1}\log(1+2b^2)\omega_{\rm BT}}{1-4/b^2}.
+\]
+여기서 결국 $n>0$이며 $\log(1+2b^2)/\ell=2+O(1/\ell)$이다. 식 \eqref{eq:heightconclusion}의 차수가 따른다.
+\end{proof}
+
+앞 정리의 가정은 동일 자료에서의 단형식 및 공부피 비교를 포함한다. 해석적 귀결을 진술하기 위해 $Q,d$를 고정하고 이차 지표 $\chi_d$에 대하여 $\lambda_{Q,d}(n)=\ind_{n\equiv1\pmod Q}\Lambda(n)(1-\chi_d(n))$이라 둔다.
+\[
+ R_{Q,d}(y)=\sum_{n\le y}\lambda_{Q,d}(n)(1/n-1/y)-\frac{\log y}{\varphi(Q)}-c_{Q,d}.
+\]
+잔여를 0으로 수렴하게 하는 상수 $c_{Q,d}$가 존재하는 허용 합동류를 가정한다. 모든 충분히 큰 정수 $x$에서 같은 자료가 존재하고 $f=\varphi(Q)A$, $0<B_0$, $A/B_0\le\ell$ 및
+\[
+ r_D=a\{B_0[R_{Q,d}(x)-R_{Q,d}(x_1)]+A R_{1,d}(x_1)\},
+\]
+ $\log x_1=x^{\eta/6}+O(1)$이며 각 고정 $B>0$에서 $R_{Q,d}(x_1),R_{1,d}(x_1)=O_B((\log x_1)^{-B})$라면 \eqref{eq:heightconclusion}으로
+\[
+ R_{Q,d}(x)\le (\varphi(Q)+o(1))x^{-1/2+5\eta}.
+\]
+실제로 $aB_0$으로 나누고 $m\ge\sqrt x$, $A/B_0\le\ell$을 사용하며 $\eta$에 비해 충분히 큰 $B$를 택하면 된다. $y\in[x,x+1)$에서 Abel 부분합과 $0\le\lambda_{Q,d}\le2\Lambda$로 변화량은 $26/y$ 이하이다($(\Psi_{Q,d}(t)-t/\varphi(Q))/t^2$를 적분). 여기서 $\Psi_{Q,d}(t)=\sum_{n\le t}\lambda_{Q,d}(n)$이다. 따라서 같은 점근 상계가 실수 $y$에 적용된다. 각 고정 $\eta$에서 표시한 산술 가정들이 성립한다는 조건 아래 $\eta<\min(1/100,\eps/5)$를 택하면 결국 $R_{Q,d}(y)\le y^{-1/2+\eps}$이다. 이 마지막 함의가 존재·상승·높이 가정 자체를 증명하는 것은 아니다.
+
+\subsection{합동류 산술 구성의 적용}\label{sec:congbridge}
+아래 해석적 함의에는 앞 절의 높이 비교와 정리에 명시할 유한 높이 이차 비틀림 선택 성질이 필요하다. 해당 산술 구성에는 시소 사상의 노름 및 사영 상계, 공통 국소 정수 가분성, 동일 Poincaré 사상의 두 모멘트, 동시 비틀림 높이와 보조 생성족이 요구된다. 여기서 $E(Y)$와 $\Cn(Y,1)$은 동반 논문 제3절의 전체 에너지와 부호 비공명합을 뜻한다. 합동류 잔여와 주기 4 뫼비우스 핵을 동일시하지 않고 영점 배제를 통해 연결한다.
+\begin{theorem}[산술 단측 상계의 전달]\label{thm:source-transfer}
+$Q=18480$을 고정한다. 모든 소수 $d\equiv9239\pmod Q$, 충분히 작은 각 고정 $\eta>0$와 모든 충분히 큰 정수 척도에서 앞에서 제시한 동시 비교 및 허용성 가정이 성립한다고 하자. 또한 유한 높이 비틀림 선택 성질을 가정한다. 각 $1/2<\beta<1$과 고정 $T>0$에 대해 모든 $\chi\bmod Q$의 $L(s,\chi\chi_d)$가 $\Re s\ge\beta$, $|\Im s|\le T$의 정칙점에서 영이 아닌 허용 소수 $d$가 존재한다. 그러면
+\begin{equation}\label{eq:source-energy}
+ E(Y)<0.8Y^2\quad(Y\ge4096),\qquad
+ \Cn(Y,1)<0.76Y^2\quad(Y\ge2^{31}).
+\end{equation}
+특히 이 가정들 아래 동반 논문의 정리 1.1에 제시한 동치 상계가 RH의 별도 가정 없이 따른다.
+\end{theorem}
+\begin{proof}
+앞에서 정의한 중심화 잔여와 직접 비교를 적용한다. 각 고정 허용 소수 $d$와 모든 $\epsilon>0$에 대해
+\[
+ R_{Q,d}(y)\le y^{-1/2+\epsilon}\qquad(y\ge Y_0(Q,d,\epsilon)).
+\]
+ $Y_0$가 $d$에 대해 균일할 필요는 없다. 전달을 명확히 하기 위해 $1/2<\Re\rho<1$인 제타 영점 $\rho$가 있다고 하자. $1/2<\beta<\Re\rho$를 택한다. 가정한 유한 높이 이차 비틀림 선택 성질은 모든 $\chi\bmod Q$에 대해 $L(s,\chi\chi_d)$가 $\Re s\ge\beta$, $|\Im s|\le|\Im\rho|$에서 영이 아닌 허용 소수 $d$를 준다. 이 성질은 고정 유한 높이에서만 가정한다. $\Re s>1$에서 $A_d(s)=\sum_n\lambda_{Q,d}(n)n^{-s}$ 및 $M_d(s)=\int_1^\infty R_{Q,d}(y)y^{-s}\dd y$라 두자. 유한 가중핵의 직접 적분과 지표 직교성으로
+\begin{align*}
+ A_d(s)&=\frac1{\varphi(Q)}\sum_{\chi\bmod Q}
+ \left(\frac{L'}{L}(s,\chi\chi_d)-\frac{L'}{L}(s,\chi)\right),\\
+ M_d(s)&=\frac{A_d(s)}{s(s-1)}-\frac1{\varphi(Q)(s-1)^2}
+              -\frac{c_{Q,d}}{s-1}.
+\end{align*}
+중심화로 $1$의 극은 제거된다. 열린 임계띠의 점 $z$에서 $M_d$의 유수는
+\[
+ \frac{\sum_\chi\operatorname{ord}_z L(s,\chi)
+       -\sum_\chi\operatorname{ord}_z L(s,\chi\chi_d)}{\varphi(Q)z(1-z)}.
+\]
+충분히 큰 $y$에서 $\epsilon=\beta-1/2$의 상계로 비음수 함수 $y^{\beta-1}-R_{Q,d}(y)$를 얻는다. 그러한 고정 $Y_0$부터의 멜린 적분은 $Y_0^{\beta-s}/(s-\beta)-M_d(s)$에 전함수를 더한 것이다. 수렴 경계가 $\beta$보다 크면 비음수 멜린 원리에 의해 그 실수 경계에서 특이점이 있어야 한다. 적분은 $\Re s>1$에서 수렴하며, 연장은 $1$에서 정칙이고 $(\beta,1)$에서 가능한 단순극의 유수는 비틀림 선택에 의해 비양수이다. 음의 유수는 실수 변수가 오른쪽에서 경계로 접근할 때 비음수성과 모순이며, 유수 0이면 제거가능하다. 따라서 적분은 $\Re s>\beta$에서 정칙이다. 특히 $M_d$가 $\rho$에서 정칙이다. 그러나 주지표는 양의 영점 중복도를 기여하며 모든 비틀림의 중복도는 영이므로 표시한 유수는 영이 아니다. 모순이다. 함수방정식으로 반사된 영점도 배제된다. 따라서 영점 위치의 가정이 아니라 산술 입력에서 RH를 얻는다.
+이제 동반 논문 제5절에서 $Y\ge4096$에 대해 $E(Y)<\frac32(0.730)^2Y^2<0.8Y^2$이다. 둘째 상계는 동반 논문 따름정리 5.2이다. 산술 비교 과정에 목표 에너지 부등식을 선행 입력으로 사용하지 않았다.
+\end{proof}
+동시 산술 구성과 비틀림 선택 성질은 명시적 가정이다. 이 조건부 함의의 증명에는 가정 자체의 성립 증명이 포함되지 않는다.
+
+
+\subsection{유한 자리에서 동시 거듭제곱 역상의 개선}
+\label{sec:twist-pullback}
+다음 초등 거듭제곱 역상 보조정리는 모든 지수 $1\le j\le m$을 유지하면서 균일 부치 반경 $r/m$을 개선한다. 실제 Galois 표현이나 Selmer 계를 구성하는 정리는 아니다.
+\begin{lemma}[전체 거듭제곱 대신 소수 거듭제곱 손실]\label{lem:twist-radius}
+소수 $p$에 대해 $v_p$를 $v_p(p)=1$인 정규화된 $p$진 부치의 $\overline{\mathbb Q}_p$로의 연장으로 두며 $v_p(0)=+\infty$로 둔다. $v_p(x)\ge r>0$, $j\ge1$, $a=v_p(j)$이면 다음을 만족하는 $y\in\overline{\mathbb Q}_p$가 존재한다.
+\begin{equation}\label{eq:prime-power-pullback}
+ (1+y)^j=1+x,\qquad v_p(y)\ge r/p^a.
+\end{equation}
+따라서 모든 $1\le j\le m$에 대한 균일 반경을 $r/m$ 대신 $q=p^{\lfloor\log_p m\rfloor}$인 $r/q$로 선택할 수 있다.
+\end{lemma}
+\begin{proof}
+ $x=0$이면 $y=0$으로 둔다. 그 밖에는 $p\nmid u$인 $j=p^au$로 쓴다. $x$를 포함하는 유한 확장에서 $1$에 Hensel 보조정리를 적용하면 잔류체에서 $z\equiv1$이고 $z^u=1+x$인 $z$가 존재한다. 항등식 $(z^u-1)/(z-1)=1+z+\cdots+z^{u-1}$의 우변은 단위이므로 $v_p(z-1)=v_p(x)$이다. $W^{p^a}-z$의 $p^a$개 근 $w$는 모두 정수적이고 표수 $p$에서 잔류가 $1$이다. 모닉 인수분해를 $1$에서 평가하면
+\[
+ \sum_{w^{p^a}=z}v_p(1-w)=v_p(1-z)=v_p(x).
+\]
+모든 항은 유한 양수이므로 적어도 하나는 $v_p(x)/p^a$ 이상이다. $y=w-1$로 두면 $(1+y)^j=z^u=1+x$이다. 마지막으로 해당 범위의 모든 $j$에서 $p^a\le q\le m$이다.
+\end{proof}
+\begin{corollary}[모든 거듭제곱 분기 시험의 정확한 비용]\label{cor:twist-ramification}
+ $\zeta$가 $h>\lfloor\log_p m\rfloor$인 원시 $p^h$차 단위근이면
+\begin{equation}\label{eq:twist-cost}
+ \max_{1\le j\le m}v_p(\zeta^j-1)=\frac{q}{p^{h-1}(p-1)},
+\end{equation}
+\[
+ \sum_{j=1}^m v_p(\zeta^j-1)=
+ \frac{m+(p-1)\sum_{a=1}^{\lfloor\log_p m\rfloor}p^{a-1}\lfloor m/p^a\rfloor}{p^{h-1}(p-1)}.
+\]
+같은 제한의 원시 위수 $p^{h_v}$로 이루어진 유한 보조 자리족에서 임의의 한 거듭제곱 $j$에 대한 자리별 부치 합은 $q\sum_v[p^{h_v-1}(p-1)]^{-1}$ 이하이다. 켤레 자리도 각각 한 번 센다면 대응 상계는 두 배이다.
+\end{corollary}
+\begin{proof}
+ $a=v_p(j)$이면 $\zeta^j$의 위수는 $p^{h-a}$이다. 원분 항등식 $\Phi_{p^b}(1)=p$와 원시근의 켤레에 대한 연장 부치 불변성으로 원시 $p^b$차 단위근 $\xi$에 대해 $v_p(1-\xi)=1/(p^{b-1}(p-1))$이다. 따라서 $v_p(\zeta^j-1)=p^{v_p(j)}/[p^{h-1}(p-1)]$이다. 최대는 $j=q$에서 달성된다. 망원 항등식 $p^{v_p(j)}=1+\sum_{1\le a\le v_p(j)}(p^a-p^{a-1})$를 합하면 합 공식이 증명된다. 자리족의 결론은 각 $j$에 대해 따로 합하면 된다.
+\end{proof}
+각 정수 다항식 $P_i$와 좌표 부치가 $r$ 이상인 시험점 $x_i$에 대해 변환 다항식 $P_{i,j}(Y)=P_i(((1+Y_u)^j-1)_u)$를 만든다. 보조정리~\ref{lem:twist-radius}는 좌표 부치가 $r/q$ 이상이며 $P_{i,j}$의 값이 원래의 $P_i(x_i)$와 정확히 같은 점을 준다. 따라서 필요한 가정이 성립하는 단일 지수 균일 단위근 선택 정리를 반경 $r/q$에서 적용할 수 있고, $v_p(P_i(x_i))\le\beta_i$라면 같은 예산 $m\sum_i\beta_i$를 사용한다. 유한 족과 준위의 선택 순서는 그 정리의 요구 조건을 따라야 하며, 준위 추정을 별도로 추적하지 않는 한 더 큰 반경이 그 균일 준위를 얼마나 줄이는지는 주장하지 않는다. 따름정리~\ref{cor:twist-ramification}의 정확한 분기 비용은 해당 위수로 선택된 근에 적용한다. $p=2$이고 원래 $m$이 2의 거듭제곱이면 $q=m$이므로 반경 개선은 $m$이 $p$의 거듭제곱이 아닐 때에만 엄밀하다.
+초등적 개선은 거듭제곱 시험 비용을 줄이는 것이며 공통 꼬임점 준위, Galois 표현의 유한족에서 실제 격자, crystalline 관계 및 Stickelberger 계의 구성 요건을 제거하지 않는다. 정리~\ref{thm:source-transfer}의 동시 산술 가정을 확립하는 것도 아니다.
+
+\begin{thebibliography}{2}
+\bibitem{Article} 윤종석, \emph{부호 있는 소수 잔여와 비공명 뫼비우스 에너지: 네제곱 판정과 명시적 상계}, 동반 논문, 2026년 12월 15일.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, The large sieve, \emph{Mathematika} \textbf{20} (1973), 119--134.\par
+\end{thebibliography}
+\end{document}

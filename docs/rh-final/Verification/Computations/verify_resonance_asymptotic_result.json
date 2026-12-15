@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "assertion_count": 21,
+  "checks": {
+    "0 < I1,I2 < 1": true,
+    "diagonal displayed enclosure": true,
+    "resonance displayed enclosure": true,
+    "strict displayed kappa enclosure": true,
+    "strict lower .0464": true,
+    "strict upper .0465": true,
+    "sqrt2 upper": true,
+    "max weight <1.4": true,
+    "variation weight <2.2": true,
+    "e >2.718": true,
+    "product endpoint plus variation <9": true,
+    "removed index 1 cost <2": true,
+    "resonance pointwise error <130": true,
+    "diagonal weighted variation <16": true,
+    "diagonal pointwise error <70": true,
+    "P pointwise error <19": true,
+    "integrated error <260": true,
+    "sqrt(2^31)>46000": true,
+    "uniform lower shift .04": true,
+    "conditional finite-scale coefficient <.76": true,
+    "conditional limsup <.751": true
+  },
+  "cutoffs": {
+    "ratio": 128,
+    "diagonal_t": 128,
+    "diagonal_cells": 255,
+    "ordered_ratio_terms": 4663
+  },
+  "I2": {
+    "lower_exact": "641538975379004730518673/1000000000000000000000000",
+    "upper_exact": "16038474384475118262967/25000000000000000000000",
+    "lower_display": 0.6415389753790047,
+    "upper_display": 0.6415389753790047
+  },
+  "diagonal_integral_A": {
+    "lower_exact": "4907150493484781565331/100000000000000000000000",
+    "upper_exact": "49075796327292875616823/1000000000000000000000000",
+    "lower_display": 0.04907150493484782,
+    "upper_display": 0.04907579632729288
+  },
+  "resonance_integral_H": {
+    "lower_exact": "94483638438411057654743/500000000000000000000000",
+    "upper_exact": "23623196629924928298089/125000000000000000000000",
+    "lower_display": 0.1889672768768221,
+    "upper_display": 0.18898557303939942
+  },
+  "ratio_tail_bound": {
+    "lower_exact": "4574040644327768223/500000000000000000000000",
+    "upper_exact": "9148081288655536447/1000000000000000000000000",
+    "lower_display": 9.148081288655536e-06,
+    "upper_display": 9.148081288655536e-06
+  },
+  "diagonal_tail_bound": {
+    "lower_exact": "858278489011992459/200000000000000000000000",
+    "upper_exact": "536424055632495287/125000000000000000000000",
+    "lower_display": 4.291392445059962e-06,
+    "upper_display": 4.291392445059962e-06
+  },
+  "kappa": {
+    "lower_exact": "23218216622976095793121/500000000000000000000000",
+    "upper_exact": "46457030626246269170033/1000000000000000000000000",
+    "lower_display": 0.04643643324595219,
+    "upper_display": 0.046457030626246267
+  },
+  "scope": "Exact rational interval certificates for unconditional resonance correction and conditional RH corollaries."
+}

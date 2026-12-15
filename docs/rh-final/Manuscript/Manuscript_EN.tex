@@ -1,0 +1,695 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb,mathtools,booktabs,geometry}
+
+\usepackage[no-math]{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage[unicode,hidelinks]{hyperref}
+\geometry{a4paper,textwidth=14.4cm,top=26mm,bottom=27mm}
+\allowdisplaybreaks[2]
+\emergencystretch=4em
+\tolerance=1800
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Lp}{\mathcal L}
+\newcommand{\Cn}{C_{\mathrm{nr}}}
+\newcommand{\Az}{A_\zeta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\title[Signed prime remainders and M\"obius energies]{Signed Prime Remainders and Nonresonant M\"obius Energies: Fourth-Power Criteria and Explicit Bounds}
+\author{Yun Jong Seok}
+\date{15 December 2026}
+\subjclass[2020]{11M26, 11N05, 11N37, 11M06}
+\keywords{prime remainders, fourth-power sampling, M\"obius function, nonresonant energy, explicit formula, Riemann hypothesis}
+\begin{document}
+\begin{abstract}
+Signed prime remainders sampled at fourth powers, triangular von Mangoldt sums, and a period-four M\"obius residual are connected by exact reconstruction and dyadic inversion. We compute the common-period Gram entries explicitly in terms of reduced ratios and their two-adic valuations. On squarefree indices the optimal uniform spectral bounds are $5/(6\pi^2)$ and $23/(4\pi^2)$. For the actual M\"obius weights the difference between the full energy $E(Y)$ and the signed nonresonant sum is $\kappa Y^2+O(Y^{3/2})$, with $0.0464364<\kappa<0.0464571$ and an explicit error constant $260$, without assuming RH. The dyadic energy growth exponent equals $1+2\Theta$, where $\Theta$ is the supremum of the real parts of the nontrivial zeta zeros. This yields equivalent one-sided arithmetic criteria for RH. Using published finite-height zero verification and a local-frequency square-integral estimate, we certify negativity of the triangular cross term for $2\le k\le653000$ and $E(Y)<0.951Y^2$, $C_{\mathrm{nr}}(Y,1)<Y^2$ for $2^{12}\le Y\le2^{83}$, without assuming global RH. Explicit unbounded-scale bounds are obtained under RH.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}
+We investigate quantitative relations among three arithmetic statistics defined from the primes: a compactly supported triangular von Mangoldt sum, a signed remainder sampled at fourth powers, and a Möbius sum with a piecewise-linear periodic kernel. Exact reconstruction preserves the sign and scale of the residuals.
+
+We use the explicit formula and the prime number theorem in their standard forms \cite{MVbook,Titch}. The relation between dilated functions and GCD matrices is classical \cite{ABS,ABSW}. Our contributions are the exact two-adic factor for the period-four kernel, sharp uniform spectral bounds on squarefree indices, the leading correction for the signed M\"obius weights, and the resulting criteria for the location of zeta zeros.
+
+All logarithms are natural. Write $\Lambda$ for the von Mangoldt function, $\mu$ for the M\"obius function, $\gamma_E$ for Euler's constant, and $u_+=\max(u,0)$. For $X\ge1$ define
+\begin{gather}
+ v(u)=\max\{0,\min(2u-1,2-u)\},\qquad
+ B(X)=\sum_n\Lambda(n)v(n/X)-\tfrac34X,\label{eq:Bdef}\\
+ b_n(X)=(\Lambda(n)-1)v(n/X),\quad S(X)=\sum_n b_n(X),\\
+ J(X)=\sum_n b_n(X)^2,\qquad C(X)=\sum_{m<n}b_m(X)b_n(X).
+\end{gather}
+In particular $2C=S^2-J$. The support of $v$ is $[1/2,2]$, and $\int v=3/4$, $\int v^2=1/2$. Let
+\begin{align}
+ G_r(X)&=\sum_{n\le X}\Lambda(n)(X/n-1)-X\log X+(1+\gamma_E)X,\label{eq:Grdef}\\
+ D_r(N)&=\gamma_E N-\sum_{p\le N}\left(1-\frac{N\bmod p}{p}\right)\log p
+              -(2+\zeta(1/2))\sqrt N.\label{eq:Drdef}
+\end{align}
+The latter is defined for positive integers $N$. Let $P$ be the continuous linear interpolant with $P(j^4)=D_r(j^4)$ for integers $j\ge1$. On locally continuous functions define
+\begin{equation}\label{eq:Ldef}
+ \Lp F(X)=F(X/2)-3F(X)+2F(2X)+\frac4X\int_{X/2}^X F(t)\dd t
+                         -\frac2X\int_X^{2X} F(t)\dd t .
+\end{equation}
+The functions $G_\mu$, $E$, and the signed nonresonant statistic $\Cn(Y,1)$ are defined in Section~\ref{sec:energy}.
+\begin{theorem}[Equivalent arithmetic bounds]\label{thm:main}
+Fix $M\ge0$ and either sign $\tau\in\{-1,1\}$. The following statements are equivalent:
+\begin{enumerate}
+\item All nontrivial zeros of $\zeta$ have real part $1/2$ (RH).
+\item $\tau\Lp P(k^4)\le A k^2(1+\log k)^M$ for some constant $A$ and all sufficiently large integers $k$ (not an absolute-value bound).
+\item $C(k^4)\le0$ for all sufficiently large integers $k$.
+\item $\displaystyle\int_Y^{2Y}|G_\mu(X)|^2\dd X\ll Y^2$ on all sufficiently large dyadic scales $Y=2^j$.
+\item $\Cn(2^j,1)\le K4^j$ for a constant $K$ and all sufficiently large integers $j$.
+\item For every $\epsilon>0$, there is $K_\epsilon>0$ such that $\Cn(2^j,1)\le K_\epsilon 2^{(2+\epsilon)j}$ for all sufficiently large integers $j$.
+\end{enumerate}
+\end{theorem}
+\begin{theorem}[Explicit consequences and finite certificate]\label{thm:constants}
+Under RH,
+\begin{align}
+ \Cn(Y,1)&<Y^2 &&(Y\ge4096),\label{eq:mainCnr}\\
+ \Cn(Y,1)&<0.94Y^2 &&(Y\ge65536),\label{eq:strongCnr}\\
+ \limsup_{k\to\infty}\frac{|\Lp P(k^4)|}{k^2}&<0.301889,\label{eq:mainLP}\\
+ \int_Y^{2Y}(G_r(X))_+\dd X&\le0.057Y^{3/2} &&\text{for all sufficiently large }Y,\label{eq:mainarea}\\
+ C(k^4)&<0 &&(k\in\Z,\ k\ge2).\label{eq:allsigns}
+\end{align}
+Independently of global RH, using the finite-height verification in \cite{PT} and the zero-count estimate in \cite{HSW}, one has
+\begin{equation}\label{eq:finite}
+ C(1)=0,\qquad C(k^4)<0\quad(2\le k\le653000,\ k\in\Z).
+\end{equation}
+\end{theorem}
+The equivalences in Theorem~\ref{thm:main} do not assume RH. In Theorem~\ref{thm:constants}, the infinite-scale inequalities are conditional on RH; \eqref{eq:finite} uses only finite-height information.
+
+
+Section~\ref{sec:reconstruction} proves the signed reconstruction. Section~\ref{sec:energy} develops the exact resonance formula, sharp spectrum, and arithmetic correction. Section 4 uses the Mellin transform to prove the equivalences and the exact dyadic growth exponent. Sections~\ref{sec:full}--\ref{sec:cert} give explicit bounds, finite-height certificates, and rational-interval verification.
+
+\section{Exact signed reconstruction}\label{sec:reconstruction}
+\begin{lemma}\label{lem:recon}
+For $X\ge2$, $B(X)=\Lp G_r(X)$. Moreover, as $N\to\infty$ through integers,
+\begin{equation}\label{eq:diff}
+ D_r(N)-G_r(N)=o(\sqrt N).
+\end{equation}
+The fourth-power interpolant satisfies
+\begin{equation}\label{eq:recon}
+ B(X)=\Lp P(X)+O(\sqrt X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the sense of distributions, $G_r''=\sum_n\Lambda(n)\delta_n/n-\dd t/t$ on $(0,\infty)$. For $f_X(t)=t v(t/X)$ the second derivative is a signed measure with atoms $1,-3,2$ at $X/2,X,2X$, respectively, and densities $4/X$ on $(X/2,X)$ and $-2/X$ on $(X,2X)$. The function $f_X$ is continuous and zero at its support endpoints. Integrating twice by parts gives $\int f_X\dd G_r'=\int G_r\dd f_X'=\Lp G_r(X)$. The left-hand side is $B(X)$. One may justify the pairing by smooth approximation with uniformly bounded second-derivative variation.
+
+Put $r(u)=1-\{u\}$, where braces denote fractional part. The identity $\log(N!)=\sum_{n\le N}\Lambda(n)\lfloor N/n\rfloor$ gives exactly
+\begin{align*}
+ D_r(N)-G_r(N)={}&\sum_{\substack{p^a\le N\\a\ge2}}\log p\,r(N/p^a)
+    -(2+\zeta(1/2))\sqrt N\\
+ &-\{\log(N!)-N\log N+N\}.
+\end{align*}
+Stirling's formula bounds the last braces by $O(\log(2N))$. Chebyshev's bound $\theta(t)\ll t$ gives $O(N^{1/3}\log(2N))$ for the terms with $a\ge3$. For $a=2$, the prime number theorem and partial summation (or weak convergence of $\sqrt N^{-1}\sum_{p\le\sqrt N}\log p\,\delta_{p/\sqrt N}$ to Lebesgue measure on $[0,1]$) give the limiting integral $\int_0^1r(u^{-2})\dd u$. On $[\epsilon,1]$ there are only finitely many jumps, and the mass on $[0,\epsilon]$ is $O(\epsilon)$. The contribution of the intervals $[(n+1)^{-1/2},n^{-1/2}]$, $1\le n\le L$, sums to
+\[
+ 2+\sum_{n=1}^{L}n^{-1/2}-2\sqrt{L+1}\longrightarrow 2+\zeta(1/2).
+\]
+Here the last limit is the standard sum-minus-integral continuation of $\zeta$ to $0<s<1$. This proves \eqref{eq:diff}.
+
+For a cell $[a,b]=[j^4,(j+1)^4]$, put $h=b-a\asymp a^{3/4}$. Brun--Titchmarsh \cite{MV} gives $\sum_{a<p\le b}\log p\ll h\log b/\log h\ll h$. Prime powers with exponent at least two contribute $O(\sqrt b\log^2 b)=o(h)$. Thus the total variation of $G_r''$ in the open cell is $O(h/a)$. For a continuous function whose derivative has bounded variation, the error from its secant on a cell is bounded by the cell length times the variation of the derivative there: subtract its average slope and integrate. It follows that the secant error for $G_r$ is $O(h^2/a)=O(\sqrt a)$. Adding the endpoint errors from \eqref{eq:diff} gives $P(X)-G_r(X)=O(\sqrt X)$ uniformly for large $X$. The total variation of the measure in \eqref{eq:Ldef} is $10$, so \eqref{eq:recon} follows.
+\end{proof}
+\begin{proposition}[Finite difference representation]\label{prop:finite-diff}
+Let $q_j=(D_r((j+1)^4)-D_r(j^4))/((j+1)^4-j^4)$. For $X>2$,
+\[
+ \Lp P(X)=\sum_{j\ge2}j^4v(j^4/X)(q_j-q_{j-1}).
+\]
+\end{proposition}
+\begin{proof}
+The distribution $P''$ on $(1,\infty)$ is $\sum_{j\ge2}(q_j-q_{j-1})\delta_{j^4}$. Pair it with $f_X$ from the preceding proof. Its support lies strictly inside $(1,\infty)$, so there is no lower endpoint contribution.
+\end{proof}
+
+\section{Dyadic inversion and an elementary resonance estimate}\label{sec:energy}
+Define the weight $w(u)=2v(2u)-v(u)$, and the sum $D(X)=\sum_n\Lambda(n)w(n/X)$. It is useful to introduce the continuous period-four function $R$ defined, for $i=\lfloor 2t\rfloor$ and $0\le t<4$, by
+\begin{gather}
+ R(t)=a_i t+c_i,\quad a=(0,2,-3,-1,1,3,-2,0),\notag\\ c=(0,-1,4,1,-3,-8,7,0).\label{eq:R}
+\end{gather}
+It has $|R|\le1$, mean zero, mean square $q_R=7/24$, and derivative variation $20$ over a full period, including the periodic boundary. Set
+\begin{align}
+ w_n(X)&=\ind_{n\le2X}\frac nX\log(n/X),& f_n(X)&=w_n(X)R(X/n),\\
+ G_\mu(X)&=\sum_{1<n\le2X}\mu(n)f_n(X),& E(Y)&=\int_Y^{2Y}|G_\mu(X)|^2\dd X.
+\end{align}
+For $Y\ge1$ put $N_Y=\lfloor4Y\rfloor$. For $m,n\ge2$ let $L_{mn}=4\operatorname{lcm}(m,n)$ and define
+\begin{align}
+ Q_{mn}&=L_{mn}^{-1}\int_0^{L_{mn}}R(t/m)R(t/n)\dd t,\label{eq:Q}\\
+ \Cn(Y,1)&=2\sum_{1<m<n\le N_Y}\mu(m)\mu(n)\left(\int_Y^{2Y}f_m f_n\dd X\right.\notag\\
+ &\hspace{13mm}\left.-Q_{mn}\int_Y^{2Y}w_mw_n\dd X\right).\label{eq:Cnr}
+\end{align}
+In particular the quantity in \eqref{eq:Cnr} is signed; it is not the sum of absolute values of off-diagonal terms.
+\begin{lemma}[Exact arithmetic transfer]\label{lem:dyadic}
+For $X\ge4$,
+\begin{align}
+ D(X)&=2B(X/2)-B(X)=G_\mu(X)-\frac{\log X}{X}R(X),\label{eq:D}\\
+ B(X)&=\lim_{L\to\infty}\sum_{j=1}^L2^{-j}D(2^jX).\label{eq:inverse}
+\end{align}
+The bounds $\norm{B}_{L^2[Y,2Y]}\ll Y$ and $\norm{G_\mu}_{L^2[Y,2Y]}\ll Y$ on all sufficiently large dyadic scales are equivalent.
+\end{lemma}
+\begin{proof}
+The definition of $w$ cancels the main terms in the first equality. Also,
+\[
+ w(u)=8(1/4-u)_+-14(1/2-u)_++7(1-u)_+-(2-u)_+.
+\]
+For $t>0$ and $a>0$, an arithmetic progression gives
+\[
+ \sum_{j\ge1}(a-j/t)_+=\tfrac12 a^2 t-\tfrac12 a+\frac{\{at\}(1-\{at\})}{2t}.
+\]
+For $(a,c)=((1/4,1/2,1,2),(8,-14,7,-1))$ one has $\sum c_a a=\sum c_a a^2=0$. Thus $\sum_jw(j/t)=-R(t)/t$: the function $-\tfrac12\sum_a c_a\{at\}(1-\{at\})$ has period four, is zero at $0$, and its slope on each half-unit cell is $-\sum_a c_a a\lfloor at\rfloor$, yielding \eqref{eq:R}. The identities $\Lambda(k)=-\sum_{n\mid k}\mu(n)\log n$ and $\sum_{n\mid k}\mu(n)=\ind_{k=1}$ now give
+\begin{align*}
+ D(X)&=\sum_n\mu(n)\log n\,(n/X)R(X/n),\\
+ \sum_n\mu(n)(n/X)R(X/n)&=-w(1/X)=0.
+\end{align*}
+The sums have $n\le2X$; outside this range $R(X/n)=0$. Replace $\log n$ by $\log(n/X)$ and separate the $n=1$ term to obtain \eqref{eq:D}. The finite sum in \eqref{eq:inverse} telescopes to $B(X)-2^{-L}B(2^LX)$, and $B(T)=o(T)$ by the prime number theorem.
+
+If $\norm{B}_{[Y,2Y]}\le AY$ holds on the indicated dyadic scales, Minkowski's inequality gives $\norm{D}_{[Y,2Y]}\le(1+\sqrt2)AY$. Conversely, the $j$th summand in \eqref{eq:inverse} has norm at most $2^{-j/2}AY$ when the same bound holds for $D$; sum the geometric series and apply Fatou's lemma. The correction in \eqref{eq:D} has norm at most $\log(2Y)/\sqrt Y$. This proves the equivalence.
+\end{proof}
+
+\begin{theorem}[Exact resonance and sharp squarefree spectrum]\label{lem:resonance}
+Let $m=ga,n=gb$, where $g=\gcd(m,n)$, $(a,b)=1$, and set $r=\nu_2(ab)$ (the exponent of $2$ in $ab$). Then
+\begin{equation}\label{eq:exactQ}
+ Q_{mn}=\frac{1}{a^2b^2}
+ \begin{cases}
+  7/24,&r=0,\\
+  -3/4,&r=1,\\
+  2/3,&r=2,\\
+  0,&r\ge3.
+ \end{cases}
+\end{equation}
+In particular $|Q_{mn}|\le3/(4a^2b^2)$ and
+\begin{equation}\label{eq:Qbound}
+ \sum_{2\le m,n\le N}|Q_{mn}|\le\tfrac34\zeta(2)^2N.
+\end{equation}
+Every finite principal matrix is positive semidefinite. For every finite set $\mathcal S$ of distinct squarefree positive integers at least $2$, and every real vector $z$ indexed by $\mathcal S$,
+\begin{equation}\label{eq:spectral}
+ \lambda_-\sum_{n\in\mathcal S}z_n^2\le
+ \sum_{m,n\in\mathcal S}Q_{mn}z_m z_n\le
+ \lambda_+\sum_{n\in\mathcal S}z_n^2,
+ \quad\lambda_-=\frac5{6\pi^2},\quad\lambda_+=\frac{23}{4\pi^2}.
+\end{equation}
+The two constants are optimal uniformly over finite sets.
+\end{theorem}
+\begin{proof}
+Let $c_h=\frac14\int_0^4R(t)e^{-\pi iht/2}\dd t$. The fractional-part representation from Lemma~\ref{lem:dyadic} and the Fourier series of the second Bernoulli polynomial give $c_0=0$ and, for $h\ne0$,
+\begin{equation}\label{eq:ch}
+ c_h=\frac{8-56\ind_{2\mid h}+112\ind_{4\mid h}-64\ind_{8\mid h}}{4\pi^2h^2}
+     =\frac{d_{\nu_2(|h|)}}{\pi^2h^2},
+\end{equation}
+where $d_0=2,d_1=-12,d_2=16$ and $d_j=0$ for $j\ge3$. Indeed the series of $B_2(u)=u^2-u+1/6$ on the unit circle has coefficients $1/(2\pi^2h^2)$ for $h\ne0$, obtained by integration by parts; the four frequencies $4a=1,2,4,8$ from the fractional-part representation have weights $8,-14,7,-1$. The constant terms sum to zero. All series converge absolutely and uniformly.
+
+Common-period integration in \eqref{eq:Q} selects $hn+\ell m=0$, or $h=aj,\ell=-bj$. Since at least one of $a,b$ is odd, splitting $j$ according to its two-adic valuation gives
+\begin{align*}
+ Q_{mn}&=\sum_{j\ne0}c_{aj}c_{-bj}
+ =\frac{2(1-2^{-4})\zeta(4)}{\pi^4 a^2b^2}
+   \sum_{i\ge0}\frac{d_i d_{i+r}}{16^i}\\
+ &=\frac{1}{48a^2b^2}\sum_{i\ge0}\frac{d_i d_{i+r}}{16^i}.
+\end{align*}
+The finite sums in the last line are $14,-36,32,0$ for $r=0,1,2,\ge3$, respectively. This proves \eqref{eq:exactQ}. Summing the bound over reduced ratios and using at most $N$ allowable common factors for each ratio gives \eqref{eq:Qbound}.
+
+For arbitrary finite indices, a common period of all the functions $R(t/n)$ gives the quadratic form as the average of a real square; hence the principal matrices are positive semidefinite.
+
+On squarefree indices, write $m\triangle n$ for the set of primes dividing exactly one of $m,n$. Formula \eqref{eq:exactQ} becomes
+\begin{equation}\label{eq:Qproduct}
+ Q_{mn}=\frac7{24}\prod_{p\in m\triangle n}r_p,
+ \qquad r_2=-\frac9{14},\quad r_p=p^{-2}\ (p\text{ odd}).
+\end{equation}
+Let $\mathcal P$ be a finite set of primes containing all prime factors in $\mathcal S$. Index the divisors of $\prod_{p\in\mathcal P}p$ by their binary prime-exponent vectors. The full matrix, allowing index $1$ via the same definition \eqref{eq:Q}, equals $q_R\bigotimes_{p\in\mathcal P}\left(\begin{smallmatrix}1&r_p\\r_p&1\end{smallmatrix}\right)$. Each factor has eigenvalues $1\pm r_p$, so the least and greatest eigenvalues of the full tensor matrix are $q_R\prod_{p\in\mathcal P}(1-|r_p|)$ and $q_R\prod_{p\in\mathcal P}(1+|r_p|)$. Extend $z$ by zero on omitted divisors. The corresponding quadratic form is unchanged and the Euler products give
+\begin{align*}
+ q_R(1-9/14)\prod_{p>2}(1-p^{-2})&=\frac5{6\pi^2},\\
+ q_R(1+9/14)\prod_{p>2}(1+p^{-2})&=\frac{23}{4\pi^2}.
+\end{align*}
+Since omission of factors increases the lower product and decreases the upper product, \eqref{eq:spectral} follows. For sharpness take all divisors of the product of the first $s$ primes and multiply every divisor by one further prime outside that product, thus avoiding index $1$ while preserving the entries in \eqref{eq:exactQ}. The extreme tensor eigenvalues converge to the displayed constants as $s\to\infty$. This proves optimality, without requiring the actual M\"obius-weight vector to attain either extremum.
+\end{proof}
+
+\begin{theorem}[Explicit signed energy comparison]\label{thm:energy}
+For $Y\ge1$, put
+\[
+ P_Y=\int_Y^{2Y}\sum_{1<n\le N_Y}\mu(n)^2 w_n(X)^2\dd X.
+\]
+Unconditionally,
+\begin{equation}\label{eq:compare}
+ (\lambda_--q_R)P_Y\le E(Y)-\Cn(Y,1)\le(1+\lambda_+-q_R)P_Y .
+\end{equation}
+In particular $E(Y)-\Cn(Y,1)=O(Y^2)$ and
+\begin{equation}\label{eq:psd}
+ \Cn(Y,1)\le E(Y)+(q_R-\lambda_-)P_Y.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $z_n(X)=\mu(n)w_n(X)$, $A_Y=\int_Y^{2Y}\sum_n z_n^2R(X/n)^2\dd X$, and $H_Y=\int_Y^{2Y}z^TQz\dd X$. All indices lie in $[2,N_Y]$. Expanding the square and separating the resonant cross terms gives exactly
+\begin{equation}\label{eq:decomp}
+ E(Y)=\Cn(Y,1)+A_Y+H_Y-q_RP_Y.
+\end{equation}
+The identity uses the diagonal $Q_{nn}=q_R$; also $0\le A_Y\le P_Y$ because $|R|\le1$. Non-squarefree indices have $z_n=0$, so \eqref{eq:spectral} gives $\lambda_-P_Y\le H_Y\le\lambda_+P_Y$ after integration. These are precisely the two bounds in \eqref{eq:compare}. Finally $P_Y\le (2\log2)^2N_YY=O(Y^2)$. All estimates use the original weight and the actual signed M\"obius coefficients.
+\end{proof}
+
+\subsection{The exact leading correction for the actual M\"obius weights}\label{sec:actualcorrection}
+The optimal spectral enclosure is uniform over arbitrary vectors. The specific vector $\mu(n)w_n(X)$ admits a more precise analysis: at a fixed reduced ratio, its signs depend only on the numerator and denominator, not on the common factor. This determines the leading term of the correction in \eqref{eq:decomp}, including its sign.
+Define $W(u)=u\log u$ for $0<u\le2$, $W(0)=0$, and $W(u)=0$ for $u>2$. Put $c_0=6/\pi^2$, $q_R=7/24$, and
+\begin{align*}
+ I_2&=\int_0^2 W(u)^2\dd u,\qquad I_1=\int_0^2 u^2\log u\dd u,\\
+ I_A&=\int_0^2 W(u)^2R(1/u)^2\dd u,\\
+ I_{a,b}&=\int_0^{2/\max(a,b)}W(au)W(bu)\dd u,\\
+ h_q&=\prod_{p\mid q}\frac{p}{p+1},\\
+ I_H&=\sum_{\substack{a,b\ge1,
+(a,b)=1\\a,b\text{ squarefree}}}
+ \mu(a)\mu(b)h_{ab}Q_{ab}I_{a,b}.
+\end{align*}
+Here $Q_{ab}$ includes the index $1$, by the same common-period definition \eqref{eq:Q}. The empty product is $1$. The sum defining $I_H$ is absolutely convergent: $|I_{a,b}|\le4/\max(a,b)$ and \eqref{eq:exactQ} bounds the coefficient by $3/(4a^2b^2)$.
+\begin{theorem}[Positive arithmetic correction with a uniform remainder]\label{thm:actualcorrection}
+For every real $Y\ge1$, without assuming RH,
+\begin{align}
+ E(Y)-\Cn(Y,1)&=\kappa Y^2+\mathcal R(Y),\label{eq:correctionmain}\\
+ \kappa&=\frac9{\pi^2}(I_A+I_H-q_RI_2),\qquad
+ |\mathcal R(Y)|\le260Y^{3/2}.\label{eq:correctionerr}
+\end{align}
+The constant satisfies $0.0464364<\kappa<0.0464571$. In particular,
+\begin{equation}\label{eq:positivecorrection}
+ \Cn(Y,1)\le E(Y)-0.04Y^2\qquad(Y\ge2^{31}).
+\end{equation}
+Also $\Cn(Y,1)\ge-0.0465Y^2-260Y^{3/2}$ for every $Y\ge1$. The estimate concerns the actual arithmetic sum, with its original weights and signs.
+\end{theorem}
+\begin{proof}
+For an integer $q\ge1$ and real $T\ge0$, let $A_q(T)=\sum_{n\le T,(n,q)=1}\mu(n)^2$ and let $d(q)$ denote the number of positive divisors of $q$. We first establish the uniform counting estimate
+\begin{equation}\label{eq:countcoprime}
+ |A_q(T)-c_0h_qT|\le(d(q)+2)\sqrt T
+\end{equation}
+is valid for all $q,T$. For $T\ge1$, expand $\mu(n)^2=\sum_{d^2\mid n}\mu(d)$ and count the remaining integers coprime to $q$ by inclusion--exclusion: the inner count up to $U$ is $(\varphi(q)/q)U$ with error at most $d(q)$. The resulting total floor error is at most $d(q)\sqrt T$. Completing the sum over square divisors costs at most $T\sum_{d>\sqrt T}d^{-2}\le2\sqrt T$. The completed density is $(\varphi(q)/q)\prod_{p\nmid q}(1-p^{-2})=c_0h_q$. For $T<1$, the count is zero and $c_0h_qT\le\sqrt T$.
+
+Write $H(X)=\sum_{m,n\ge2}\mu(m)\mu(n)W(m/X)W(n/X)Q_{mn}$, so that $H_Y=\int_Y^{2Y}H(X)\dd X$. Temporarily include index $1$. On setting $m=ga,n=gb,(a,b)=1$, a nonzero term requires $a,b,g$ squarefree and $(g,ab)=1$. Its M\"obius product is $\mu(a)\mu(b)$, and $Q_{ga,gb}=Q_{ab}$. Thus the sum with index $1$ included equals exactly
+\begin{equation*}
+ \sum_{\substack{(a,b)=1\\a,b\text{ squarefree}}}\mu(a)\mu(b)Q_{ab}
+ \sum_{\substack{g\le 2X/\max(a,b)\\(g,ab)=1}}
+ \mu(g)^2W(ag/X)W(bg/X).
+\end{equation*}
+Apply Stieltjes partial summation to the inner count with \eqref{eq:countcoprime}. For $f(u)=W(au)W(bu)$ on $[0,L]$, $L=2/\max(a,b)$, the error in replacing the inner sum by $c_0h_{ab}XI_{a,b}$ is at most
+\[
+ (d(ab)+2)\sqrt{LX}\bigl(|f(L)|+\operatorname{Var}_{[0,L]}f\bigr).
+\]
+Indeed the endpoint term and integral of the counting discrepancy are bounded by its supremum on $[0,LX]$ times the endpoint value and variation. On $[0,2]$, $|W|\le2\log2<1.4$ and $\operatorname{Var}W=2/e+2\log2<2.2$, so the final parenthesis is less than $9$. The bound holds also when $LX<1$, allowing the sum over all reduced ratios. Using $d(ab)=d(a)d(b)$ for coprime $a,b$, discarding the factor $1/\sqrt{\max(a,b)}\le1$, and using $\sum_{a\ge1}d(a)/a^2=\zeta(2)^2$, the summed error is bounded by
+\[
+ \frac{27\sqrt2}{4}\bigl(\zeta(2)^4+2\zeta(2)^2\bigr)\sqrt X.
+\]
+For $X\ge1$, removing the index $1$ costs less than $2$, since $|W(1/X)|\le1/e<0.4$ and $|Q_{1b}|\le3/(4b^2)$. Consequently
+\begin{equation}\label{eq:Hmain}
+ |H(X)-c_0XI_H|\le130\sqrt X\qquad(X\ge1).
+\end{equation}
+
+Next define
+\begin{align*}
+ A(X)&=\sum_{n\ge2}\mu(n)^2W(n/X)^2R(X/n)^2,\\
+ P_0(X)&=\sum_{n\ge2}\mu(n)^2W(n/X)^2.
+\end{align*}
+These integrate to $A_Y,P_Y$. The function $f_A(u)=W(u)^2R(1/u)^2$ extends continuously by zero at $u=0$ and has $f_A(2)=0$. Its variation is finite despite the oscillation of $R(1/u)$: since $|R|\le1$, $|R'|\le3$ almost everywhere,
+\begin{align*}
+ \operatorname{Var}_{[0,2]}f_A
+ &\le 2e^{-2}+4\log^22+6\int_0^2\log^2u\dd u<16.
+\end{align*}
+The bound follows first on $[\delta,2]$ by the product rule, then on $[0,2]$ by continuity and integrability as $\delta\downarrow0$. Applying \eqref{eq:countcoprime} with $q=1$ and subtracting the term $n=1$ gives
+\begin{equation}\label{eq:Amain}
+ |A(X)-c_0XI_A|\le70\sqrt X.
+\end{equation}
+The same estimate for $W^2$, using its endpoint value $4\log^22$ and variation $2e^{-2}+4\log^22$, gives
+\begin{equation}\label{eq:Pmain}
+ |P_0(X)-c_0XI_2|\le19\sqrt X.
+\end{equation}
+All three explicit constants include the index-$1$ removal. Substituting \eqref{eq:Hmain}--\eqref{eq:Pmain} into \eqref{eq:decomp} and integrating $X$ and $\sqrt X$ over $[Y,2Y]$ proves \eqref{eq:correctionmain}--\eqref{eq:correctionerr}, since
+\[
+ (130+70+19q_R)\frac23(2\sqrt2-1)<260.
+\]
+
+It remains to certify the sign and value of the coefficient. Direct integration gives $I_2=\frac83\log^22-\frac{16}9\log2+\frac{16}{27}$, $I_1=\frac83\log2-\frac89$, and for $a\le b$,
+\[
+ I_{a,b}=\frac{a}{b^2}\bigl(I_2+I_1\log(a/b)\bigr).
+\]
+Both $I_1$ and $I_2$ lie in $(0,1)$. For a cutoff $N\ge1$, the omitted terms of $I_H$ with $\max(a,b)>N$ have absolute sum at most
+\begin{align*}
+ \frac32\sum_{b>N}\frac{(1+\log b)^2}{b^4}
+ &\le\frac{3}{2N^3}\left(\frac{(1+\log N)^2}{3}
+ +\frac{2(1+\log N)}9+\frac2{27}\right).
+\end{align*}
+This uses $\sum_{a\le b}1/a\le1+\log b$, $h_{ab}\le1$, and symmetry; the integrand in the integral test is decreasing for $b\ge1$. On substituting $t=1/u$, the diagonal integral is $I_A=\int_{1/2}^\infty R(t)^2t^{-4}\log^2t\dd t$. The tail past $T\ge1$ is nonnegative and at most
+\[
+ T^{-3}\left(\frac{\log^2T}{3}+\frac{2\log T}{9}+\frac2{27}\right).
+\]
+For the finite integral split at the half-integers, where $R(t)=\alpha t+\beta$ on each cell. The needed primitives of $t^{-k}\log^2t$, $k=2,3,4$, are
+\[
+ -t^{1-k}\left(\frac{\log^2t}{k-1}+\frac{2\log t}{(k-1)^2}+\frac2{(k-1)^3}\right).
+\]
+The accompanying rational-interval code evaluates the finite sums with $N=T=128$ (4663 ordered reduced-ratio terms and 255 half-unit cells) and uses both displayed tail bounds. Logarithms are enclosed by the positive-series expansion of $2\operatorname{arctanh}((x-1)/(x+1))$ after reduction to $1\le x\le2$; $\pi$ is enclosed by Machin's formula. Outward rational rounding gives the following strict enclosing intervals (the decimal endpoints are rational):
+\begin{align*}
+ 0.04907150&<I_A<0.04907580,\\
+ 0.18896727&<I_H<0.18898558,\\
+ 0.0464364&<\kappa<0.0464571.
+\end{align*}
+All constants in the error estimates are checked by the same rational intervals. Since $\sqrt{2^{31}}>46000$ and $0.0464-260/46000>0.04$, \eqref{eq:positivecorrection} follows. The lower bound for $\Cn(Y,1)$ follows from $E(Y)\ge0$ and $\kappa<0.0465$.
+\end{proof}
+\begin{corollary}[Exact limiting transfer]
+The normalized difference $(E(Y)-\Cn(Y,1))/Y^2$ converges to the strictly positive constant $\kappa$, without assuming RH. Thus an unconditional upper bound $\Cn(Y,1)\le K Y^2$ for all sufficiently large dyadic $Y$ remains equivalent to RH; the arithmetic correction itself has now been determined with an explicit smaller-order remainder.
+\end{corollary}
+
+\section{Mellin detection and one-sided sampling}
+We first record the analytic properties of the triangular weight. For all complex $s$, its Mellin transform is the entire function
+\begin{equation}\label{eq:V}
+ V(s)=\int_{1/2}^{2}v(u)u^{s-1}\dd u
+ =\frac{2^{-s}-3+2^{s+1}}{s(s+1)}.
+\end{equation}
+The apparent singularities at $0,-1$ are removable. The numerator factors as $(2^s-1)(2-2^{-s})$; thus $V(s)\ne0$ when $\Re s>0$. In $\Re s>1$, termwise integration is absolutely convergent and gives
+\begin{equation}\label{eq:Mellin}
+ \int_1^\infty B(X)X^{-s-1}\dd X=-V(s)\frac{\zeta'(s)}{\zeta(s)}-\frac{3}{4(s-1)}.
+\end{equation}
+Indeed $\Lambda(1)=0$ and for $n\ge2$ all of the nonzero part of $v(n/X)$ lies in $X\ge1$. The pole at $1$ cancels since $V(1)=3/4$. Every nontrivial zero $\rho$ is a pole of the continuation with residue $-m_\rho V(\rho)$, where $m_\rho$ is its multiplicity.
+
+\begin{lemma}[Sampling control]\label{lem:mesh}
+Let $\Theta=\sup_\rho\Re\rho$. For every $\eta>0$, the locally absolutely continuous function $S$ satisfies, almost everywhere for $X\ge2$,
+\begin{equation}\label{eq:derivative}
+ |S'(X)|\ll_\eta X^{\Theta-1+\eta}.
+\end{equation}
+Moreover $|S(X)-B(X)|\le2$, $J(X)\sim\tfrac12 X\log X$, and at positive integral $X$,
+\begin{equation}\label{eq:delta}
+ S(X)=B(X)-\frac{\ind_{X\text{ odd}}}{4X}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The variation estimate for the Riemann sum of $v$ gives $|\sum_n v(n/X)-3X/4|\le2$. Summation of the two arithmetic progressions of $v(n/X)$ gives exactly $3X/4+\ind_{X\text{ odd}}/(4X)$ at integral $X$. The prime number theorem and partial summation give $\sum_p\log p\,v(p/X)^2\sim X/2$. On the support, $\log p=\log X+O(1)$. Prime powers of exponent at least two contribute $O(\sqrt X\log^3(2X))$ to the squared $\Lambda$-sum, and the linear and constant terms in $(\Lambda-1)^2$ contribute $O(X)$. This proves the assertion for $J$.
+
+The standard truncated explicit formula and the zero count $N(T)=O(T\log(2T))$ yield $\psi(t)-t\ll_\eta t^{\Theta+\eta}$, by truncation at height comparable to $t$ at half-integral arguments and $\sum_{0<|\Im\rho|\le T}|\rho|^{-1}=O(\log^2(2T))$; passing from a half-integer to an adjacent real argument costs $O(\log(2t))$. If $\Theta=1$, Chebyshev's bound already suffices. Abel summation now gives $A_1(t):=\sum_{n\le t}n(\Lambda(n)-1)\ll_\eta t^{1+\Theta+\eta}$. Away from the finitely many breakpoints in each compact interval, differentiation of the triangular sum gives
+\[
+ X^2S'(X)=A_1(2X)-3A_1(X)+2A_1(X/2).
+\]
+This proves \eqref{eq:derivative}; continuity across the breakpoints permits its integration.
+\end{proof}
+
+\begin{lemma}[One-sided Mellin lemma]\label{lem:landau}
+If $a\ge1/2$ and $\tau B(X)\le K X^a$ for all sufficiently large real $X$, for one fixed sign $\tau\in\{-1,1\}$, then there are no zeta zeros with real part $>a$.
+\end{lemma}
+\begin{proof}
+For $X\ge X_0\ge2$ let $F(X)=K X^a-\tau B(X)\ge0$. Its Mellin integral converges for sufficiently large real part. Denote the real abscissa of convergence by $b$. By \eqref{eq:Mellin} the integral has a meromorphic continuation to $\Re s>0$, apart from the possible pole of $KX_0^{a-s}/(s-a)$. The continuation is analytic at each real $s>a$: there are no real zeta zeros in $(0,1)$, since the alternating eta series is positive there; the pole at 1 has already cancelled.
+
+If $b>a$, choose a disk centered at $b$ where the continuation is analytic. At a real $\sigma>b$ sufficiently close to $b$, the coefficients of the Taylor series in the leftward variable $z=\sigma-s$ are
+\[
+ \frac{1}{n!}\int_{X_0}^\infty F(X)X^{-\sigma-1}(\log X)^n\dd X\ge0 .
+\]
+Choose a real point just to the left of $b$ within the radius of that Taylor series. Its convergent sum equals the Mellin integral there by Tonelli's theorem applied to the positive exponential series, contrary to the definition of $b$. Thus $b\le a$. The integral is holomorphic in $\Re s>a$ by locally uniform convergence. Its meromorphic expression, however, has a nonzero residue at any nontrivial zero with real part $>a$, by \eqref{eq:Mellin} and \eqref{eq:V}. Uniqueness of analytic continuation gives a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Assume (2) but suppose $\Theta>1/2$. Choose $\eta>0$ and $a$ with $\max(1/2,\Theta-1/4+\eta)<a<\Theta$. The fourth-power mesh is $O(X^{3/4})$. By \eqref{eq:recon}, \eqref{eq:derivative}, and $|B-S|\le2$, the bound on $\tau\Lp P(k^4)$ extends to $\tau B(X)\le K'X^a$ at all sufficiently large real $X$: the mesh error is $O_\eta(X^{\Theta-1/4+\eta})$, and $X^{1/2}(1+\log X)^M=O(X^a)$. Lemma~\ref{lem:landau} contradicts $a<\Theta$. The functional equation then yields RH. If (3) holds, $S(k^4)^2\le J(k^4)=O(k^4\log k)$, so \eqref{eq:recon} implies (2) with $M=1/2$; the same argument yields RH independently of the initially fixed $M$.
+
+Statements (4) and (5) are equivalent by \eqref{eq:compare}, noting that $E(Y)\ge0$. Under (4), Lemma~\ref{lem:dyadic} gives $\norm{B}_{L^2[Y,2Y]}\ll Y$ on the same dyadic scales. For $\sigma>1/2$, Cauchy--Schwarz gives
+\[
+ \int_Y^{2Y}|B(X)|X^{-\sigma-1}\dd X\ll_\sigma Y^{1/2-\sigma}.
+\]
+Summing over dyadic intervals proves absolute and locally uniform convergence of the Mellin integral on $\Re s>1/2$. Equation \eqref{eq:Mellin} excludes every zero there. Symmetry yields RH. Conversely, the explicit formula in the next section gives $B(X)=O(\sqrt X)$ under RH. This immediately implies (2) by \eqref{eq:recon}, (3) by $J(X)\sim X\log X/2$, and (4) by \eqref{eq:D}; (5) follows from \eqref{eq:compare}. Condition (5) implies (6), and (6) implies RH by the same Mellin argument: for a fixed $\sigma>1/2$ choose $0<\epsilon<2\sigma-1$. Then \eqref{eq:compare} gives $E(Y)\ll_\epsilon Y^{2+\epsilon}$, and the Mellin integral for $G_\mu$ is holomorphic at $\Re s>1/2$ by dyadic Cauchy--Schwarz. Its continuation is $(2^{1-s}-1)$ times \eqref{eq:Mellin}, plus a holomorphic function on $\Re s>0$, as shown in the following theorem. The multiplier is nonzero in $0<\Re s<1$, so it excludes the same zeros.
+\end{proof}
+
+\begin{theorem}[Exact energy growth exponent]\label{thm:exponent}
+Let $\Theta=\sup_\rho\Re\rho$. For $Y=2^j$ one has unconditionally
+\begin{equation}\label{eq:exponent}
+ \limsup_{j\to\infty}\frac{\log(1+E(2^j))}{j\log2}=1+2\Theta.
+\end{equation}
+If $\Theta>1/2$, the same equality holds with $E(2^j)$ replaced by $(\Cn(2^j,1))_+$.
+\end{theorem}
+\begin{proof}
+The explicit formula \eqref{eq:explicitB} below is valid without RH. Its absolutely convergent zero series gives $B(X)=O(X^\Theta)$, since $|X^\rho|\le X^\Theta$ and $\sum_\rho m_\rho|V(\rho)|<\infty$. Equation \eqref{eq:D} gives $G_\mu(X)=O(X^\Theta)$, hence $E(Y)=O(Y^{1+2\Theta})$. For the converse define $M_B(s)=\int_1^\infty B(X)X^{-s-1}\dd X$ initially on $\Re s>1$. The exact dyadic relation gives
+\begin{equation}\label{eq:GMellin}
+ \int_4^\infty G_\mu(X)X^{-s-1}\dd X=(2^{1-s}-1)M_B(s)+H(s),
+\end{equation}
+where $H$ is holomorphic on $\Re s>0$: the finite-interval integrals are entire and the correction $X^{-1}\log X\,R(X)$ has an absolutely convergent Mellin integral on $\Re s>-1$. No zero of the multiplier lies in the open critical strip, because $|2^{1-s}|>1$ there. Thus \eqref{eq:GMellin} has a genuine pole at every nontrivial zero by \eqref{eq:Mellin}. If the left-hand limsup of \eqref{eq:exponent} were smaller than $1+2\Theta$, choose $0<a<\Theta$ such that $E(Y)\le Y^{1+2a}$ on all sufficiently large dyadic scales. For $\sigma>a$, Cauchy--Schwarz yields
+\[
+ \int_Y^{2Y}|G_\mu(X)|X^{-\sigma-1}\dd X\le Y^{a-\sigma}.
+\]
+Summation proves holomorphy for $\Re s>a$, contradicting a pole at a zero with real part $>a$. This proves \eqref{eq:exponent}, whether or not the supremum $\Theta$ is attained. Finally, if $\Theta>1/2$, choose any $1/2<a<\Theta$. Along an unbounded subsequence, $E(Y)>Y^{1+2a}$, and \eqref{eq:compare} gives $(\Cn(Y,1))_+\ge E(Y)-O(Y^2)\ge E(Y)/2$ eventually along that subsequence. Let $a$ increase to $\Theta$; the matching upper bound follows from $\Cn(Y,1)\le E(Y)+O(Y^2)$. No assertion about the positive-part exponent at $\Theta=1/2$ is needed.
+\end{proof}
+
+\begin{corollary}[Long positive blocks if RH fails]
+If $\Theta>1/2$, then for every $0<d<1$ there exist infinitely many integers $K$ for which $C(k^4)>0$ for every $K\le k\le K+\lfloor K^{1-d}\rfloor$. On each such block $S(k^4)$ has a prescribed sign, either positive or negative.
+\end{corollary}
+\begin{proof}
+Choose $0<\eta<\min(d/12,(\Theta-1/2)/2)$. By Lemma~\ref{lem:landau}, for either $\tau$ and arbitrarily large $x$ we have $\tau B(x)>2x^{\Theta-\eta}$, hence $\tau S(x)>x^{\Theta-\eta}$. By \eqref{eq:derivative}, throughout $[x,x+x^{1-3\eta}]$ its change is $O_\eta(x^{\Theta-2\eta})$. Set $K=\lceil x^{1/4}\rceil$. For the indicated $k$, $0\le k^4-x=O(x^{1-d/4})=o(x^{1-3\eta})$. Thus $S(k^4)^2\gg x^{2(\Theta-\eta)}$ dominates $J(k^4)\ll x\log x$. This proves the assertion.
+\end{proof}
+
+\section{Explicit bounds from the full zero location}\label{sec:full}
+We give the estimates under RH to make their precise dependency transparent. For all $X>2$, irrespective of RH, the compactly supported explicit formula is
+\begin{equation}\label{eq:explicitB}
+ B(X)=-\sum_\rho m_\rho X^\rho V(\rho)-\sum_{j\ge1}X^{-2j}V(-2j).
+\end{equation}
+Here and below $\rho$ ranges over distinct nontrivial zeros with multiplicities $m_\rho$ displayed. The formula follows from the von Mangoldt explicit formula for $\psi$ by distributional differentiation and pairing with $v(t/X)$, whose support is contained in $t>1$. The bound $V(\sigma+it)=O((1+|t|)^{-2})$ on $0\le\sigma\le1$ and the zero count ensure absolute convergence; piecewise-linear weights are obtained by smooth approximation with uniformly bounded derivative variation. Also $0\le V(-2j)\le4^j/(2j)$.
+The completed zeta function $\xi(s)=\frac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ satisfies
+\begin{equation}\label{eq:A}
+ \sum_\rho\frac{m_\rho}{\rho(1-\rho)}=2\frac{\xi'(1)}{\xi(1)}
+ =2+\gamma_E-\log(4\pi)=:\Az.
+\end{equation}
+Indeed the first equality is obtained by subtracting the logarithmic derivatives of the canonical product at $1$ and $0$ and using $\xi(s)=\xi(1-s)$; the second follows from the Laurent expansion at $1$. The series is absolutely convergent. By symmetry it is twice the convergent sum $\sum_\rho m_\rho\Re(1/\rho)$, with each real part positive. Under RH the left side of \eqref{eq:A} equals $\sum_\rho m_\rho/|\rho|^2$. The critical-line numerator of \eqref{eq:V} is bounded by $3+5/\sqrt2$, and $|\rho+1|\ge|\rho|$. Hence, under RH,
+\begin{equation}\label{eq:Bbound}
+ |B(X)|\le K_B\sqrt X+\frac{2}{X^2-4},\qquad
+ K_B=(3+5/\sqrt2)\Az<0.301889 .
+\end{equation}
+The strict constant comparison is certified in Section~\ref{sec:cert}. The trivial-zero tail is bounded by the indicated geometric series.
+
+\subsection{The nonresonant energy}
+\begin{lemma}[Squarefree diagonal bound]\label{lem:P}
+\[
+ P_Y\le\frac9{\pi^2}I_2Y^2+22Y^{3/2},\quad
+ I_2=\int_0^2(u\log u)^2\dd u=\frac83\log^22-\frac{16}9\log2+\frac{16}{27}.
+\]
+\end{lemma}
+\begin{proof}
+For $A(t)=\sum_{n\le t}\mu(n)^2$, the identity $\mu(n)^2=\sum_{d^2\mid n}\mu(d)$ and the Euler product give $|A(t)-(6/\pi^2)t|\le3\sqrt t$ for $t\ge1$. Indeed the floor error is at most $\sqrt t$ and the tail is $t\sum_{d>\sqrt t}d^{-2}\le2\sqrt t$; the same estimate holds on $[0,1)$. The function $g(u)=(u\log u)^2$ on $[0,2]$, with $g(0)=0$, has variation $2e^{-2}+4\log^22$ and endpoint value $4\log^22$. Stieltjes partial summation yields
+\begin{align*}
+ \sum_{n\le2X}\mu(n)^2g(n/X)
+ &\le (6/\pi^2)XI_2+3\sqrt{2X}(2e^{-2}+8\log^22)\\
+ &\le (6/\pi^2)XI_2+18\sqrt X .
+\end{align*}
+Remove the nonnegative $n=1$ term and integrate over $[Y,2Y]$; $18\cdot\frac23(2\sqrt2-1)<22$. The formula for $I_2$ is direct integration.
+\end{proof}
+Equations \eqref{eq:D} and \eqref{eq:Bbound} yield, for $X\ge Y\ge8$,
+\begin{align*}
+ |G_\mu(X)|&\le K(Y)\sqrt X,\\
+ K(Y)&=(8+11/\sqrt2)\Az+\frac{16/(Y^2-16)+2/(Y^2-4)}{\sqrt Y}
+ +\frac{\log Y}{Y^{3/2}}.
+\end{align*}
+The last two terms are decreasing on $Y\ge8$. The rational certificates give $K(4096)<0.730$, $9I_2/\pi^2<0.586$, and $\lambda_->0.0844$. Thus for $Y\ge4096$, \eqref{eq:psd} and Lemma~\ref{lem:P} imply
+\begin{equation}\label{eq:improvedC}
+ \frac{\Cn(Y,1)}{Y^2}<\frac32(0.730)^2+
+  \left(\frac7{24}-0.0844\right)\left(0.586+\frac{22}{\sqrt Y}\right).
+\end{equation}
+At $Y=4096$ the right side is less than $0.993$; at $Y=65536$ it is less than $0.939$. It is decreasing. This proves \eqref{eq:mainCnr} and \eqref{eq:strongCnr}; in particular $\Cn(2^j,1)<4^j$ for $j\ge12$. The use of RH here is only in the full-energy estimate. The spectral and signed comparisons in Section~\ref{sec:energy} are unconditional, and a direct bound for the remaining signed energy of this scale would suffice for RH.
+
+\begin{corollary}[Improved upper bound for the actual nonresonant sum]\label{cor:actualupper}
+Under RH,
+\begin{align*}
+ \Cn(Y,1)&<0.76Y^2 &&(Y\ge2^{31}),\\
+ \limsup_{Y\to\infty}\frac{\Cn(Y,1)}{Y^2}&<0.751.
+\end{align*}
+\end{corollary}
+\begin{proof}
+The preceding estimate $K(4096)<0.730$ gives $E(Y)<\frac32(0.730)^2Y^2$. By \eqref{eq:positivecorrection}, for $Y\ge2^{31}$ the signed nonresonant energy is less than $[\frac32(0.730)^2-0.04]Y^2<0.76Y^2$. Moreover $K(Y)\to(8+11/\sqrt2)A_\zeta<0.729$ by the earlier rational certificate. Equations \eqref{eq:correctionmain}--\eqref{eq:correctionerr} yield the limiting bound $\frac32(0.729)^2-0.0464<0.751$. These conclusions use RH only to bound $E(Y)$; the correction is unconditional.
+\end{proof}
+
+\subsection{Remainder area and fourth-power interpolation}
+The smoothed Perron kernel $1/(s(s-1))$ gives for $X>1$
+\begin{equation}\label{eq:Gr}
+ G_r(X)=-\sum_\rho\frac{m_\rho X^\rho}{\rho(\rho-1)}+\log(2\pi)
+         -\sum_{j\ge1}\frac{X^{-2j}}{2j(2j+1)}.
+\end{equation}
+To obtain it, integrate $-(\zeta'/\zeta)(s)X^s/(s(s-1))$ on a line $\Re s>1$; inversion of the kernel gives $(X/n-1)_+$ with the boundary value zero. Moving the contour, the double pole at 1 contributes $X(\log X-1-\gamma_E)$, and the pole at 0 contributes $\log(2\pi)$. The remaining residues are the displayed zero terms. The contour shift uses the standard explicit-formula rectangles avoiding zeros and the quadratic denominator; the zero series converges absolutely by the zero count, and the trivial terms converge for $X>1$ (cf. \cite{Titch}). Under RH,
+\[
+ |G_r(X)|\le\Az\sqrt X+\log(2\pi)+\frac{1}{6(X^2-1)}.
+\]
+Since $\frac23(2\sqrt2-1)\Az<0.057$, integration gives \eqref{eq:mainarea} for all sufficiently large $Y$. Furthermore $e^{-t/2}G_r(e^t)$ equals the uniformly absolutely convergent series $\sum_\rho m_\rho e^{i\Im\rho\,t}/|\rho|^2$ plus a term tending to zero. The series is uniformly continuous, being a uniform limit of finite trigonometric sums. The log-length of a fourth-power cell, $4\log(1+1/j)$, tends to zero, so the values of $G_r$ at a point in the cell and at its two endpoints differ by $o(\sqrt X)$, uniformly over the cell. Together with \eqref{eq:diff}, this proves $P(X)-G_r(X)=o(\sqrt X)$ under RH. The bounded variation norm of $\Lp$ gives $\Lp P(X)=B(X)+o(\sqrt X)$; \eqref{eq:Bbound} yields \eqref{eq:mainLP}.
+
+\subsection{All fourth powers under RH}
+For integral $X$, the even integers that are not powers of two have $\Lambda(n)=0$. The Riemann sum over even integers for $v^2$, whose total variation is 2, differs from $(X/2)\int v^2=X/4$ by at most 2. At most three powers of two lie in the support, each contributing at most one to that sum. Consequently
+\begin{equation}\label{eq:evenJ}
+ J(X)\ge X/4-5.
+\end{equation}
+By \eqref{eq:delta} and \eqref{eq:Bbound}, for $X=k^4\ge81$ the upper bound on $|S(X)|/\sqrt X$ decreases with $X$ and its square at $81$ is smaller than $1/4-5/81$. For $k=2$, $X=16$ and the even nonpowers $14,18,20$ give $J\ge27/16$; $(0.303\cdot4+2/252)^2<27/16$. Since $2C=S^2-J$, this proves \eqref{eq:allsigns}. The unique nonzero $b_n(1)$ occurs at $n=1$, so $C(1)=0$.
+
+\section{Finite sign certification without global RH}\label{sec:finite}
+Let $H=3\cdot10^{12}$. Platt and Trudgian \cite{PT} verify that every zero with $0<|\Im\rho|\le H$ is on the critical line. We use this published finite-height theorem, not a new zero computation. Hasanalizade, Shen and Wong \cite[Corollary~1.2]{HSW} give for $t\ge H$
+\[
+ N(t)=\frac{t}{2\pi}\log\frac{t}{2\pi e}+E_N(t),\qquad |E_N(t)|\le\log t.
+\]
+Indeed their error $0.1038\log t+0.2573\log\log t+9.3675$ is at most $\log t$ there (use $\log t>28$ and $\log\log t\le\log t$). Here $N(t)$ counts positive-ordinate zeros with multiplicity. Stieltjes summation, retaining the boundary term, yields
+\begin{align}
+ \sum_{|\Im\rho|>H}\frac{m_\rho}{|\Im\rho|^2}
+ &=-\frac{2N(H)}{H^2}+4\int_H^\infty N(t)t^{-3}\dd t\le T_H,\notag\\
+ T_H&=\frac{\log(H/(2\pi))+1}{\pi H}+\frac{4\log H+1}{H^2}.\label{eq:TH}
+\end{align}
+The error follows by bounding the endpoint error by $2\log H/H^2$ and the integral error by $4\int_H^\infty(\log t)t^{-3}\dd t=(2\log H+1)/H^2$. By \eqref{eq:A} and positivity, the low-zero sum of $m_\rho/|\rho|^2$ is at most $\Az$, without assuming RH above $H$. In the full critical strip the numerator of $V$ is at most $7.5$ in absolute value: $2^{-\sigma}+2^{\sigma+1}+3\le7.5$ by convexity on $[0,1]$. Also $|\rho(\rho+1)|\ge|\Im\rho|^2$. For the high zeros use the involution $\rho\mapsto1-\overline\rho$, which preserves ordinate and multiplicity. For $0\le\beta\le1$ and $X\ge1$, convexity gives $X^\beta+X^{1-\beta}\le X+1$. Thus, including any fixed points of the involution, $\sum_{|\Im\rho|>H}m_\rho X^{\Re\rho}/|\Im\rho|^2\le (X+1)T_H/2$. The rational comparisons of Section~\ref{sec:cert} give $(15/4)T_H<1.11\cdot10^{-11}$ and therefore
+\begin{equation}\label{eq:finiteB}
+ |B(X)|\le0.303\sqrt X+1.11\cdot10^{-11}(X+1)+\frac2{X^2-4}\quad(X>2).
+\end{equation}
+To increase the range we use the diagonal sum rather than merely the even-integer lower bound. For the squared weight, $V_2(s)=\int v(u)^2u^{s-1}\dd u$, twice integrating by parts gives
+\[
+ V_2(s)=\frac{\int u^{s+1}\dd(v^2)'(u)}{s(s+1)},\quad
+ \dd(v^2)'=8\ind_{(1/2,1)}\dd u+2\ind_{(1,2)}\dd u-6\delta_1 .
+\]
+The numerator is bounded by $3+14/3+6<14$ for $0\le\Re s\le1$. The same explicit formula as \eqref{eq:explicitB} applies, with main term $X/2$ and $V_2$ in place of $V$. Since $v^2\le v$, the trivial-zero bound is unchanged. Now $14\Az<0.66$, and $7T_H<2.08\cdot10^{-11}$ using the same pairing, so
+\[
+ \left|\sum_n\Lambda(n)v(n/X)^2-\tfrac12X\right|
+ \le0.66\sqrt X+2.08\cdot10^{-11}(X+1)+\frac2{X^2-4}.
+\]
+For $X\ge50000^4$, prime powers with exponent at least two contribute at most $\sqrt{2X}\log^2(2X)/\log2<10^{-5}X$; the ratio to $X$ decreases in this range, as differentiation of $\log^2(2X)/\sqrt X$ shows. The remaining errors divided by $X$, together with this bound, are less than $0.001$. Hence $\sum_p\log p\,v(p/X)^2\ge0.499X$. Since $(\log p-1)^2\ge(\log p-2)\log p$ and $p\ge X/2$ on the support, all non-prime summands of $J$ are nonnegative and
+\begin{equation}\label{eq:largeJ}
+ J(X)\ge0.499 X(\log(X/2)-2)\quad(X\ge50000^4).
+\end{equation}
+For $4\le k\le50000$, use \eqref{eq:evenJ}, \eqref{eq:finiteB}, and \eqref{eq:delta}; the normalized upper bound squared is smaller than $1/4-5/256$. For $k=2,3$ the same inequalities are checked separately, with $J(16)\ge27/16$. For $k\ge50000$, the bound in \eqref{eq:finiteB} and \eqref{eq:delta} give
+\[
+ |S(k^4)|/k^2\le0.303+1.11\cdot10^{-11}k^2+10^{-6} .
+\]
+On a block $[a,b]$, the right endpoint gives an upper bound for its square, and the left endpoint gives a lower bound from \eqref{eq:largeJ}. The following outward-rounded rational comparisons are verified by the supplied code.
+\begin{table}[htbp]\centering
+\caption{Finite comparison of $S(k^4)^2/k^4$ and $J(k^4)/k^4$.}
+\begin{tabular}{lrr}\toprule
+ $[a,b]$ & Upper bound & Lower bound\\\midrule
+ $[50000,300000]$&1.696&20.252\\
+ $[300000,550000]$&13.402&23.828\\
+ $[550000,630000]$&22.171&25.038\\
+ $[630000,650000]$&24.928&25.309\\
+ $[650000,652000]$&25.218&25.372\\
+ $[652000,653000]$&25.363&25.378\\\bottomrule
+\end{tabular}
+\end{table}
+Each upper bound is strictly less than the corresponding lower bound. With $2C=S^2-J$ and the small cases this proves \eqref{eq:finite}. The linear term in \eqref{eq:finiteB} cannot be turned into a square-root bound at arbitrarily large $X$ using a fixed $H$.
+
+\subsection{A finite bound for the full and nonresonant energies}
+\begin{theorem}[Finite-scale energy certificate]\label{thm:finite-energy}
+Using only the finite-height verification and zero-count estimate used above, one has
+\begin{equation}\label{eq:finite-energy}
+ E(Y)<0.994Y^2,\qquad \Cn(Y,1)<Y^2
+ \qquad(2^{12}\le Y\le2^{63}).
+\end{equation}
+In particular the certificate covers every dyadic index $12\le j\le63$. No assertion about larger $Y$ follows from this certificate alone.
+\end{theorem}
+\begin{proof}
+The proof of \eqref{eq:finiteB}, before rounding the low-zero constant to $0.303$, gives for $X>2$
+\[
+\begin{gathered}
+ |B(X)|\le K_B\sqrt X+c(X+1)+\frac2{X^2-4},\\
+ c=1.11\cdot10^{-11},\qquad K_B=(3+5/\sqrt2)\Az.
+\end{gathered}
+\]
+This uses critical-line location only below $H$. By the exact identity \eqref{eq:D} and $|R|\le1$, for $X\ge4096$ we have
+\begin{align*}
+ |G_\mu(X)|&\le K(X)\sqrt X+c(2X+3),\\
+ K(X)&=(8+11/\sqrt2)\Az+\frac{16/(X^2-16)+2/(X^2-4)}{\sqrt X}
+       +\frac{\log X}{X^{3/2}}.
+\end{align*}
+The function $K$ is the same numerical function as in Section~\ref{sec:full}, but the present inequality includes the unverified high-zero tail. Its upper bound $K(4096)<0.730$ is numerical and unconditional. Since $3c/\sqrt X<10^{-6}$, put $a=0.730001$ and $b=2c$. Then
+\[
+ |G_\mu(X)|<a\sqrt X+bX,\qquad X\ge4096.
+\]
+Integrating the square, rather than bounding the whole interval by its right endpoint, gives
+\begin{equation}\label{eq:finite-energy-poly}
+ \frac{E(Y)}{Y^2}<\frac32a^2+\frac45(4\sqrt2-1)ab\sqrt Y
+                   +\frac73 b^2Y.
+\end{equation}
+The right side increases in $Y$. At $Y=2^{63}$ it is less than $0.994$, using $\sqrt2<1.41421357$; the supplied rational certificate verifies the strict inequality. This proves the first assertion. For $4096\le Y\le2^{31}$ one has $|G_\mu(X)|<0.731\sqrt X$ on $[Y,2Y]$, since $X\le2^{32}$ and $a+b2^{16}<0.731$. The unconditional comparison \eqref{eq:psd} and Lemma~\ref{lem:P} imply
+\[
+ \frac{\Cn(Y,1)}{Y^2}<\frac32(0.731)^2+
+ \left(\frac7{24}-0.0844\right)\left(0.586+\frac{22}{64}\right)<0.995.
+\]
+For $2^{31}\le Y\le2^{63}$, use the already proved unconditional correction \eqref{eq:positivecorrection}; it gives $\Cn(Y,1)<(0.994-0.04)Y^2$. These two cases prove the second assertion. The linear high-zero error is retained throughout, so the argument does not extend to all dyadic scales.
+\end{proof}
+
+
+\subsection{A local-frequency estimate for the high-zero tail}
+\label{sec:local-frequency}
+\begin{theorem}[Extended finite energy certificate]\label{thm:finite-energy-l2}
+Using the same finite-height verification and zero-count estimate as in Theorem~\ref{thm:finite-energy}, without global RH,
+\begin{equation}\label{eq:finite-energy-l2}
+ E(Y)<0.951Y^2,\qquad \Cn(Y,1)<Y^2
+ \quad(2^{12}\le Y\le2^{83}).
+\end{equation}
+In particular all the dyadic indices $12\le j\le83$ are covered.
+\end{theorem}
+\begin{proof}
+Keep the zero multiplicities in the sums. Write $H=3\cdot10^{12}$ and $M(s)=(2^{1-s}-1)V(s)$. By \eqref{eq:D} and \eqref{eq:explicitB}, for $X>4$ the high-zero contribution to $G_\mu(X)$ is
+\[
+ T(X)=-\sum_{|\Im\rho|>H}m_\rho M(\rho)X^\rho.
+\]
+Since $|2^{1-\rho}-1|\le3$ and the numerator of $V(\rho)$ is bounded by $7.5$ on the full strip,
+\begin{equation}\label{eq:high-multiplier}
+ |M(\rho)|\le\frac{23}{|\Im\rho|^2}.
+\end{equation}
+The series is absolutely convergent locally uniformly in $X$. The remaining part $L(X)=G_\mu(X)-T(X)$ consists of the certified low zeros, the trivial-zero contributions, and the $n=1$ correction in \eqref{eq:D}. The proof of the numerical estimate $K(4096)<0.730$ in Theorem~\ref{thm:finite-energy} bounds precisely these terms without using the high zeros. Hence $|L(X)|<0.730\sqrt X$ for $X\ge4096$, and
+\begin{equation}\label{eq:low-norm}
+ \|L\|_{L^2[Y,2Y]}<0.895Y\qquad(Y\ge4096).
+\end{equation}
+For the high zeros, a square-integral estimate avoids the full triangle inequality. Put $X=\sqrt2Ye^t$ and $\phi(t)=1$ for $|t|\le1/2$, $\phi(t)=2(1-|t|)$ for $1/2<|t|\le1$, and $\phi(t)=0$ otherwise. On the interval corresponding to $Y\le X\le2Y$ one has $|t|\le(\log2)/2<1/2$ and $\dd X\le2Y\dd t$. For $0\le b\le2$ and $u\in\mathbb R$, write
+\[
+ K_b(u)=\int_{-1}^1\phi(t)e^{bt}e^{iut}\dd t.
+\]
+We have $\int\phi\le2$, $\int|\phi'|=2$, $\|\phi''\|_{\mathrm{TV}}=8$ (distributional derivative), and $e^2<8$. Consequently $|K_b(u)|\le16$. Two integrations by parts in the sense of distributions give $|u|^2|K_b(u)|\le(8+2b\cdot2+2b^2)e^2\le192$. Combining the bounds, including $u=0$, yields
+\begin{equation}\label{eq:window-kernel}
+ |K_b(u)|\le\frac{210}{1+u^2}.
+\end{equation}
+Partition the positive high ordinates into $(k,k+1]$ for integers $k\ge H$, and the negative ones into the reflected intervals $[-k-1,-k)$. Index the latter by $-k-1$. Let $c_k$ be the sum of $m_\rho/|\Im\rho|^2$ in the corresponding interval, and zero in all other intervals. The zero-count estimate in Section~\ref{sec:finite} gives, for integers $k\ge H$,
+\[
+ N(k+1)-N(k)\le 3\log(k+1),
+\]
+because the derivative of the main term is $\log(t/(2\pi))/(2\pi)$ and the two endpoint errors are at most $\log(k+1)+\log k$. By conjugation and $\log(k+1)\le\log k+1$,
+\begin{align}
+ \sum_{k\in\mathbb Z}c_k^2
+ &\le18\sum_{k\ge H}\frac{(\log k+1)^2}{k^4}\notag\\
+ &\le18\left\{\frac{(\log H+1)^2}{H^4}
+ +\frac{(\log H+1)^2/3+2(\log H+1)/9+2/27}{H^3}\right\}\notag\\
+ &<\frac{5600}{H^3}.\label{eq:bin-bound}
+\end{align}
+Here the summand is decreasing for $k\ge H$, and the integral is evaluated by parts; $\log H<29$ suffices for the last inequality. For two bins with index difference $d$, the separation of their ordinates is at least $\max(0,|d|-1)$. Define $b_d=(1+\max(0,|d|-1)^2)^{-1}$. Then $\sum_{d\in\mathbb Z}b_d<7$, since the sum is at most $3+2\sum_{n\ge1}n^{-2}<7$. The inequality $2c_kc_l\le c_k^2+c_l^2$ gives
+\[
+ \sum_{k,l\in\mathbb Z}c_kc_lb_{k-l}\le7\sum_k c_k^2.
+\]
+Expand the squared high-zero series against $\phi$. The coefficient of a zero has magnitude at most $23\sqrt2Y m_\rho/|\Im\rho|^2$ by \eqref{eq:high-multiplier} and $0<\Re\rho<1$. The cross kernel is $K_{\Re\rho+\Re\rho'}(\Im\rho-\Im\rho')$. Equations \eqref{eq:window-kernel}--\eqref{eq:bin-bound} therefore imply
+\begin{align}
+ \|T\|_{L^2[Y,2Y]}^2
+ &\le2Y\cdot210(23\sqrt2Y)^2\cdot7\cdot\frac{5600}{H^3}\notag\\
+ &<1.75\cdot10^{10}\frac{Y^3}{H^3}.\label{eq:tail-l2}
+\end{align}
+One may first expand a finite zero sum and pass to the limit by local uniform convergence; the bin estimate is independent of the truncation. At $Y\le2^{83}$, the last bound is less than $(0.08Y)^2$. Minkowski's inequality with \eqref{eq:low-norm} gives $E(Y)<(0.895+0.08)^2Y^2<0.951Y^2$. For $4096\le Y\le2^{31}$ the earlier small-range estimate in Theorem~\ref{thm:finite-energy} already gives $\Cn(Y,1)<Y^2$. For $2^{31}\le Y\le2^{83}$, use the unconditional positive correction \eqref{eq:positivecorrection}, which gives $\Cn(Y,1)<0.911Y^2$. All strict constant comparisons are rationally certified in the accompanying code.
+\end{proof}
+The improvement uses the local number of zeros, rather than a sum of their absolute values alone. The remainder in \eqref{eq:tail-l2} still grows like $Y^3/H^3$ for fixed $H$. Thus the extended finite result cannot be substituted for the unbounded energy criterion.
+
+\section{Reproducible constant certification}\label{sec:cert}
+The numerical bounds use only rational intervals. For $1\le t\le2$ set $z=(t-1)/(t+1)$. For a positive integer $L$,
+\[
+ 0\le\log t-2\sum_{j=0}^{L-1}\frac{z^{2j+1}}{2j+1}
+ \le\frac{2z^{2L+1}}{(2L+1)(1-z^2)}.
+\]
+General logarithms are reduced to this range by powers of two. Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$ and the alternating series give rational bounds on $\pi$. For $n\ge1$,
+\[
+ \gamma_E\le\sum_{j=1}^n\frac1j-\log n-\frac1{2(n+1)}.
+\]
+Indeed $\sum_{j=1}^n j^{-1}-\log n-\gamma_E=\sum_{j=n}^\infty(\log(1+1/j)-1/(j+1))$, and each summand is at least $1/(2(j+1)^2)$ by integrating $1/t$ on $[j,j+1]$. Integrate the positive tail to get the displayed bound. The rational enclosure $1.41421356<\sqrt2<1.41421357$ is certified by squaring. The exponential series and a geometric bound for its tail supply the required enclosure for $e^2$.
+
+The reproducibility file \texttt{verify\_constants.py} uses $n=1000$ and $L=48$ for the preceding comparisons and independently checks the finite sign blocks. Its checks include $K_B<0.301889$, $9I_2/\pi^2<0.586$, $K(4096)<0.730$, the spectral lower constant, both strengthened energy thresholds, and the six outward-rounded block comparisons. The accompanying \texttt{verify\_kernel.py} also compares the exact Gram formula with rational piecewise integration and checks finite tensor eigenvectors. The analytic inequalities, rather than enumeration of $653000$ separate samples, prove the full finite sign interval. The computation does not reverify the published zero-height theorem.
+
+\section*{Conclusion}
+The exact reconstruction, sharp spectral bounds and arithmetic correction show how the signed nonresonant sum tracks the full energy. The Mellin transform identifies the exact growth exponent and yields equivalent one-sided criteria for RH. The finite-height estimates are uniform over the stated bounded ranges. A direct upper bound $C_{\mathrm{nr}}(2^j,1)\le K4^j$ on all sufficiently large dyadic scales without the zero-location input remains open in this approach.
+
+\section*{Data availability and AI disclosure}
+The accompanying computational files use the Python standard library and exact rational arithmetic for constant comparisons and finite kernel identities. The computations do not constitute a formal verification of the general theorems or a new enumeration of zeta zeros. ChatGPT assisted substantially with auxiliary arguments, checking, numerical certificate programming, translation and manuscript preparation.
+
+\begin{thebibliography}{99}
+\bibitem{ABS} C. Aistleitner, I. Berkes and K. Seip, GCD sums from Poisson integrals and systems of dilated functions, \emph{J. Eur. Math. Soc.} \textbf{17} (2015), 1517--1546. \href{https://doi.org/10.4171/JEMS/537}{doi:10.4171/JEMS/537}.
+\bibitem{ABSW} C. Aistleitner, I. Berkes, K. Seip and M. Weber, Convergence of series of dilated functions and spectral norms of GCD matrices, \emph{Acta Arith.} \textbf{168} (2015), 221--246. \href{https://doi.org/10.4064/aa168-3-2}{doi:10.4064/aa168-3-2}.
+\bibitem{HSW} E. Hasanalizade, Q. Shen and P.-J. Wong, Counting zeros of the Riemann zeta function, \emph{J. Number Theory} \textbf{235} (2022), 219--241. \href{https://doi.org/10.1016/j.jnt.2021.06.032}{doi:10.1016/j.jnt.2021.06.032}.
+
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, The large sieve, \emph{Mathematika} \textbf{20} (1973), 119--134. \href{https://doi.org/10.1112/S0025579300004708}{doi:10.1112/S0025579300004708}.
+\bibitem{MVbook} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge Univ. Press, 2007.
+\bibitem{PT} D. J. Platt and T. S. Trudgian, The Riemann hypothesis is true up to $3\cdot10^{12}$, \emph{Bull. London Math. Soc.} \textbf{53} (2021), 792--797. \href{https://doi.org/10.1112/blms.12460}{doi:10.1112/blms.12460}.
+
+
+\bibitem{Titch} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-function}, second ed., revised by D. R. Heath-Brown, Clarendon Press, Oxford, 1986.
+\end{thebibliography}
+\end{document}

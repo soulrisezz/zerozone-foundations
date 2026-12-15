@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "sqrt2 enclosure": true,
+    "high-zero constant": true,
+    "K(4096)<.730": true,
+    "3c/sqrtX<1e-6": true,
+    "finite E coefficient<.994": true,
+    "small-range G coefficient<.731": true,
+    "finite Cnr small range<.995": true,
+    "finite Cnr large range<.954": true,
+    "source-based E coefficient<.8": true
+  },
+  "total": 9,
+  "all_passed": true,
+  "finite_energy_upper_at_2^63": 0.9933184161910605,
+  "finite_energy_upper_exact": "118412782691843568050076618051/119209289550781250000000000000",
+  "small_Cnr_upper": 0.9942476833333334,
+  "range": [
+    4096,
+    9223372036854775808
+  ],
+  "dyadic_indices": [
+    12,
+    63
+  ],
+  "scope": "Finite-height source theorem and rational comparisons, not an unbounded proof or new zero computation."
+}

@@ -1,0 +1,707 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb,mathtools,booktabs,geometry}
+
+\usepackage[no-math]{fontspec}
+\setmainfont[ItalicFont=Noto Serif CJK KR,SmallCapsFont=Noto Serif CJK KR]{Noto Serif CJK KR}
+\setsansfont{Noto Sans CJK KR}
+\setmonofont{DejaVu Sans Mono}
+\renewcommand{\abstractname}{초록}
+\renewcommand{\datename}{작성일}
+\renewcommand{\keywordsname}{주제어}
+\renewcommand{\subjclassname}{2020 수학 주제 분류}
+\renewcommand{\tablename}{표}
+\renewcommand{\proofname}{증명}
+\renewcommand{\refname}{참고문헌}
+\renewcommand{\appendixname}{부록}
+\usepackage[unicode,hidelinks]{hyperref}
+\geometry{a4paper,textwidth=14.4cm,top=26mm,bottom=27mm}
+\allowdisplaybreaks[2]
+\emergencystretch=4em
+\tolerance=1800
+\raggedbottom
+\linespread{1.08}
+\newtheorem{theorem}{정리}[section]
+\newtheorem{lemma}[theorem]{보조정리}
+\newtheorem{corollary}[theorem]{따름정리}
+\newtheorem{proposition}[theorem]{명제}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{주석}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Lp}{\mathcal L}
+\newcommand{\Cn}{C_{\mathrm{nr}}}
+\newcommand{\Az}{A_\zeta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\title[부호 있는 소수 잔여와 뫼비우스 에너지]{부호 있는 소수 잔여와 비공명 뫼비우스 에너지: 네제곱 판정과 명시적 상계}
+\author{윤종석 (Yun Jong Seok)}
+\date{2026년 12월 15일}
+\subjclass[2020]{11M26, 11N05, 11N37, 11M06}
+\keywords{소수 잔여, 네제곱 표본, 뫼비우스 함수, 비공명 에너지, 명시식, 리만 가설}
+\begin{document}
+\begin{abstract}
+네제곱에서 관측한 부호 있는 소수 잔여, 삼각 가중 폰 망골트 합, 주기 4 뫼비우스 잔여를 정확한 복원과 이진 반전으로 연결한다. 공통 주기 Gram 행렬 원소를 기약비와 2의 부치로 명시적으로 계산한다. 제곱인수 없는 지표에서 최적 균일 스펙트럼 상하계는 $5/(6\pi^2)$와 $23/(4\pi^2)$이다. 실제 뫼비우스 가중치에서 전체 에너지 $E(Y)$와 부호 비공명합의 차이는 $\kappa Y^2+O(Y^{3/2})$이며, RH를 가정하지 않고 $0.0464364<\kappa<0.0464571$ 및 명시적 오차 상수 $260$을 얻는다. 이진 에너지의 성장 지수는 $1+2\Theta$이며, $\Theta$는 비자명 제타 영점의 실수부 상한이다. 이로부터 RH와 동치인 단측 산술 판정을 얻는다. 출판된 유한 높이 영점 인증과 국소 주파수 제곱적분 추정을 이용하여 전역 RH를 가정하지 않고 $2\le k\le653000$의 삼각 교차항 음의 부호와 $2^{12}\le Y\le2^{83}$에서 $E(Y)<0.951Y^2$, $C_{\mathrm{nr}}(Y,1)<Y^2$를 인증한다. 무한 척도의 명시적 상계는 RH 아래 도출한다.
+\end{abstract}
+\maketitle
+
+\section{서론 및 주요 결과}
+소수에서 정의되는 세 산술 통계량의 정량적 관계를 연구한다. 삼각 가중 폰 망골트 합, 네제곱에서 표본화한 부호 잔여 및 조각선형 주기 핵을 사용하는 뫼비우스 합이다. 정확한 복원 과정에서 잔여의 부호와 척도를 보존한다.
+
+명시식과 소수정리는 표준적인 형태로 사용한다(\cite{MVbook,Titch}). 확대된 함수족과 최대공약수 행렬의 관계는 고전적이다(\cite{ABS,ABSW}). 본 연구는 주기 4 핵의 정확한 2진 인자, 제곱인수 없는 지표에 대한 최적 균일 스펙트럼 상하계, 부호 뫼비우스 가중치의 보정 주항 및 이로부터 따르는 제타 영점의 위치 판정을 제시한다.
+
+모든 로그는 자연로그이다. $\Lambda$는 폰 망골트 함수, $\mu$는 뫼비우스 함수, $\gamma_E$는 오일러 상수, $u_+=\max(u,0)$이다. $X\ge1$에서 다음을 정의한다.
+\begin{gather}
+ v(u)=\max\{0,\min(2u-1,2-u)\},\qquad
+ B(X)=\sum_n\Lambda(n)v(n/X)-\tfrac34X,\label{eq:Bdef}\\
+ b_n(X)=(\Lambda(n)-1)v(n/X),\quad S(X)=\sum_n b_n(X),\\
+ J(X)=\sum_n b_n(X)^2,\qquad C(X)=\sum_{m<n}b_m(X)b_n(X).
+\end{gather}
+특히 $2C=S^2-J$이다. $v$의 지지는 $[1/2,2]$이고 $\int v=3/4$, $\int v^2=1/2$이다. 다음을 둔다.
+\begin{align}
+ G_r(X)&=\sum_{n\le X}\Lambda(n)(X/n-1)-X\log X+(1+\gamma_E)X,\label{eq:Grdef}\\
+ D_r(N)&=\gamma_E N-\sum_{p\le N}\left(1-\frac{N\bmod p}{p}\right)\log p
+              -(2+\zeta(1/2))\sqrt N.\label{eq:Drdef}
+\end{align}
+후자는 양의 정수 $N$에서 정의한다. $P$는 정수 $j\ge1$에서 $P(j^4)=D_r(j^4)$인 연속 선형 보간함수이다. 국소 연속함수에 다음 연산자를 정의한다.
+\begin{equation}\label{eq:Ldef}
+ \Lp F(X)=F(X/2)-3F(X)+2F(2X)+\frac4X\int_{X/2}^X F(t)\dd t
+                         -\frac2X\int_X^{2X} F(t)\dd t .
+\end{equation}
+함수 $G_\mu$, $E$와 부호 비공명 통계량 $\Cn(Y,1)$은 제\ref{sec:energy}절에서 정의한다.
+\begin{theorem}[동치 산술 상계]\label{thm:main}
+임의의 고정 $M\ge0$ 및 한 부호 $\tau\in\{-1,1\}$에 대해 다음 명제들은 서로 동치이다.
+\begin{enumerate}
+\item $\zeta$의 모든 비자명 영점의 실수부가 $1/2$이다(RH).
+\item $\tau\Lp P(k^4)\le A k^2(1+\log k)^M$ 인 상수 $A$가 존재하며 모든 충분히 큰 정수 $k$에서 일방 상계가 성립한다(절댓값 상계가 아님).
+\item $C(k^4)\le0$ 가 모든 충분히 큰 정수 $k$에서 성립한다.
+\item $\displaystyle\int_Y^{2Y}|G_\mu(X)|^2\dd X\ll Y^2$ 가 모든 충분히 큰 이진 척도 $Y=2^j$에서 성립한다.
+\item $\Cn(2^j,1)\le K4^j$ 인 상수 $K$가 존재하며 모든 충분히 큰 정수 $j$에서 성립한다.
+\item 모든 $\epsilon>0$에 대해 $\Cn(2^j,1)\le K_\epsilon 2^{(2+\epsilon)j}$인 상수 $K_\epsilon>0$가 존재하며 모든 충분히 큰 정수 $j$에서 성립한다.
+\end{enumerate}
+\end{theorem}
+\begin{theorem}[명시적 귀결과 유한 인증]\label{thm:constants}
+RH 아래
+\begin{align}
+ \Cn(Y,1)&<Y^2 &&(Y\ge4096),\label{eq:mainCnr}\\
+ \Cn(Y,1)&<0.94Y^2 &&(Y\ge65536),\label{eq:strongCnr}\\
+ \limsup_{k\to\infty}\frac{|\Lp P(k^4)|}{k^2}&<0.301889,\label{eq:mainLP}\\
+ \int_Y^{2Y}(G_r(X))_+\dd X&\le0.057Y^{3/2} &&\text{모든 충분히 큰 }Y,\label{eq:mainarea}\\
+ C(k^4)&<0 &&(k\in\Z,\ k\ge2).\label{eq:allsigns}
+\end{align}
+전역 RH와 별개로 \cite{PT}의 유한 높이 영점 인증과 \cite{HSW}의 영점 개수 상계를 사용하면
+\begin{equation}\label{eq:finite}
+ C(1)=0,\qquad C(k^4)<0\quad(2\le k\le653000,\ k\in\Z).
+\end{equation}
+\end{theorem}
+정리 \ref{thm:main}의 동치 증명에는 RH를 가정하지 않는다. 정리 \ref{thm:constants}의 무한 척도 부등식은 RH를 가정한 귀결이며, \eqref{eq:finite}에는 유한 높이 정보만 사용한다.
+
+
+제\ref{sec:reconstruction}절은 부호 잔여의 복원을 증명한다. 제\ref{sec:energy}절은 정확한 공명 공식, 최적 스펙트럼 및 산술 보정항을 도출한다. 제4절은 멜린 변환으로 동치 판정과 정확한 이진 성장 지수를 증명한다. 제\ref{sec:full}--\ref{sec:cert}절에서는 명시적 상계, 유한 높이 인증 및 유리수 구간 검산을 다룬다.
+
+\section{부호 잔여의 정확한 복원}\label{sec:reconstruction}
+\begin{lemma}\label{lem:recon}
+모든 $X\ge2$에서 $B(X)=\Lp G_r(X)$이다. 또한 정수 $N\to\infty$에서
+\begin{equation}\label{eq:diff}
+ D_r(N)-G_r(N)=o(\sqrt N).
+\end{equation}
+네제곱 보간함수는 다음을 만족한다.
+\begin{equation}\label{eq:recon}
+ B(X)=\Lp P(X)+O(\sqrt X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+분포의 의미에서 $(0,\infty)$ 위에 $G_r''=\sum_n\Lambda(n)\delta_n/n-\dd t/t$이다. $f_X(t)=tv(t/X)$의 이계 도함수는 $X/2,X,2X$에 각각 $1,-3,2$인 원자를 가지고, $(X/2,X)$에서 $4/X$, $(X,2X)$에서 $-2/X$인 밀도를 가진 부호 측도이다. $f_X$는 연속이고 지지 양 끝에서 0이다. 두 번 부분적분하면 $\int f_X\dd G_r'=\int G_r\dd f_X'=\Lp G_r(X)$이다. 좌변은 $B(X)$이다. 이계 도함수의 전변동을 균일하게 제한한 매끄러운 근사로 쌍대 적분을 정당화할 수 있다.
+
+소수부분을 중괄호로 쓰고 $r(u)=1-\{u\}$라 한다. 팩토리얼 항등식 $\log(N!)=\sum_{n\le N}\Lambda(n)\lfloor N/n\rfloor$에서 정확히 다음을 얻는다.
+\begin{align*}
+ D_r(N)-G_r(N)={}&\sum_{\substack{p^a\le N\\a\ge2}}\log p\,r(N/p^a)
+    -(2+\zeta(1/2))\sqrt N\\
+ &-\{\log(N!)-N\log N+N\}.
+\end{align*}
+Stirling 공식으로 마지막 중괄호는 $O(\log(2N))$이다. Chebyshev 상계 $\theta(t)\ll t$로 $a\ge3$ 항은 $O(N^{1/3}\log(2N))$이다. $a=2$에는 소수정리와 부분합(또는 $\sqrt N^{-1}\sum_{p\le\sqrt N}\log p\,\delta_{p/\sqrt N}$의 $[0,1]$ 르베그 측도로의 약수렴)을 적용하면 극한 적분 $\int_0^1r(u^{-2})\dd u$가 나온다. $[\epsilon,1]$에는 유한 개 점프만 있고 $[0,\epsilon]$의 질량은 $O(\epsilon)$이다. $1\le n\le L$의 구간 $[(n+1)^{-1/2},n^{-1/2}]$별 적분을 더하면
+\[
+ 2+\sum_{n=1}^{L}n^{-1/2}-2\sqrt{L+1}\longrightarrow 2+\zeta(1/2).
+\]
+마지막 극한은 $0<s<1$에서의 표준 합-적분 해석적 연장이다. 이로써 \eqref{eq:diff}를 증명한다.
+
+셀 $[a,b]=[j^4,(j+1)^4]$에서 $h=b-a\asymp a^{3/4}$이다. Brun--Titchmarsh \cite{MV}에 의해 $\sum_{a<p\le b}\log p\ll h\log b/\log h\ll h$이다. 지수가 2 이상인 소수 거듭제곱의 기여는 $O(\sqrt b\log^2 b)=o(h)$이다. 따라서 열린 셀에서 $G_r''$의 전변동은 $O(h/a)$이다. 도함수가 유계 변동인 연속함수에서 할선 오차는 셀 길이와 도함수 변동량의 곱 이하이다. 실제 평균 기울기를 빼고 적분하면 된다. 따라서 $G_r$의 할선 오차는 $O(h^2/a)=O(\sqrt a)$이다. \eqref{eq:diff}의 끝점 오차를 더하면 큰 $X$에서 균일하게 $P(X)-G_r(X)=O(\sqrt X)$이다. \eqref{eq:Ldef} 측도의 전변동은 $10$이므로 \eqref{eq:recon}이 따른다.
+\end{proof}
+\begin{proposition}[유한 차분 표현]\label{prop:finite-diff}
+ $q_j=(D_r((j+1)^4)-D_r(j^4))/((j+1)^4-j^4)$라 하자. $X>2$에서
+\[
+ \Lp P(X)=\sum_{j\ge2}j^4v(j^4/X)(q_j-q_{j-1}).
+\]
+\end{proposition}
+\begin{proof}
+$(1,\infty)$ 위의 분포 $P''$는 $\sum_{j\ge2}(q_j-q_{j-1})\delta_{j^4}$이다. 앞 증명의 $f_X$와 쌍대 적분한다. 지지가 $(1,\infty)$ 내부에 있으므로 하단 경계항은 없다.
+\end{proof}
+
+\section{이진 반전과 초등적 공명 평가}\label{sec:energy}
+가중치 $w(u)=2v(2u)-v(u)$ 및 합 $D(X)=\sum_n\Lambda(n)w(n/X)$를 정의한다. $i=\lfloor2t\rfloor$, $0\le t<4$에서 다음과 같이 정의되는 연속 주기 4 함수 $R$를 사용한다.
+\begin{gather}
+ R(t)=a_i t+c_i,\quad a=(0,2,-3,-1,1,3,-2,0),\notag\\ c=(0,-1,4,1,-3,-8,7,0).\label{eq:R}
+\end{gather}
+이 함수는 $|R|\le1$, 평균 0, 제곱평균 $q_R=7/24$, 주기 경계를 포함한 한 주기의 도함수 전변동 20을 가진다. 다음을 둔다.
+\begin{align}
+ w_n(X)&=\ind_{n\le2X}\frac nX\log(n/X),& f_n(X)&=w_n(X)R(X/n),\\
+ G_\mu(X)&=\sum_{1<n\le2X}\mu(n)f_n(X),& E(Y)&=\int_Y^{2Y}|G_\mu(X)|^2\dd X.
+\end{align}
+ $Y\ge1$에서 $N_Y=\lfloor4Y\rfloor$라 하자. $m,n\ge2$에 대해 $L_{mn}=4\operatorname{lcm}(m,n)$으로 두고 다음을 정의한다.
+\begin{align}
+ Q_{mn}&=L_{mn}^{-1}\int_0^{L_{mn}}R(t/m)R(t/n)\dd t,\label{eq:Q}\\
+ \Cn(Y,1)&=2\sum_{1<m<n\le N_Y}\mu(m)\mu(n)\left(\int_Y^{2Y}f_m f_n\dd X\right.\notag\\
+ &\hspace{13mm}\left.-Q_{mn}\int_Y^{2Y}w_mw_n\dd X\right).\label{eq:Cnr}
+\end{align}
+특히 \eqref{eq:Cnr}는 부호 있는 양이며 비대각항 절댓값의 합이 아니다.
+\begin{lemma}[정확한 산술 전달]\label{lem:dyadic}
+ $X\ge4$에서
+\begin{align}
+ D(X)&=2B(X/2)-B(X)=G_\mu(X)-\frac{\log X}{X}R(X),\label{eq:D}\\
+ B(X)&=\lim_{L\to\infty}\sum_{j=1}^L2^{-j}D(2^jX).\label{eq:inverse}
+\end{align}
+모든 충분히 큰 이진 척도에서 $\norm{B}_{L^2[Y,2Y]}\ll Y$와 $\norm{G_\mu}_{L^2[Y,2Y]}\ll Y$는 동치이다.
+\end{lemma}
+\begin{proof}
+ $w$의 정의에서 첫 등식의 주항은 소거된다. 또한
+\[
+ w(u)=8(1/4-u)_+-14(1/2-u)_++7(1-u)_+-(2-u)_+.
+\]
+ $t>0,a>0$에서 등차수열의 합으로
+\[
+ \sum_{j\ge1}(a-j/t)_+=\tfrac12 a^2 t-\tfrac12 a+\frac{\{at\}(1-\{at\})}{2t}.
+\]
+ $(a,c)=((1/4,1/2,1,2),(8,-14,7,-1))$에서 $\sum c_a a=\sum c_a a^2=0$이다. 따라서 $\sum_jw(j/t)=-R(t)/t$이다. 함수 $-\tfrac12\sum_a c_a\{at\}(1-\{at\})$는 주기 4, 원점 값 0이며 각 반단위 셀의 기울기는 $-\sum_a c_a a\lfloor at\rfloor$이므로 \eqref{eq:R}와 일치한다. 항등식 $\Lambda(k)=-\sum_{n\mid k}\mu(n)\log n$, $\sum_{n\mid k}\mu(n)=\ind_{k=1}$에서
+\begin{align*}
+ D(X)&=\sum_n\mu(n)\log n\,(n/X)R(X/n),\\
+ \sum_n\mu(n)(n/X)R(X/n)&=-w(1/X)=0.
+\end{align*}
+합은 $n\le2X$에 한정된다. 범위를 벗어나면 $R(X/n)=0$이다. $\log n$을 $\log(n/X)$로 바꾸고 $n=1$ 항을 분리하면 \eqref{eq:D}가 나온다. \eqref{eq:inverse}의 유한합은 $B(X)-2^{-L}B(2^LX)$로 망원 소거되며 소수정리에서 $B(T)=o(T)$이다.
+
+해당 이진 척도에서 $\norm{B}_{[Y,2Y]}\le AY$이면 Minkowski 부등식으로 $\norm{D}_{[Y,2Y]}\le(1+\sqrt2)AY$이다. 역으로 $D$에 같은 상계가 있으면 \eqref{eq:inverse}의 $j$번째 항 노름이 $2^{-j/2}AY$ 이하이므로 기하급수를 합하고 Fatou 보조정리를 적용한다. \eqref{eq:D}의 보정항 노름은 $\log(2Y)/\sqrt Y$ 이하이다. 따라서 동치이다.
+\end{proof}
+
+\begin{theorem}[정확한 공명과 최적 제곱인수 없는 스펙트럼]\label{lem:resonance}
+ $g=\gcd(m,n)$, $(a,b)=1$인 $m=ga,n=gb$에 대해 $r=\nu_2(ab)$를 $ab$에 포함된 2의 지수라 두자. 그러면
+\begin{equation}\label{eq:exactQ}
+ Q_{mn}=\frac{1}{a^2b^2}
+ \begin{cases}
+  7/24,&r=0,\\
+  -3/4,&r=1,\\
+  2/3,&r=2,\\
+  0,&r\ge3.
+ \end{cases}
+\end{equation}
+특히 $|Q_{mn}|\le3/(4a^2b^2)$이며
+\begin{equation}\label{eq:Qbound}
+ \sum_{2\le m,n\le N}|Q_{mn}|\le\tfrac34\zeta(2)^2N.
+\end{equation}
+모든 유한 주부분행렬은 양의 준정부호이다. 서로 다른 2 이상의 제곱인수 없는 양의 정수로 이루어진 임의의 유한 집합 $\mathcal S$와 그 위의 실수 벡터 $z$에 대해
+\begin{equation}\label{eq:spectral}
+ \lambda_-\sum_{n\in\mathcal S}z_n^2\le
+ \sum_{m,n\in\mathcal S}Q_{mn}z_m z_n\le
+ \lambda_+\sum_{n\in\mathcal S}z_n^2,
+ \quad\lambda_-=\frac5{6\pi^2},\quad\lambda_+=\frac{23}{4\pi^2}.
+\end{equation}
+두 상수는 유한 집합 전체에 대한 균일 상하계로서 최적이다.
+\end{theorem}
+\begin{proof}
+ $c_h=\frac14\int_0^4R(t)e^{-\pi iht/2}\dd t$라 하자. 보조정리 \ref{lem:dyadic}의 소수부분 표현과 제2 Bernoulli 다항식의 푸리에 급수에서 $c_0=0$이며 $h\ne0$에 대해
+\begin{equation}\label{eq:ch}
+ c_h=\frac{8-56\ind_{2\mid h}+112\ind_{4\mid h}-64\ind_{8\mid h}}{4\pi^2h^2}
+     =\frac{d_{\nu_2(|h|)}}{\pi^2h^2},
+\end{equation}
+여기서 $d_0=2,d_1=-12,d_2=16$이고 $j\ge3$이면 $d_j=0$이다. 실제로 단위원에서 $B_2(u)=u^2-u+1/6$의 푸리에 계수는 부분적분으로 $h\ne0$에서 $1/(2\pi^2h^2)$이고, 소수부분 표현에서 네 주파수 $4a=1,2,4,8$의 가중치는 $8,-14,7,-1$이다. 상수항의 합은 0이다. 모든 급수는 절대 균등수렴한다.
+
+식 \eqref{eq:Q}의 공통 주기 적분은 $hn+\ell m=0$, 즉 $h=aj,\ell=-bj$인 항만 남긴다. $a,b$ 중 적어도 하나는 홀수이므로 $j$를 2의 부치별로 분리하면
+\begin{align*}
+ Q_{mn}&=\sum_{j\ne0}c_{aj}c_{-bj}
+ =\frac{2(1-2^{-4})\zeta(4)}{\pi^4 a^2b^2}
+   \sum_{i\ge0}\frac{d_i d_{i+r}}{16^i}\\
+ &=\frac{1}{48a^2b^2}\sum_{i\ge0}\frac{d_i d_{i+r}}{16^i}.
+\end{align*}
+마지막 줄의 유한합은 $r=0,1,2,\ge3$에 대해 각각 $14,-36,32,0$이다. 따라서 \eqref{eq:exactQ}가 성립한다. 기약 비율별 가능한 공통인수가 최대 $N$임을 이용하여 상계를 합하면 \eqref{eq:Qbound}를 얻는다.
+
+임의의 유한 지표에서 모든 $R(t/n)$의 공통 주기를 취하면 이차형식은 실수 제곱의 평균이므로 주부분행렬은 양의 준정부호이다.
+
+제곱인수 없는 지표에서 $m\triangle n$을 $m,n$ 중 정확히 하나를 나누는 소수들의 집합이라 하면 \eqref{eq:exactQ}는
+\begin{equation}\label{eq:Qproduct}
+ Q_{mn}=\frac7{24}\prod_{p\in m\triangle n}r_p,
+ \qquad r_2=-\frac9{14},\quad r_p=p^{-2}\ (p\text{ odd}).
+\end{equation}
+ $\mathcal S$의 모든 소인수를 포함하는 유한 소수 집합 $\mathcal P$를 택한다. $\prod_{p\in\mathcal P}p$의 약수를 이진 소인수 지수 벡터로 표시한다. 같은 정의 \eqref{eq:Q}를 지표 1까지 허용하면 전체 행렬은 $q_R\bigotimes_{p\in\mathcal P}\left(\begin{smallmatrix}1&r_p\\r_p&1\end{smallmatrix}\right)$이다. 각 인자의 고유값은 $1\pm r_p$이므로 전체 텐서 행렬의 최소 및 최대 고유값은 $q_R\prod_{p\in\mathcal P}(1-|r_p|)$ 및 $q_R\prod_{p\in\mathcal P}(1+|r_p|)$이다. 빠진 약수에서는 $z$를 0으로 연장한다. 대응 이차형식은 변하지 않으며 Euler 곱에서
+\begin{align*}
+ q_R(1-9/14)\prod_{p>2}(1-p^{-2})&=\frac5{6\pi^2},\\
+ q_R(1+9/14)\prod_{p>2}(1+p^{-2})&=\frac{23}{4\pi^2}.
+\end{align*}
+인자를 생략하면 하부 곱은 커지고 상부 곱은 작아지므로 \eqref{eq:spectral}이 성립한다. 최적성을 위해 처음 $s$개 소수의 곱의 모든 약수를 택하고 그 곱에 포함되지 않은 하나의 추가 소수를 모든 약수에 곱한다. 따라서 지표 1을 피하면서 \eqref{eq:exactQ}의 원소를 보존한다. $s\to\infty$에서 텐서의 양 극단 고유값은 표시한 상수로 수렴한다. 실제 뫼비우스 가중 벡터가 어느 극단을 달성한다고 가정하지 않고 최적성을 증명했다.
+\end{proof}
+
+\begin{theorem}[명시적 부호 에너지 비교]\label{thm:energy}
+ $Y\ge1$에서 다음을 두자.
+\[
+ P_Y=\int_Y^{2Y}\sum_{1<n\le N_Y}\mu(n)^2 w_n(X)^2\dd X.
+\]
+무조건적으로 다음이 성립한다.
+\begin{equation}\label{eq:compare}
+ (\lambda_--q_R)P_Y\le E(Y)-\Cn(Y,1)\le(1+\lambda_+-q_R)P_Y .
+\end{equation}
+특히 $E(Y)-\Cn(Y,1)=O(Y^2)$이고
+\begin{equation}\label{eq:psd}
+ \Cn(Y,1)\le E(Y)+(q_R-\lambda_-)P_Y.
+\end{equation}
+\end{theorem}
+\begin{proof}
+ $z_n(X)=\mu(n)w_n(X)$라 두고 $A_Y=\int_Y^{2Y}\sum_n z_n^2R(X/n)^2\dd X$ 및 $H_Y=\int_Y^{2Y}z^TQz\dd X$라 둔다. 모든 지표는 $[2,N_Y]$에 있다. 제곱을 전개하고 공명 교차항을 분리하면 정확히
+\begin{equation}\label{eq:decomp}
+ E(Y)=\Cn(Y,1)+A_Y+H_Y-q_RP_Y.
+\end{equation}
+대각항 $Q_{nn}=q_R$를 이용한 항등식이며 $|R|\le1$로 $0\le A_Y\le P_Y$이다. 제곱인수를 갖는 지표에서 $z_n=0$이므로 \eqref{eq:spectral}를 적분하면 $\lambda_-P_Y\le H_Y\le\lambda_+P_Y$이다. 이것이 바로 \eqref{eq:compare}의 양측 상계이다. 마지막으로 $P_Y\le(2\log2)^2N_YY=O(Y^2)$이다. 모든 추정은 원래 가중치와 실제 부호 뫼비우스 계수를 사용한다.
+\end{proof}
+
+\subsection{실제 뫼비우스 가중치의 정확한 보정 주항}\label{sec:actualcorrection}
+최적 스펙트럼 구간은 임의의 벡터에 대해 균일하다. 그러나 실제 벡터 $\mu(n)w_n(X)$에서는 기약비가 고정되면 부호가 공통인수가 아니라 분자와 분모에만 의존한다. 따라서 \eqref{eq:decomp}의 보정항에서 주항뿐 아니라 그 부호까지 결정할 수 있다.
+ $0<u\le2$에서 $W(u)=u\log u$, $W(0)=0$, $u>2$에서 $W(u)=0$으로 둔다. $c_0=6/\pi^2$, $q_R=7/24$ 및 다음을 정의한다.
+\begin{align*}
+ I_2&=\int_0^2 W(u)^2\dd u,\qquad I_1=\int_0^2 u^2\log u\dd u,\\
+ I_A&=\int_0^2 W(u)^2R(1/u)^2\dd u,\\
+ I_{a,b}&=\int_0^{2/\max(a,b)}W(au)W(bu)\dd u,\\
+ h_q&=\prod_{p\mid q}\frac{p}{p+1},\\
+ I_H&=\sum_{\substack{a,b\ge1,
+(a,b)=1\\a,b\text{ squarefree}}}
+ \mu(a)\mu(b)h_{ab}Q_{ab}I_{a,b}.
+\end{align*}
+여기서 $Q_{ab}$는 동일한 공통 주기 정의 \eqref{eq:Q}로 지표 $1$까지 포함한다. 빈 곱은 $1$이다. $|I_{a,b}|\le4/\max(a,b)$이며 \eqref{eq:exactQ}에서 계수는 $3/(4a^2b^2)$ 이하이므로 $I_H$의 급수는 절대수렴한다.
+\begin{theorem}[양의 산술 보정항과 균일 오차]\label{thm:actualcorrection}
+RH를 가정하지 않고 모든 실수 $Y\ge1$에서
+\begin{align}
+ E(Y)-\Cn(Y,1)&=\kappa Y^2+\mathcal R(Y),\label{eq:correctionmain}\\
+ \kappa&=\frac9{\pi^2}(I_A+I_H-q_RI_2),\qquad
+ |\mathcal R(Y)|\le260Y^{3/2}.\label{eq:correctionerr}
+\end{align}
+상수는 $0.0464364<\kappa<0.0464571$을 만족한다. 특히
+\begin{equation}\label{eq:positivecorrection}
+ \Cn(Y,1)\le E(Y)-0.04Y^2\qquad(Y\ge2^{31}).
+\end{equation}
+또한 모든 $Y\ge1$에서 $\Cn(Y,1)\ge-0.0465Y^2-260Y^{3/2}$이다. 이 추정은 원래의 가중치와 부호를 보존한 실제 산술합에 관한 것이다.
+\end{theorem}
+\begin{proof}
+정수 $q\ge1$ 및 실수 $T\ge0$에 대해 $A_q(T)=\sum_{n\le T,(n,q)=1}\mu(n)^2$로 두고 $d(q)$는 $q$의 양의 약수 개수라 하자. 먼저 균일 개수 추정
+\begin{equation}\label{eq:countcoprime}
+ |A_q(T)-c_0h_qT|\le(d(q)+2)\sqrt T
+\end{equation}
+은 모든 $q,T$에서 성립함을 보인다. $T\ge1$이면 $\mu(n)^2=\sum_{d^2\mid n}\mu(d)$로 전개하고 포함배제로 $q$와 서로소인 나머지 정수를 센다. $U$ 이하 내부 개수는 $(\varphi(q)/q)U$이고 오차는 $d(q)$ 이하이다. 따라서 전체 바닥함수 오차는 $d(q)\sqrt T$ 이하이다. 제곱 약수 합을 완성하는 비용은 $T\sum_{d>\sqrt T}d^{-2}\le2\sqrt T$이다. 완성된 밀도는 $(\varphi(q)/q)\prod_{p\nmid q}(1-p^{-2})=c_0h_q$이다. $T<1$에서는 개수가 0이고 $c_0h_qT\le\sqrt T$이다.
+
+ $H(X)=\sum_{m,n\ge2}\mu(m)\mu(n)W(m/X)W(n/X)Q_{mn}$로 두면 $H_Y=\int_Y^{2Y}H(X)\dd X$이다. 일시적으로 지표 $1$을 포함한다. $m=ga,n=gb,(a,b)=1$로 놓으면 영이 아닌 항은 $a,b,g$가 제곱인수 없이 $(g,ab)=1$일 때만 나온다. 그 뫼비우스 곱은 $\mu(a)\mu(b)$이며 $Q_{ga,gb}=Q_{ab}$이다. 따라서 지표 $1$을 포함한 합은 정확히
+\begin{equation*}
+ \sum_{\substack{(a,b)=1\\a,b\text{ squarefree}}}\mu(a)\mu(b)Q_{ab}
+ \sum_{\substack{g\le 2X/\max(a,b)\\(g,ab)=1}}
+ \mu(g)^2W(ag/X)W(bg/X).
+\end{equation*}
+식 \eqref{eq:countcoprime}과 Stieltjes 부분합을 내부 개수에 적용한다. $L=2/\max(a,b)$, $[0,L]$ 위의 $f(u)=W(au)W(bu)$에 대해 내부 합을 $c_0h_{ab}XI_{a,b}$로 바꿀 때의 오차는
+\[
+ (d(ab)+2)\sqrt{LX}\bigl(|f(L)|+\operatorname{Var}_{[0,L]}f\bigr).
+\]
+이유는 끝점 항과 개수 오차의 적분을 $[0,LX]$에서의 개수 오차 상한과 끝점 값 및 전변동으로 제어할 수 있기 때문이다. $[0,2]$에서 $|W|\le2\log2<1.4$ 및 $\operatorname{Var}W=2/e+2\log2<2.2$이므로 마지막 괄호는 $9$ 미만이다. $LX<1$에서도 성립하므로 모든 기약비에 대해 합할 수 있다. 서로소 $a,b$에서 $d(ab)=d(a)d(b)$이고 $1/\sqrt{\max(a,b)}\le1$을 버리며 $\sum_{a\ge1}d(a)/a^2=\zeta(2)^2$를 이용하면 전체 오차는
+\[
+ \frac{27\sqrt2}{4}\bigl(\zeta(2)^4+2\zeta(2)^2\bigr)\sqrt X.
+\]
+ $X\ge1$에서 $|W(1/X)|\le1/e<0.4$ 및 $|Q_{1b}|\le3/(4b^2)$이므로 지표 $1$을 제거하는 비용은 $2$ 미만이다. 따라서
+\begin{equation}\label{eq:Hmain}
+ |H(X)-c_0XI_H|\le130\sqrt X\qquad(X\ge1).
+\end{equation}
+
+다음으로 다음을 정의한다.
+\begin{align*}
+ A(X)&=\sum_{n\ge2}\mu(n)^2W(n/X)^2R(X/n)^2,\\
+ P_0(X)&=\sum_{n\ge2}\mu(n)^2W(n/X)^2.
+\end{align*}
+각각 적분하여 $A_Y,P_Y$를 얻는다. 함수 $f_A(u)=W(u)^2R(1/u)^2$는 $u=0$에서 0으로 연속 연장되고 $f_A(2)=0$이다. $R(1/u)$가 진동하더라도 전변동은 유한하다. $|R|\le1$이고 거의 모든 점에서 $|R'|\le3$이므로
+\begin{align*}
+ \operatorname{Var}_{[0,2]}f_A
+ &\le 2e^{-2}+4\log^22+6\int_0^2\log^2u\dd u<16.
+\end{align*}
+곱 미분법칙으로 먼저 $[\delta,2]$에서 상계를 얻고 연속성과 적분 가능성으로 $\delta\downarrow0$ 극한을 취한다. 식 \eqref{eq:countcoprime}을 $q=1$에서 적용하고 $n=1$ 항을 제거하면
+\begin{equation}\label{eq:Amain}
+ |A(X)-c_0XI_A|\le70\sqrt X.
+\end{equation}
+ $W^2$의 끝점 값 $4\log^22$ 및 전변동 $2e^{-2}+4\log^22$를 이용해 같은 추정을 적용하면
+\begin{equation}\label{eq:Pmain}
+ |P_0(X)-c_0XI_2|\le19\sqrt X.
+\end{equation}
+세 명시적 상수 모두 지표 $1$을 제거한 비용을 포함한다. 식 \eqref{eq:Hmain}--\eqref{eq:Pmain}을 \eqref{eq:decomp}에 대입하고 $[Y,2Y]$에서 $X$와 $\sqrt X$를 적분하면 다음 비교로 \eqref{eq:correctionmain}--\eqref{eq:correctionerr}가 성립한다.
+\[
+ (130+70+19q_R)\frac23(2\sqrt2-1)<260.
+\]
+
+이제 계수의 부호와 값을 인증한다. 직접 적분으로 $I_2=\frac83\log^22-\frac{16}9\log2+\frac{16}{27}$, $I_1=\frac83\log2-\frac89$이며 $a\le b$에 대해
+\[
+ I_{a,b}=\frac{a}{b^2}\bigl(I_2+I_1\log(a/b)\bigr).
+\]
+두 적분 $I_1,I_2$는 $(0,1)$ 안에 있다. 절단값 $N\ge1$에서 $\max(a,b)>N$인 $I_H$의 생략항 절댓값 합은
+\begin{align*}
+ \frac32\sum_{b>N}\frac{(1+\log b)^2}{b^4}
+ &\le\frac{3}{2N^3}\left(\frac{(1+\log N)^2}{3}
+ +\frac{2(1+\log N)}9+\frac2{27}\right).
+\end{align*}
+이 계산은 $\sum_{a\le b}1/a\le1+\log b$, $h_{ab}\le1$ 및 대칭성을 이용한다. 적분 판정의 피적분함수는 $b\ge1$에서 감소한다. $t=1/u$를 대입하면 대각 적분은 $I_A=\int_{1/2}^\infty R(t)^2t^{-4}\log^2t\dd t$이다. $T\ge1$ 이후 꼬리는 비음수이고 다음 이하이다.
+\[
+ T^{-3}\left(\frac{\log^2T}{3}+\frac{2\log T}{9}+\frac2{27}\right).
+\]
+유한 적분을 반정수에서 나누면 각 셀에서 $R(t)=\alpha t+\beta$이다. 필요한 $t^{-k}\log^2t$, $k=2,3,4$의 원시함수는
+\[
+ -t^{1-k}\left(\frac{\log^2t}{k-1}+\frac{2\log t}{(k-1)^2}+\frac2{(k-1)^3}\right).
+\]
+동봉한 유리수 구간 코드는 $N=T=128$에서 유한합(순서를 구분한 기약비 항 4663개 및 반단위 셀 255개)을 평가하고 위 두 꼬리 상계를 적용한다. 로그는 $1\le x\le2$로 환원한 뒤 $2\operatorname{arctanh}((x-1)/(x+1))$의 양항 급수로 구간을 얻고 $\pi$는 Machin 공식으로 구간을 얻는다. 유리수 바깥쪽 반올림으로 다음 엄밀한 포함구간을 얻는다(소수 끝점은 유리수이다).
+\begin{align*}
+ 0.04907150&<I_A<0.04907580,\\
+ 0.18896727&<I_H<0.18898558,\\
+ 0.0464364&<\kappa<0.0464571.
+\end{align*}
+오차 추정의 모든 수치 상수도 같은 유리수 구간으로 확인한다. $\sqrt{2^{31}}>46000$이고 $0.0464-260/46000>0.04$이므로 \eqref{eq:positivecorrection}이 성립한다. $E(Y)\ge0$ 및 $\kappa<0.0465$로부터 $\Cn(Y,1)$의 하계가 따른다.
+\end{proof}
+\begin{corollary}[정확한 극한 전달]
+정규화한 차이 $(E(Y)-\Cn(Y,1))/Y^2$는 RH를 가정하지 않고 엄밀히 양인 상수 $\kappa$로 수렴한다. 따라서 모든 충분히 큰 이진 $Y$에서의 무조건적 상계 $\Cn(Y,1)\le K Y^2$는 여전히 RH와 동치이다. 다만 산술 보정항 자체는 이제 명시적인 더 작은 차수의 오차와 함께 결정되었다.
+\end{corollary}
+
+\section{멜린 영점 검출과 단측 표본}
+먼저 삼각 가중치의 해석적 성질을 기록한다. 모든 복소수 $s$에서 멜린 변환은 다음 전해석함수이다.
+\begin{equation}\label{eq:V}
+ V(s)=\int_{1/2}^{2}v(u)u^{s-1}\dd u
+ =\frac{2^{-s}-3+2^{s+1}}{s(s+1)}.
+\end{equation}
+ $0,-1$에서의 외관상 특이점은 제거 가능하다. 분자는 $(2^s-1)(2-2^{-s})$로 인수분해되므로 $\Re s>0$에서 $V(s)\ne0$이다. $\Re s>1$에서 항별 적분이 절대수렴하고
+\begin{equation}\label{eq:Mellin}
+ \int_1^\infty B(X)X^{-s-1}\dd X=-V(s)\frac{\zeta'(s)}{\zeta(s)}-\frac{3}{4(s-1)}.
+\end{equation}
+실제로 $\Lambda(1)=0$이며 $n\ge2$에서 $v(n/X)$의 영이 아닌 부분은 모두 $X\ge1$에 있다. $V(1)=3/4$이므로 1에서의 극은 소거된다. 모든 비자명 영점 $\rho$는 연장된 함수의 극이며 유수는 $-m_\rho V(\rho)$이다. 여기서 $m_\rho$는 중복도이다.
+
+\begin{lemma}[표본 사이의 제어]\label{lem:mesh}
+ $\Theta=\sup_\rho\Re\rho$라 하자. 모든 $\eta>0$에 대해 국소 절대연속함수 $S$는 $X\ge2$의 거의 모든 점에서 다음을 만족한다.
+\begin{equation}\label{eq:derivative}
+ |S'(X)|\ll_\eta X^{\Theta-1+\eta}.
+\end{equation}
+또한 $|S(X)-B(X)|\le2$, $J(X)\sim\tfrac12 X\log X$이며 양의 정수 $X$에서
+\begin{equation}\label{eq:delta}
+ S(X)=B(X)-\frac{\ind_{X\text{ odd}}}{4X}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+ $v$의 리만합에 대한 전변동 비교로 $|\sum_n v(n/X)-3X/4|\le2$이다. $v(n/X)$의 두 등차수열을 합하면 정수 $X$에서 정확히 $3X/4+\ind_{X\text{ odd}}/(4X)$이다. 소수정리와 부분합으로 $\sum_p\log p\,v(p/X)^2\sim X/2$이다. 지지 위에서 $\log p=\log X+O(1)$이다. 지수 2 이상의 소수 거듭제곱은 $\Lambda$ 제곱합에 $O(\sqrt X\log^3(2X))$만을 기여하며, $(\Lambda-1)^2$의 일차항과 상수항은 $O(X)$이다. 이로써 $J$에 관한 주장이 따른다.
+
+표준 절단 명시식과 영점 개수 $N(T)=O(T\log(2T))$에서 $\psi(t)-t\ll_\eta t^{\Theta+\eta}$이다. 반정수에서 $t$와 같은 규모의 높이로 절단하고 $\sum_{0<|\Im\rho|\le T}|\rho|^{-1}=O(\log^2(2T))$를 사용한다. 이웃 반정수에서 실수로 옮기는 비용은 $O(\log(2t))$이다. $\Theta=1$이면 Chebyshev 상계로도 충분하다. Abel 부분합을 적용하면 $A_1(t):=\sum_{n\le t}n(\Lambda(n)-1)\ll_\eta t^{1+\Theta+\eta}$이다. 각 콤팩트 구간의 유한한 절점을 제외하고 삼각 합을 미분하면
+\[
+ X^2S'(X)=A_1(2X)-3A_1(X)+2A_1(X/2).
+\]
+따라서 \eqref{eq:derivative}를 얻으며 절점에서의 연속성으로 이를 적분할 수 있다.
+\end{proof}
+
+\begin{lemma}[단측 멜린 보조정리]\label{lem:landau}
+ $a\ge1/2$이고 고정 부호 $\tau\in\{-1,1\}$에 대해 모든 충분히 큰 실수 $X$에서 $\tau B(X)\le K X^a$이면, 실수부가 $a$보다 큰 제타 영점은 없다.
+\end{lemma}
+\begin{proof}
+ $X\ge X_0\ge2$에서 $F(X)=K X^a-\tau B(X)\ge0$이라 하자. 이 멜린 적분은 실수부가 충분히 크면 수렴한다. 실수 수렴 경계를 $b$라 한다. \eqref{eq:Mellin}에 의해 적분은 $KX_0^{a-s}/(s-a)$의 가능한 극을 포함하는 $\Re s>0$의 유리형 연장을 갖는다. $s>a$인 각 실수점에서는 해석적이다. 교대 eta 급수가 $(0,1)$에서 양이므로 이 구간에는 실수 제타 영점이 없으며 1의 극은 이미 소거되었다.
+
+ $b>a$라면 연장이 해석적인 $b$ 중심의 원판을 택한다. $b$에 충분히 가까운 실수 $\sigma>b$에서 왼쪽 방향 변수 $z=\sigma-s$에 대한 Taylor 계수는
+\[
+ \frac{1}{n!}\int_{X_0}^\infty F(X)X^{-\sigma-1}(\log X)^n\dd X\ge0 .
+\]
+Taylor 급수의 수렴 반경 내에서 $b$의 바로 왼쪽 실수점을 택한다. 양의 지수급수에 Tonelli 정리를 적용하면 그 점에서 수렴하는 합은 원래 멜린 적분과 같아서 $b$의 정의에 모순이다. 따라서 $b\le a$이다. 적분은 국소 균등수렴에 의해 $\Re s>a$에서 정칙이다. 그러나 유리형 표현은 \eqref{eq:Mellin}, \eqref{eq:V}에 따라 실수부가 $a$보다 큰 비자명 영점에서 영이 아닌 유수를 갖는다. 해석적 연장의 유일성에 모순이다.
+\end{proof}
+
+\begin{proof}[정리 \ref{thm:main}의 증명]
+ (2)를 가정하되 $\Theta>1/2$라고 하자. $\eta>0$와 $\max(1/2,\Theta-1/4+\eta)<a<\Theta$인 $a$를 택한다. 네제곱 격자 간격은 $O(X^{3/4})$이다. \eqref{eq:recon}, \eqref{eq:derivative}, $|B-S|\le2$로 $\tau\Lp P(k^4)$의 상계는 모든 충분히 큰 실수 $X$에서 $\tau B(X)\le K'X^a$로 전달된다. 격자 오차가 $O_\eta(X^{\Theta-1/4+\eta})$이고 $X^{1/2}(1+\log X)^M=O(X^a)$이기 때문이다. 보조정리 \ref{lem:landau}는 $a<\Theta$에 모순이다. 함수방정식으로 RH를 얻는다. (3)이 성립하면 $S(k^4)^2\le J(k^4)=O(k^4\log k)$이므로 \eqref{eq:recon}에서 $M=1/2$인 (2)가 나오며 처음에 고정한 $M$과 무관하게 같은 논증으로 RH를 얻는다.
+
+ (4)와 (5)는 $E(Y)\ge0$ 및 \eqref{eq:compare}로 동치이다. (4) 아래 보조정리 \ref{lem:dyadic}에서 같은 이진 척도의 $\norm{B}_{L^2[Y,2Y]}\ll Y$를 얻는다. $\sigma>1/2$에 대해 Cauchy--Schwarz 부등식으로
+\[
+ \int_Y^{2Y}|B(X)|X^{-\sigma-1}\dd X\ll_\sigma Y^{1/2-\sigma}.
+\]
+이진 구간에 합하면 $\Re s>1/2$에서 멜린 적분의 절대 및 국소 균등수렴을 얻는다. \eqref{eq:Mellin}으로 그 영역의 모든 영점이 배제되고 대칭성으로 RH가 따른다. 역으로 RH 아래 다음 절의 명시식에서 $B(X)=O(\sqrt X)$이다. \eqref{eq:recon}으로 (2), $J(X)\sim X\log X/2$로 (3), \eqref{eq:D}로 (4)가 즉시 성립하며 \eqref{eq:compare}에서 (5)가 따른다. (5)는 (6)을 함의한다. (6)에서도 같은 멜린 논증으로 RH가 따른다. 고정 $\sigma>1/2$에서 $0<\epsilon<2\sigma-1$을 택하면 \eqref{eq:compare}로 $E(Y)\ll_\epsilon Y^{2+\epsilon}$이고 이진 Cauchy--Schwarz로 $G_\mu$의 멜린 적분은 $\Re s>1/2$에서 정칙이다. 다음 정리에서 보이듯 그 연장은 \eqref{eq:Mellin}에 $(2^{1-s}-1)$을 곱한 식과 $\Re s>0$ 위의 정칙함수의 합이다. 이 승수는 $0<\Re s<1$에서 영이 아니므로 같은 영점을 배제한다.
+\end{proof}
+
+\begin{theorem}[에너지의 정확한 성장 지수]\label{thm:exponent}
+ $\Theta=\sup_\rho\Re\rho$라 하자. $Y=2^j$에서 무조건적으로
+\begin{equation}\label{eq:exponent}
+ \limsup_{j\to\infty}\frac{\log(1+E(2^j))}{j\log2}=1+2\Theta.
+\end{equation}
+ $\Theta>1/2$이면 $E(2^j)$를 $(\Cn(2^j,1))_+$로 바꿔도 같은 등식이 성립한다.
+\end{theorem}
+\begin{proof}
+아래 명시식 \eqref{eq:explicitB}는 RH 없이 성립한다. $|X^\rho|\le X^\Theta$이다. 또 $\sum_\rho m_\rho|V(\rho)|<\infty$이므로 절대수렴 영점 급수에서 $B(X)=O(X^\Theta)$를 얻는다. \eqref{eq:D}로 $G_\mu(X)=O(X^\Theta)$이고 따라서 $E(Y)=O(Y^{1+2\Theta})$이다. 역으로 처음 $\Re s>1$에서 $M_B(s)$를 다음 멜린 적분으로 정의한다.
+\[M_B(s)=\int_1^\infty B(X)X^{-s-1}\dd X.\]
+정확한 이진 관계에서
+\begin{equation}\label{eq:GMellin}
+ \int_4^\infty G_\mu(X)X^{-s-1}\dd X=(2^{1-s}-1)M_B(s)+H(s),
+\end{equation}
+여기서 $H$는 $\Re s>0$에서 정칙이다. 유한구간 적분은 전해석함수이고 보정항 $X^{-1}\log X\,R(X)$의 멜린 적분은 $\Re s>-1$에서 절대수렴한다. 열린 임계띠에서는 $|2^{1-s}|>1$이므로 승수의 영점은 없다. 따라서 \eqref{eq:Mellin}에 의해 \eqref{eq:GMellin}은 모든 비자명 영점에서 실제 극을 갖는다. 만일 \eqref{eq:exponent}의 좌변이 $1+2\Theta$보다 작으면 $0<a<\Theta$를 택하여 모든 충분히 큰 이진 척도에서 $E(Y)\le Y^{1+2a}$가 되게 한다. $\sigma>a$에서 Cauchy--Schwarz로
+\[
+ \int_Y^{2Y}|G_\mu(X)|X^{-\sigma-1}\dd X\le Y^{a-\sigma}.
+\]
+합하면 $\Re s>a$에서 정칙이므로 실수부가 $a$보다 큰 영점에서의 극과 모순이다. 상한 $\Theta$의 달성 여부와 관계없이 \eqref{eq:exponent}가 성립한다. 마지막으로 $\Theta>1/2$이면 임의의 $1/2<a<\Theta$를 택한다. 무한히 큰 부분수열에서 $E(Y)>Y^{1+2a}$이고 \eqref{eq:compare}로 그 부분수열의 충분히 큰 항에서 $(\Cn(Y,1))_+\ge E(Y)-O(Y^2)\ge E(Y)/2$이다. $a$를 $\Theta$로 올리고 $\Cn(Y,1)\le E(Y)+O(Y^2)$의 상계와 결합한다. $\Theta=1/2$에서 양의 부분의 지수에 관한 주장은 필요하지 않다.
+\end{proof}
+
+\begin{corollary}[RH 실패 시의 긴 양의 블록]
+ $\Theta>1/2$이면 모든 $0<d<1$에 대해 $K\le k\le K+\lfloor K^{1-d}\rfloor$인 모든 $k$에서 $C(k^4)>0$인 정수 $K$가 무한히 존재한다. 각 블록에서 $S(k^4)$는 미리 지정한 양 또는 음의 부호를 가진다.
+\end{corollary}
+\begin{proof}
+ $0<\eta<\min(d/12,(\Theta-1/2)/2)$를 택한다. 보조정리 \ref{lem:landau}에 의해 각 $\tau$에 대해 임의로 큰 $x$에서 $\tau B(x)>2x^{\Theta-\eta}$이며 따라서 $\tau S(x)>x^{\Theta-\eta}$이다. \eqref{eq:derivative}에 의해 $[x,x+x^{1-3\eta}]$ 전체에서 변화량은 $O_\eta(x^{\Theta-2\eta})$이다. $K=\lceil x^{1/4}\rceil$라 하자. 해당 $k$에 대해 $0\le k^4-x=O(x^{1-d/4})=o(x^{1-3\eta})$이다. 따라서 $S(k^4)^2\gg x^{2(\Theta-\eta)}$가 $J(k^4)\ll x\log x$를 지배한다. 주장이 성립한다.
+\end{proof}
+
+\section{전체 영점 위치로부터의 명시적 상계}\label{sec:full}
+정확한 의존관계를 드러내기 위해 RH 아래의 상계를 증명한다. RH 여부와 무관하게 모든 $X>2$에서 콤팩트 지지 명시식은 다음과 같다.
+\begin{equation}\label{eq:explicitB}
+ B(X)=-\sum_\rho m_\rho X^\rho V(\rho)-\sum_{j\ge1}X^{-2j}V(-2j).
+\end{equation}
+이하 $\rho$는 서로 다른 비자명 영점이고 중복도 $m_\rho$를 명시한다. 식은 $\psi$에 대한 폰 망골트 명시식을 분포 미분하고 지지가 $t>1$인 $v(t/X)$와 쌍대 적분하여 얻는다. $0\le\sigma\le1$에서 $V(\sigma+it)=O((1+|t|)^{-2})$ 및 영점 개수 상계로 절대수렴한다. 조각선형 가중치는 도함수 전변동을 균일하게 제어한 매끄러운 근사로 처리한다. 또한 $0\le V(-2j)\le4^j/(2j)$이다.
+완성 제타 함수 $\xi(s)=\frac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$는 다음을 만족한다.
+\begin{equation}\label{eq:A}
+ \sum_\rho\frac{m_\rho}{\rho(1-\rho)}=2\frac{\xi'(1)}{\xi(1)}
+ =2+\gamma_E-\log(4\pi)=:\Az.
+\end{equation}
+첫 등식은 정준곱의 1과 0에서의 로그미분을 빼고 $\xi(s)=\xi(1-s)$를 이용해 얻는다. 둘째 등식은 1에서의 Laurent 전개에서 따른다. 급수는 절대수렴한다. 대칭성에 의해 이는 $\sum_\rho m_\rho\Re(1/\rho)$의 두 배이고 각 실수부는 양이다. RH 아래 \eqref{eq:A}의 좌변은 $\sum_\rho m_\rho/|\rho|^2$와 같다. \eqref{eq:V}의 임계선 분자는 $3+5/\sqrt2$ 이하이고 $|\rho+1|\ge|\rho|$이다. 따라서 RH 아래
+\begin{equation}\label{eq:Bbound}
+ |B(X)|\le K_B\sqrt X+\frac{2}{X^2-4},\qquad
+ K_B=(3+5/\sqrt2)\Az<0.301889 .
+\end{equation}
+엄밀한 상수 비교는 제\ref{sec:cert}절에서 인증한다. 자명 영점 꼬리는 표시된 기하급수로 상계한다.
+
+\subsection{비공명 에너지}
+\begin{lemma}[제곱인수 없는 정수의 대각 상계]\label{lem:P}
+\[
+ P_Y\le\frac9{\pi^2}I_2Y^2+22Y^{3/2},\quad
+ I_2=\int_0^2(u\log u)^2\dd u=\frac83\log^22-\frac{16}9\log2+\frac{16}{27}.
+\]
+\end{lemma}
+\begin{proof}
+ $A(t)=\sum_{n\le t}\mu(n)^2$에 대해 $\mu(n)^2=\sum_{d^2\mid n}\mu(d)$ 및 Euler 곱에서 $t\ge1$이면 $|A(t)-(6/\pi^2)t|\le3\sqrt t$이다. 실제로 바닥함수 오차는 $\sqrt t$ 이하이고 꼬리는 $t\sum_{d>\sqrt t}d^{-2}\le2\sqrt t$이다. 같은 상계는 $[0,1)$에서도 성립한다. $g(0)=0$으로 연장한 $[0,2]$ 위의 $g(u)=(u\log u)^2$의 전변동은 $2e^{-2}+4\log^22$이고 끝점 값은 $4\log^22$이다. Stieltjes 부분합으로
+\begin{align*}
+ \sum_{n\le2X}\mu(n)^2g(n/X)
+ &\le (6/\pi^2)XI_2+3\sqrt{2X}(2e^{-2}+8\log^22)\\
+ &\le (6/\pi^2)XI_2+18\sqrt X .
+\end{align*}
+비음수 $n=1$ 항을 제거하고 $[Y,2Y]$에서 적분한다. $18\cdot\frac23(2\sqrt2-1)<22$이다. $I_2$의 식은 직접 적분으로 얻는다.
+\end{proof}
+식 \eqref{eq:D}, \eqref{eq:Bbound}에서 $X\ge Y\ge8$에 대해
+\begin{align*}
+ |G_\mu(X)|&\le K(Y)\sqrt X,\\
+ K(Y)&=(8+11/\sqrt2)\Az+\frac{16/(Y^2-16)+2/(Y^2-4)}{\sqrt Y}
+ +\frac{\log Y}{Y^{3/2}}.
+\end{align*}
+마지막 두 항은 $Y\ge8$에서 감소한다. 유리수 인증에서 $K(4096)<0.730$, $9I_2/\pi^2<0.586$, $\lambda_->0.0844$이다. 따라서 $Y\ge4096$에서 \eqref{eq:psd} 및 보조정리 \ref{lem:P}에 의해
+\begin{equation}\label{eq:improvedC}
+ \frac{\Cn(Y,1)}{Y^2}<\frac32(0.730)^2+
+  \left(\frac7{24}-0.0844\right)\left(0.586+\frac{22}{\sqrt Y}\right).
+\end{equation}
+ $Y=4096$에서 우변은 $0.993$ 미만이고 $Y=65536$에서 $0.939$ 미만이다. 우변은 감소한다. 따라서 \eqref{eq:mainCnr}와 \eqref{eq:strongCnr}를 증명하며 특히 $j\ge12$에서 $\Cn(2^j,1)<4^j$이다. 여기서 RH는 전체 에너지 상계에만 사용된다. 제\ref{sec:energy}절의 스펙트럼 및 부호 비교는 무조건적이며 이 척도의 남은 부호 에너지에 대한 직접 상계는 RH의 충분조건이다.
+
+\begin{corollary}[실제 비공명합의 강화된 상계]\label{cor:actualupper}
+RH 아래
+\begin{align*}
+ \Cn(Y,1)&<0.76Y^2 &&(Y\ge2^{31}),\\
+ \limsup_{Y\to\infty}\frac{\Cn(Y,1)}{Y^2}&<0.751.
+\end{align*}
+\end{corollary}
+\begin{proof}
+앞의 $K(4096)<0.730$ 추정에서 $E(Y)<\frac32(0.730)^2Y^2$이다. 식 \eqref{eq:positivecorrection}에서 $Y\ge2^{31}$이면 부호 비공명 에너지는 $[\frac32(0.730)^2-0.04]Y^2<0.76Y^2$이다. 또한 앞의 유리수 인증에서 $K(Y)\to(8+11/\sqrt2)A_\zeta<0.729$이다. 식 \eqref{eq:correctionmain}--\eqref{eq:correctionerr}로 극한 상계 $\frac32(0.729)^2-0.0464<0.751$을 얻는다. 이 결론에서는 $E(Y)$의 상계에만 RH를 사용하며 보정항은 무조건적이다.
+\end{proof}
+
+\subsection{잔여 면적 및 네제곱 보간}
+평활 Perron 핵 $1/(s(s-1))$에서 $X>1$에 대해
+\begin{equation}\label{eq:Gr}
+ G_r(X)=-\sum_\rho\frac{m_\rho X^\rho}{\rho(\rho-1)}+\log(2\pi)
+         -\sum_{j\ge1}\frac{X^{-2j}}{2j(2j+1)}.
+\end{equation}
+이를 얻기 위해 $\Re s>1$인 직선에서 $-(\zeta'/\zeta)(s)X^s/(s(s-1))$를 적분한다. 핵의 반전은 경계값 0인 $(X/n-1)_+$를 준다. 경로를 이동하면 1의 이중극 기여는 $X(\log X-1-\gamma_E)$, 0의 극 기여는 $\log(2\pi)$이다. 나머지 유수는 표시한 영점 항이다. 경로 이동은 영점을 피하는 표준 명시식 직사각형과 이차 분모를 사용한다. 영점 개수에 의해 비자명 영점 급수는 절대수렴하고 $X>1$에서 자명 영점 항도 수렴한다(\cite{Titch} 참조). RH 아래
+\[
+ |G_r(X)|\le\Az\sqrt X+\log(2\pi)+\frac{1}{6(X^2-1)}.
+\]
+ $\frac23(2\sqrt2-1)\Az<0.057$이므로 적분하여 모든 충분히 큰 $Y$에서 \eqref{eq:mainarea}를 얻는다. 또한 $e^{-t/2}G_r(e^t)$는 절대 균등수렴 급수 $\sum_\rho m_\rho e^{i\Im\rho\,t}/|\rho|^2$와 0으로 수렴하는 항의 합이다. 급수는 유한 삼각합의 균등극한이므로 균등연속이다. 네제곱 셀의 로그 길이 $4\log(1+1/j)$가 0으로 가므로 셀 내부 점 및 두 끝점의 $G_r$ 값은 셀 위에서 균일하게 $o(\sqrt X)$ 차이만 갖는다. \eqref{eq:diff}와 결합하면 RH 아래 $P(X)-G_r(X)=o(\sqrt X)$이다. $\Lp$의 전변동 노름에 의해 $\Lp P(X)=B(X)+o(\sqrt X)$이며 \eqref{eq:Bbound}에서 \eqref{eq:mainLP}를 얻는다.
+
+\subsection{RH 아래 모든 네제곱 표본}
+정수 $X$에서 2의 거듭제곱이 아닌 짝수는 $\Lambda(n)=0$이다. 전변동 2인 $v^2$의 짝수 리만합은 $(X/2)\int v^2=X/4$와 2 이하 차이가 난다. 지지 위에 2의 거듭제곱은 많아야 3개이고 각 항은 1 이하이다. 따라서
+\begin{equation}\label{eq:evenJ}
+ J(X)\ge X/4-5.
+\end{equation}
+식 \eqref{eq:delta}, \eqref{eq:Bbound}에 의해 $X=k^4\ge81$에서 $|S(X)|/\sqrt X$의 상계는 $X$가 증가함에 따라 감소하며 81에서의 제곱은 $1/4-5/81$보다 작다. $k=2$이면 $X=16$이고 2의 거듭제곱이 아닌 짝수 $14,18,20$에서 $J\ge27/16$이다. $(0.303\cdot4+2/252)^2<27/16$이다. $2C=S^2-J$에서 \eqref{eq:allsigns}를 증명한다. $X=1$에서 영이 아닌 $b_n$은 $n=1$ 하나뿐이므로 $C(1)=0$이다.
+
+\section{전역 RH를 사용하지 않는 유한 부호 인증}\label{sec:finite}
+ $H=3\cdot10^{12}$이라 하자. Platt--Trudgian \cite{PT}은 $0<|\Im\rho|\le H$인 모든 영점이 임계선에 놓임을 인증했다. 새로운 영점 계산이 아니라 이 출판된 유한 높이 정리를 사용한다. Hasanalizade--Shen--Wong \cite[Corollary~1.2]{HSW}에 의해 $t\ge H$에서
+\[
+ N(t)=\frac{t}{2\pi}\log\frac{t}{2\pi e}+E_N(t),\qquad |E_N(t)|\le\log t.
+\]
+실제로 그들의 오차 $0.1038\log t+0.2573\log\log t+9.3675$는 이 범위에서 $\log t$ 이하이다($\log t>28$, $\log\log t\le\log t$ 사용). $N(t)$는 양의 허수부 영점을 중복도와 함께 센다. 경계항을 보존한 Stieltjes 부분합으로
+\begin{align}
+ \sum_{|\Im\rho|>H}\frac{m_\rho}{|\Im\rho|^2}
+ &=-\frac{2N(H)}{H^2}+4\int_H^\infty N(t)t^{-3}\dd t\le T_H,\notag\\
+ T_H&=\frac{\log(H/(2\pi))+1}{\pi H}+\frac{4\log H+1}{H^2}.\label{eq:TH}
+\end{align}
+끝점 오차를 $2\log H/H^2$, 적분 오차를 $4\int_H^\infty(\log t)t^{-3}\dd t=(2\log H+1)/H^2$로 제한하면 표시한 오차가 나온다. 식 \eqref{eq:A}와 양성에 의해 $H$ 아래의 $m_\rho/|\rho|^2$ 합은 $\Az$ 이하이며, $H$ 위에서 RH를 가정하지 않는다. 전체 임계띠에서 $V$ 분자의 절댓값은 $7.5$ 이하이다. $[0,1]$ 위의 볼록성으로 $2^{-\sigma}+2^{\sigma+1}+3\le7.5$이다. 또한 $|\rho(\rho+1)|\ge|\Im\rho|^2$이다. 높은 영점에는 허수부와 중복도를 보존하는 대합 $\rho\mapsto1-\overline\rho$를 사용한다. $0\le\beta\le1$, $X\ge1$에서 볼록성으로 $X^\beta+X^{1-\beta}\le X+1$이다. 따라서 대합의 고정점까지 포함하여 $\sum_{|\Im\rho|>H}m_\rho X^{\Re\rho}/|\Im\rho|^2\le (X+1)T_H/2$이다. 제\ref{sec:cert}절의 유리수 비교에서 $(15/4)T_H<1.11\cdot10^{-11}$이므로
+\begin{equation}\label{eq:finiteB}
+ |B(X)|\le0.303\sqrt X+1.11\cdot10^{-11}(X+1)+\frac2{X^2-4}\quad(X>2).
+\end{equation}
+인증 범위를 확대하기 위해 짝수 하계만이 아니라 대각합 자체를 이용한다. 제곱 가중치 $V_2(s)=\int v(u)^2u^{s-1}\dd u$에 두 번 부분적분하면
+\[
+ V_2(s)=\frac{\int u^{s+1}\dd(v^2)'(u)}{s(s+1)},\quad
+ \dd(v^2)'=8\ind_{(1/2,1)}\dd u+2\ind_{(1,2)}\dd u-6\delta_1 .
+\]
+ $0\le\Re s\le1$에서 분자는 $3+14/3+6<14$ 이하이다. 주항 $X/2$와 $V$ 대신 $V_2$를 쓰면 \eqref{eq:explicitB}와 같은 명시식이 적용된다. $v^2\le v$이므로 자명 영점 상계는 변하지 않는다. 같은 대합으로 $14\Az<0.66$, $7T_H<2.08\cdot10^{-11}$이므로
+\[
+ \left|\sum_n\Lambda(n)v(n/X)^2-\tfrac12X\right|
+ \le0.66\sqrt X+2.08\cdot10^{-11}(X+1)+\frac2{X^2-4}.
+\]
+ $X\ge50000^4$에서 지수 2 이상의 소수 거듭제곱 기여는 다음 상계 이하이다: $\sqrt{2X}\log^2(2X)/\log2$ (이는 $10^{-5}X$ 미만이다). $\log^2(2X)/\sqrt X$를 미분하면 이 범위에서 $X$에 대한 비율은 감소한다. 나머지 오차를 $X$로 나눈 값과 이 상계의 합은 $0.001$ 미만이다. 따라서 $\sum_p\log p\,v(p/X)^2\ge0.499X$이다. 지지 위의 $p\ge X/2$와 $(\log p-1)^2\ge(\log p-2)\log p$를 사용하고 소수가 아닌 $J$의 항들은 비음수이므로
+\begin{equation}\label{eq:largeJ}
+ J(X)\ge0.499 X(\log(X/2)-2)\quad(X\ge50000^4).
+\end{equation}
+ $4\le k\le50000$에서는 \eqref{eq:evenJ}, \eqref{eq:finiteB}, \eqref{eq:delta}를 사용한다. 정규화 상계의 제곱은 $1/4-5/256$보다 작다. $k=2,3$은 같은 부등식을 개별 확인하며 $J(16)\ge27/16$을 사용한다. $k\ge50000$에서 \eqref{eq:finiteB}, \eqref{eq:delta}에 의해
+\[
+ |S(k^4)|/k^2\le0.303+1.11\cdot10^{-11}k^2+10^{-6} .
+\]
+블록 $[a,b]$에서 오른쪽 끝점은 그 제곱의 상계를, 왼쪽 끝점은 \eqref{eq:largeJ}의 하계를 준다. 다음 외향 반올림 유리수 비교는 동봉 코드로 검산된다.
+\begin{table}[htbp]\centering
+\caption{ $S(k^4)^2/k^4$와 $J(k^4)/k^4$의 유한 비교.}
+\begin{tabular}{lrr}\toprule
+ $[a,b]$ & 상계 & 하계\\\midrule
+ $[50000,300000]$&1.696&20.252\\
+ $[300000,550000]$&13.402&23.828\\
+ $[550000,630000]$&22.171&25.038\\
+ $[630000,650000]$&24.928&25.309\\
+ $[650000,652000]$&25.218&25.372\\
+ $[652000,653000]$&25.363&25.378\\\bottomrule
+\end{tabular}
+\end{table}
+각 상계는 대응 하계보다 엄밀히 작다. $2C=S^2-J$ 및 작은 표본의 비교를 결합하면 \eqref{eq:finite}가 증명된다. 고정된 $H$로 \eqref{eq:finiteB}의 일차항을 임의로 큰 $X$에서 제곱근 상계로 바꿀 수는 없다.
+
+\subsection{전체 및 비공명 에너지의 유한 상계}
+\begin{theorem}[유한 척도의 에너지 인증]\label{thm:finite-energy}
+앞서 사용한 유한 높이 영점 인증과 영점 개수 상계만으로 다음을 얻는다.
+\begin{equation}\label{eq:finite-energy}
+ E(Y)<0.994Y^2,\qquad \Cn(Y,1)<Y^2
+ \qquad(2^{12}\le Y\le2^{63}).
+\end{equation}
+특히 모든 이진 지표 $12\le j\le63$을 인증한다. 이 인증만으로 더 큰 $Y$에 대한 결론이 따르지는 않는다.
+\end{theorem}
+\begin{proof}
+식 \eqref{eq:finiteB}의 증명에서 낮은 영점의 상수를 $0.303$으로 올림하기 전에는 $X>2$에서 다음이 성립한다.
+\[
+\begin{gathered}
+ |B(X)|\le K_B\sqrt X+c(X+1)+\frac2{X^2-4},\\
+ c=1.11\cdot10^{-11},\qquad K_B=(3+5/\sqrt2)\Az.
+\end{gathered}
+\]
+이는 $H$ 이하의 영점 위치만 사용한다. 정확한 항등식 \eqref{eq:D} 및 $|R|\le1$에서 $X\ge4096$일 때
+\begin{align*}
+ |G_\mu(X)|&\le K(X)\sqrt X+c(2X+3),\\
+ K(X)&=(8+11/\sqrt2)\Az+\frac{16/(X^2-16)+2/(X^2-4)}{\sqrt X}
+       +\frac{\log X}{X^{3/2}}.
+\end{align*}
+함수 $K$는 제\ref{sec:full}절의 수치 함수와 같지만, 지금은 미인증 고주파 영점 꼬리를 별도로 보존한다. $K(4096)<0.730$은 영점 위치 가정에 무관한 수치 비교이다. $3c/\sqrt X<10^{-6}$이므로 $a=0.730001$, $b=2c$로 두면
+\[
+ |G_\mu(X)|<a\sqrt X+bX,\qquad X\ge4096.
+\]
+구간 전체를 오른쪽 끝점으로 상계하는 대신 제곱을 적분하면
+\begin{equation}\label{eq:finite-energy-poly}
+ \frac{E(Y)}{Y^2}<\frac32a^2+\frac45(4\sqrt2-1)ab\sqrt Y
+                   +\frac73 b^2Y.
+\end{equation}
+우변은 $Y$에 대해 증가한다. $\sqrt2<1.41421357$을 이용하면 $Y=2^{63}$에서 $0.994$ 미만이며, 동봉한 유리수 인증이 엄격한 부등식을 확인한다. 첫 결론을 얻는다. $4096\le Y\le2^{31}$이면 $X\le2^{32}$와 $a+b2^{16}<0.731$로 $[Y,2Y]$에서 $|G_\mu(X)|<0.731\sqrt X$이다. 무조건적인 비교 \eqref{eq:psd} 및 보조정리~\ref{lem:P}에 따라
+\[
+ \frac{\Cn(Y,1)}{Y^2}<\frac32(0.731)^2+
+ \left(\frac7{24}-0.0844\right)\left(0.586+\frac{22}{64}\right)<0.995.
+\]
+ $2^{31}\le Y\le2^{63}$에서는 이미 증명된 무조건 보정식 \eqref{eq:positivecorrection}에서 $\Cn(Y,1)<(0.994-0.04)Y^2$를 얻는다. 두 경우로 둘째 결론이 증명된다. 고주파 영점에 대한 일차 오차를 전체 계산에서 유지했으므로 이 논증을 모든 이진 척도로 확장할 수 없다.
+\end{proof}
+
+
+\subsection{고주파 영점 꼬리의 국소 주파수 추정}
+\label{sec:local-frequency}
+\begin{theorem}[확장된 유한 에너지 인증]\label{thm:finite-energy-l2}
+정리~\ref{thm:finite-energy}와 동일한 유한 높이 인증 및 영점 개수 상계만 사용하고 전역 RH를 가정하지 않으면
+\begin{equation}\label{eq:finite-energy-l2}
+ E(Y)<0.951Y^2,\qquad \Cn(Y,1)<Y^2
+ \quad(2^{12}\le Y\le2^{83}).
+\end{equation}
+특히 모든 이진 지표 $12\le j\le83$이 인증된다.
+\end{theorem}
+\begin{proof}
+영점의 중복도를 합에서 유지한다. $H=3\cdot10^{12}$ 및 $M(s)=(2^{1-s}-1)V(s)$라 하자. 식 \eqref{eq:D}, \eqref{eq:explicitB}에서 $X>4$일 때 $G_\mu(X)$의 높은 영점 기여는
+\[
+ T(X)=-\sum_{|\Im\rho|>H}m_\rho M(\rho)X^\rho.
+\]
+전체 임계띠에서 $|2^{1-\rho}-1|\le3$이고 $V(\rho)$의 분자는 $7.5$ 이하이므로
+\begin{equation}\label{eq:high-multiplier}
+ |M(\rho)|\le\frac{23}{|\Im\rho|^2}.
+\end{equation}
+이 급수는 $X$의 콤팩트 구간에서 균등 절대수렴한다. 나머지 $L(X)=G_\mu(X)-T(X)$는 인증된 낮은 영점, 자명 영점 및 식 \eqref{eq:D}의 $n=1$ 보정이다. 정리~\ref{thm:finite-energy}에서 $K(4096)<0.730$을 증명한 수치 추정은 높은 영점을 사용하지 않고 바로 이 항들을 제한한다. 따라서 $X\ge4096$에서 $|L(X)|<0.730\sqrt X$이고
+\begin{equation}\label{eq:low-norm}
+ \|L\|_{L^2[Y,2Y]}<0.895Y\qquad(Y\ge4096).
+\end{equation}
+높은 영점에는 전체 삼각부등식 대신 제곱적분 추정을 적용한다. $X=\sqrt2Ye^t$라 하고 $|t|\le1/2$에서 $\phi(t)=1$, $1/2<|t|\le1$에서 $\phi(t)=2(1-|t|)$, 나머지에서 $\phi(t)=0$으로 둔다. $Y\le X\le2Y$에 대응하는 구간에서 $|t|\le(\log2)/2<1/2$이고 $\dd X\le2Y\dd t$이다. $0\le b\le2$, $u\in\mathbb R$에서
+\[
+ K_b(u)=\int_{-1}^1\phi(t)e^{bt}e^{iut}\dd t.
+\]
+ $\int\phi\le2$, $\int|\phi'|=2$, $\|\phi''\|_{\mathrm{TV}}=8$(분포 도함수), $e^2<8$이다. 따라서 $|K_b(u)|\le16$이다. 분포의 의미에서 두 번 부분적분하면 $|u|^2|K_b(u)|\le(8+2b\cdot2+2b^2)e^2\le192$이다. $u=0$을 포함하여 두 상계를 결합하면
+\begin{equation}\label{eq:window-kernel}
+ |K_b(u)|\le\frac{210}{1+u^2}.
+\end{equation}
+높은 양의 허수부를 정수 $k\ge H$의 구간 $(k,k+1]$로, 음의 허수부를 반사 구간 $[-k-1,-k)$로 나눈다. 후자의 지표는 $-k-1$로 둔다. $c_k$를 해당 구간의 $m_\rho/|\Im\rho|^2$ 합으로, 나머지 구간에서는 0으로 둔다. 제\ref{sec:finite}절의 영점 개수 상계에서 정수 $k\ge H$에 대해
+\[
+ N(k+1)-N(k)\le 3\log(k+1),
+\]
+주항의 도함수는 $\log(t/(2\pi))/(2\pi)$이고 두 끝점 오차가 $\log(k+1)+\log k$ 이하이기 때문이다. 켤레 대칭과 $\log(k+1)\le\log k+1$에 의해
+\begin{align}
+ \sum_{k\in\mathbb Z}c_k^2
+ &\le18\sum_{k\ge H}\frac{(\log k+1)^2}{k^4}\notag\\
+ &\le18\left\{\frac{(\log H+1)^2}{H^4}
+ +\frac{(\log H+1)^2/3+2(\log H+1)/9+2/27}{H^3}\right\}\notag\\
+ &<\frac{5600}{H^3}.\label{eq:bin-bound}
+\end{align}
+피합수는 $k\ge H$에서 감소하며 적분은 부분적분으로 계산한다. 마지막 부등식에는 $\log H<29$면 충분하다. 지표 차이가 $d$인 두 구간의 허수부 거리는 적어도 $\max(0,|d|-1)$이다. $b_d=(1+\max(0,|d|-1)^2)^{-1}$라 하면 $3+2\sum_{n\ge1}n^{-2}<7$이므로 $\sum_{d\in\mathbb Z}b_d<7$이다. $2c_kc_l\le c_k^2+c_l^2$로
+\[
+ \sum_{k,l\in\mathbb Z}c_kc_lb_{k-l}\le7\sum_k c_k^2.
+\]
+ $\phi$에 대해 높은 영점 급수의 제곱을 전개한다. 식 \eqref{eq:high-multiplier} 및 $0<\Re\rho<1$에서 영점 계수의 크기는 $23\sqrt2Y m_\rho/|\Im\rho|^2$ 이하이다. 교차 핵은 $K_{\Re\rho+\Re\rho'}(\Im\rho-\Im\rho')$이다. 따라서 식 \eqref{eq:window-kernel}--\eqref{eq:bin-bound}에서
+\begin{align}
+ \|T\|_{L^2[Y,2Y]}^2
+ &\le2Y\cdot210(23\sqrt2Y)^2\cdot7\cdot\frac{5600}{H^3}\notag\\
+ &<1.75\cdot10^{10}\frac{Y^3}{H^3}.\label{eq:tail-l2}
+\end{align}
+유한 영점합을 먼저 전개하고 국소 균등수렴으로 극한을 취해도 되며, 구간 추정은 절단에 무관하다. $Y\le2^{83}$에서 마지막 상계는 $(0.08Y)^2$보다 작다. 식 \eqref{eq:low-norm}과 Minkowski 부등식에서 $E(Y)<(0.895+0.08)^2Y^2<0.951Y^2$이다. $4096\le Y\le2^{31}$에서는 정리~\ref{thm:finite-energy}의 작은 척도 추정이 이미 $\Cn(Y,1)<Y^2$를 준다. $2^{31}\le Y\le2^{83}$에서는 무조건 양의 보정식 \eqref{eq:positivecorrection}에서 $\Cn(Y,1)<0.911Y^2$이다. 모든 엄밀한 상수 비교는 동봉 코드에서 유리수로 인증한다.
+\end{proof}
+이 개선은 영점 절댓값의 단순 합 대신 국소 영점 개수를 이용한다. 고정 $H$에서 식 \eqref{eq:tail-l2}의 오차는 여전히 $Y^3/H^3$ 차수이므로 확대된 유한 결과를 무한 에너지 판정의 증명으로 대체할 수 없다.
+
+\section{재현 가능한 수치 상수 인증}\label{sec:cert}
+수치 상계에는 유리수 구간만 사용한다. $1\le t\le2$에서 $z=(t-1)/(t+1)$라 하자. 양의 정수 $L$에 대해
+\[
+ 0\le\log t-2\sum_{j=0}^{L-1}\frac{z^{2j+1}}{2j+1}
+ \le\frac{2z^{2L+1}}{(2L+1)(1-z^2)}.
+\]
+일반 로그는 2의 거듭제곱으로 이 범위로 환원한다. Machin 항등식 $\pi=16\arctan(1/5)-4\arctan(1/239)$ 및 교대급수로 $\pi$의 유리수 상하계를 얻는다. $n\ge1$에서
+\[
+ \gamma_E\le\sum_{j=1}^n\frac1j-\log n-\frac1{2(n+1)}.
+\]
+실제로 $\sum_{j=1}^n j^{-1}-\log n-\gamma_E=\sum_{j=n}^\infty(\log(1+1/j)-1/(j+1))$이다. 각 항은 $[j,j+1]$에서 $1/t$를 적분하면 $1/(2(j+1)^2)$ 이상임을 알 수 있다. 양의 꼬리를 적분 비교하면 표시한 상계가 나온다. 유리수 구간 $1.41421356<\sqrt2<1.41421357$은 제곱 비교로 인증한다. 지수급수와 그 기하 꼬리 상계로 $e^2$의 구간을 얻는다.
+
+재현 파일 \texttt{verify\_constants.py}는 위의 비교에 $n=1000$, $L=48$을 사용하며 유한 부호 블록을 별도 검산한다. $K_B<0.301889$, $9I_2/\pi^2<0.586$, $K(4096)<0.730$, 스펙트럼 하계, 강화된 두 에너지 문턱 및 여섯 블록의 외향 반올림 비교를 포함한다. 동봉한 \texttt{verify\_kernel.py}는 정확한 Gram 공식과 유리수 조각별 적분을 비교하고 유한 텐서 고유벡터도 검산한다. 653000개 표본의 개별 열거가 아니라 해석적 부등식으로 전체 유한 구간의 부호를 증명한다. 이 계산은 출판된 영점 높이 정리를 재검증하는 것은 아니다.
+
+\section*{결론}
+정확한 복원, 최적 스펙트럼 상하계 및 산술 보정항을 통해 부호 비공명합과 전체 에너지의 정량적 관계를 얻었다. 멜린 변환은 정확한 성장 지수를 식별하고 RH와 동치인 단측 판정을 제공한다. 유한 높이 추정은 명시된 유계 범위에서 균일하게 성립한다. 전체 영점 위치를 사용하지 않고 모든 충분히 큰 이진 척도에서 $C_{\mathrm{nr}}(2^j,1)\le K4^j$를 직접 증명하는 문제는 이 접근법에서 남아 있다.
+
+\section*{재현 자료 및 AI 활용 공개}
+동봉한 계산 자료는 Python 표준 라이브러리와 정확 유리수 산술로 상수 비교와 유한 핵 항등식을 검산한다. 이 계산은 일반 정리의 형식 검증이나 새로운 제타 영점 열거에 해당하지 않는다. 보조 논증의 개발과 검토, 수치 인증 프로그램 작성, 번역 및 원고 작성에 ChatGPT를 실질적으로 활용하였다.
+
+\begin{thebibliography}{99}
+\bibitem{ABS} C. Aistleitner, I. Berkes and K. Seip, GCD sums from Poisson integrals and systems of dilated functions, \emph{J. Eur. Math. Soc.} \textbf{17} (2015), 1517--1546. \href{https://doi.org/10.4171/JEMS/537}{doi:10.4171/JEMS/537}.
+\bibitem{ABSW} C. Aistleitner, I. Berkes, K. Seip and M. Weber, Convergence of series of dilated functions and spectral norms of GCD matrices, \emph{Acta Arith.} \textbf{168} (2015), 221--246. \href{https://doi.org/10.4064/aa168-3-2}{doi:10.4064/aa168-3-2}.
+\bibitem{HSW} E. Hasanalizade, Q. Shen and P.-J. Wong, Counting zeros of the Riemann zeta function, \emph{J. Number Theory} \textbf{235} (2022), 219--241. \href{https://doi.org/10.1016/j.jnt.2021.06.032}{doi:10.1016/j.jnt.2021.06.032}.
+
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, The large sieve, \emph{Mathematika} \textbf{20} (1973), 119--134. \href{https://doi.org/10.1112/S0025579300004708}{doi:10.1112/S0025579300004708}.
+\bibitem{MVbook} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics 97, Cambridge Univ. Press, 2007.
+\bibitem{PT} D. J. Platt and T. S. Trudgian, The Riemann hypothesis is true up to $3\cdot10^{12}$, \emph{Bull. London Math. Soc.} \textbf{53} (2021), 792--797. \href{https://doi.org/10.1112/blms.12460}{doi:10.1112/blms.12460}.
+
+
+\bibitem{Titch} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-function}, second ed., revised by D. R. Heath-Brown, Clarendon Press, Oxford, 1986.
+\end{thebibliography}
+\end{document}

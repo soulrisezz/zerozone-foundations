@@ -1,0 +1,169 @@
+{
+  "status": "passed",
+  "count": 70,
+  "checks": {
+    "sqrt2 lower": true,
+    "sqrt2 upper": true,
+    "A_zeta < 0.046192": true,
+    "K_B < 0.301889": true,
+    "K_D < 0.729": true,
+    "I2 < 0.642": true,
+    "squarefree remainder coefficient <18": true,
+    "integrated squarefree remainder coefficient <22": true,
+    "period mean zero": true,
+    "period mean square": true,
+    "slope total variation": true,
+    "threshold square": true,
+    "K(65536) < 0.730": true,
+    "9I2/pi^2 <0.586": true,
+    "exact C_nr coefficient": true,
+    "coarse C_nr bound < 1": true,
+    "area coefficient < 0.057": true,
+    "full RH sign k>=3": true,
+    "full RH sign k=2": true,
+    "log H > 28": true,
+    "HSW error <=log t": true,
+    "tail V <2.23e-11": true,
+    "tail V2 <4.2e-11": true,
+    "V2 low-zero coefficient <0.66": true,
+    "finite k=2": true,
+    "finite k=3": true,
+    "finite 4..50000": true,
+    "prime-power ratio decreasing for X>=X0": true,
+    "higher prime powers <1e-5 X": true,
+    "weighted prime v^2 sum >= .499X": true,
+    "large k error <1e-6 sqrtX": true,
+    "outward upper [50000,300000]": true,
+    "outward lower [50000,300000]": true,
+    "negative sign [50000,300000]": true,
+    "outward upper [300000,450000]": true,
+    "outward lower [300000,450000]": true,
+    "negative sign [300000,450000]": true,
+    "outward upper [450000,457000]": true,
+    "outward lower [450000,457000]": true,
+    "negative sign [450000,457000]": true,
+    "sharp spectral lower > .0844": true,
+    "sharp spectral upper < .5826": true,
+    "K(4096) < .730": true,
+    "improved nonresonant bound at 4096": true,
+    "improved nonresonant bound at 65536": true,
+    "paired tail V < 1.11e-11": true,
+    "paired tail V2 < 2.08e-11": true,
+    "paired finite k=2": true,
+    "paired finite k=3": true,
+    "paired finite 4..50000": true,
+    "paired weighted prime v^2 sum >= .499X": true,
+    "paired large k error incl plus one < 1e-6": true,
+    "paired outward upper [50000,300000]": true,
+    "paired outward lower [50000,300000]": true,
+    "paired negative sign [50000,300000]": true,
+    "paired outward upper [300000,550000]": true,
+    "paired outward lower [300000,550000]": true,
+    "paired negative sign [300000,550000]": true,
+    "paired outward upper [550000,630000]": true,
+    "paired outward lower [550000,630000]": true,
+    "paired negative sign [550000,630000]": true,
+    "paired outward upper [630000,650000]": true,
+    "paired outward lower [630000,650000]": true,
+    "paired negative sign [630000,650000]": true,
+    "paired outward upper [650000,652000]": true,
+    "paired outward lower [650000,652000]": true,
+    "paired negative sign [650000,652000]": true,
+    "paired outward upper [652000,653000]": true,
+    "paired outward lower [652000,653000]": true,
+    "paired negative sign [652000,653000]": true
+  },
+  "finite_sign_endpoint": 653000,
+  "prior_block_certificates": [
+    {
+      "k": [
+        50000,
+        300000
+      ],
+      "S2_over_X_upper": "5.337",
+      "J_over_X_lower": "20.209",
+      "margin": "1859/125"
+    },
+    {
+      "k": [
+        300000,
+        450000
+      ],
+      "S2_over_X_upper": "23.221",
+      "J_over_X_lower": "23.802",
+      "margin": "581/1000"
+    },
+    {
+      "k": [
+        450000,
+        457000
+      ],
+      "S2_over_X_upper": "24.605",
+      "J_over_X_lower": "24.620",
+      "margin": "3/200"
+    }
+  ],
+  "block_certificates": [
+    {
+      "k": [
+        50000,
+        300000
+      ],
+      "S2_over_X_upper": "1.696",
+      "J_over_X_lower": "20.252",
+      "margin": "4639/250"
+    },
+    {
+      "k": [
+        300000,
+        550000
+      ],
+      "S2_over_X_upper": "13.402",
+      "J_over_X_lower": "23.828",
+      "margin": "5213/500"
+    },
+    {
+      "k": [
+        550000,
+        630000
+      ],
+      "S2_over_X_upper": "22.171",
+      "J_over_X_lower": "25.038",
+      "margin": "2867/1000"
+    },
+    {
+      "k": [
+        630000,
+        650000
+      ],
+      "S2_over_X_upper": "24.928",
+      "J_over_X_lower": "25.309",
+      "margin": "381/1000"
+    },
+    {
+      "k": [
+        650000,
+        652000
+      ],
+      "S2_over_X_upper": "25.218",
+      "J_over_X_lower": "25.372",
+      "margin": "77/500"
+    },
+    {
+      "k": [
+        652000,
+        653000
+      ],
+      "S2_over_X_upper": "25.363",
+      "J_over_X_lower": "25.378",
+      "margin": "3/200"
+    }
+  ],
+  "rounded_display_only": {
+    "A_upper": 0.046191834099416566,
+    "KB_upper": 0.301888298208001,
+    "K65536_upper": 0.72882348484982,
+    "tail_upper": 2.9594072618376883e-12
+  },
+  "scope": "Exact rational comparisons. Finite sign results use the published finite-height verification and zero-count theorem. Infinite-scale constants use RH."
+}

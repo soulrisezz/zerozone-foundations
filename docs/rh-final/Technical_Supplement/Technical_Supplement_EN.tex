@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb,mathtools,booktabs,geometry}
+
+\usepackage[no-math]{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage[unicode,hidelinks]{hyperref}
+\geometry{a4paper,textwidth=14.4cm,top=26mm,bottom=27mm}
+\allowdisplaybreaks[2]
+\emergencystretch=4em
+\tolerance=1800
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Lp}{\mathcal L}
+\newcommand{\Cn}{C_{\mathrm{nr}}}
+\newcommand{\Az}{A_\zeta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\title{Conditional Arithmetic Height Comparisons and Local Power Pullbacks}
+\author{Yun Jong Seok}
+\date{15 December 2026}
+\subjclass[2020]{11M26, 11N37, 11S15}
+\begin{document}
+\begin{abstract}This supplement records quantitative local-loss estimates, conditional height and analytic transfer results, and elementary improvements to simultaneous power pullbacks. The hypotheses needed for the arithmetic construction and bounded-height twist selection are kept explicit.\end{abstract}
+\maketitle
+\section{An arithmetic height comparison with smaller local loss}\label{sec:height}
+We study a separate arithmetic height comparison, with all quantitative comparison inequalities stated as hypotheses. The conditional results in this supplement are not required for the exact arithmetic equivalences in the accompanying article.
+
+\begin{proposition}[Local loss in sparse progressions]\label{prop:loss}
+Fix $0<\eta<1/100$. Let $x$ be large, $a=xb$, $\ell=\log b=x^\eta+O(1)$, $m$ the least power of two at least $\sqrt x$, and $f\ge1$. Let $x_1\ge2$, $L_1=\log x_1\le\ell^{1/6}$, and let $N>x_1$ be a prime with $\log N\le30m\ell$. For any subset of the primes $p\le x_1$ assign losses
+\[
+ e_p=2fa\ell^2 c_p/p,\qquad c_p=\begin{cases}m,&p\equiv\pm1\pmod m,\\1,&\text{otherwise}.\end{cases}
+\]
+At $N$ set $e_N=2mfb$, and elsewhere set $e_p=0$. Then $S_e:=\sum_p e_p\log p$ satisfies
+\begin{align}
+ S_e&\le fa\ell^3\omega_{\rm BT},\label{eq:loss}\\
+ \omega_{\rm BT}&=\frac{44(1+L_1)+16\log m(1+\log(m+1))}{\ell}
+                       +\frac{240}{\ell^2}=O_\eta(\ell^{-5/6}).\notag
+\end{align}
+\end{proposition}
+\begin{proof}
+The ordinary part is bounded by $\sum_{p\le x_1}\log p/p\le6(1+L_1)$ using the elementary Chebyshev bound $\psi(t)\le6t$. For each of the two classes $p\equiv\pm1\pmod m$, if $p=mj\pm1\le m^2$, then $1\le j\le m+1$, $m/p\le2/j$, $\log p\le2\log m$. Together they contribute at most $8\log m(1+\log(m+1))$ to $m\sum\log p/p$. Overcounting the ordinary part or an overlapping class only increases the upper bound. For $t\ge m^2$, Brun--Titchmarsh gives $\pi(t;m,h)\le 2t/(\varphi(m)\log(t/m))$, $h=\pm1$. Since $\varphi(m)=m/2$ and $\log(t/m)\ge\log t/2$, $m\theta(t;m,h)\le8t$. Partial summation bounds the contribution above $m^2$ in each class by $8(1+L_1)$. Therefore the total small-prime contribution before multiplying by $2fa\ell^2$ is at most $22(1+L_1)+8\log m(1+\log(m+1))$. The level prime has cost $2mfb\log N\le240fa\ell$, since $m^2\le4x$. This proves the explicit estimate. Finally $\log m=O_\eta(\log\ell)$, and $L_1\le\ell^{1/6}$, proving the stated order.
+\end{proof}
+
+\begin{theorem}[Conditional height transfer]\label{thm:height}
+Use the quantities of Proposition~\ref{prop:loss}, and put $E_0=fa\ell^3$, $E_*=fa\ell^4$. Suppose an arithmetic construction supplies the following real quantities and dimensions on the \emph{same} datum: $H_D\ge0$, $r_D$, $u>0$, $n$, $d_X,d_0$, a translation family $\mathcal J$, and $V,\Delta$. Assume
+\begin{align}
+ &(1-4/b^2)u\le n\le u,\quad |\mathcal J|d_0\le5u\log(1+2b^2),\quad d_X\le2d_0,\notag\\
+ &V\le n(H_D-mr_D+2E_0+2S_e+x^{99}+2b),\notag\\
+ &\Delta\le|\mathcal J|d_X S_e,\quad u(H_D-E_*-2b)\le V+2\Delta.\label{eq:heightinputs}
+\end{align}
+Then, for all sufficiently large $x$,
+\begin{equation}\label{eq:heightconclusion}
+ mr_D\le (1+O_\eta(\ell^{-5/6}))fa\ell^4.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Subtract the upper estimate for $V$ from the lower comparison in \eqref{eq:heightinputs} and discard $(n-u)H_D\le0$. Since $x^{99}\le b$ eventually, dividing by $nE_*$ and using \eqref{eq:loss} gives
+\[
+ \frac{mr_D}{E_*}\le\frac{2+2\omega_{\rm BT}}{\ell}+\frac3{fx\ell^4}
+ +\frac{1+2/(fx\ell^4)+20\ell^{-1}\log(1+2b^2)\omega_{\rm BT}}{1-4/b^2}.
+\]
+Here $n>0$ eventually, and $\log(1+2b^2)/\ell=2+O(1/\ell)$. The order in \eqref{eq:heightconclusion} follows.
+\end{proof}
+
+The hypothesis of the preceding theorem consists of simultaneous short-form and covolume comparisons. To state an analytic consequence, fix $Q,d$, let $\chi_d$ be the quadratic character, and write $\lambda_{Q,d}(n)=\ind_{n\equiv1\pmod Q}\Lambda(n)(1-\chi_d(n))$.
+\[
+ R_{Q,d}(y)=\sum_{n\le y}\lambda_{Q,d}(n)(1/n-1/y)-\frac{\log y}{\varphi(Q)}-c_{Q,d}.
+\]
+Assume the admissibility condition that a constant $c_{Q,d}$ makes the remainder tend to zero. If for all sufficiently large integer $x$ the same data exist with $f=\varphi(Q)A$, $0<B_0$, $A/B_0\le\ell$, and
+\[
+ r_D=a\{B_0[R_{Q,d}(x)-R_{Q,d}(x_1)]+A R_{1,d}(x_1)\},
+\]
+with $\log x_1=x^{\eta/6}+O(1)$ and $R_{Q,d}(x_1),R_{1,d}(x_1)=O_B((\log x_1)^{-B})$ for each fixed $B>0$, then \eqref{eq:heightconclusion} gives
+\[
+ R_{Q,d}(x)\le (\varphi(Q)+o(1))x^{-1/2+5\eta}.
+\]
+Indeed divide by $aB_0$, use $m\ge\sqrt x$ and the ratio $A/B_0\le\ell$, and choose $B$ sufficiently large relative to $\eta$. For $y\in[x,x+1)$ Abel summation and $0\le\lambda_{Q,d}\le2\Lambda$ give a change at most $26/y$ (integrate $(\Psi_{Q,d}(t)-t/\varphi(Q))/t^2$). Here $\Psi_{Q,d}(t)=\sum_{n\le t}\lambda_{Q,d}(n)$. Thus the same asymptotic upper bound holds for real $y$. Taking $\eta<\min(1/100,\eps/5)$ proves $R_{Q,d}(y)\le y^{-1/2+\eps}$ eventually, subject to the stated arithmetic hypotheses for every such fixed $\eta$. This final implication does not prove those existence, lift, or height hypotheses.
+
+\subsection{Application of the congruence-class arithmetic construction}\label{sec:congbridge}
+The analytic implication below uses the simultaneous arithmetic construction only through the preceding height comparison and the bounded-height quadratic-twist selection property stated in the theorem. In the construction these require a norm and projection estimate for the seesaw map, common local integral divisibility, two moments of the same Poincaré map, and simultaneous twisted heights with auxiliary generators. Here $E(Y)$ and $\Cn(Y,1)$ denote the full and signed nonresonant energies in Section 3 of the accompanying article. We do not identify the congruence-class remainder with the period-four Möbius kernel; the link is through zero exclusion.
+\begin{theorem}[Transfer from an arithmetic upper bound]\label{thm:source-transfer}
+Fix $Q=18480$. Assume that, for every prime $d\equiv9239\pmod Q$, each sufficiently small fixed $\eta>0$, and all sufficiently large integer scales, the simultaneous comparison and admissibility hypotheses of the preceding height argument hold. Assume also bounded-height twist selection: for each $1/2<\beta<1$ and each fixed $T>0$, there is such an admissible prime $d$ for which all $L(s,\chi\chi_d)$, $\chi\bmod Q$, are nonzero on $\Re s\ge\beta$, $|\Im s|\le T$ wherever holomorphic. Then
+\begin{equation}\label{eq:source-energy}
+ E(Y)<0.8Y^2\quad(Y\ge4096),\qquad
+ \Cn(Y,1)<0.76Y^2\quad(Y\ge2^{31}).
+\end{equation}
+In particular the equivalent upper bounds of Theorem 1.1 of the accompanying article follow under these hypotheses, without a separate RH assumption.
+\end{theorem}
+\begin{proof}
+Use the centered residue and the direct comparison above. For every fixed admissible $d$ and every $\epsilon>0$ one obtains
+\[
+ R_{Q,d}(y)\le y^{-1/2+\epsilon}\qquad(y\ge Y_0(Q,d,\epsilon)).
+\]
+The scale $Y_0$ need not be uniform in $d$. To make the transfer explicit, suppose $\rho$ is a zeta zero with $1/2<\Re\rho<1$. Choose $1/2<\beta<\Re\rho$. The assumed bounded-height quadratic-twist selection property gives an admissible prime $d$ such that every $L(s,\chi\chi_d)$, $\chi\bmod Q$, is nonzero for $\Re s\ge\beta$, $|\Im s|\le|\Im\rho|$. The property is imposed only at a fixed bounded height. Put $A_d(s)=\sum_n\lambda_{Q,d}(n)n^{-s}$ for $\Re s>1$ and $M_d(s)=\int_1^\infty R_{Q,d}(y)y^{-s}\dd y$. Direct integration of the finite-weight kernel and character orthogonality give
+\begin{align*}
+ A_d(s)&=\frac1{\varphi(Q)}\sum_{\chi\bmod Q}
+ \left(\frac{L'}{L}(s,\chi\chi_d)-\frac{L'}{L}(s,\chi)\right),\\
+ M_d(s)&=\frac{A_d(s)}{s(s-1)}-\frac1{\varphi(Q)(s-1)^2}
+              -\frac{c_{Q,d}}{s-1}.
+\end{align*}
+Centering removes the pole at $1$. At a point $z$ in the open strip, the residue of $M_d$ is
+\[
+ \frac{\sum_\chi\operatorname{ord}_z L(s,\chi)
+       -\sum_\chi\operatorname{ord}_z L(s,\chi\chi_d)}{\varphi(Q)z(1-z)}.
+\]
+For $y$ sufficiently large the upper bound with $\epsilon=\beta-1/2$ gives the nonnegative function $y^{\beta-1}-R_{Q,d}(y)$. Its Mellin integral from a fixed such $Y_0$ is $Y_0^{\beta-s}/(s-\beta)-M_d(s)$ plus an entire function. If its convergence boundary exceeded $\beta$, the nonnegative Mellin principle would force a real singularity there. The integral converges for $\Re s>1$; at $1$ the continuation is regular, and on $(\beta,1)$ the possible simple poles of the displayed continuation have nonpositive residues by the twist selection. A nonzero negative residue contradicts nonnegativity as the real variable approaches the boundary from the right, while a zero residue is removable. Hence the integral is holomorphic on $\Re s>\beta$. In particular $M_d$ is holomorphic at $\rho$. But the principal character contributes a positive zero multiplicity there, and all the twisted multiplicities vanish. Its displayed residue is nonzero, a contradiction. The functional equation excludes the reflected zeros. Thus the arithmetic inputs, rather than an assumed zero-location theorem, give RH.
+Section 5 of the accompanying article now gives $E(Y)<\frac32(0.730)^2Y^2<0.8Y^2$ for $Y\ge4096$. The second bound is Corollary 5.2 of that article. No use of the target energy inequality has occurred in the arithmetic comparison.
+\end{proof}
+The hypotheses concerning simultaneous arithmetic construction and twist selection are explicit; their establishment is not part of the conditional implication just proved.
+
+
+\subsection{A sharper simultaneous power pullback at a finite place}
+\label{sec:twist-pullback}
+The following elementary power-pullback lemma improves the uniform valuation radius $r/m$ while retaining every exponent $1\le j\le m$. It does not construct Galois representations or Selmer systems.
+\begin{lemma}[Prime-power rather than full-power loss]\label{lem:twist-radius}
+Let $p$ be prime and let $v_p$ be the extension of the normalized $p$-adic valuation, $v_p(p)=1$, to $\overline{\mathbb Q}_p$, with $v_p(0)=+\infty$. If $v_p(x)\ge r>0$, $j\ge1$, and $a=v_p(j)$, there exists $y\in\overline{\mathbb Q}_p$ such that
+\begin{equation}\label{eq:prime-power-pullback}
+ (1+y)^j=1+x,\qquad v_p(y)\ge r/p^a.
+\end{equation}
+Consequently the uniform radius for all $1\le j\le m$ can be chosen to be $r/q$, where $q=p^{\lfloor\log_p m\rfloor}$, instead of $r/m$.
+\end{lemma}
+\begin{proof}
+If $x=0$, take $y=0$. Otherwise write $j=p^a u$ with $p\nmid u$. In a finite extension containing $x$, Hensel's lemma at $1$ gives $z\equiv1$ in the residue field with $z^u=1+x$. In the identity $(z^u-1)/(z-1)=1+z+\cdots+z^{u-1}$ the right side is a unit, so $v_p(z-1)=v_p(x)$. Each of the $p^a$ roots $w$ of $W^{p^a}-z$ is integral and has residue $1$ in characteristic $p$. Evaluating its monic factorization at $1$ gives
+\[
+ \sum_{w^{p^a}=z}v_p(1-w)=v_p(1-z)=v_p(x).
+\]
+All terms are finite and positive, so at least one is at least $v_p(x)/p^a$. Set $y=w-1$. Then $(1+y)^j=z^u=1+x$. Finally $p^a\le q\le m$ for all $j$ in the stated range.
+\end{proof}
+\begin{corollary}[Exact cost of all power ramification tests]\label{cor:twist-ramification}
+If $\zeta$ is a primitive $p^h$-th root with $h>\lfloor\log_p m\rfloor$, then
+\begin{equation}\label{eq:twist-cost}
+ \max_{1\le j\le m}v_p(\zeta^j-1)=\frac{q}{p^{h-1}(p-1)},
+\end{equation}
+\[
+ \sum_{j=1}^m v_p(\zeta^j-1)=
+ \frac{m+(p-1)\sum_{a=1}^{\lfloor\log_p m\rfloor}p^{a-1}\lfloor m/p^a\rfloor}{p^{h-1}(p-1)}.
+\]
+For a finite auxiliary family of primitive orders $p^{h_v}$ with the same restriction, the sum of valuations over all its places for any single power $j$ is at most $q\sum_v[p^{h_v-1}(p-1)]^{-1}$. The corresponding bound doubles if each conjugate place is also counted once.
+\end{corollary}
+\begin{proof}
+The order of $\zeta^j$ is $p^{h-a}$ for $a=v_p(j)$. The cyclotomic identity $\Phi_{p^b}(1)=p$, and invariance of the extended valuation under the conjugacies of primitive roots, give $v_p(1-\xi)=1/(p^{b-1}(p-1))$ for primitive $p^b$-th roots $\xi$. Thus $v_p(\zeta^j-1)=p^{v_p(j)}/[p^{h-1}(p-1)]$. The maximum occurs at $j=q$. Summing the telescoping identity $p^{v_p(j)}=1+\sum_{1\le a\le v_p(j)}(p^a-p^{a-1})$ proves the sum. The family assertion follows by summation for each $j$ separately.
+\end{proof}
+For each integral polynomial $P_i$ and test point $x_i$ of coordinate valuations at least $r$, form the polynomial $P_{i,j}(Y)=P_i(((1+Y_u)^j-1)_u)$. Lemma~\ref{lem:twist-radius} supplies a point of coordinate valuations at least $r/q$ at which $P_{i,j}$ has exactly the original value $P_i(x_i)$. Thus a one-exponent uniform root-selection theorem, if available with its required hypotheses, can be applied at radius $r/q$, with the same bound $m\sum_i\beta_i$ when $v_p(P_i(x_i))\le\beta_i$. The finite family and level must be chosen in the order required by that theorem; the stronger radius does not assert an explicit improvement in its uniform level unless the level estimate is separately traced. The exact ramification cost in Corollary~\ref{cor:twist-ramification} applies to chosen roots of the indicated orders. For $p=2$ and the original power-of-two $m$, $q=m$; the radius improvement is strict only when $m$ is not a power of $p$.
+The elementary improvement reduces the power-testing cost, not the requirements of a common torsion level, of actual lattices in a finite family of Galois representations, or of the crystalline and Stickelberger systems. It does not establish the simultaneous arithmetic hypotheses of Theorem~\ref{thm:source-transfer}.
+
+\begin{thebibliography}{2}
+\bibitem{Article} Yun Jong Seok, \emph{Signed Prime Remainders and Nonresonant M\"obius Energies: Fourth-Power Criteria and Explicit Bounds}, accompanying article, 15 December 2026.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, The large sieve, \emph{Mathematika} \textbf{20} (1973), 119--134.\par
+\end{thebibliography}
+\end{document}

@@ -9,6 +9,18 @@
 - [기여 및 수학적 검토 정책 / Contribution and review policy](CONTRIBUTING.md)
 - [Research feedback](https://github.com/soulrisezz/zerozone-foundations/issues)
 
+## NEW — Final Riemann hypothesis research manuscript · 2026-12-15
+
+**부호 있는 소수 잔여와 비공명 뫼비우스 에너지: 네제곱 판정과 명시적 상계**  
+**Signed Prime Remainders and Nonresonant Möbius Energies: Fourth-Power Criteria and Explicit Bounds** — Yun Jong Seok
+
+- [최종 연구 전용 페이지 / Official final manuscript page](https://soulrisezz.github.io/zerozone-foundations/rh-final/)
+- [한국어 논문 PDF · 17쪽](docs/rh-final/Manuscript/Manuscript_KO.pdf) · [English manuscript PDF · 18 pp.](docs/rh-final/Manuscript/Manuscript_EN.pdf)
+- [공개 자료 ZIP / Complete public package](docs/rh-final/ZEROZONE_RH_Final_Public_20261215.zip)
+- [수학 보충 논문, 시각 해설, LaTeX 원본, 유한 검산 / Supplement, guides, source and finite checks](docs/rh-final/README_KO.md)
+
+The manuscript presents equivalent arithmetic criteria for RH, explicit spectral bounds and finite-scale certificates; it distinguishes conditions on the unbounded scale from unconditional equivalences. Pre-peer-review author manuscript; no unconditional proof of RH is claimed.
+
 ## 001 — 없음은 없다
 
 윤종석 (Yun Jong Seok) · 2026-12-15 · 동료심사 전 원고
@@ -31,7 +43,7 @@
 
 This manuscript concerns exact optimal observation and recovery in a boundary-coupled Fourier model, with conditional arithmetic applications. It does not claim an unconditional proof of the Riemann hypothesis.
 
-## Selected research papers — 2026-12-10
+## Earlier research archive — 2026-12-10
 
 [논문 아카이브 / Paper collection](https://soulrisezz.github.io/zerozone-foundations/papers/) · 10 English author manuscripts, 187 pages.
 

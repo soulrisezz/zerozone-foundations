@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "cases": {
+    "kernel_identity": 1152,
+    "mobius_transfer": 131,
+    "gram_entries": 276,
+    "exact_gram_formula": 276,
+    "gram_leading_principal_minor": 11,
+    "gram_absolute_sum": 23,
+    "coprime_gram_formula": 203,
+    "tensor_eigenvector_coordinates": 1364,
+    "tensor_independent_integrals": 84
+  },
+  "total": 3520,
+  "scope": "Finite rational regression checks only; not a proof of general theorems or a Lean kernel check."
+}
