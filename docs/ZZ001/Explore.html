@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Yun Jong Seok">
+<meta name="description" content="없음은 없다 · 영 관측과 공통 잔여에 관한 다섯 가지 실험. Five interactive examples of zero readings and common residuals.">
+<title>없음은 없다 · ZEROZONE Research 001</title>
+<style>
+:root{--navy:#0C2132;--ice:#E3FEFF;--sky:#A6DDE2;--aqua:#8ECCD3;--ink:#102C3C;--paper:#F1F1EA;--teal:#15495C;--ref:#102C3C;--quiet:#406472;--line:#BEC7CA;--link:#15495C;--mist:#D2E1DD;--serif:Georgia,'Noto Serif CJK KR','Noto Serif KR','AppleMyungjo',serif;--math:'STIX Two Math','Latin Modern Math','Cambria Math','DejaVu Serif',serif;--face:'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;--pad:clamp(32px,5vw,64px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:light}body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.7 var(--face);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}body :lang(ko){word-break:keep-all}svg text{word-break:normal}
+#english:not(:checked)~.edition .en,#english:checked~.edition .ko,.live{display:none!important}
+.language,.skip:not(:focus){position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+.skip:focus{position:absolute;left:20px;top:16px;z-index:4;background:var(--mist);padding:12px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font:bold clamp(1.75rem,3.5vw,2.6875rem)/1.23 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.4vw,4.625rem);line-height:1.18}h3{font-size:1.45rem}
+p{max-width:65ch;text-wrap:pretty}p+p,h2+p,h3+p{margin-top:20px}
+a,button,label,input{touch-action:manipulation}a,button{color:var(--link);text-underline-offset:5px;transition:color .16s,background .16s}
+button,input{font:inherit;min-height:44px;min-width:44px;accent-color:var(--link);cursor:pointer}button{border:0;background:transparent;padding:0 4px;font-weight:700;text-decoration:underline}button:hover,a:hover{color:var(--ref)}
+:focus-visible{outline:3px solid var(--link);outline-offset:4px}.night :focus-visible,.language:focus-visible~.edition .switch{outline-color:var(--sky);outline-style:solid;outline-width:3px;outline-offset:4px}
+.shell{max-width:1260px;width:calc(100% - 2 * var(--pad));margin-inline:auto}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.night{background:var(--navy);color:var(--ice)}.night a{color:var(--sky)}.night a:hover{color:var(--ice)}
+.mast,.strap,.ruler,.caprow,footer .shell,.ticks,.action>label{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mast{padding:16px 0;border-bottom:1px solid rgb(116 215 220 / 30%)}
+.brand b,footer b{letter-spacing:.19em}.brand{font-size:1rem}.brand span{font-family:var(--serif);font-style:italic;font-size:1.1em}
+.switch{display:flex;cursor:pointer;line-height:44px;font-size:.875rem;font-weight:bold;gap:4px}
+.switch label{cursor:pointer;min-width:44px;text-align:center;border-bottom:2px solid transparent}
+#korean:checked~.edition .switch [lang=ko],#english:checked~.edition .switch [lang=en]{border-color:var(--sky);color:var(--sky)}
+.opening,.essay{grid-column:1/6;min-width:0}.opening{padding:48px 0;z-index:1}.art,figure{grid-column:6/-1;min-width:0}.art{margin:0}.art svg,figure svg{display:block;width:100%;height:auto}
+.eyebrow,.ruler,.strap,figcaption,.byline,footer,.action,.result p,.reset,.contrast,.ticks{font-size:.875rem;line-height:1.55}
+.eyebrow{color:var(--aqua);font-weight:700;letter-spacing:.09em;margin-bottom:20px;text-transform:uppercase}
+.deck{font-size:clamp(1.0625rem,1.6vw,1.32rem);margin-top:24px}.byline{margin-top:24px;color:var(--sky)}
+.begin,footer a{display:inline-flex;align-items:center;min-height:44px}.begin{margin-top:32px;text-decoration:none;border-bottom:1px solid currentColor;font-size:.94rem;font-weight:700}
+.strap{padding:20px 0;border-top:1px solid rgb(116 215 220 / 30%);color:var(--sky)}
+nav{display:flex;align-items:stretch;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:12px 0}
+nav a{display:flex;align-items:center;min-height:44px;min-width:44px;gap:8px;color:var(--ink);font-size:.94rem;font-weight:bold;text-decoration:none}nav a:hover{text-decoration:underline}
+nav small{font-size:.875rem;font-weight:400;color:var(--teal)}.lead{margin-block:clamp(48px,7vw,96px);font:400 clamp(1.3rem,2.2vw,1.9rem)/1.65 var(--serif);letter-spacing:-.018em;max-width:880px}
+.chapter{padding-bottom:clamp(48px,7vw,96px);scroll-margin-top:16px}.ruler{border-top:1px solid var(--ink);color:var(--quiet);padding-block:16px 32px}.ruler>b,.caprow b{color:var(--teal);letter-spacing:.03em}.grid>*{min-width:0}.essay{padding-right:16px}
+.equation,output,.number{font-family:var(--math);line-height:1.6}.equation{color:var(--ref);font-size:clamp(1.1rem,1.6vw,1.32rem);padding:8px 0}
+.frame{overflow:auto;overscroll-behavior-inline:contain;max-width:100%}.frame[data-big] svg{min-width:max(175%,780px)}
+figure{align-self:start}figcaption{color:var(--quiet);border-top:1px solid var(--line);padding-top:4px}.caprow{min-height:44px}.zoom{font-size:.875rem}.lab{grid-column:1/-1;background:var(--mist);padding:24px 32px;gap:24px;align-items:center;grid-template-columns:minmax(230px,.95fr) minmax(0,1.2fr) auto;margin-top:12px}
+.js .live.lab{display:grid!important}.js button.live{display:inline-block!important}
+.action{min-width:0;margin:0;padding:0;border:none;font-weight:bold}.number{font-size:1.1rem;color:var(--link)}.ticks{color:var(--ink);font-weight:400}
+input[type=range]{display:block;width:100%;margin:0}.result output{display:block;font-size:clamp(1.22rem,2.1vw,1.7rem);color:var(--link);line-height:1.45}.result p{margin-top:6px}.reset{justify-self:end}
+.choices{display:flex;gap:8px;margin-top:8px}.choices label{position:relative;flex:1;cursor:pointer}.choices label>span{display:flex;justify-content:center;align-items:center;min-height:44px;border:1px solid var(--link);padding-inline:4px}
+.choices input{position:absolute;left:0;top:0;opacity:0;width:100%;height:100%;margin:0}.choices input:checked+span{color:var(--paper);background:var(--link);font-weight:700}
+.choices input:focus-visible+span{outline:3px solid var(--link);outline-offset:4px}
+.contrast{font-size:.96rem;max-width:880px;margin:24px auto 0;padding-left:20px;border-left:2px solid var(--ref);line-height:1.7}
+.next-art{max-width:650px;margin:32px auto}.next-art figcaption{padding-top:12px}.note,.close{max-width:880px}.note{padding-top:24px;border-top:1px solid var(--line);font-size:.97rem}.note p,.close p{max-width:none}.close{padding-block:clamp(64px,8vw,96px)}.close .eyebrow{color:var(--ref)}footer .shell{padding-block:32px}
+@media(min-width:1024px){.hero{min-height:490px}.hero .art{max-width:710px;justify-self:center;width:100%}.essay{align-self:start}}
+@media(max-width:1023px){:root{--pad:32px}.grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:20px}.opening{grid-column:1/5}.art{grid-column:5/-1}.essay,figure,.lab{grid-column:1/-1}.chapter .grid,.lead,.note,.close{max-width:760px;margin-inline:auto}.chapter .grid{grid-template-columns:1fr}.essay{padding:0}.essay p{max-width:none}.lab{gap:16px;padding:20px;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) auto}.brand{font-size:.94rem}.ruler{padding-bottom:24px}.art{margin-inline:-8px}}
+@media(max-width:639px){:root{--pad:20px}body{font-size:1rem}.brand{font-size:.82rem}.brand span{display:none}.switch{font-size:.875rem}.mast{padding:8px 0}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.opening,.art{grid-column:1/-1}.opening{padding:32px 0 0}.art{width:min(100%,370px);margin-inline:auto}.eyebrow{margin-bottom:12px}.deck,.byline,.begin{margin-top:16px}.strap{padding-block:16px}.strap span:last-child{display:none}.lead{margin-block:40px;font-size:1.24rem}.lab{grid-template-columns:1fr auto;gap:16px 12px;padding:16px}.action{grid-column:1/-1}.result{grid-column:1/-1}.result output{font-size:1.17rem}.reset{grid-column:1/-1;justify-self:start;margin-top:-8px}.contrast{padding-left:12px;margin-top:16px}.equation{font-size:1.06rem;padding:4px 0}p+p,h2+p{margin-top:16px}.ruler{padding-block:12px 20px}.caprow{gap:4px}nav{justify-content:flex-start;column-gap:20px;row-gap:0}nav a{font-size:.875rem}.chapter .grid{display:block}.chapter figure{margin:24px 0}.close br{display:none}.close .en br{display:block}.close h2{font-size:1.6rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(forced-colors:active){.choices input:checked+span,#english:checked~.edition .switch [lang=en],#korean:checked~.edition .switch [lang=ko]{outline:2px solid Highlight;outline-offset:-4px}}
+@page{size:A4;margin:17mm 18mm}
+@media print{
+body{font-size:11pt;line-height:1.55;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.shell{width:100%}.grid{display:block}.hero{min-height:0}.opening{padding:8mm 0 0}.art,.hero .art{max-width:123mm;margin:auto}.mast,.strap{padding:4mm 0}
+header.night{padding:0 7mm}.switch,.begin,nav,.js .lab.live,.js button.live,footer a,noscript{display:none!important}.brand span{display:inline}
+.lead{font-size:13pt;margin:10mm auto 0}.chapter{break-before:page;padding:0}.essay p,.contrast{max-width:none}.chapter figure{max-width:145mm;margin:5mm auto 0;break-inside:avoid}.frame[data-big] svg{min-width:0}.frame{overflow:visible}.caprow{min-height:0;padding:1mm 0}.ruler{padding:3mm 0 5mm}.essay{padding:0}
+h1{font-size:40pt}h2{font-size:23pt;break-after:avoid}.deck{font-size:13pt}.equation{font-size:12pt;padding:0}
+p+p,h2+p,.contrast{margin-top:3mm}.contrast,figcaption,.ruler,.strap,.byline,.eyebrow{font-size:9.5pt}.note{break-before:page}.next-art{max-width:125mm;margin:5mm auto}.close{padding:14mm 0}.close br{display:block}
+}
+:root{--face:Arial,'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--mint:#74D7DC;--pale:#71AEB5;--night:#090F1C}
+.shell{margin-left:auto;margin-right:auto}
+.brand{display:flex;gap:9px;align-items:center}.brand svg{width:42px;height:35px;margin-right:5px}
+.brand span{font:normal 400 1.03rem var(--face);color:var(--sky)}
+.brand b{color:white;font-weight:700;letter-spacing:.18em}
+.mast{padding:18px 0}.switch label{padding:0 6px}.opening{padding:56px 0}
+.eyebrow{font:700 .8rem/1.5 var(--face);letter-spacing:.16em}
+h1,h2,h3{font-family:var(--face);font-weight:700;letter-spacing:-.047em;line-height:1.28}
+h1{font-size:clamp(3rem,6vw,5.75rem);color:white;line-height:1.16;letter-spacing:-.055em}
+h1 .en{font-size:.83em;display:block}
+h2{font-size:clamp(1.8rem,3.15vw,2.5rem)}
+.deck{color:var(--sky);letter-spacing:-.016em;line-height:1.62}
+.byline{color:#A6DDE2;margin-top:18px}.begin{font-weight:400;color:var(--ice)!important;letter-spacing:.015em}.begin:hover{color:var(--mint)!important;border-color:var(--mint);transform:translateY(-2px)}
+.hero .art{width:min(90%,510px);justify-self:center;margin:auto}
+.art .orbits{transform-origin:0 0;animation:turn-in 1.4s ease-out both;transition:rotate 1.2s ease-in-out}
+.art:hover .orbits{rotate:18deg}
+@keyframes turn-in{from{opacity:0;transform:rotate(-18deg) scale(.96)}to{opacity:1;transform:rotate(0) scale(1)}}
+nav a{padding:0 4px}nav a:hover{text-decoration:none;color:var(--teal);box-shadow:inset 0 -2px var(--pale)}
+nav small,.ruler b,.caprow b{font-variant-numeric:tabular-nums;letter-spacing:.07em}
+.lead{margin-top:65px;margin-bottom:71px}.ruler{padding:14px 0 30px}.ruler>b{font-size:.95rem}.equation{font-size:clamp(1.1rem,1.6vw,1.4rem);color:var(--teal)}
+.chapter .grid{align-items:center}.chapter .grid figure{align-self:center}
+.lab{background:transparent;border-top:1px solid var(--pale);border-bottom:1px solid var(--pale);padding:22px 0;grid-template-columns:minmax(216px,1fr) minmax(178px,.85fr) minmax(0,1.12fr) auto;gap:22px}
+.demo{grid-row:1;grid-column:2;overflow:hidden}.demo svg{width:100%;max-height:147px;display:block}
+.action{grid-row:1;grid-column:1}.result{grid-row:1;grid-column:3}.reset{grid-row:1;grid-column:4}
+.result output{font-size:clamp(1.05rem,1.7vw,1.37rem)}
+button{font-weight:600;text-decoration:none}.zoom:hover,.reset:hover{color:var(--ink);text-decoration:underline}
+.action label span,.action legend{font-size:.98rem}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--pale)}
+input[type=range]::-moz-range-track{height:4px;background:var(--pale)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;margin-top:-8px;background:var(--teal);border:2px solid var(--paper);box-shadow:0 0 0 1px var(--teal)}
+input[type=range]::-moz-range-thumb{width:19px;height:19px;border-radius:50%;background:var(--teal);border:2px solid var(--paper)}
+.choices label>span{padding:0 6px;transition:color .18s,background .18s}.choices label:hover>span{background:var(--mist)}
+.contrast{border-left-color:var(--pale);font-size:1rem}
+.strap{color:#9AC0CB}.close .eyebrow{color:var(--teal)}footer.night{background:var(--night)}.seal{width:245px}.seal svg{display:block}.seal+p{margin:0 auto 0 18px}
+@media screen and (min-width:1024px){.hero{min-height:clamp(455px,41vw,568px)}.hero .opening{grid-column:1/7}.art{grid-column:7/-1}}
+@media screen and (max-width:1023px){.hero .art{width:100%}.hero .opening{grid-column:1/5}.art{grid-column:5/-1}.lab{grid-template-columns:minmax(170px,.8fr) 1fr auto;gap:10px 24px}.action{grid-row:1;grid-column:2/-1}.demo{grid-column:1;grid-row:1/3}.result{grid-column:2;grid-row:2}.reset{grid-column:3;grid-row:2}.seal{width:165px}.seal+p{margin-left:0}.deck{font-size:1.05rem}}
+@media screen and (max-width:639px){
+.mast{padding:9px 0}.brand{gap:6px}.brand svg{width:32px;height:30px}.brand span{display:none}.hero .art{width:min(94%,310px);grid-column:1/-1;grid-row:1;margin:6px auto 0}.hero .opening{grid-column:1/-1;grid-row:2;padding:0 0 26px}
+.hero{gap:2px}.eyebrow{font-size:.75rem;margin-bottom:8px}.deck{margin-top:14px}.byline{margin-top:12px}.strap{padding:14px 0}
+.lead{margin:40px auto}.ruler{padding:12px 0 22px}h2{font-size:1.7rem}.action label span,.action legend{font-size:.91rem}
+.lab{grid-template-columns:1fr auto;gap:15px 10px;padding:12px 0 18px}.action{grid-column:1/-1;grid-row:2}.demo{grid-column:1/-1;grid-row:1}.result{grid-column:1/-1;grid-row:3}.reset{grid-column:2;grid-row:4;margin:-10px 0 -8px}.result output{font-size:1.17rem}.seal{width:210px;margin:0 auto 12px}.seal+p{width:100%;text-align:center}.seal~a{margin:4px auto}.contrast{font-size:1rem}
+}
+@media print{.mast{padding:4mm 0}.opening{padding:6mm 0 0}.hero .art{width:89mm}.strap{padding:2mm 0}.lead{margin:7mm auto}.seal{display:none}.ruler{padding:3mm 0}h1{font-size:32pt}h2{font-size:21pt}.contrast,.ruler>b{font-size:9.5pt}.equation{font-size:12pt}.orbits{animation:none!important}.begin{display:none!important}.close{padding:8mm 0}}
+.brand{gap:0}.brand span{margin-left:8px}.brand svg{margin-right:10px}nav a{gap:0}nav small{margin-right:7px}.choices{gap:0}.choices label+label{margin-left:8px}
+@media(max-width:639px){nav{justify-content:space-between;column-gap:0}.brand svg{margin-right:6px}}
+.frame:focus,button:focus,a:focus,input[type=range]:focus{outline:2px solid var(--teal);outline-offset:3px}.night a:focus{outline-color:var(--mint)}
+@media screen and (max-width:767px){.frame:not([data-big]) svg{min-width:0}}
+@media screen and (max-width:355px){nav a{padding:0 3px}nav a small{margin-right:4px}h1 .en{font-size:.78em}}
+</style></head>
+<body><input class="language" id="korean" type="radio" name="language" aria-label="한국어" lang="ko" checked>
+    <input class="language" id="english" type="radio" name="language" aria-label="English" lang="en">
+    <div class="edition">
+    <a class="skip" href="#s1"><span class="ko" lang="ko">본문 바로가기</span><span class="en" lang="en">Skip to the first example</span></a>
+    <header class="night" id="top">
+    <div class="shell"><div class="mast"><div class="brand"><svg viewBox="86 4 168 140" aria-hidden="true"><circle cx="170" cy="74" r="20" fill="none" stroke="#77D9D7" stroke-opacity="0.6000000000000001" stroke-width="0.8"/><circle cx="170" cy="74" r="32" fill="none" stroke="#77D9D7" stroke-opacity="0.48000000000000004" stroke-width="0.8"/><circle cx="170" cy="74" r="44" fill="none" stroke="#77D9D7" stroke-opacity="0.36000000000000004" stroke-width="0.8"/><circle cx="170" cy="74" r="58" fill="none" stroke="#77D9D7" stroke-opacity="0.22000000000000008" stroke-width="0.8"/><ellipse cx="170" cy="74" rx="82" ry="27" transform="rotate(-35 170 74)" fill="none" stroke="#A2EBEA" stroke-width="1"/><ellipse cx="170" cy="74" rx="82" ry="27" transform="rotate(35 170 74)" fill="none" stroke="#A2EBEA" stroke-width="1"/><path d="M95 74 H245 M170 10 V138" stroke="#5E7F92" stroke-dasharray="3 5" stroke-width=".7"/><circle cx="170" cy="74" r="5" fill="#E4FFFF"/><circle cx="228" cy="74" r="3" fill="#78DDDB"/><circle cx="112" cy="74" r="3" fill="#78DDDB"/></svg><b>ZEROZONE</b> <span>Research</span></div>
+    <div class="switch"><label for="korean" lang="ko">한국어</label><label for="english" lang="en">EN</label></div></div>
+    <div class="hero grid">
+    <div class="opening">
+    <div class="eyebrow">VOL. 001 &nbsp; / &nbsp; <span class="ko" lang="ko">시각 해설</span><span class="en" lang="en">Visual companion</span></div>
+    <h1><span class="ko" lang="ko">없음은 없다</span><span class="en" lang="en">Nothingness<br>Does Not Exist</span></h1>
+    <p class="deck"><span class="ko" lang="ko">계기판에 0이 떴습니다.<br>무엇이 사라졌다고 말할 수 있을까요?</span><span class="en" lang="en">The dial reads zero.<br>What, if anything, has disappeared?</span></p>
+    <p class="byline"><span class="ko" lang="ko">윤종석 &nbsp; · &nbsp; Yun Jong Seok</span><span class="en" lang="en">Yun Jong Seok</span></p>
+    <a class="begin" href="#s1"><span class="ko" lang="ko">첫 관측 살펴보기</span><span class="en" lang="en">Start with the first reading</span> &nbsp; ↓</a>
+    </div><div class="art" aria-hidden="true"><svg viewBox="-128 -128 256 256" aria-hidden="true"><g transform="translate(-170 -94)"><circle cx="170" cy="94" r="18" fill="none" stroke="#B5E9F3" stroke-opacity=".17" stroke-width=".7"/><circle cx="170" cy="94" r="35" fill="none" stroke="#B5E9F3" stroke-opacity=".17" stroke-width=".7"/><circle cx="170" cy="94" r="53" fill="none" stroke="#B5E9F3" stroke-opacity=".17" stroke-width=".7"/><circle cx="170" cy="94" r="75" fill="none" stroke="#B5E9F3" stroke-opacity=".17" stroke-width=".7"/><circle cx="170" cy="94" r="113" fill="none" stroke="#B5E9F3" stroke-opacity=".17" stroke-width=".7"/></g><g class="orbits"><g transform="scale(1.85) translate(-84 -103)"><ellipse cx="84" cy="103" rx="61" ry="19" transform="rotate(0 84 103)" stroke="#74D7DC" fill="none" stroke-width=".39" stroke-opacity=".80"/><ellipse cx="84" cy="103" rx="61" ry="19" transform="rotate(18 84 103)" stroke="#74D7DC" fill="none" stroke-width=".39" stroke-opacity=".80"/><ellipse cx="84" cy="103" rx="61" ry="19" transform="rotate(36 84 103)" stroke="#74D7DC" fill="none" stroke-width=".39" stroke-opacity=".80"/><ellipse cx="84" cy="103" rx="61" ry="19" transform="rotate(54 84 103)" stroke="#74D7DC" fill="none" stroke-width=".39" stroke-opacity=".80"/><ellipse cx="84" cy="103" rx="61" ry="19" transform="rotate(72 84 103)" stroke="#74D7DC" fill="none" stroke-width=".39" stroke-opacity=".80"/><ellipse cx="84" cy="103" rx="61" ry="19" transform="rotate(90 84 103)" stroke="#74D7DC" fill="none" stroke-width=".39" stroke-opacity=".80"/><ellipse cx="84" cy="103" rx="61" ry="19" transform="rotate(108 84 103)" stroke="#74D7DC" fill="none" stroke-width=".39" stroke-opacity=".80"/><ellipse cx="84" cy="103" rx="61" ry="19" transform="rotate(126 84 103)" stroke="#74D7DC" fill="none" stroke-width=".39" stroke-opacity=".80"/><ellipse cx="84" cy="103" rx="61" ry="19" transform="rotate(144 84 103)" stroke="#74D7DC" fill="none" stroke-width=".39" stroke-opacity=".80"/><ellipse cx="84" cy="103" rx="61" ry="19" transform="rotate(162 84 103)" stroke="#74D7DC" fill="none" stroke-width=".39" stroke-opacity=".80"/></g></g><circle r="6" fill="#D1FFFF"/></svg></div></div>
+<div class="strap"><span><span class="ko" lang="ko">하나의 근원에서 구조의 발생으로</span><span class="en" lang="en">From Unity to Structure</span></span><span>2026.12.15</span></div></div></header>
+    <nav class="shell" aria-label="목차 / Contents"><a href="#s1"><small>01</small> <span class="ko" lang="ko">투영</span><span class="en" lang="en">Projection</span></a><a href="#s2"><small>02</small> <span class="ko" lang="ko">균형</span><span class="en" lang="en">Balance</span></a><a href="#s3"><small>03</small> <span class="ko" lang="ko">잔여</span><span class="en" lang="en">Residual</span></a><a href="#s4"><small>04</small> <span class="ko" lang="ko">두 관측</span><span class="en" lang="en">Two observations</span></a><a href="#s5"><small>05</small> <span class="ko" lang="ko">최적 손실</span><span class="en" lang="en">Optimal loss</span></a></nav>
+    <main><p class="lead shell"><span class="ko" lang="ko">자 하나로 점의 가로 위치만 읽어 봅시다. 이제 서로 다른 두 점이 같은 숫자를 내놓습니다. 두 점을 다시 구별하려면 무엇을 더 적어야 할까요?</span><span class="en" lang="en">Read just the horizontal position of a point with a ruler. Two different points can now give the same reading. What else would you have to write down to tell them apart?</span></p>
+    <noscript><p class="shell"><span class="ko" lang="ko">그림과 본문을 그대로 읽을 수 있습니다. 직접 수치를 바꾸려면 자바스크립트를 켜세요.</span><span class="en" lang="en">The figures and text are available. Enable JavaScript to change the values.</span></p></noscript><section class="chapter shell" id="s1" aria-labelledby="title1">
+    <div class="ruler"><b>01 &nbsp; / &nbsp; <span class="ko" lang="ko">투영</span><span class="en" lang="en">Projection</span></b><span><span class="ko" lang="ko">논문</span><span class="en" lang="en">Paper</span> §1</span></div>
+    <div class="grid">
+        <div class="essay"><h2 id="title1"><span class="ko" lang="ko">0을 읽으면 점의 위치를 알 수 있을까?</span><span class="en" lang="en">Where is the point if the reading is zero?</span></h2>
+        <p><span class="ko" lang="ko">가로 위치가 0인 두 점이 있습니다. 한 점은 원점에 있고 다른 점은 일곱 칸 위에 있습니다. 가로 위치만 재는 자에 두 점을 내리면 발이 겹칩니다.</span><span class="en" lang="en">One point is at the origin. A second is seven units above it. Drop them onto a horizontal ruler and the two marks coincide.</span></p>
+        <p class="equation"><i>O</i>(<i>x</i>, <i>y</i>) = <i>x</i> &nbsp; · &nbsp; <i>O</i>(0, 7) = 0</p>
+        <p><span class="ko" lang="ko">가로 위치가 같은 점은 모두 같은 값을 냅니다. 반면 세로 위치까지 읽으면 0과 7이 구별됩니다. 한 가지 관측이 놓치는 방향을 찾은 셈입니다.</span><span class="en" lang="en">Every point on the vertical axis gives the same reading. Reading the height as well separates 0 from 7. We have found a direction that the first measurement misses.</span></p></div>
+        <figure>
+        <div class="frame" id="frame1" tabindex="0" aria-describedby="fig1" role="group"><div class="ko" lang="ko"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 260" width="492" height="260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<polyline stroke="none" stroke-width="0" fill="#F1F1EA" points="0.00,0.00 492.00,0.00 492.00,260.00 0.00,260.00 0.00,0.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,25.00 15.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="35.00,25.00 35.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="55.00,25.00 55.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="75.00,25.00 75.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="95.00,25.00 95.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="115.00,25.00 115.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="135.00,25.00 135.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="155.00,25.00 155.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="175.00,25.00 175.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="195.00,25.00 195.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="215.00,25.00 215.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="235.00,25.00 235.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="255.00,25.00 255.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="275.00,25.00 275.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="295.00,25.00 295.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,25.00 295.00,25.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,45.00 295.00,45.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,65.00 295.00,65.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,85.00 295.00,85.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,105.00 295.00,105.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,125.00 295.00,125.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,145.00 295.00,145.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,165.00 295.00,165.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,185.00 295.00,185.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,205.00 295.00,205.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,225.00 295.00,225.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,245.00 295.00,245.00"/>
+<polyline stroke="none" stroke-width="0" fill="#D2E1DD" points="150.00,25.00 160.00,25.00 160.00,245.00 150.00,245.00 150.00,25.00"/>
+<polyline stroke="#102C3C" stroke-width="1.3" stroke-dasharray="5 4" fill="none" points="12.00,185.00 298.00,185.00"/>
+<polyline stroke="#15495C" stroke-width="1.55" fill="none" points="155.00,15.00 155.00,250.00"/>
+<text x="35.00" y="202.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">-6</text>
+<text x="95.00" y="202.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">-3</text>
+<text x="215.00" y="202.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">3</text>
+<text x="275.00" y="202.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">6</text>
+<text x="145.00" y="229.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">-2</text>
+<text x="145.00" y="149.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">2</text>
+<text x="145.00" y="109.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">4</text>
+<text x="145.00" y="69.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">6</text>
+<text x="145.00" y="29.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">8</text>
+<circle cx="155.00" cy="225.00" r="3.70" stroke="#102C3C" stroke-width="1" fill="#F1F1EA"/>
+<circle cx="155.00" cy="165.00" r="3.70" stroke="#102C3C" stroke-width="1" fill="#F1F1EA"/>
+<circle cx="155.00" cy="125.00" r="3.70" stroke="#102C3C" stroke-width="1" fill="#F1F1EA"/>
+<circle cx="155.00" cy="85.00" r="3.70" stroke="#102C3C" stroke-width="1" fill="#F1F1EA"/>
+<circle cx="155.00" cy="45.00" r="8.50" stroke="#15495C" stroke-width="0.8" fill="#F1F1EA"/>
+<circle cx="155.00" cy="45.00" r="4.60" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<polyline stroke="#F1F1EA" stroke-width="1" fill="#102C3C" points="155.00,179.00 161.00,185.00 155.00,191.00 149.00,185.00 155.00,179.00"/>
+<text x="167.00" y="40.00" fill="#15495C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">(0, 7)</text>
+<text x="167.00" y="176.00" fill="#102C3C" font-size="12.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">(0, 0)</text>
+<text x="293.00" y="176.00" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">x</text>
+<text x="167.00" y="20.00" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">y</text>
+<polyline stroke="#BEC7CA" stroke-width="0.65" fill="none" points="321.00,20.00 321.00,242.00"/>
+<text x="329.00" y="81.00" fill="#102C3C" font-size="12.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">(0, 7)</text>
+<text x="418.00" y="81.00" fill="#15495C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">0</text>
+<text x="472.00" y="81.00" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">7</text>
+<polyline stroke="#BEC7CA" stroke-width="0.55" fill="none" points="330.00,94.00 490.00,94.00"/>
+<text x="329.00" y="123.00" fill="#102C3C" font-size="12.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">(0, 3)</text>
+<text x="418.00" y="123.00" fill="#15495C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">0</text>
+<text x="472.00" y="123.00" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">3</text>
+<polyline stroke="#BEC7CA" stroke-width="0.55" fill="none" points="330.00,136.00 490.00,136.00"/>
+<text x="329.00" y="165.00" fill="#102C3C" font-size="12.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">(0, 0)</text>
+<text x="418.00" y="165.00" fill="#15495C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">0</text>
+<text x="472.00" y="165.00" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">0</text>
+<polyline stroke="#BEC7CA" stroke-width="0.55" fill="none" points="330.00,178.00 490.00,178.00"/>
+<text x="329.00" y="207.00" fill="#102C3C" font-size="12.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">(0, −2)</text>
+<text x="418.00" y="207.00" fill="#15495C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">0</text>
+<text x="472.00" y="207.00" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">−2</text>
+<polyline stroke="#BEC7CA" stroke-width="0.55" fill="none" points="330.00,220.00 490.00,220.00"/>
+<text x="355.00" y="38.00" fill="#406472" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">점</text>
+<text x="418.00" y="38.00" fill="#406472" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">x</text>
+<text x="472.00" y="38.00" fill="#406472" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">y</text>
+<polyline stroke="#102C3C" stroke-width="0.9" fill="none" points="330.00,50.00 490.00,50.00"/>
+</svg></div><div class="en" lang="en"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 260" width="492" height="260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<polyline stroke="none" stroke-width="0" fill="#F1F1EA" points="0.00,0.00 492.00,0.00 492.00,260.00 0.00,260.00 0.00,0.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,25.00 15.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="35.00,25.00 35.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="55.00,25.00 55.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="75.00,25.00 75.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="95.00,25.00 95.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="115.00,25.00 115.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="135.00,25.00 135.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="155.00,25.00 155.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="175.00,25.00 175.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="195.00,25.00 195.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="215.00,25.00 215.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="235.00,25.00 235.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="255.00,25.00 255.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="275.00,25.00 275.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="295.00,25.00 295.00,245.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,25.00 295.00,25.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,45.00 295.00,45.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,65.00 295.00,65.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,85.00 295.00,85.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,105.00 295.00,105.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,125.00 295.00,125.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,145.00 295.00,145.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,165.00 295.00,165.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,185.00 295.00,185.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,205.00 295.00,205.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,225.00 295.00,225.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="15.00,245.00 295.00,245.00"/>
+<polyline stroke="none" stroke-width="0" fill="#D2E1DD" points="150.00,25.00 160.00,25.00 160.00,245.00 150.00,245.00 150.00,25.00"/>
+<polyline stroke="#102C3C" stroke-width="1.3" stroke-dasharray="5 4" fill="none" points="12.00,185.00 298.00,185.00"/>
+<polyline stroke="#15495C" stroke-width="1.55" fill="none" points="155.00,15.00 155.00,250.00"/>
+<text x="35.00" y="202.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">-6</text>
+<text x="95.00" y="202.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">-3</text>
+<text x="215.00" y="202.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">3</text>
+<text x="275.00" y="202.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">6</text>
+<text x="145.00" y="229.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">-2</text>
+<text x="145.00" y="149.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">2</text>
+<text x="145.00" y="109.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">4</text>
+<text x="145.00" y="69.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">6</text>
+<text x="145.00" y="29.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">8</text>
+<circle cx="155.00" cy="225.00" r="3.70" stroke="#102C3C" stroke-width="1" fill="#F1F1EA"/>
+<circle cx="155.00" cy="165.00" r="3.70" stroke="#102C3C" stroke-width="1" fill="#F1F1EA"/>
+<circle cx="155.00" cy="125.00" r="3.70" stroke="#102C3C" stroke-width="1" fill="#F1F1EA"/>
+<circle cx="155.00" cy="85.00" r="3.70" stroke="#102C3C" stroke-width="1" fill="#F1F1EA"/>
+<circle cx="155.00" cy="45.00" r="8.50" stroke="#15495C" stroke-width="0.8" fill="#F1F1EA"/>
+<circle cx="155.00" cy="45.00" r="4.60" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<polyline stroke="#F1F1EA" stroke-width="1" fill="#102C3C" points="155.00,179.00 161.00,185.00 155.00,191.00 149.00,185.00 155.00,179.00"/>
+<text x="167.00" y="40.00" fill="#15495C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">(0, 7)</text>
+<text x="167.00" y="176.00" fill="#102C3C" font-size="12.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">(0, 0)</text>
+<text x="293.00" y="176.00" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">x</text>
+<text x="167.00" y="20.00" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">y</text>
+<polyline stroke="#BEC7CA" stroke-width="0.65" fill="none" points="321.00,20.00 321.00,242.00"/>
+<text x="329.00" y="81.00" fill="#102C3C" font-size="12.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">(0, 7)</text>
+<text x="418.00" y="81.00" fill="#15495C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">0</text>
+<text x="472.00" y="81.00" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">7</text>
+<polyline stroke="#BEC7CA" stroke-width="0.55" fill="none" points="330.00,94.00 490.00,94.00"/>
+<text x="329.00" y="123.00" fill="#102C3C" font-size="12.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">(0, 3)</text>
+<text x="418.00" y="123.00" fill="#15495C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">0</text>
+<text x="472.00" y="123.00" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">3</text>
+<polyline stroke="#BEC7CA" stroke-width="0.55" fill="none" points="330.00,136.00 490.00,136.00"/>
+<text x="329.00" y="165.00" fill="#102C3C" font-size="12.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">(0, 0)</text>
+<text x="418.00" y="165.00" fill="#15495C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">0</text>
+<text x="472.00" y="165.00" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">0</text>
+<polyline stroke="#BEC7CA" stroke-width="0.55" fill="none" points="330.00,178.00 490.00,178.00"/>
+<text x="329.00" y="207.00" fill="#102C3C" font-size="12.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">(0, −2)</text>
+<text x="418.00" y="207.00" fill="#15495C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">0</text>
+<text x="472.00" y="207.00" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">−2</text>
+<polyline stroke="#BEC7CA" stroke-width="0.55" fill="none" points="330.00,220.00 490.00,220.00"/>
+<text x="355.00" y="38.00" fill="#406472" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">Point</text>
+<text x="418.00" y="38.00" fill="#406472" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">x</text>
+<text x="472.00" y="38.00" fill="#406472" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">y</text>
+<polyline stroke="#102C3C" stroke-width="0.9" fill="none" points="330.00,50.00 490.00,50.00"/>
+</svg></div></div>
+        <figcaption id="fig1"><div class="caprow"><b><span class="ko" lang="ko">그림</span><span class="en" lang="en">Fig.</span> 01 &nbsp; / &nbsp; <span class="ko" lang="ko">기준 예시</span><span class="en" lang="en">Reference example</span></b><button type="button" data-zoom="1" aria-expanded="false" aria-controls="frame1" class="zoom live"><span class="ko" lang="ko">도판 확대</span><span class="en" lang="en">Enlarge figure</span></button></div><span class="ko" lang="ko">(0, 0)과 (0, 7)을 가로축에 투영하면 둘 다 0에 닿습니다. 세로 위치의 차이는 7입니다.</span><span class="en" lang="en">The projections of (0, 0) and (0, 7) meet at zero on the horizontal axis. Their heights differ by seven.</span></figcaption></figure>
+        <div class="lab live"><div class="demo" id="heightdemo" aria-hidden="true"></div><div class="action">
+    <label for="height"><span class="ko" lang="ko">세로 위치 바꾸기</span><span class="en" lang="en">Change the height</span><span class="number" id="heightval">y = 7</span></label>
+    <input id="height" type="range" min="-10" max="10" value="7" step="1">
+    <div class="ticks" aria-hidden="true"><span>−10</span><span>0</span><span>10</span></div></div>
+    <div class="result"><output for="height" id="heightout" aria-live="polite" aria-atomic="true">(0, 7) → 0</output>
+    <p id="heightmsg"><span class="ko" lang="ko">세로 위치의 차이 7</span><span class="en" lang="en">Difference in height: 7</span></p></div>
+    <button type="button" class="reset" data-reset="height"><span class="ko" lang="ko">초기화</span><span class="en" lang="en">Reset</span></button></div>
+    </div>
+    <p class="contrast"><span class="ko" lang="ko">0은 자가 가리키는 값입니다. 그 값을 내는 점들의 집합에는 세로축 전체가 들어 있습니다.</span><span class="en" lang="en">Zero is a reading. The set of points that give this reading contains the entire vertical axis.</span></p>
+    </section><section class="chapter shell" id="s2" aria-labelledby="title2">
+    <div class="ruler"><b>02 &nbsp; / &nbsp; <span class="ko" lang="ko">균형</span><span class="en" lang="en">Balance</span></b><span><span class="ko" lang="ko">논문</span><span class="en" lang="en">Paper</span> §1</span></div>
+    <div class="grid">
+        <div class="essay"><h2 id="title2"><span class="ko" lang="ko">이번에는 0이 두 몫을 정합니다</span><span class="en" lang="en">This time zero fixes both shares</span></h2>
+        <p><span class="ko" lang="ko">한 줄의 길이를 1로 정하고 두 사람이 나눕니다. 첫 몫이 u이면 둘째 몫은 1 − u입니다. 이번 계기는 왼쪽 몫에서 오른쪽 몫을 뺀 차이를 읽습니다.</span><span class="en" lang="en">Two people divide a strip of length one. If the first takes u, the other takes 1 − u. This dial reads the left share minus the right.</span></p>
+        <p class="equation"><i>B</i>(<i>u</i>) = <i>u</i> − (1 − <i>u</i>) = 2<i>u</i> − 1</p>
+        <p><span class="ko" lang="ko">차이가 0이려면 두 몫이 같아야 합니다. 같은 몫 두 개의 합이 1이므로 각자 정확히 절반씩 갖습니다.</span><span class="en" lang="en">A zero difference means equal shares. Two equal shares that add up to one must each be exactly one half.</span></p></div>
+        <figure>
+        <div class="frame" id="frame2" tabindex="0" aria-describedby="fig2" role="group"><div class="ko" lang="ko"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 260" width="492" height="260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<polyline stroke="none" stroke-width="0" fill="#F1F1EA" points="0.00,0.00 492.00,0.00 492.00,260.00 0.00,260.00 0.00,0.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,39.00 48.00,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="97.50,39.00 97.50,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="147.00,39.00 147.00,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="196.50,39.00 196.50,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="246.00,39.00 246.00,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="295.50,39.00 295.50,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="345.00,39.00 345.00,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="394.50,39.00 394.50,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="444.00,39.00 444.00,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,39.00 444.00,39.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,82.50 444.00,82.50"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,126.00 444.00,126.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,169.50 444.00,169.50"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,213.00 444.00,213.00"/>
+<polyline stroke="#102C3C" stroke-width="0.87" fill="none" points="48.00,23.00 48.00,220.00"/>
+<polyline stroke="#102C3C" stroke-width="0.9" fill="none" points="48.00,126.00 457.00,126.00"/>
+<polyline stroke="#102C3C" stroke-width="1.15" stroke-dasharray="4 3" fill="none" points="246.00,25.00 246.00,214.00"/>
+<polyline stroke="#406472" stroke-width="0.8" fill="none" points="48.00,213.00 48.00,218.00"/>
+<text x="48.00" y="237.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">0</text>
+<polyline stroke="#406472" stroke-width="0.8" fill="none" points="147.00,213.00 147.00,218.00"/>
+<text x="147.00" y="237.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">¼</text>
+<polyline stroke="#406472" stroke-width="0.8" fill="none" points="246.00,213.00 246.00,218.00"/>
+<text x="246.00" y="237.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">½</text>
+<polyline stroke="#406472" stroke-width="0.8" fill="none" points="345.00,213.00 345.00,218.00"/>
+<text x="345.00" y="237.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">¾</text>
+<polyline stroke="#406472" stroke-width="0.8" fill="none" points="444.00,213.00 444.00,218.00"/>
+<text x="444.00" y="237.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">1</text>
+<text x="36.00" y="217.00" fill="#406472" font-size="11.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="end" letter-spacing="0">−1</text>
+<text x="36.00" y="130.00" fill="#406472" font-size="11.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="end" letter-spacing="0">0</text>
+<text x="36.00" y="43.00" fill="#406472" font-size="11.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="end" letter-spacing="0">1</text>
+<polyline stroke="#15495C" stroke-width="2.35" fill="none" points="48.00,213.00 444.00,39.00"/>
+<circle cx="147.00" cy="169.50" r="8.50" stroke="#15495C" stroke-width="0.8" fill="#F1F1EA"/>
+<circle cx="147.00" cy="169.50" r="4.60" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<circle cx="345.00" cy="82.50" r="8.50" stroke="#15495C" stroke-width="0.8" fill="#F1F1EA"/>
+<circle cx="345.00" cy="82.50" r="4.60" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<polyline stroke="#F1F1EA" stroke-width="1" fill="#102C3C" points="246.00,119.00 253.00,126.00 246.00,133.00 239.00,126.00 246.00,119.00"/>
+<polyline stroke="#406472" stroke-width="0.8" stroke-dasharray="3 4" fill="none" points="147.00,179.00 147.00,213.00"/>
+<polyline stroke="#406472" stroke-width="0.8" stroke-dasharray="3 4" fill="none" points="345.00,92.00 345.00,213.00"/>
+<text x="50.00" y="20.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">B(u)</text>
+<text x="471.00" y="131.00" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="end" letter-spacing="0">u</text>
+<text x="132.00" y="159.00" fill="#15495C" font-size="16.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="end" letter-spacing="0">−½</text>
+<text x="345.00" y="64.00" fill="#15495C" font-size="16.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">+½</text>
+<text x="256.00" y="152.00" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">B(½) = 0</text>
+<text x="260.00" y="24.00" fill="#102C3C" font-size="12.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">유일한 균형점</text>
+</svg></div><div class="en" lang="en"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 260" width="492" height="260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<polyline stroke="none" stroke-width="0" fill="#F1F1EA" points="0.00,0.00 492.00,0.00 492.00,260.00 0.00,260.00 0.00,0.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,39.00 48.00,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="97.50,39.00 97.50,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="147.00,39.00 147.00,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="196.50,39.00 196.50,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="246.00,39.00 246.00,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="295.50,39.00 295.50,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="345.00,39.00 345.00,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="394.50,39.00 394.50,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="444.00,39.00 444.00,213.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,39.00 444.00,39.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,82.50 444.00,82.50"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,126.00 444.00,126.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,169.50 444.00,169.50"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,213.00 444.00,213.00"/>
+<polyline stroke="#102C3C" stroke-width="0.87" fill="none" points="48.00,23.00 48.00,220.00"/>
+<polyline stroke="#102C3C" stroke-width="0.9" fill="none" points="48.00,126.00 457.00,126.00"/>
+<polyline stroke="#102C3C" stroke-width="1.15" stroke-dasharray="4 3" fill="none" points="246.00,25.00 246.00,214.00"/>
+<polyline stroke="#406472" stroke-width="0.8" fill="none" points="48.00,213.00 48.00,218.00"/>
+<text x="48.00" y="237.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">0</text>
+<polyline stroke="#406472" stroke-width="0.8" fill="none" points="147.00,213.00 147.00,218.00"/>
+<text x="147.00" y="237.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">¼</text>
+<polyline stroke="#406472" stroke-width="0.8" fill="none" points="246.00,213.00 246.00,218.00"/>
+<text x="246.00" y="237.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">½</text>
+<polyline stroke="#406472" stroke-width="0.8" fill="none" points="345.00,213.00 345.00,218.00"/>
+<text x="345.00" y="237.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">¾</text>
+<polyline stroke="#406472" stroke-width="0.8" fill="none" points="444.00,213.00 444.00,218.00"/>
+<text x="444.00" y="237.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">1</text>
+<text x="36.00" y="217.00" fill="#406472" font-size="11.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="end" letter-spacing="0">−1</text>
+<text x="36.00" y="130.00" fill="#406472" font-size="11.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="end" letter-spacing="0">0</text>
+<text x="36.00" y="43.00" fill="#406472" font-size="11.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="end" letter-spacing="0">1</text>
+<polyline stroke="#15495C" stroke-width="2.35" fill="none" points="48.00,213.00 444.00,39.00"/>
+<circle cx="147.00" cy="169.50" r="8.50" stroke="#15495C" stroke-width="0.8" fill="#F1F1EA"/>
+<circle cx="147.00" cy="169.50" r="4.60" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<circle cx="345.00" cy="82.50" r="8.50" stroke="#15495C" stroke-width="0.8" fill="#F1F1EA"/>
+<circle cx="345.00" cy="82.50" r="4.60" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<polyline stroke="#F1F1EA" stroke-width="1" fill="#102C3C" points="246.00,119.00 253.00,126.00 246.00,133.00 239.00,126.00 246.00,119.00"/>
+<polyline stroke="#406472" stroke-width="0.8" stroke-dasharray="3 4" fill="none" points="147.00,179.00 147.00,213.00"/>
+<polyline stroke="#406472" stroke-width="0.8" stroke-dasharray="3 4" fill="none" points="345.00,92.00 345.00,213.00"/>
+<text x="50.00" y="20.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">B(u)</text>
+<text x="471.00" y="131.00" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="end" letter-spacing="0">u</text>
+<text x="132.00" y="159.00" fill="#15495C" font-size="16.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="end" letter-spacing="0">−½</text>
+<text x="345.00" y="64.00" fill="#15495C" font-size="16.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">+½</text>
+<text x="256.00" y="152.00" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">B(½) = 0</text>
+<text x="260.00" y="24.00" fill="#102C3C" font-size="12.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Unique balance</text>
+</svg></div></div>
+        <figcaption id="fig2"><div class="caprow"><b><span class="ko" lang="ko">그림</span><span class="en" lang="en">Fig.</span> 02 &nbsp; / &nbsp; <span class="ko" lang="ko">기준 예시</span><span class="en" lang="en">Reference example</span></b><button type="button" data-zoom="2" aria-expanded="false" aria-controls="frame2" class="zoom live"><span class="ko" lang="ko">도판 확대</span><span class="en" lang="en">Enlarge figure</span></button></div><span class="ko" lang="ko">가로로 첫 몫 u를 읽고 차이 B(u)를 확인하세요. 차이가 0인 자리는 u = ½ 한 곳입니다.</span><span class="en" lang="en">Read the first share u and the difference B(u). The only split with a zero difference is u = ½.</span></figcaption></figure>
+        <div class="lab live"><div class="demo" id="sharedemo" aria-hidden="true"></div><div class="action">
+    <label for="share"><span class="ko" lang="ko">첫 몫 조절하기</span><span class="en" lang="en">Change the first share</span><span class="number" id="shareval">u = 0.50</span></label>
+    <input id="share" type="range" min="0" max="100" value="50" step="1">
+    <div class="ticks" aria-hidden="true"><span>0</span><span>½</span><span>1</span></div></div>
+    <div class="result"><output for="share" id="shareout" aria-live="polite" aria-atomic="true">0.50 − 0.50 = 0</output>
+    <p id="sharemsg"><span class="ko" lang="ko">두 몫이 같습니다.</span><span class="en" lang="en">The shares are equal.</span></p></div>
+    <button type="button" class="reset" data-reset="share"><span class="ko" lang="ko">초기화</span><span class="en" lang="en">Reset</span></button></div>
+    </div>
+    <p class="contrast"><span class="ko" lang="ko">첫 장면에서 0은 수많은 점과 맞았습니다. 여기서는 전체가 1이라는 조건과 차이를 읽는 규칙이 답을 하나로 좁힙니다.</span><span class="en" lang="en">In the first scene, infinitely many points fit a zero reading. Here the fixed total and the rule for reading a difference leave only one possible split.</span></p>
+    </section><section class="chapter shell" id="s3" aria-labelledby="title3">
+    <div class="ruler"><b>03 &nbsp; / &nbsp; <span class="ko" lang="ko">잔여</span><span class="en" lang="en">Residual</span></b><span><span class="ko" lang="ko">논문</span><span class="en" lang="en">Paper</span> §2</span></div>
+    <div class="grid">
+        <div class="essay"><h2 id="title3"><span class="ko" lang="ko">남은 숫자 하나가 점을 되찾아 줍니다</span><span class="en" lang="en">One more number recovers the point</span></h2>
+        <p><span class="ko" lang="ko">점 (3, 4)를 가로로 읽으면 3입니다. 세로 위치 4도 적어 두면 두 숫자로 점을 되찾습니다. 이때 따로 적은 값을 ‘잔여’라고 부르겠습니다.</span><span class="en" lang="en">The point (3, 4) gives a horizontal reading of 3. Write down its height, 4, as well and you can locate the point again. We call that extra record the residual.</span></p>
+        <p class="equation">3² + 4² = 9 + 16 = 25 = 5²</p>
+        <p><span class="ko" lang="ko">원점에서 점까지의 거리는 5입니다. 피타고라스 정리에 따라 두 기록의 제곱합은 거리의 제곱과 같습니다. 하지만 제곱만 남기면 방향을 잃습니다.</span><span class="en" lang="en">The point lies five units from the origin. By Pythagoras, the squared readings add up to the squared distance. Squaring alone loses the sign.</span></p></div>
+        <figure>
+        <div class="frame" id="frame3" tabindex="0" aria-describedby="fig3" role="group"><div class="ko" lang="ko"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 260" width="492" height="260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<polyline stroke="none" stroke-width="0" fill="#F1F1EA" points="0.00,0.00 492.00,0.00 492.00,260.00 0.00,260.00 0.00,0.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="47.00,41.00 47.00,229.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="94.00,41.00 94.00,229.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="141.00,41.00 141.00,229.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="188.00,41.00 188.00,229.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="47.00,41.00 188.00,41.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="47.00,88.00 188.00,88.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="47.00,135.00 188.00,135.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="47.00,182.00 188.00,182.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="47.00,229.00 188.00,229.00"/>
+<polyline stroke="none" stroke-width="0" fill="#D2E1DD" points="47.00,229.00 188.00,229.00 188.00,41.00 47.00,229.00"/>
+<polyline stroke="#9CAAB0" stroke-width="0.6" stroke-dasharray="2 3" fill="none" points="47.00,182.00 48.15,182.01 49.31,182.06 50.46,182.13 51.61,182.23 52.75,182.35 53.90,182.51 55.04,182.69 56.17,182.90 57.30,183.14 58.42,183.41 59.54,183.70 60.64,184.02 61.74,184.37 62.83,184.75 63.92,185.15 64.99,185.58 66.05,186.03 67.10,186.51 68.13,187.02 69.16,187.55 70.17,188.11 71.16,188.69 72.14,189.29 73.11,189.92 74.06,190.57 75.00,191.25 75.92,191.95 76.82,192.67 77.70,193.41 78.56,194.18 79.41,194.96 80.23,195.77 81.04,196.59 81.82,197.44 82.59,198.30 83.33,199.18 84.05,200.08 84.75,201.00 85.43,201.94 86.08,202.89 86.71,203.86 87.31,204.84 87.89,205.83 88.45,206.84 88.98,207.87 89.49,208.90 89.97,209.95 90.42,211.01 90.85,212.08 91.25,213.17 91.63,214.26 91.98,215.36 92.30,216.46 92.59,217.58 92.86,218.70 93.10,219.83 93.31,220.96 93.49,222.10 93.65,223.25 93.77,224.39 93.87,225.54 93.94,226.69 93.99,227.85 94.00,229.00"/>
+<polyline stroke="#9CAAB0" stroke-width="0.6" stroke-dasharray="2 3" fill="none" points="47.00,135.00 49.31,135.03 51.61,135.11 53.92,135.25 56.21,135.45 58.51,135.71 60.79,136.02 63.07,136.38 65.34,136.81 67.60,137.28 69.84,137.82 72.07,138.41 74.29,139.05 76.49,139.74 78.67,140.49 80.83,141.30 82.97,142.16 85.09,143.06 87.19,144.03 89.26,145.04 91.31,146.10 93.33,147.21 95.33,148.37 97.29,149.58 99.22,150.84 101.13,152.15 103.00,153.50 104.83,154.90 106.63,156.34 108.40,157.82 110.13,159.35 111.82,160.92 113.47,162.53 115.08,164.18 116.65,165.87 118.18,167.60 119.66,169.37 121.10,171.17 122.50,173.00 123.85,174.87 125.16,176.78 126.42,178.71 127.63,180.67 128.79,182.67 129.90,184.69 130.96,186.74 131.97,188.81 132.94,190.91 133.84,193.03 134.70,195.17 135.51,197.33 136.26,199.51 136.95,201.71 137.59,203.93 138.18,206.16 138.72,208.40 139.19,210.66 139.62,212.93 139.98,215.21 140.29,217.49 140.55,219.79 140.75,222.08 140.89,224.39 140.97,226.69 141.00,229.00"/>
+<polyline stroke="#9CAAB0" stroke-width="0.6" stroke-dasharray="2 3" fill="none" points="47.00,88.00 50.46,88.04 53.92,88.17 57.37,88.38 60.82,88.68 64.26,89.06 67.69,89.53 71.11,90.08 74.51,90.71 77.89,91.43 81.26,92.23 84.61,93.11 87.93,94.07 91.23,95.12 94.50,96.24 97.75,97.45 100.96,98.73 104.14,100.10 107.29,101.54 110.40,103.06 113.47,104.65 116.50,106.32 119.49,108.06 122.43,109.88 125.34,111.76 128.19,113.72 130.99,115.75 133.75,117.84 136.45,120.01 139.10,122.23 141.69,124.53 144.23,126.88 146.70,129.30 149.12,131.77 151.47,134.31 153.77,136.90 155.99,139.55 158.16,142.25 160.25,145.01 162.28,147.81 164.24,150.66 166.12,153.57 167.94,156.51 169.68,159.50 171.35,162.53 172.94,165.60 174.46,168.71 175.90,171.86 177.27,175.04 178.55,178.25 179.76,181.50 180.88,184.77 181.93,188.07 182.89,191.39 183.77,194.74 184.57,198.11 185.29,201.49 185.92,204.89 186.47,208.31 186.94,211.74 187.32,215.18 187.62,218.63 187.83,222.08 187.96,225.54 188.00,229.00"/>
+<polyline stroke="#9CAAB0" stroke-width="0.6" stroke-dasharray="2 3" fill="none" points="47.00,41.00 51.61,41.06 56.22,41.23 60.83,41.51 65.43,41.91 70.01,42.41 74.59,43.03 79.14,43.77 83.68,44.61 88.19,45.57 92.68,46.63 97.14,47.81 101.57,49.10 105.97,50.49 110.34,51.99 114.66,53.60 118.94,55.31 123.19,57.13 127.38,59.05 131.53,61.07 135.62,63.20 139.66,65.42 143.65,67.75 147.58,70.17 151.45,72.68 155.25,75.29 158.99,78.00 162.66,80.79 166.27,83.67 169.80,86.64 173.25,89.70 176.63,92.84 179.94,96.06 183.16,99.37 186.30,102.75 189.36,106.20 192.33,109.73 195.21,113.34 198.00,117.01 200.71,120.75 203.32,124.55 205.83,128.42 208.25,132.35 210.58,136.34 212.80,140.38 214.93,144.47 216.95,148.62 218.87,152.81 220.69,157.06 222.40,161.34 224.01,165.66 225.51,170.03 226.90,174.43 228.19,178.86 229.37,183.32 230.43,187.81 231.39,192.32 232.23,196.86 232.97,201.41 233.59,205.99 234.09,210.57 234.49,215.17 234.77,219.78 234.94,224.39 235.00,229.00"/>
+<polyline stroke="#9CAAB0" stroke-width="0.6" stroke-dasharray="2 3" fill="none" points="137.20,12.00 141.17,13.70 145.12,15.46 149.03,17.30 152.90,19.22 156.74,21.20 160.54,23.25 164.31,25.37 168.03,27.56 171.72,29.82 175.36,32.15 178.96,34.54 182.51,37.00 186.02,39.53 189.48,42.12 192.89,44.77 196.25,47.48 199.56,50.26 202.82,53.09 206.03,55.99 209.19,58.94 212.29,61.95 215.33,65.02 218.32,68.14 221.25,71.32 224.12,74.55 226.93,77.83 229.67,81.17 232.36,84.55 234.99,87.98 237.55,91.46 240.04,94.99 242.48,98.56 244.84,102.18 247.14,105.84 249.37,109.54 251.53,113.28 253.63,117.06 255.65,120.88 257.60,124.73 259.48,128.62 261.29,132.55 263.03,136.50 264.70,140.49 266.29,144.51 267.80,148.56 269.24,152.63 270.61,156.73 271.90,160.85 273.12,165.00 274.26,169.17 275.32,173.36 276.30,177.56 277.21,181.79 278.04,186.03 278.79,190.29 279.46,194.55 280.06,198.83 280.57,203.12 281.01,207.42 281.36,211.73 281.64,216.04 281.84,220.36 281.96,224.68 282.00,229.00"/>
+<polyline stroke="#406472" stroke-width="0.8" fill="none" points="26.00,229.00 289.00,229.00"/>
+<polyline stroke="#406472" stroke-width="0.8" fill="none" points="47.00,15.00 47.00,242.00"/>
+<polyline stroke="#406472" stroke-width="1" fill="none" points="177.00,229.00 177.00,218.00 188.00,218.00"/>
+<polyline stroke="#102C3C" stroke-width="2.1" fill="none" points="47.00,229.00 188.00,41.00"/>
+<polyline stroke="#15495C" stroke-width="2.5" fill="none" points="47.00,229.00 188.00,229.00"/>
+<polyline stroke="#102C3C" stroke-width="1.7" stroke-dasharray="6 4" fill="none" points="188.00,229.00 188.00,41.00"/>
+<circle cx="188.00" cy="41.00" r="8.50" stroke="#15495C" stroke-width="0.8" fill="#F1F1EA"/>
+<circle cx="188.00" cy="41.00" r="4.60" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<polyline stroke="#F1F1EA" stroke-width="1" fill="#102C3C" points="188.00,224.00 193.00,229.00 188.00,234.00 183.00,229.00 188.00,224.00"/>
+<text x="37.00" y="234.00" fill="#102C3C" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">0</text>
+<text x="199.00" y="37.00" fill="#15495C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">(3, 4)</text>
+<text x="92.00" y="127.00" fill="#102C3C" font-size="19.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">5</text>
+<text x="118.00" y="250.00" fill="#15495C" font-size="17.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">3</text>
+<text x="201.00" y="143.00" fill="#102C3C" font-size="18.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">4</text>
+<text x="310.00" y="40.00" fill="#15495C" font-size="12.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">가로로 읽은 값</text>
+<text x="310.00" y="73.00" fill="#15495C" font-size="21.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">3²  =  9</text>
+<polyline stroke="#BEC7CA" stroke-width="0.6" fill="none" points="310.00,89.00 488.00,89.00"/>
+<text x="310.00" y="118.00" fill="#102C3C" font-size="12.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">따로 기록한 높이</text>
+<text x="310.00" y="151.00" fill="#102C3C" font-size="21.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">4²  =  16</text>
+<polyline stroke="#BEC7CA" stroke-width="0.6" fill="none" points="310.00,167.00 488.00,167.00"/>
+<text x="310.00" y="196.00" fill="#102C3C" font-size="12.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">원래 길이의 제곱</text>
+<text x="310.00" y="229.00" fill="#102C3C" font-size="21.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">5²  =  25</text>
+<polyline stroke="#BEC7CA" stroke-width="0.6" fill="none" points="310.00,245.00 488.00,245.00"/>
+</svg></div><div class="en" lang="en"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 260" width="492" height="260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<polyline stroke="none" stroke-width="0" fill="#F1F1EA" points="0.00,0.00 492.00,0.00 492.00,260.00 0.00,260.00 0.00,0.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="47.00,41.00 47.00,229.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="94.00,41.00 94.00,229.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="141.00,41.00 141.00,229.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="188.00,41.00 188.00,229.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="47.00,41.00 188.00,41.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="47.00,88.00 188.00,88.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="47.00,135.00 188.00,135.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="47.00,182.00 188.00,182.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="47.00,229.00 188.00,229.00"/>
+<polyline stroke="none" stroke-width="0" fill="#D2E1DD" points="47.00,229.00 188.00,229.00 188.00,41.00 47.00,229.00"/>
+<polyline stroke="#9CAAB0" stroke-width="0.6" stroke-dasharray="2 3" fill="none" points="47.00,182.00 48.15,182.01 49.31,182.06 50.46,182.13 51.61,182.23 52.75,182.35 53.90,182.51 55.04,182.69 56.17,182.90 57.30,183.14 58.42,183.41 59.54,183.70 60.64,184.02 61.74,184.37 62.83,184.75 63.92,185.15 64.99,185.58 66.05,186.03 67.10,186.51 68.13,187.02 69.16,187.55 70.17,188.11 71.16,188.69 72.14,189.29 73.11,189.92 74.06,190.57 75.00,191.25 75.92,191.95 76.82,192.67 77.70,193.41 78.56,194.18 79.41,194.96 80.23,195.77 81.04,196.59 81.82,197.44 82.59,198.30 83.33,199.18 84.05,200.08 84.75,201.00 85.43,201.94 86.08,202.89 86.71,203.86 87.31,204.84 87.89,205.83 88.45,206.84 88.98,207.87 89.49,208.90 89.97,209.95 90.42,211.01 90.85,212.08 91.25,213.17 91.63,214.26 91.98,215.36 92.30,216.46 92.59,217.58 92.86,218.70 93.10,219.83 93.31,220.96 93.49,222.10 93.65,223.25 93.77,224.39 93.87,225.54 93.94,226.69 93.99,227.85 94.00,229.00"/>
+<polyline stroke="#9CAAB0" stroke-width="0.6" stroke-dasharray="2 3" fill="none" points="47.00,135.00 49.31,135.03 51.61,135.11 53.92,135.25 56.21,135.45 58.51,135.71 60.79,136.02 63.07,136.38 65.34,136.81 67.60,137.28 69.84,137.82 72.07,138.41 74.29,139.05 76.49,139.74 78.67,140.49 80.83,141.30 82.97,142.16 85.09,143.06 87.19,144.03 89.26,145.04 91.31,146.10 93.33,147.21 95.33,148.37 97.29,149.58 99.22,150.84 101.13,152.15 103.00,153.50 104.83,154.90 106.63,156.34 108.40,157.82 110.13,159.35 111.82,160.92 113.47,162.53 115.08,164.18 116.65,165.87 118.18,167.60 119.66,169.37 121.10,171.17 122.50,173.00 123.85,174.87 125.16,176.78 126.42,178.71 127.63,180.67 128.79,182.67 129.90,184.69 130.96,186.74 131.97,188.81 132.94,190.91 133.84,193.03 134.70,195.17 135.51,197.33 136.26,199.51 136.95,201.71 137.59,203.93 138.18,206.16 138.72,208.40 139.19,210.66 139.62,212.93 139.98,215.21 140.29,217.49 140.55,219.79 140.75,222.08 140.89,224.39 140.97,226.69 141.00,229.00"/>
+<polyline stroke="#9CAAB0" stroke-width="0.6" stroke-dasharray="2 3" fill="none" points="47.00,88.00 50.46,88.04 53.92,88.17 57.37,88.38 60.82,88.68 64.26,89.06 67.69,89.53 71.11,90.08 74.51,90.71 77.89,91.43 81.26,92.23 84.61,93.11 87.93,94.07 91.23,95.12 94.50,96.24 97.75,97.45 100.96,98.73 104.14,100.10 107.29,101.54 110.40,103.06 113.47,104.65 116.50,106.32 119.49,108.06 122.43,109.88 125.34,111.76 128.19,113.72 130.99,115.75 133.75,117.84 136.45,120.01 139.10,122.23 141.69,124.53 144.23,126.88 146.70,129.30 149.12,131.77 151.47,134.31 153.77,136.90 155.99,139.55 158.16,142.25 160.25,145.01 162.28,147.81 164.24,150.66 166.12,153.57 167.94,156.51 169.68,159.50 171.35,162.53 172.94,165.60 174.46,168.71 175.90,171.86 177.27,175.04 178.55,178.25 179.76,181.50 180.88,184.77 181.93,188.07 182.89,191.39 183.77,194.74 184.57,198.11 185.29,201.49 185.92,204.89 186.47,208.31 186.94,211.74 187.32,215.18 187.62,218.63 187.83,222.08 187.96,225.54 188.00,229.00"/>
+<polyline stroke="#9CAAB0" stroke-width="0.6" stroke-dasharray="2 3" fill="none" points="47.00,41.00 51.61,41.06 56.22,41.23 60.83,41.51 65.43,41.91 70.01,42.41 74.59,43.03 79.14,43.77 83.68,44.61 88.19,45.57 92.68,46.63 97.14,47.81 101.57,49.10 105.97,50.49 110.34,51.99 114.66,53.60 118.94,55.31 123.19,57.13 127.38,59.05 131.53,61.07 135.62,63.20 139.66,65.42 143.65,67.75 147.58,70.17 151.45,72.68 155.25,75.29 158.99,78.00 162.66,80.79 166.27,83.67 169.80,86.64 173.25,89.70 176.63,92.84 179.94,96.06 183.16,99.37 186.30,102.75 189.36,106.20 192.33,109.73 195.21,113.34 198.00,117.01 200.71,120.75 203.32,124.55 205.83,128.42 208.25,132.35 210.58,136.34 212.80,140.38 214.93,144.47 216.95,148.62 218.87,152.81 220.69,157.06 222.40,161.34 224.01,165.66 225.51,170.03 226.90,174.43 228.19,178.86 229.37,183.32 230.43,187.81 231.39,192.32 232.23,196.86 232.97,201.41 233.59,205.99 234.09,210.57 234.49,215.17 234.77,219.78 234.94,224.39 235.00,229.00"/>
+<polyline stroke="#9CAAB0" stroke-width="0.6" stroke-dasharray="2 3" fill="none" points="137.20,12.00 141.17,13.70 145.12,15.46 149.03,17.30 152.90,19.22 156.74,21.20 160.54,23.25 164.31,25.37 168.03,27.56 171.72,29.82 175.36,32.15 178.96,34.54 182.51,37.00 186.02,39.53 189.48,42.12 192.89,44.77 196.25,47.48 199.56,50.26 202.82,53.09 206.03,55.99 209.19,58.94 212.29,61.95 215.33,65.02 218.32,68.14 221.25,71.32 224.12,74.55 226.93,77.83 229.67,81.17 232.36,84.55 234.99,87.98 237.55,91.46 240.04,94.99 242.48,98.56 244.84,102.18 247.14,105.84 249.37,109.54 251.53,113.28 253.63,117.06 255.65,120.88 257.60,124.73 259.48,128.62 261.29,132.55 263.03,136.50 264.70,140.49 266.29,144.51 267.80,148.56 269.24,152.63 270.61,156.73 271.90,160.85 273.12,165.00 274.26,169.17 275.32,173.36 276.30,177.56 277.21,181.79 278.04,186.03 278.79,190.29 279.46,194.55 280.06,198.83 280.57,203.12 281.01,207.42 281.36,211.73 281.64,216.04 281.84,220.36 281.96,224.68 282.00,229.00"/>
+<polyline stroke="#406472" stroke-width="0.8" fill="none" points="26.00,229.00 289.00,229.00"/>
+<polyline stroke="#406472" stroke-width="0.8" fill="none" points="47.00,15.00 47.00,242.00"/>
+<polyline stroke="#406472" stroke-width="1" fill="none" points="177.00,229.00 177.00,218.00 188.00,218.00"/>
+<polyline stroke="#102C3C" stroke-width="2.1" fill="none" points="47.00,229.00 188.00,41.00"/>
+<polyline stroke="#15495C" stroke-width="2.5" fill="none" points="47.00,229.00 188.00,229.00"/>
+<polyline stroke="#102C3C" stroke-width="1.7" stroke-dasharray="6 4" fill="none" points="188.00,229.00 188.00,41.00"/>
+<circle cx="188.00" cy="41.00" r="8.50" stroke="#15495C" stroke-width="0.8" fill="#F1F1EA"/>
+<circle cx="188.00" cy="41.00" r="4.60" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<polyline stroke="#F1F1EA" stroke-width="1" fill="#102C3C" points="188.00,224.00 193.00,229.00 188.00,234.00 183.00,229.00 188.00,224.00"/>
+<text x="37.00" y="234.00" fill="#102C3C" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">0</text>
+<text x="199.00" y="37.00" fill="#15495C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">(3, 4)</text>
+<text x="92.00" y="127.00" fill="#102C3C" font-size="19.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">5</text>
+<text x="118.00" y="250.00" fill="#15495C" font-size="17.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">3</text>
+<text x="201.00" y="143.00" fill="#102C3C" font-size="18.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">4</text>
+<text x="310.00" y="40.00" fill="#15495C" font-size="12.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Horizontal reading</text>
+<text x="310.00" y="73.00" fill="#15495C" font-size="21.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">3²  =  9</text>
+<polyline stroke="#BEC7CA" stroke-width="0.6" fill="none" points="310.00,89.00 488.00,89.00"/>
+<text x="310.00" y="118.00" fill="#102C3C" font-size="12.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Height kept apart</text>
+<text x="310.00" y="151.00" fill="#102C3C" font-size="21.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">4²  =  16</text>
+<polyline stroke="#BEC7CA" stroke-width="0.6" fill="none" points="310.00,167.00 488.00,167.00"/>
+<text x="310.00" y="196.00" fill="#102C3C" font-size="12.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Squared length</text>
+<text x="310.00" y="229.00" fill="#102C3C" font-size="21.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="start" letter-spacing="0">5²  =  25</text>
+<polyline stroke="#BEC7CA" stroke-width="0.6" fill="none" points="310.00,245.00 488.00,245.00"/>
+</svg></div></div>
+        <figcaption id="fig3"><div class="caprow"><b><span class="ko" lang="ko">그림</span><span class="en" lang="en">Fig.</span> 03 &nbsp; / &nbsp; <span class="ko" lang="ko">기준 예시</span><span class="en" lang="en">Reference example</span></b><button type="button" data-zoom="3" aria-expanded="false" aria-controls="frame3" class="zoom live"><span class="ko" lang="ko">도판 확대</span><span class="en" lang="en">Enlarge figure</span></button></div><span class="ko" lang="ko">가로 3과 세로 4는 직각을 이룹니다. 두 변을 각각 제곱한 뒤 더하면 빗변 길이 5의 제곱이 됩니다.</span><span class="en" lang="en">The horizontal side of length 3 and the vertical side of length 4 meet at a right angle. Their squares sum to the square of the hypotenuse, 5.</span></figcaption></figure>
+        <div class="lab live"><div class="demo" id="signdemo" aria-hidden="true"></div><fieldset class="action"><legend><span class="ko" lang="ko">세로 방향 뒤집기</span><span class="en" lang="en">Reverse the vertical direction</span></legend><div class="choices">
+    <label><input type="radio" name="sign" value="0" id="sign0" checked><span>y = 4</span></label><label><input type="radio" name="sign" value="1" id="sign1" ><span>y = −4</span></label>
+    </div></fieldset><div class="result"><output id="signout" for="sign0 sign1" aria-live="polite" aria-atomic="true">(3, 4) · 9 + 16 = 25</output><p id="signmsg"><span class="ko" lang="ko">원점보다 위에 있습니다.</span><span class="en" lang="en">The point is above the origin.</span></p></div><button type="button" class="reset" data-reset="sign"><span class="ko" lang="ko">초기화</span><span class="en" lang="en">Reset</span></button></div>
+    </div>
+    <p class="contrast"><span class="ko" lang="ko">(3, 4)와 (3, −4)의 거리 제곱은 모두 25입니다. 점을 복원하려면 부호가 있는 잔여 4와 −4를 구별해 기록해야 합니다.</span><span class="en" lang="en">Both (3, 4) and (3, −4) have squared distance 25. To recover the point, the residual must distinguish 4 from −4.</span></p>
+    </section><section class="chapter shell" id="s4" aria-labelledby="title4">
+    <div class="ruler"><b>04 &nbsp; / &nbsp; <span class="ko" lang="ko">두 관측</span><span class="en" lang="en">Two observations</span></b><span><span class="ko" lang="ko">논문</span><span class="en" lang="en">Paper</span> §4.1</span></div>
+    <div class="grid">
+        <div class="essay"><h2 id="title4"><span class="ko" lang="ko">두 계기가 잃는 양이 다르면?</span><span class="en" lang="en">What if two instruments miss different amounts?</span></h2>
+        <p><span class="ko" lang="ko">이번에는 길이가 1인 입력을 두 계기로 각각 읽습니다. 입력의 제곱길이에서 각 관측값의 제곱길이를 뺀 양을 ‘결손’이라 합니다. 아래 행렬은 가로와 세로 방향의 결손을 차례로 적은 것입니다.</span><span class="en" lang="en">Give the same unit-length input to two instruments. Subtract the squared length of each reading from that of the input. The difference is the defect. These matrices list the horizontal and vertical defects in that order.</span></p>
+        <p class="equation"><i>L</i> = diag(0.8, 0.1)<br><i>U</i> = diag(1, 0.3)</p>
+        <p><span class="ko" lang="ko">두 계기에 같은 잔여를 붙이고 합이 원래 제곱길이 1을 넘지 않게 합니다. 가로에서는 최대 0.8, 세로에서는 최대 0.1까지만 함께 채울 수 있습니다.</span><span class="en" lang="en">Attach the same extra record to both instruments. The combined squared length must never exceed 1. We can therefore cover at most 0.8 on the horizontal axis and 0.1 on the vertical.</span></p></div>
+        <figure>
+        <div class="frame" id="frame4" tabindex="0" aria-describedby="fig4" role="group"><div class="ko" lang="ko"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 260" width="492" height="260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<polyline stroke="none" stroke-width="0" fill="#F1F1EA" points="0.00,0.00 492.00,0.00 492.00,260.00 0.00,260.00 0.00,0.00"/>
+<text x="108.00" y="28.00" fill="#406472" font-size="10.50" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">0%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.65" fill="none" points="108.00,42.00 108.00,224.00"/>
+<text x="174.80" y="28.00" fill="#406472" font-size="10.50" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">20%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.65" fill="none" points="174.80,42.00 174.80,224.00"/>
+<text x="241.60" y="28.00" fill="#406472" font-size="10.50" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">40%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.65" fill="none" points="241.60,42.00 241.60,224.00"/>
+<text x="308.40" y="28.00" fill="#406472" font-size="10.50" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">60%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.65" fill="none" points="308.40,42.00 308.40,224.00"/>
+<text x="375.20" y="28.00" fill="#406472" font-size="10.50" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">80%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.65" fill="none" points="375.20,42.00 375.20,224.00"/>
+<text x="442.00" y="28.00" fill="#406472" font-size="10.50" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">100%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.65" fill="none" points="442.00,42.00 442.00,224.00"/>
+<text x="2.00" y="85.00" fill="#102C3C" font-size="12.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">가로 방향</text>
+<polyline stroke="none" stroke-width="0" fill="#D2E1DD" points="108.00,63.00 375.20,63.00 375.20,99.00 108.00,99.00 108.00,63.00"/>
+<polyline stroke="#15495C" stroke-width="2.6" fill="none" points="108.00,70.00 375.20,70.00"/>
+<circle cx="375.20" cy="70.00" r="4.00" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<polyline stroke="#102C3C" stroke-width="1.55" stroke-dasharray="5 4" fill="none" points="108.00,92.00 442.00,92.00"/>
+<polyline stroke="#F1F1EA" stroke-width="1" fill="#102C3C" points="442.00,86.20 447.80,92.00 442.00,97.80 436.20,92.00 442.00,86.20"/>
+<text x="383.20" y="73.00" fill="#15495C" font-size="11.80" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">80%</text>
+<text x="451.00" y="96.00" fill="#102C3C" font-size="11.80" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">100%</text>
+<polyline stroke="#102C3C" stroke-width="0.85" fill="none" points="375.20,107.00 442.00,107.00"/>
+<polyline stroke="#102C3C" stroke-width="0.85" fill="none" points="375.20,103.00 375.20,111.00"/>
+<polyline stroke="#102C3C" stroke-width="0.85" fill="none" points="442.00,103.00 442.00,111.00"/>
+<text x="408.60" y="125.00" fill="#102C3C" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">20%p</text>
+<text x="2.00" y="186.00" fill="#102C3C" font-size="12.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">세로 방향</text>
+<polyline stroke="none" stroke-width="0" fill="#D2E1DD" points="108.00,164.00 141.40,164.00 141.40,200.00 108.00,200.00 108.00,164.00"/>
+<polyline stroke="#15495C" stroke-width="2.6" fill="none" points="108.00,171.00 141.40,171.00"/>
+<circle cx="141.40" cy="171.00" r="4.00" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<polyline stroke="#102C3C" stroke-width="1.55" stroke-dasharray="5 4" fill="none" points="108.00,193.00 208.20,193.00"/>
+<polyline stroke="#F1F1EA" stroke-width="1" fill="#102C3C" points="208.20,187.20 214.00,193.00 208.20,198.80 202.40,193.00 208.20,187.20"/>
+<text x="149.40" y="174.00" fill="#15495C" font-size="11.80" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">10%</text>
+<text x="217.20" y="197.00" fill="#102C3C" font-size="11.80" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">30%</text>
+<polyline stroke="#102C3C" stroke-width="0.85" fill="none" points="141.40,208.00 208.20,208.00"/>
+<polyline stroke="#102C3C" stroke-width="0.85" fill="none" points="141.40,204.00 141.40,212.00"/>
+<polyline stroke="#102C3C" stroke-width="0.85" fill="none" points="208.20,204.00 208.20,212.00"/>
+<text x="174.80" y="226.00" fill="#102C3C" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">20%p</text>
+<polyline stroke="#15495C" stroke-width="2" fill="none" points="8.00,248.00 38.00,248.00"/>
+<circle cx="38.00" cy="248.00" r="3.70" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<text x="50.00" y="252.00" fill="#15495C" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">장치 L의 결손</text>
+<polyline stroke="#102C3C" stroke-width="1.4" stroke-dasharray="5 4" fill="none" points="180.00,248.00 210.00,248.00"/>
+<polyline stroke="#F1F1EA" stroke-width="1" fill="#102C3C" points="210.00,243.00 215.00,248.00 210.00,253.00 205.00,248.00 210.00,243.00"/>
+<text x="222.00" y="252.00" fill="#102C3C" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">장치 U의 결손</text>
+<polyline stroke="none" stroke-width="0" fill="#D2E1DD" points="354.00,240.00 368.00,240.00 368.00,254.00 354.00,254.00 354.00,240.00"/>
+<text x="375.00" y="252.00" fill="#102C3C" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">공통 기록 한도</text>
+</svg></div><div class="en" lang="en"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 260" width="492" height="260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<polyline stroke="none" stroke-width="0" fill="#F1F1EA" points="0.00,0.00 492.00,0.00 492.00,260.00 0.00,260.00 0.00,0.00"/>
+<text x="108.00" y="28.00" fill="#406472" font-size="10.50" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">0%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.65" fill="none" points="108.00,42.00 108.00,224.00"/>
+<text x="174.80" y="28.00" fill="#406472" font-size="10.50" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">20%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.65" fill="none" points="174.80,42.00 174.80,224.00"/>
+<text x="241.60" y="28.00" fill="#406472" font-size="10.50" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">40%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.65" fill="none" points="241.60,42.00 241.60,224.00"/>
+<text x="308.40" y="28.00" fill="#406472" font-size="10.50" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">60%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.65" fill="none" points="308.40,42.00 308.40,224.00"/>
+<text x="375.20" y="28.00" fill="#406472" font-size="10.50" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">80%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.65" fill="none" points="375.20,42.00 375.20,224.00"/>
+<text x="442.00" y="28.00" fill="#406472" font-size="10.50" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="middle" letter-spacing="0">100%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.65" fill="none" points="442.00,42.00 442.00,224.00"/>
+<text x="2.00" y="85.00" fill="#102C3C" font-size="12.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Horizontal</text>
+<polyline stroke="none" stroke-width="0" fill="#D2E1DD" points="108.00,63.00 375.20,63.00 375.20,99.00 108.00,99.00 108.00,63.00"/>
+<polyline stroke="#15495C" stroke-width="2.6" fill="none" points="108.00,70.00 375.20,70.00"/>
+<circle cx="375.20" cy="70.00" r="4.00" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<polyline stroke="#102C3C" stroke-width="1.55" stroke-dasharray="5 4" fill="none" points="108.00,92.00 442.00,92.00"/>
+<polyline stroke="#F1F1EA" stroke-width="1" fill="#102C3C" points="442.00,86.20 447.80,92.00 442.00,97.80 436.20,92.00 442.00,86.20"/>
+<text x="383.20" y="73.00" fill="#15495C" font-size="11.80" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">80%</text>
+<text x="451.00" y="96.00" fill="#102C3C" font-size="11.80" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">100%</text>
+<polyline stroke="#102C3C" stroke-width="0.85" fill="none" points="375.20,107.00 442.00,107.00"/>
+<polyline stroke="#102C3C" stroke-width="0.85" fill="none" points="375.20,103.00 375.20,111.00"/>
+<polyline stroke="#102C3C" stroke-width="0.85" fill="none" points="442.00,103.00 442.00,111.00"/>
+<text x="408.60" y="125.00" fill="#102C3C" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">20 pp</text>
+<text x="2.00" y="186.00" fill="#102C3C" font-size="12.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="start" letter-spacing="0">Vertical</text>
+<polyline stroke="none" stroke-width="0" fill="#D2E1DD" points="108.00,164.00 141.40,164.00 141.40,200.00 108.00,200.00 108.00,164.00"/>
+<polyline stroke="#15495C" stroke-width="2.6" fill="none" points="108.00,171.00 141.40,171.00"/>
+<circle cx="141.40" cy="171.00" r="4.00" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<polyline stroke="#102C3C" stroke-width="1.55" stroke-dasharray="5 4" fill="none" points="108.00,193.00 208.20,193.00"/>
+<polyline stroke="#F1F1EA" stroke-width="1" fill="#102C3C" points="208.20,187.20 214.00,193.00 208.20,198.80 202.40,193.00 208.20,187.20"/>
+<text x="149.40" y="174.00" fill="#15495C" font-size="11.80" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">10%</text>
+<text x="217.20" y="197.00" fill="#102C3C" font-size="11.80" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">30%</text>
+<polyline stroke="#102C3C" stroke-width="0.85" fill="none" points="141.40,208.00 208.20,208.00"/>
+<polyline stroke="#102C3C" stroke-width="0.85" fill="none" points="141.40,204.00 141.40,212.00"/>
+<polyline stroke="#102C3C" stroke-width="0.85" fill="none" points="208.20,204.00 208.20,212.00"/>
+<text x="174.80" y="226.00" fill="#102C3C" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">20 pp</text>
+<polyline stroke="#15495C" stroke-width="2" fill="none" points="8.00,248.00 38.00,248.00"/>
+<circle cx="38.00" cy="248.00" r="3.70" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<text x="50.00" y="252.00" fill="#15495C" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Defect of L</text>
+<polyline stroke="#102C3C" stroke-width="1.4" stroke-dasharray="5 4" fill="none" points="180.00,248.00 210.00,248.00"/>
+<polyline stroke="#F1F1EA" stroke-width="1" fill="#102C3C" points="210.00,243.00 215.00,248.00 210.00,253.00 205.00,248.00 210.00,243.00"/>
+<text x="222.00" y="252.00" fill="#102C3C" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Defect of U</text>
+<polyline stroke="none" stroke-width="0" fill="#D2E1DD" points="354.00,240.00 368.00,240.00 368.00,254.00 354.00,254.00 354.00,240.00"/>
+<text x="375.00" y="252.00" fill="#102C3C" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Shared limit</text>
+</svg></div></div>
+        <figcaption id="fig4"><div class="caprow"><b><span class="ko" lang="ko">그림</span><span class="en" lang="en">Fig.</span> 04 &nbsp; / &nbsp; <span class="ko" lang="ko">기준 예시</span><span class="en" lang="en">Reference example</span></b><button type="button" data-zoom="4" aria-expanded="false" aria-controls="frame4" class="zoom live"><span class="ko" lang="ko">도판 확대</span><span class="en" lang="en">Enlarge figure</span></button></div><span class="ko" lang="ko">가로 방향의 두 결손은 80%와 100%, 세로 방향은 10%와 30%입니다. 어느 축에서나 차이는 20%포인트입니다.</span><span class="en" lang="en">The two defects are 80% and 100% horizontally, 10% and 30% vertically. The gap is 20 percentage points on either axis.</span></figcaption></figure>
+        <div class="lab live"><div class="demo" id="axisdemo" aria-hidden="true"></div><fieldset class="action"><legend><span class="ko" lang="ko">입력 방향 고르기</span><span class="en" lang="en">Choose an input direction</span></legend><div class="choices">
+    <label><input type="radio" name="axis" value="0" id="axis0" checked><span><span class="ko" lang="ko">가로</span><span class="en" lang="en">Horizontal</span></span></label><label><input type="radio" name="axis" value="1" id="axis1" ><span><span class="ko" lang="ko">세로</span><span class="en" lang="en">Vertical</span></span></label>
+    </div></fieldset><div class="result"><output id="axisout" for="axis0 axis1" aria-live="polite" aria-atomic="true">100% − 80% = 20%</output><p id="axismsg"><span class="ko" lang="ko">가로 방향</span><span class="en" lang="en">Horizontal axis</span></p></div><button type="button" class="reset" data-reset="axis"><span class="ko" lang="ko">초기화</span><span class="en" lang="en">Reset</span></button></div>
+    </div>
+    <p class="contrast"><span class="ko" lang="ko">이 예에서는 U − L = 0.2I입니다. 어느 단위 방향을 택해도 두 결손의 차이는 0.2입니다. 기록 칸을 늘려도 같은 잔여로 이 차이까지 메울 수는 없습니다.</span><span class="en" lang="en">Here U − L = 0.2I. The gap is 0.2 in every unit direction. Even with more space, a shared record cannot cover that gap without overcounting for the first instrument.</span></p>
+    </section><section class="chapter shell" id="s5" aria-labelledby="title5">
+    <div class="ruler"><b>05 &nbsp; / &nbsp; <span class="ko" lang="ko">최적 손실</span><span class="en" lang="en">Optimal loss</span></b><span><span class="ko" lang="ko">논문</span><span class="en" lang="en">Paper</span> §3 · §4.1</span></div>
+    <div class="grid">
+        <div class="essay"><h2 id="title5"><span class="ko" lang="ko">기록 칸을 늘리면 얼마나 남을까?</span><span class="en" lang="en">How far can more space reduce the loss?</span></h2>
+        <p><span class="ko" lang="ko">추가로 적을 수 있는 숫자의 개수를 m이라 합시다. 두 계기와 모든 단위 입력을 통틀어 가장 크게 남는 결손을 ‘최악 손실’이라 부릅니다. 이 값을 가장 작게 하는 공통 기록을 찾습니다.</span><span class="en" lang="en">Let m count the extra numbers we can record. The worst loss is the largest uncovered defect across both instruments and every unit input. We want a shared record that makes it as small as possible.</span></p>
+        <p class="equation">δ<sub><i>m</i></sub> = max { ‖<i>U</i> − <i>L</i>‖, λ<sub><i>m</i>+1</sub>(<i>U</i>) }</p>
+        <p><span class="ko" lang="ko">두 결손의 차이로 정해지는 하한은 20%입니다. 한편 큰 결손의 고윳값을 큰 순서로 읽으면 1과 0.3입니다. 기록 칸 수에 따른 하한은 100%, 30%, 0%가 됩니다. 둘 중 큰 값이 최적 손실입니다.</span><span class="en" lang="en">The gap forces a 20% floor. The larger defect has eigenvalues 1 and 0.3 in descending order. With zero, one or two slots, the dimension limit sets a floor of 100%, 30% or 0%. The larger of the two floors is attainable.</span></p></div>
+        <figure>
+        <div class="frame" id="frame5" tabindex="0" aria-describedby="fig5" role="group"><div class="ko" lang="ko"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 260" width="492" height="260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<polyline stroke="none" stroke-width="0" fill="#F1F1EA" points="0.00,0.00 492.00,0.00 492.00,260.00 0.00,260.00 0.00,0.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,211.00 454.00,211.00"/>
+<text x="40.00" y="214.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">0%</text>
+<polyline stroke="#102C3C" stroke-width="1.05" stroke-dasharray="5 4" fill="none" points="48.00,177.20 454.00,177.20"/>
+<text x="40.00" y="180.20" fill="#102C3C" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">20%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,160.30 454.00,160.30"/>
+<text x="40.00" y="163.30" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">30%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,126.50 454.00,126.50"/>
+<text x="40.00" y="129.50" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">50%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,84.25 454.00,84.25"/>
+<text x="40.00" y="87.25" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">75%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,42.00 454.00,42.00"/>
+<text x="40.00" y="45.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">100%</text>
+<polyline stroke="#102C3C" stroke-width="0.85" fill="none" points="48.00,211.00 454.00,211.00"/>
+<polyline stroke="none" stroke-width="0" fill="#D2E1DD" points="87.00,42.00 113.00,42.00 113.00,211.00 87.00,211.00 87.00,42.00"/>
+<polyline stroke="#15495C" stroke-width="1.25" fill="none" points="100.00,42.00 100.00,211.00"/>
+<text x="100.00" y="236.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">m = 0</text>
+<text x="100.00" y="28.00" fill="#15495C" font-size="17.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">100%</text>
+<polyline stroke="none" stroke-width="0" fill="#D2E1DD" points="239.00,160.30 265.00,160.30 265.00,211.00 239.00,211.00 239.00,160.30"/>
+<polyline stroke="#15495C" stroke-width="1.25" fill="none" points="252.00,160.30 252.00,211.00"/>
+<text x="252.00" y="236.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">m = 1</text>
+<text x="252.00" y="146.30" fill="#15495C" font-size="17.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">30%</text>
+<polyline stroke="none" stroke-width="0" fill="#D2E1DD" points="391.00,177.20 417.00,177.20 417.00,211.00 391.00,211.00 391.00,177.20"/>
+<polyline stroke="#15495C" stroke-width="1.25" fill="none" points="404.00,177.20 404.00,211.00"/>
+<text x="404.00" y="236.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">m = 2</text>
+<text x="404.00" y="163.20" fill="#15495C" font-size="17.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">20%</text>
+<polyline stroke="#102C3C" stroke-width="1.15" stroke-dasharray="5 4" fill="none" points="48.00,177.20 454.00,177.20"/>
+<circle cx="100.00" cy="42.00" r="8.50" stroke="#15495C" stroke-width="0.8" fill="#F1F1EA"/>
+<circle cx="100.00" cy="42.00" r="4.60" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<circle cx="252.00" cy="160.30" r="8.50" stroke="#15495C" stroke-width="0.8" fill="#F1F1EA"/>
+<circle cx="252.00" cy="160.30" r="4.60" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<circle cx="404.00" cy="177.20" r="8.50" stroke="#15495C" stroke-width="0.8" fill="#F1F1EA"/>
+<circle cx="404.00" cy="177.20" r="4.60" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<text x="440.00" y="52.00" fill="#102C3C" font-size="13.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">최악의 손실</text>
+<text x="440.00" y="76.00" fill="#406472" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">제곱 길이 기준</text>
+</svg></div><div class="en" lang="en"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 260" width="492" height="260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<polyline stroke="none" stroke-width="0" fill="#F1F1EA" points="0.00,0.00 492.00,0.00 492.00,260.00 0.00,260.00 0.00,0.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,211.00 454.00,211.00"/>
+<text x="40.00" y="214.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">0%</text>
+<polyline stroke="#102C3C" stroke-width="1.05" stroke-dasharray="5 4" fill="none" points="48.00,177.20 454.00,177.20"/>
+<text x="40.00" y="180.20" fill="#102C3C" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">20%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,160.30 454.00,160.30"/>
+<text x="40.00" y="163.30" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">30%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,126.50 454.00,126.50"/>
+<text x="40.00" y="129.50" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">50%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,84.25 454.00,84.25"/>
+<text x="40.00" y="87.25" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">75%</text>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="48.00,42.00 454.00,42.00"/>
+<text x="40.00" y="45.00" fill="#406472" font-size="10.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">100%</text>
+<polyline stroke="#102C3C" stroke-width="0.85" fill="none" points="48.00,211.00 454.00,211.00"/>
+<polyline stroke="none" stroke-width="0" fill="#D2E1DD" points="87.00,42.00 113.00,42.00 113.00,211.00 87.00,211.00 87.00,42.00"/>
+<polyline stroke="#15495C" stroke-width="1.25" fill="none" points="100.00,42.00 100.00,211.00"/>
+<text x="100.00" y="236.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">m = 0</text>
+<text x="100.00" y="28.00" fill="#15495C" font-size="17.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">100%</text>
+<polyline stroke="none" stroke-width="0" fill="#D2E1DD" points="239.00,160.30 265.00,160.30 265.00,211.00 239.00,211.00 239.00,160.30"/>
+<polyline stroke="#15495C" stroke-width="1.25" fill="none" points="252.00,160.30 252.00,211.00"/>
+<text x="252.00" y="236.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">m = 1</text>
+<text x="252.00" y="146.30" fill="#15495C" font-size="17.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">30%</text>
+<polyline stroke="none" stroke-width="0" fill="#D2E1DD" points="391.00,177.20 417.00,177.20 417.00,211.00 391.00,211.00 391.00,177.20"/>
+<polyline stroke="#15495C" stroke-width="1.25" fill="none" points="404.00,177.20 404.00,211.00"/>
+<text x="404.00" y="236.00" fill="#102C3C" font-size="13.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">m = 2</text>
+<text x="404.00" y="163.20" fill="#15495C" font-size="17.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">20%</text>
+<polyline stroke="#102C3C" stroke-width="1.15" stroke-dasharray="5 4" fill="none" points="48.00,177.20 454.00,177.20"/>
+<circle cx="100.00" cy="42.00" r="8.50" stroke="#15495C" stroke-width="0.8" fill="#F1F1EA"/>
+<circle cx="100.00" cy="42.00" r="4.60" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<circle cx="252.00" cy="160.30" r="8.50" stroke="#15495C" stroke-width="0.8" fill="#F1F1EA"/>
+<circle cx="252.00" cy="160.30" r="4.60" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<circle cx="404.00" cy="177.20" r="8.50" stroke="#15495C" stroke-width="0.8" fill="#F1F1EA"/>
+<circle cx="404.00" cy="177.20" r="4.60" stroke="none" stroke-width="0.8" fill="#15495C"/>
+<text x="440.00" y="52.00" fill="#102C3C" font-size="13.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="700" text-anchor="end" letter-spacing="0">Worst loss</text>
+<text x="440.00" y="76.00" fill="#406472" font-size="11.00" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Arial, sans-serif" font-weight="400" text-anchor="end" letter-spacing="0">Squared length</text>
+</svg></div></div>
+        <figcaption id="fig5"><div class="caprow"><b><span class="ko" lang="ko">그림</span><span class="en" lang="en">Fig.</span> 05 &nbsp; / &nbsp; <span class="ko" lang="ko">기준 예시</span><span class="en" lang="en">Reference example</span></b><button type="button" data-zoom="5" aria-expanded="false" aria-controls="frame5" class="zoom live"><span class="ko" lang="ko">도판 확대</span><span class="en" lang="en">Enlarge figure</span></button></div><span class="ko" lang="ko">공통 기록을 최적으로 고르면 0칸에서 100%, 1칸에서 30%, 2칸에서 20%가 남습니다. 분모는 단위 입력의 제곱길이 1입니다.</span><span class="en" lang="en">An optimal shared record leaves 100%, 30% and 20% with zero, one and two slots. Each percentage is relative to the squared input length of 1.</span></figcaption></figure>
+        <div class="lab live"><div class="demo" id="slotsdemo" aria-hidden="true"></div><fieldset class="action"><legend><span class="ko" lang="ko">공통 기록 칸 수 m</span><span class="en" lang="en">Shared slots m</span></legend><div class="choices">
+    <label><input type="radio" name="slots" value="0" id="slots0" ><span>0</span></label><label><input type="radio" name="slots" value="1" id="slots1" checked><span>1</span></label><label><input type="radio" name="slots" value="2" id="slots2" ><span>2</span></label>
+    </div></fieldset><div class="result"><output id="slotsout" for="slots0 slots1 slots2" aria-live="polite" aria-atomic="true">max { 20%, 30% } = 30%</output><p id="slotsmsg"><span class="ko" lang="ko">가로와 세로의 손실을 비교합니다.</span><span class="en" lang="en">Compare the two directional losses.</span></p></div><button type="button" class="reset" data-reset="slots"><span class="ko" lang="ko">초기화</span><span class="en" lang="en">Reset</span></button></div>
+    </div>
+    <p class="contrast"><span class="ko" lang="ko">가로를 먼저 80% 채우면 최악 손실은 세로의 30%입니다. 한 칸을 더 써서 세로에 10%를 채우면 두 방향에 각각 20%가 남습니다. 이 수치는 제곱길이에서 빠진 몫입니다. 손실이 30%여도 이 예에서는 잡음이 없고 어떤 계기를 썼는지 알면 원래 입력을 복원할 수 있습니다.</span><span class="en" lang="en">Covering 80% horizontally leaves a worst loss of 30% vertically. Use another slot to cover 10% vertically and both directions are left with 20%. The percentages measure missing squared length. Even with 30% loss in this example, we can recover the input from noiseless readings if we know which instrument was used.</span></p>
+    </section><aside class="shell note"><h3><span class="ko" lang="ko">공식을 쓸 수 있는 조건</span><span class="en" lang="en">When the formula applies</span></h3>
+    <p><span class="ko" lang="ko">유한차원에서 길이를 늘리지 않는 선형 관측을 다룹니다. 여기서는 모든 방향에서 가장 작은 결손 L과 가장 큰 결손 U가 관측들 가운데 실제로 있는 경우를 살펴봤습니다. 공통 잔여도 선형이고, 어느 관측에서도 원래 제곱길이를 초과해 채우지 않습니다. λ는 큰 순서로 센 고윳값이며, 차원을 넘으면 0으로 둡니다. 최소 결손이 없을 때의 확장은 논문 §3.3에서 다룹니다.</span><span class="en" lang="en">The observations are linear and do not increase length in a finite-dimensional space. In the version shown here, the family contains a least defect L and a greatest defect U, ordered in every direction. The same linear residual must avoid overcounting for every observation. The eigenvalues λ are ordered from largest to smallest, with zeros beyond the dimension. Section 3.3 of the paper treats the extension without a least defect.</span></p></aside>
+    <section class="shell close"><div class="eyebrow"><span class="ko" lang="ko">다음 질문 &nbsp; / &nbsp; 002</span><span class="en" lang="en">Next question &nbsp; / &nbsp; 002</span></div>
+    <h2><span class="ko" lang="ko">우주를 하나로 센다는 것은 <br>무슨 뜻일까요?</span><span class="en" lang="en">What would it mean to count<br>the universe as one?</span></h2>
+    <p><span class="ko" lang="ko">‘없음은 없다’는 제로존의 철학적 출발점입니다. 이 글의 계산으로 확인한 것은 관측 규칙에 따라 0이 알려 주는 정보가 달라진다는 사실입니다. 절대적 무의 가능성은 이 계산만으로 판정할 수 없습니다.</span><span class="en" lang="en">“Nothingness Does Not Exist” is the philosophical starting point of ZeroZone Theory. What the calculations establish is that the meaning of a zero reading depends on the observation rule. They leave the possibility of absolute nothingness open.</span></p>
+    <figure class="next-art"><div class="ko" lang="ko"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 260" width="492" height="260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<polyline stroke="none" stroke-width="0" fill="#F1F1EA" points="0.00,0.00 492.00,0.00 492.00,260.00 0.00,260.00 0.00,0.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="264.40,126.00 264.39,126.68 264.35,127.35 264.29,128.03 264.21,128.70 264.11,129.37 263.98,130.03 263.82,130.69 263.65,131.35 263.45,131.99 263.23,132.64 262.99,133.27 262.72,133.89 262.44,134.50 262.13,135.11 261.80,135.70 261.45,136.28 261.08,136.85 260.69,137.40 260.29,137.94 259.86,138.47 259.42,138.98 258.96,139.48 258.48,139.96 257.98,140.42 257.47,140.86 256.94,141.29 256.40,141.69 255.85,142.08 255.28,142.45 254.70,142.80 254.11,143.13 253.50,143.44 252.89,143.72 252.27,143.99 251.64,144.23 250.99,144.45 250.35,144.65 249.69,144.82 249.03,144.98 248.37,145.11 247.70,145.21 247.03,145.29 246.35,145.35 245.68,145.39 245.00,145.40 244.32,145.39 243.65,145.35 242.97,145.29 242.30,145.21 241.63,145.11 240.97,144.98 240.31,144.82 239.65,144.65 239.01,144.45 238.36,144.23 237.73,143.99 237.11,143.72 236.50,143.44 235.89,143.13 235.30,142.80 234.72,142.45 234.15,142.08 233.60,141.69 233.06,141.29 232.53,140.86 232.02,140.42 231.52,139.96 231.04,139.48 230.58,138.98 230.14,138.47 229.71,137.94 229.31,137.40 228.92,136.85 228.55,136.28 228.20,135.70 227.87,135.11 227.56,134.50 227.28,133.89 227.01,133.27 226.77,132.64 226.55,131.99 226.35,131.35 226.18,130.69 226.02,130.03 225.89,129.37 225.79,128.70 225.71,128.03 225.65,127.35 225.61,126.68 225.60,126.00 225.61,125.32 225.65,124.65 225.71,123.97 225.79,123.30 225.89,122.63 226.02,121.97 226.18,121.31 226.35,120.65 226.55,120.01 226.77,119.36 227.01,118.73 227.28,118.11 227.56,117.50 227.87,116.89 228.20,116.30 228.55,115.72 228.92,115.15 229.31,114.60 229.71,114.06 230.14,113.53 230.58,113.02 231.04,112.52 231.52,112.04 232.02,111.58 232.53,111.14 233.06,110.71 233.60,110.31 234.15,109.92 234.72,109.55 235.30,109.20 235.89,108.87 236.50,108.56 237.11,108.28 237.73,108.01 238.36,107.77 239.01,107.55 239.65,107.35 240.31,107.18 240.97,107.02 241.63,106.89 242.30,106.79 242.97,106.71 243.65,106.65 244.32,106.61 245.00,106.60 245.68,106.61 246.35,106.65 247.03,106.71 247.70,106.79 248.37,106.89 249.03,107.02 249.69,107.18 250.35,107.35 250.99,107.55 251.64,107.77 252.27,108.01 252.89,108.28 253.50,108.56 254.11,108.87 254.70,109.20 255.28,109.55 255.85,109.92 256.40,110.31 256.94,110.71 257.47,111.14 257.98,111.58 258.48,112.04 258.96,112.52 259.42,113.02 259.86,113.53 260.29,114.06 260.69,114.60 261.08,115.15 261.45,115.72 261.80,116.30 262.13,116.89 262.44,117.50 262.72,118.11 262.99,118.73 263.23,119.36 263.45,120.01 263.65,120.65 263.82,121.31 263.98,121.97 264.11,122.63 264.21,123.30 264.29,123.97 264.35,124.65 264.39,125.32 264.40,126.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="283.80,126.00 283.78,127.35 283.71,128.71 283.59,130.06 283.42,131.40 283.21,132.74 282.95,134.07 282.65,135.39 282.30,136.69 281.90,137.99 281.46,139.27 280.97,140.53 280.45,141.78 279.87,143.01 279.26,144.22 278.60,145.40 277.90,146.56 277.17,147.70 276.39,148.81 275.57,149.89 274.72,150.94 273.83,151.96 272.91,152.95 271.95,153.91 270.96,154.83 269.94,155.72 268.89,156.57 267.81,157.39 266.70,158.17 265.56,158.90 264.40,159.60 263.22,160.26 262.01,160.87 260.78,161.45 259.53,161.97 258.27,162.46 256.99,162.90 255.69,163.30 254.39,163.65 253.07,163.95 251.74,164.21 250.40,164.42 249.06,164.59 247.71,164.71 246.35,164.78 245.00,164.80 243.65,164.78 242.29,164.71 240.94,164.59 239.60,164.42 238.26,164.21 236.93,163.95 235.61,163.65 234.31,163.30 233.01,162.90 231.73,162.46 230.47,161.97 229.22,161.45 227.99,160.87 226.78,160.26 225.60,159.60 224.44,158.90 223.30,158.17 222.19,157.39 221.11,156.57 220.06,155.72 219.04,154.83 218.05,153.91 217.09,152.95 216.17,151.96 215.28,150.94 214.43,149.89 213.61,148.81 212.83,147.70 212.10,146.56 211.40,145.40 210.74,144.22 210.13,143.01 209.55,141.78 209.03,140.53 208.54,139.27 208.10,137.99 207.70,136.69 207.35,135.39 207.05,134.07 206.79,132.74 206.58,131.40 206.41,130.06 206.29,128.71 206.22,127.35 206.20,126.00 206.22,124.65 206.29,123.29 206.41,121.94 206.58,120.60 206.79,119.26 207.05,117.93 207.35,116.61 207.70,115.31 208.10,114.01 208.54,112.73 209.03,111.47 209.55,110.22 210.13,108.99 210.74,107.78 211.40,106.60 212.10,105.44 212.83,104.30 213.61,103.19 214.43,102.11 215.28,101.06 216.17,100.04 217.09,99.05 218.05,98.09 219.04,97.17 220.06,96.28 221.11,95.43 222.19,94.61 223.30,93.83 224.44,93.10 225.60,92.40 226.78,91.74 227.99,91.13 229.22,90.55 230.47,90.03 231.73,89.54 233.01,89.10 234.31,88.70 235.61,88.35 236.93,88.05 238.26,87.79 239.60,87.58 240.94,87.41 242.29,87.29 243.65,87.22 245.00,87.20 246.35,87.22 247.71,87.29 249.06,87.41 250.40,87.58 251.74,87.79 253.07,88.05 254.39,88.35 255.69,88.70 256.99,89.10 258.27,89.54 259.53,90.03 260.78,90.55 262.01,91.13 263.22,91.74 264.40,92.40 265.56,93.10 266.70,93.83 267.81,94.61 268.89,95.43 269.94,96.28 270.96,97.17 271.95,98.09 272.91,99.05 273.83,100.04 274.72,101.06 275.57,102.11 276.39,103.19 277.17,104.30 277.90,105.44 278.60,106.60 279.26,107.78 279.87,108.99 280.45,110.22 280.97,111.47 281.46,112.73 281.90,114.01 282.30,115.31 282.65,116.61 282.95,117.93 283.21,119.26 283.42,120.60 283.59,121.94 283.71,123.29 283.78,124.65 283.80,126.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="303.20,126.00 303.16,128.03 303.06,130.06 302.88,132.08 302.63,134.10 302.32,136.11 301.93,138.10 301.47,140.08 300.95,142.04 300.35,143.98 299.69,145.91 298.96,147.80 298.17,149.67 297.31,151.51 296.39,153.32 295.40,155.10 294.36,156.84 293.25,158.55 292.08,160.21 290.86,161.83 289.58,163.41 288.25,164.94 286.87,166.43 285.43,167.87 283.94,169.25 282.41,170.58 280.83,171.86 279.21,173.08 277.55,174.25 275.84,175.36 274.10,176.40 272.32,177.39 270.51,178.31 268.67,179.17 266.80,179.96 264.91,180.69 262.98,181.35 261.04,181.95 259.08,182.47 257.10,182.93 255.11,183.32 253.10,183.63 251.08,183.88 249.06,184.06 247.03,184.16 245.00,184.20 242.97,184.16 240.94,184.06 238.92,183.88 236.90,183.63 234.89,183.32 232.90,182.93 230.92,182.47 228.96,181.95 227.02,181.35 225.09,180.69 223.20,179.96 221.33,179.17 219.49,178.31 217.68,177.39 215.90,176.40 214.16,175.36 212.45,174.25 210.79,173.08 209.17,171.86 207.59,170.58 206.06,169.25 204.57,167.87 203.13,166.43 201.75,164.94 200.42,163.41 199.14,161.83 197.92,160.21 196.75,158.55 195.64,156.84 194.60,155.10 193.61,153.32 192.69,151.51 191.83,149.67 191.04,147.80 190.31,145.91 189.65,143.98 189.05,142.04 188.53,140.08 188.07,138.10 187.68,136.11 187.37,134.10 187.12,132.08 186.94,130.06 186.84,128.03 186.80,126.00 186.84,123.97 186.94,121.94 187.12,119.92 187.37,117.90 187.68,115.89 188.07,113.90 188.53,111.92 189.05,109.96 189.65,108.02 190.31,106.09 191.04,104.20 191.83,102.33 192.69,100.49 193.61,98.68 194.60,96.90 195.64,95.16 196.75,93.45 197.92,91.79 199.14,90.17 200.42,88.59 201.75,87.06 203.13,85.57 204.57,84.13 206.06,82.75 207.59,81.42 209.17,80.14 210.79,78.92 212.45,77.75 214.16,76.64 215.90,75.60 217.68,74.61 219.49,73.69 221.33,72.83 223.20,72.04 225.09,71.31 227.02,70.65 228.96,70.05 230.92,69.53 232.90,69.07 234.89,68.68 236.90,68.37 238.92,68.12 240.94,67.94 242.97,67.84 245.00,67.80 247.03,67.84 249.06,67.94 251.08,68.12 253.10,68.37 255.11,68.68 257.10,69.07 259.08,69.53 261.04,70.05 262.98,70.65 264.91,71.31 266.80,72.04 268.67,72.83 270.51,73.69 272.32,74.61 274.10,75.60 275.84,76.64 277.55,77.75 279.21,78.92 280.83,80.14 282.41,81.42 283.94,82.75 285.43,84.13 286.87,85.57 288.25,87.06 289.58,88.59 290.86,90.17 292.08,91.79 293.25,93.45 294.36,95.16 295.40,96.90 296.39,98.68 297.31,100.49 298.17,102.33 298.96,104.20 299.69,106.09 300.35,108.02 300.95,109.96 301.47,111.92 301.93,113.90 302.32,115.89 302.63,117.90 302.88,119.92 303.06,121.94 303.16,123.97 303.20,126.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="322.60,126.00 322.55,128.71 322.41,131.41 322.17,134.11 321.84,136.80 321.42,139.48 320.90,142.13 320.29,144.77 319.59,147.39 318.80,149.98 317.92,152.54 316.95,155.07 315.89,157.56 314.75,160.02 313.52,162.43 312.20,164.80 310.81,167.12 309.33,169.39 307.78,171.61 306.15,173.78 304.45,175.88 302.67,177.92 300.82,179.91 298.91,181.82 296.92,183.67 294.88,185.45 292.78,187.15 290.61,188.78 288.39,190.33 286.12,191.81 283.80,193.20 281.43,194.52 279.02,195.75 276.56,196.89 274.07,197.95 271.54,198.92 268.98,199.80 266.39,200.59 263.77,201.29 261.13,201.90 258.48,202.42 255.80,202.84 253.11,203.17 250.41,203.41 247.71,203.55 245.00,203.60 242.29,203.55 239.59,203.41 236.89,203.17 234.20,202.84 231.52,202.42 228.87,201.90 226.23,201.29 223.61,200.59 221.02,199.80 218.46,198.92 215.93,197.95 213.44,196.89 210.98,195.75 208.57,194.52 206.20,193.20 203.88,191.81 201.61,190.33 199.39,188.78 197.22,187.15 195.12,185.45 193.08,183.67 191.09,181.82 189.18,179.91 187.33,177.92 185.55,175.88 183.85,173.78 182.22,171.61 180.67,169.39 179.19,167.12 177.80,164.80 176.48,162.43 175.25,160.02 174.11,157.56 173.05,155.07 172.08,152.54 171.20,149.98 170.41,147.39 169.71,144.77 169.10,142.13 168.58,139.48 168.16,136.80 167.83,134.11 167.59,131.41 167.45,128.71 167.40,126.00 167.45,123.29 167.59,120.59 167.83,117.89 168.16,115.20 168.58,112.52 169.10,109.87 169.71,107.23 170.41,104.61 171.20,102.02 172.08,99.46 173.05,96.93 174.11,94.44 175.25,91.98 176.48,89.57 177.80,87.20 179.19,84.88 180.67,82.61 182.22,80.39 183.85,78.22 185.55,76.12 187.33,74.08 189.18,72.09 191.09,70.18 193.08,68.33 195.12,66.55 197.22,64.85 199.39,63.22 201.61,61.67 203.88,60.19 206.20,58.80 208.57,57.48 210.98,56.25 213.44,55.11 215.93,54.05 218.46,53.08 221.02,52.20 223.61,51.41 226.23,50.71 228.87,50.10 231.52,49.58 234.20,49.16 236.89,48.83 239.59,48.59 242.29,48.45 245.00,48.40 247.71,48.45 250.41,48.59 253.11,48.83 255.80,49.16 258.48,49.58 261.13,50.10 263.77,50.71 266.39,51.41 268.98,52.20 271.54,53.08 274.07,54.05 276.56,55.11 279.02,56.25 281.43,57.48 283.80,58.80 286.12,60.19 288.39,61.67 290.61,63.22 292.78,64.85 294.88,66.55 296.92,68.33 298.91,70.18 300.82,72.09 302.67,74.08 304.45,76.12 306.15,78.22 307.78,80.39 309.33,82.61 310.81,84.88 312.20,87.20 313.52,89.57 314.75,91.98 315.89,94.44 316.95,96.93 317.92,99.46 318.80,102.02 319.59,104.61 320.29,107.23 320.90,109.87 321.42,112.52 321.84,115.20 322.17,117.89 322.41,120.59 322.55,123.29 322.60,126.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="342.00,126.00 341.94,129.39 341.76,132.77 341.47,136.14 341.06,139.50 340.53,142.84 339.88,146.17 339.12,149.47 338.24,152.74 337.25,155.97 336.15,159.18 334.94,162.34 333.61,165.45 332.18,168.52 330.65,171.54 329.00,174.50 327.26,177.40 325.42,180.24 323.47,183.02 321.44,185.72 319.31,188.35 317.09,190.91 314.78,193.38 312.38,195.78 309.91,198.09 307.35,200.31 304.72,202.44 302.02,204.47 299.24,206.42 296.40,208.26 293.50,210.00 290.54,211.65 287.52,213.18 284.45,214.61 281.34,215.94 278.18,217.15 274.97,218.25 271.74,219.24 268.47,220.12 265.17,220.88 261.84,221.53 258.50,222.06 255.14,222.47 251.77,222.76 248.39,222.94 245.00,223.00 241.61,222.94 238.23,222.76 234.86,222.47 231.50,222.06 228.16,221.53 224.83,220.88 221.53,220.12 218.26,219.24 215.03,218.25 211.82,217.15 208.66,215.94 205.55,214.61 202.48,213.18 199.46,211.65 196.50,210.00 193.60,208.26 190.76,206.42 187.98,204.47 185.28,202.44 182.65,200.31 180.09,198.09 177.62,195.78 175.22,193.38 172.91,190.91 170.69,188.35 168.56,185.72 166.53,183.02 164.58,180.24 162.74,177.40 161.00,174.50 159.35,171.54 157.82,168.52 156.39,165.45 155.06,162.34 153.85,159.18 152.75,155.97 151.76,152.74 150.88,149.47 150.12,146.17 149.47,142.84 148.94,139.50 148.53,136.14 148.24,132.77 148.06,129.39 148.00,126.00 148.06,122.61 148.24,119.23 148.53,115.86 148.94,112.50 149.47,109.16 150.12,105.83 150.88,102.53 151.76,99.26 152.75,96.03 153.85,92.82 155.06,89.66 156.39,86.55 157.82,83.48 159.35,80.46 161.00,77.50 162.74,74.60 164.58,71.76 166.53,68.98 168.56,66.28 170.69,63.65 172.91,61.09 175.22,58.62 177.62,56.22 180.09,53.91 182.65,51.69 185.28,49.56 187.98,47.53 190.76,45.58 193.60,43.74 196.50,42.00 199.46,40.35 202.48,38.82 205.55,37.39 208.66,36.06 211.82,34.85 215.03,33.75 218.26,32.76 221.53,31.88 224.83,31.12 228.16,30.47 231.50,29.94 234.86,29.53 238.23,29.24 241.61,29.06 245.00,29.00 248.39,29.06 251.77,29.24 255.14,29.53 258.50,29.94 261.84,30.47 265.17,31.12 268.47,31.88 271.74,32.76 274.97,33.75 278.18,34.85 281.34,36.06 284.45,37.39 287.52,38.82 290.54,40.35 293.50,42.00 296.40,43.74 299.24,45.58 302.02,47.53 304.72,49.56 307.35,51.69 309.91,53.91 312.38,56.22 314.78,58.62 317.09,61.09 319.31,63.65 321.44,66.28 323.47,68.98 325.42,71.76 327.26,74.60 329.00,77.50 330.65,80.46 332.18,83.48 333.61,86.55 334.94,89.66 336.15,92.82 337.25,96.03 338.24,99.26 339.12,102.53 339.88,105.83 340.53,109.16 341.06,112.50 341.47,115.86 341.76,119.23 341.94,122.61 342.00,126.00"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="345.00,126.00 352.00,126.00"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="344.52,135.80 347.50,136.10"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="343.08,145.51 346.02,146.09"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="340.69,155.03 343.56,155.90"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="337.39,164.27 340.16,165.42"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="333.19,173.14 335.84,174.55"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="328.15,181.56 330.64,183.22"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="322.30,189.44 324.62,191.34"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="315.71,196.71 320.66,201.66"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="308.44,203.30 310.34,205.62"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="300.56,209.15 302.22,211.64"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="292.14,214.19 293.55,216.84"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="283.27,218.39 284.42,221.16"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="274.03,221.69 274.90,224.56"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="264.51,224.08 265.09,227.02"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="254.80,225.52 255.10,228.50"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="245.00,226.00 245.00,233.00"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="235.20,225.52 234.90,228.50"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="225.49,224.08 224.91,227.02"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="215.97,221.69 215.10,224.56"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="206.73,218.39 205.58,221.16"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="197.86,214.19 196.45,216.84"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="189.44,209.15 187.78,211.64"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="181.56,203.30 179.66,205.62"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="174.29,196.71 169.34,201.66"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="167.70,189.44 165.38,191.34"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="161.85,181.56 159.36,183.22"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="156.81,173.14 154.16,174.55"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="152.61,164.27 149.84,165.42"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="149.31,155.03 146.44,155.90"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="146.92,145.51 143.98,146.09"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="145.48,135.80 142.50,136.10"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="145.00,126.00 138.00,126.00"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="145.48,116.20 142.50,115.90"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="146.92,106.49 143.98,105.91"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="149.31,96.97 146.44,96.10"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="152.61,87.73 149.84,86.58"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="156.81,78.86 154.16,77.45"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="161.85,70.44 159.36,68.78"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="167.70,62.56 165.38,60.66"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="174.29,55.29 169.34,50.34"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="181.56,48.70 179.66,46.38"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="189.44,42.85 187.78,40.36"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="197.86,37.81 196.45,35.16"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="206.73,33.61 205.58,30.84"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="215.97,30.31 215.10,27.44"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="225.49,27.92 224.91,24.98"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="235.20,26.48 234.90,23.50"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="245.00,26.00 245.00,19.00"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="254.80,26.48 255.10,23.50"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="264.51,27.92 265.09,24.98"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="274.03,30.31 274.90,27.44"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="283.27,33.61 284.42,30.84"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="292.14,37.81 293.55,35.16"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="300.56,42.85 302.22,40.36"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="308.44,48.70 310.34,46.38"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="315.71,55.29 320.66,50.34"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="322.30,62.56 324.62,60.66"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="328.15,70.44 330.64,68.78"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="333.19,78.86 335.84,77.45"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="337.39,87.73 340.16,86.58"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="340.69,96.97 343.56,96.10"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="343.08,106.49 346.02,105.91"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="344.52,116.20 347.50,115.90"/>
+<polyline stroke="#15495C" stroke-width="11" fill="none" points="155.02,124.20 155.07,122.48 155.15,120.76 155.27,119.04 155.42,117.32 155.60,115.61 155.82,113.90 156.06,112.20 156.34,110.50 156.66,108.81 157.00,107.12 157.38,105.44 157.79,103.77 158.23,102.10 158.70,100.45 159.21,98.80 159.74,97.16 160.31,95.54 160.91,93.92 161.54,92.32 162.20,90.73 162.89,89.15 163.61,87.59 164.36,86.04 165.14,84.50 165.95,82.98 166.79,81.48 167.65,79.99 168.55,78.52 169.47,77.06 170.42,75.63 171.40,74.21 172.40,72.81 173.43,71.43 174.49,70.07 175.57,68.73 176.68,67.41 177.81,66.12 178.97,64.84 180.15,63.59 181.36,62.36 182.59,61.15 183.84,59.97 185.12,58.81 186.41,57.68 187.73,56.57 189.07,55.49 190.43,54.43 191.81,53.40 193.21,52.40 194.63,51.42 196.06,50.47 197.52,49.55 198.99,48.65 200.48,47.79 201.98,46.95 203.50,46.14 205.04,45.36 206.59,44.61 208.15,43.89 209.73,43.20 211.32,42.54 212.92,41.91 214.54,41.31 216.16,40.74 217.80,40.21 219.45,39.70 221.10,39.23 222.77,38.79 224.44,38.38 226.12,38.00 227.81,37.66 229.50,37.34 231.20,37.06 232.90,36.82 234.61,36.60 236.32,36.42 238.04,36.27 239.76,36.15 241.48,36.07 243.20,36.02"/>
+<polyline stroke="#102C3C" stroke-width="11" fill="none" points="246.80,36.02 248.52,36.07 250.24,36.15 251.96,36.27 253.68,36.42 255.39,36.60 257.10,36.82 258.80,37.06 260.50,37.34 262.19,37.66 263.88,38.00 265.56,38.38 267.23,38.79 268.90,39.23 270.55,39.70 272.20,40.21 273.84,40.74 275.46,41.31 277.08,41.91 278.68,42.54 280.27,43.20 281.85,43.89 283.41,44.61 284.96,45.36 286.50,46.14 288.02,46.95 289.52,47.79 291.01,48.65 292.48,49.55 293.94,50.47 295.37,51.42 296.79,52.40 298.19,53.40 299.57,54.43 300.93,55.49 302.27,56.57 303.59,57.68 304.88,58.81 306.16,59.97 307.41,61.15 308.64,62.36 309.85,63.59 311.03,64.84 312.19,66.12 313.32,67.41 314.43,68.73 315.51,70.07 316.57,71.43 317.60,72.81 318.60,74.21 319.58,75.63 320.53,77.06 321.45,78.52 322.35,79.99 323.21,81.48 324.05,82.98 324.86,84.50 325.64,86.04 326.39,87.59 327.11,89.15 327.80,90.73 328.46,92.32 329.09,93.92 329.69,95.54 330.26,97.16 330.79,98.80 331.30,100.45 331.77,102.10 332.21,103.77 332.62,105.44 333.00,107.12 333.34,108.81 333.66,110.50 333.94,112.20 334.18,113.90 334.40,115.61 334.58,117.32 334.73,119.04 334.85,120.76 334.93,122.48 334.98,124.20"/>
+<polyline stroke="#102C3C" stroke-width="11" fill="none" points="334.98,127.80 334.84,131.29 334.57,134.76 334.17,138.23 333.62,141.68 332.95,145.10 332.14,148.49 331.21,151.86 330.14,155.18 328.94,158.46 327.62,161.68 326.18,164.86 324.61,167.98 322.92,171.03 321.12,174.02 319.20,176.93 317.17,179.77 315.03,182.53 312.79,185.20 310.44,187.78 308.00,190.27 305.46,192.67 302.83,194.96 300.12,197.15 297.32,199.23 294.44,201.21 291.49,203.06 288.46,204.81 285.38,206.43 282.23,207.94 279.03,209.32 275.77,210.58 272.47,211.71 269.13,212.71 265.75,213.58 262.34,214.31 258.90,214.92 255.44,215.39 251.97,215.73 248.49,215.93 245.00,216.00 241.51,215.93 238.03,215.73 234.56,215.39 231.10,214.92 227.66,214.31 224.25,213.58 220.87,212.71 217.53,211.71 214.23,210.58 210.97,209.32 207.77,207.94 204.62,206.43 201.54,204.81 198.51,203.06 195.56,201.21 192.68,199.23 189.88,197.15 187.17,194.96 184.54,192.67 182.00,190.27 179.56,187.78 177.21,185.20 174.97,182.53 172.83,179.77 170.80,176.93 168.88,174.02 167.08,171.03 165.39,167.98 163.82,164.86 162.38,161.68 161.06,158.46 159.86,155.18 158.79,151.86 157.86,148.49 157.05,145.10 156.38,141.68 155.83,138.23 155.43,134.76 155.16,131.29 155.02,127.80"/>
+<polyline stroke="#406472" stroke-width="0.65" fill="none" points="272.00,126.00 341.00,126.00"/>
+<polyline stroke="#F1F1EA" stroke-width="2.6" fill="none" points="328.00,126.00 341.00,126.00"/>
+<polyline stroke="#406472" stroke-width="0.65" fill="none" points="264.09,145.09 312.88,193.88"/>
+<polyline stroke="#F1F1EA" stroke-width="2.6" fill="none" points="303.69,184.69 312.88,193.88"/>
+<polyline stroke="#406472" stroke-width="0.65" fill="none" points="245.00,153.00 245.00,222.00"/>
+<polyline stroke="#F1F1EA" stroke-width="2.6" fill="none" points="245.00,209.00 245.00,222.00"/>
+<polyline stroke="#406472" stroke-width="0.65" fill="none" points="225.91,145.09 177.12,193.88"/>
+<polyline stroke="#F1F1EA" stroke-width="2.6" fill="none" points="186.31,184.69 177.12,193.88"/>
+<polyline stroke="#406472" stroke-width="0.65" fill="none" points="218.00,126.00 149.00,126.00"/>
+<polyline stroke="#F1F1EA" stroke-width="2.6" fill="none" points="162.00,126.00 149.00,126.00"/>
+<polyline stroke="#406472" stroke-width="0.65" fill="none" points="225.91,106.91 177.12,58.12"/>
+<polyline stroke="#F1F1EA" stroke-width="2.6" fill="none" points="186.31,67.31 177.12,58.12"/>
+<polyline stroke="#406472" stroke-width="0.65" fill="none" points="245.00,99.00 245.00,30.00"/>
+<polyline stroke="#F1F1EA" stroke-width="2.6" fill="none" points="245.00,43.00 245.00,30.00"/>
+<polyline stroke="#406472" stroke-width="0.65" fill="none" points="264.09,106.91 312.88,58.12"/>
+<polyline stroke="#F1F1EA" stroke-width="2.6" fill="none" points="303.69,67.31 312.88,58.12"/>
+<polyline stroke="#406472" stroke-width="0.7" fill="none" points="164.00,126.00 326.00,126.00"/>
+<polyline stroke="#406472" stroke-width="0.7" fill="none" points="245.00,45.00 245.00,126.00"/>
+<circle cx="245.00" cy="126.00" r="26.00" stroke="none" stroke-width="0.8" fill="#F1F1EA"/>
+<text x="245.00" y="135.00" fill="#102C3C" font-size="29.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">1</text>
+<polyline stroke="#15495C" stroke-width="0.8" fill="none" points="167.93,48.93 109.00,48.93"/>
+<text x="84.00" y="53.93" fill="#15495C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">2 / 8</text>
+<polyline stroke="#102C3C" stroke-width="0.8" fill="none" points="322.07,48.93 382.00,48.93"/>
+<text x="407.00" y="53.93" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">2 / 8</text>
+<polyline stroke="#102C3C" stroke-width="0.8" fill="none" points="319.62,205.46 382.00,205.46"/>
+<text x="407.00" y="210.46" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">4 / 8</text>
+</svg></div><div class="en" lang="en"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 260" width="492" height="260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<polyline stroke="none" stroke-width="0" fill="#F1F1EA" points="0.00,0.00 492.00,0.00 492.00,260.00 0.00,260.00 0.00,0.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="264.40,126.00 264.39,126.68 264.35,127.35 264.29,128.03 264.21,128.70 264.11,129.37 263.98,130.03 263.82,130.69 263.65,131.35 263.45,131.99 263.23,132.64 262.99,133.27 262.72,133.89 262.44,134.50 262.13,135.11 261.80,135.70 261.45,136.28 261.08,136.85 260.69,137.40 260.29,137.94 259.86,138.47 259.42,138.98 258.96,139.48 258.48,139.96 257.98,140.42 257.47,140.86 256.94,141.29 256.40,141.69 255.85,142.08 255.28,142.45 254.70,142.80 254.11,143.13 253.50,143.44 252.89,143.72 252.27,143.99 251.64,144.23 250.99,144.45 250.35,144.65 249.69,144.82 249.03,144.98 248.37,145.11 247.70,145.21 247.03,145.29 246.35,145.35 245.68,145.39 245.00,145.40 244.32,145.39 243.65,145.35 242.97,145.29 242.30,145.21 241.63,145.11 240.97,144.98 240.31,144.82 239.65,144.65 239.01,144.45 238.36,144.23 237.73,143.99 237.11,143.72 236.50,143.44 235.89,143.13 235.30,142.80 234.72,142.45 234.15,142.08 233.60,141.69 233.06,141.29 232.53,140.86 232.02,140.42 231.52,139.96 231.04,139.48 230.58,138.98 230.14,138.47 229.71,137.94 229.31,137.40 228.92,136.85 228.55,136.28 228.20,135.70 227.87,135.11 227.56,134.50 227.28,133.89 227.01,133.27 226.77,132.64 226.55,131.99 226.35,131.35 226.18,130.69 226.02,130.03 225.89,129.37 225.79,128.70 225.71,128.03 225.65,127.35 225.61,126.68 225.60,126.00 225.61,125.32 225.65,124.65 225.71,123.97 225.79,123.30 225.89,122.63 226.02,121.97 226.18,121.31 226.35,120.65 226.55,120.01 226.77,119.36 227.01,118.73 227.28,118.11 227.56,117.50 227.87,116.89 228.20,116.30 228.55,115.72 228.92,115.15 229.31,114.60 229.71,114.06 230.14,113.53 230.58,113.02 231.04,112.52 231.52,112.04 232.02,111.58 232.53,111.14 233.06,110.71 233.60,110.31 234.15,109.92 234.72,109.55 235.30,109.20 235.89,108.87 236.50,108.56 237.11,108.28 237.73,108.01 238.36,107.77 239.01,107.55 239.65,107.35 240.31,107.18 240.97,107.02 241.63,106.89 242.30,106.79 242.97,106.71 243.65,106.65 244.32,106.61 245.00,106.60 245.68,106.61 246.35,106.65 247.03,106.71 247.70,106.79 248.37,106.89 249.03,107.02 249.69,107.18 250.35,107.35 250.99,107.55 251.64,107.77 252.27,108.01 252.89,108.28 253.50,108.56 254.11,108.87 254.70,109.20 255.28,109.55 255.85,109.92 256.40,110.31 256.94,110.71 257.47,111.14 257.98,111.58 258.48,112.04 258.96,112.52 259.42,113.02 259.86,113.53 260.29,114.06 260.69,114.60 261.08,115.15 261.45,115.72 261.80,116.30 262.13,116.89 262.44,117.50 262.72,118.11 262.99,118.73 263.23,119.36 263.45,120.01 263.65,120.65 263.82,121.31 263.98,121.97 264.11,122.63 264.21,123.30 264.29,123.97 264.35,124.65 264.39,125.32 264.40,126.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="283.80,126.00 283.78,127.35 283.71,128.71 283.59,130.06 283.42,131.40 283.21,132.74 282.95,134.07 282.65,135.39 282.30,136.69 281.90,137.99 281.46,139.27 280.97,140.53 280.45,141.78 279.87,143.01 279.26,144.22 278.60,145.40 277.90,146.56 277.17,147.70 276.39,148.81 275.57,149.89 274.72,150.94 273.83,151.96 272.91,152.95 271.95,153.91 270.96,154.83 269.94,155.72 268.89,156.57 267.81,157.39 266.70,158.17 265.56,158.90 264.40,159.60 263.22,160.26 262.01,160.87 260.78,161.45 259.53,161.97 258.27,162.46 256.99,162.90 255.69,163.30 254.39,163.65 253.07,163.95 251.74,164.21 250.40,164.42 249.06,164.59 247.71,164.71 246.35,164.78 245.00,164.80 243.65,164.78 242.29,164.71 240.94,164.59 239.60,164.42 238.26,164.21 236.93,163.95 235.61,163.65 234.31,163.30 233.01,162.90 231.73,162.46 230.47,161.97 229.22,161.45 227.99,160.87 226.78,160.26 225.60,159.60 224.44,158.90 223.30,158.17 222.19,157.39 221.11,156.57 220.06,155.72 219.04,154.83 218.05,153.91 217.09,152.95 216.17,151.96 215.28,150.94 214.43,149.89 213.61,148.81 212.83,147.70 212.10,146.56 211.40,145.40 210.74,144.22 210.13,143.01 209.55,141.78 209.03,140.53 208.54,139.27 208.10,137.99 207.70,136.69 207.35,135.39 207.05,134.07 206.79,132.74 206.58,131.40 206.41,130.06 206.29,128.71 206.22,127.35 206.20,126.00 206.22,124.65 206.29,123.29 206.41,121.94 206.58,120.60 206.79,119.26 207.05,117.93 207.35,116.61 207.70,115.31 208.10,114.01 208.54,112.73 209.03,111.47 209.55,110.22 210.13,108.99 210.74,107.78 211.40,106.60 212.10,105.44 212.83,104.30 213.61,103.19 214.43,102.11 215.28,101.06 216.17,100.04 217.09,99.05 218.05,98.09 219.04,97.17 220.06,96.28 221.11,95.43 222.19,94.61 223.30,93.83 224.44,93.10 225.60,92.40 226.78,91.74 227.99,91.13 229.22,90.55 230.47,90.03 231.73,89.54 233.01,89.10 234.31,88.70 235.61,88.35 236.93,88.05 238.26,87.79 239.60,87.58 240.94,87.41 242.29,87.29 243.65,87.22 245.00,87.20 246.35,87.22 247.71,87.29 249.06,87.41 250.40,87.58 251.74,87.79 253.07,88.05 254.39,88.35 255.69,88.70 256.99,89.10 258.27,89.54 259.53,90.03 260.78,90.55 262.01,91.13 263.22,91.74 264.40,92.40 265.56,93.10 266.70,93.83 267.81,94.61 268.89,95.43 269.94,96.28 270.96,97.17 271.95,98.09 272.91,99.05 273.83,100.04 274.72,101.06 275.57,102.11 276.39,103.19 277.17,104.30 277.90,105.44 278.60,106.60 279.26,107.78 279.87,108.99 280.45,110.22 280.97,111.47 281.46,112.73 281.90,114.01 282.30,115.31 282.65,116.61 282.95,117.93 283.21,119.26 283.42,120.60 283.59,121.94 283.71,123.29 283.78,124.65 283.80,126.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="303.20,126.00 303.16,128.03 303.06,130.06 302.88,132.08 302.63,134.10 302.32,136.11 301.93,138.10 301.47,140.08 300.95,142.04 300.35,143.98 299.69,145.91 298.96,147.80 298.17,149.67 297.31,151.51 296.39,153.32 295.40,155.10 294.36,156.84 293.25,158.55 292.08,160.21 290.86,161.83 289.58,163.41 288.25,164.94 286.87,166.43 285.43,167.87 283.94,169.25 282.41,170.58 280.83,171.86 279.21,173.08 277.55,174.25 275.84,175.36 274.10,176.40 272.32,177.39 270.51,178.31 268.67,179.17 266.80,179.96 264.91,180.69 262.98,181.35 261.04,181.95 259.08,182.47 257.10,182.93 255.11,183.32 253.10,183.63 251.08,183.88 249.06,184.06 247.03,184.16 245.00,184.20 242.97,184.16 240.94,184.06 238.92,183.88 236.90,183.63 234.89,183.32 232.90,182.93 230.92,182.47 228.96,181.95 227.02,181.35 225.09,180.69 223.20,179.96 221.33,179.17 219.49,178.31 217.68,177.39 215.90,176.40 214.16,175.36 212.45,174.25 210.79,173.08 209.17,171.86 207.59,170.58 206.06,169.25 204.57,167.87 203.13,166.43 201.75,164.94 200.42,163.41 199.14,161.83 197.92,160.21 196.75,158.55 195.64,156.84 194.60,155.10 193.61,153.32 192.69,151.51 191.83,149.67 191.04,147.80 190.31,145.91 189.65,143.98 189.05,142.04 188.53,140.08 188.07,138.10 187.68,136.11 187.37,134.10 187.12,132.08 186.94,130.06 186.84,128.03 186.80,126.00 186.84,123.97 186.94,121.94 187.12,119.92 187.37,117.90 187.68,115.89 188.07,113.90 188.53,111.92 189.05,109.96 189.65,108.02 190.31,106.09 191.04,104.20 191.83,102.33 192.69,100.49 193.61,98.68 194.60,96.90 195.64,95.16 196.75,93.45 197.92,91.79 199.14,90.17 200.42,88.59 201.75,87.06 203.13,85.57 204.57,84.13 206.06,82.75 207.59,81.42 209.17,80.14 210.79,78.92 212.45,77.75 214.16,76.64 215.90,75.60 217.68,74.61 219.49,73.69 221.33,72.83 223.20,72.04 225.09,71.31 227.02,70.65 228.96,70.05 230.92,69.53 232.90,69.07 234.89,68.68 236.90,68.37 238.92,68.12 240.94,67.94 242.97,67.84 245.00,67.80 247.03,67.84 249.06,67.94 251.08,68.12 253.10,68.37 255.11,68.68 257.10,69.07 259.08,69.53 261.04,70.05 262.98,70.65 264.91,71.31 266.80,72.04 268.67,72.83 270.51,73.69 272.32,74.61 274.10,75.60 275.84,76.64 277.55,77.75 279.21,78.92 280.83,80.14 282.41,81.42 283.94,82.75 285.43,84.13 286.87,85.57 288.25,87.06 289.58,88.59 290.86,90.17 292.08,91.79 293.25,93.45 294.36,95.16 295.40,96.90 296.39,98.68 297.31,100.49 298.17,102.33 298.96,104.20 299.69,106.09 300.35,108.02 300.95,109.96 301.47,111.92 301.93,113.90 302.32,115.89 302.63,117.90 302.88,119.92 303.06,121.94 303.16,123.97 303.20,126.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="322.60,126.00 322.55,128.71 322.41,131.41 322.17,134.11 321.84,136.80 321.42,139.48 320.90,142.13 320.29,144.77 319.59,147.39 318.80,149.98 317.92,152.54 316.95,155.07 315.89,157.56 314.75,160.02 313.52,162.43 312.20,164.80 310.81,167.12 309.33,169.39 307.78,171.61 306.15,173.78 304.45,175.88 302.67,177.92 300.82,179.91 298.91,181.82 296.92,183.67 294.88,185.45 292.78,187.15 290.61,188.78 288.39,190.33 286.12,191.81 283.80,193.20 281.43,194.52 279.02,195.75 276.56,196.89 274.07,197.95 271.54,198.92 268.98,199.80 266.39,200.59 263.77,201.29 261.13,201.90 258.48,202.42 255.80,202.84 253.11,203.17 250.41,203.41 247.71,203.55 245.00,203.60 242.29,203.55 239.59,203.41 236.89,203.17 234.20,202.84 231.52,202.42 228.87,201.90 226.23,201.29 223.61,200.59 221.02,199.80 218.46,198.92 215.93,197.95 213.44,196.89 210.98,195.75 208.57,194.52 206.20,193.20 203.88,191.81 201.61,190.33 199.39,188.78 197.22,187.15 195.12,185.45 193.08,183.67 191.09,181.82 189.18,179.91 187.33,177.92 185.55,175.88 183.85,173.78 182.22,171.61 180.67,169.39 179.19,167.12 177.80,164.80 176.48,162.43 175.25,160.02 174.11,157.56 173.05,155.07 172.08,152.54 171.20,149.98 170.41,147.39 169.71,144.77 169.10,142.13 168.58,139.48 168.16,136.80 167.83,134.11 167.59,131.41 167.45,128.71 167.40,126.00 167.45,123.29 167.59,120.59 167.83,117.89 168.16,115.20 168.58,112.52 169.10,109.87 169.71,107.23 170.41,104.61 171.20,102.02 172.08,99.46 173.05,96.93 174.11,94.44 175.25,91.98 176.48,89.57 177.80,87.20 179.19,84.88 180.67,82.61 182.22,80.39 183.85,78.22 185.55,76.12 187.33,74.08 189.18,72.09 191.09,70.18 193.08,68.33 195.12,66.55 197.22,64.85 199.39,63.22 201.61,61.67 203.88,60.19 206.20,58.80 208.57,57.48 210.98,56.25 213.44,55.11 215.93,54.05 218.46,53.08 221.02,52.20 223.61,51.41 226.23,50.71 228.87,50.10 231.52,49.58 234.20,49.16 236.89,48.83 239.59,48.59 242.29,48.45 245.00,48.40 247.71,48.45 250.41,48.59 253.11,48.83 255.80,49.16 258.48,49.58 261.13,50.10 263.77,50.71 266.39,51.41 268.98,52.20 271.54,53.08 274.07,54.05 276.56,55.11 279.02,56.25 281.43,57.48 283.80,58.80 286.12,60.19 288.39,61.67 290.61,63.22 292.78,64.85 294.88,66.55 296.92,68.33 298.91,70.18 300.82,72.09 302.67,74.08 304.45,76.12 306.15,78.22 307.78,80.39 309.33,82.61 310.81,84.88 312.20,87.20 313.52,89.57 314.75,91.98 315.89,94.44 316.95,96.93 317.92,99.46 318.80,102.02 319.59,104.61 320.29,107.23 320.90,109.87 321.42,112.52 321.84,115.20 322.17,117.89 322.41,120.59 322.55,123.29 322.60,126.00"/>
+<polyline stroke="#BEC7CA" stroke-width="0.5" fill="none" points="342.00,126.00 341.94,129.39 341.76,132.77 341.47,136.14 341.06,139.50 340.53,142.84 339.88,146.17 339.12,149.47 338.24,152.74 337.25,155.97 336.15,159.18 334.94,162.34 333.61,165.45 332.18,168.52 330.65,171.54 329.00,174.50 327.26,177.40 325.42,180.24 323.47,183.02 321.44,185.72 319.31,188.35 317.09,190.91 314.78,193.38 312.38,195.78 309.91,198.09 307.35,200.31 304.72,202.44 302.02,204.47 299.24,206.42 296.40,208.26 293.50,210.00 290.54,211.65 287.52,213.18 284.45,214.61 281.34,215.94 278.18,217.15 274.97,218.25 271.74,219.24 268.47,220.12 265.17,220.88 261.84,221.53 258.50,222.06 255.14,222.47 251.77,222.76 248.39,222.94 245.00,223.00 241.61,222.94 238.23,222.76 234.86,222.47 231.50,222.06 228.16,221.53 224.83,220.88 221.53,220.12 218.26,219.24 215.03,218.25 211.82,217.15 208.66,215.94 205.55,214.61 202.48,213.18 199.46,211.65 196.50,210.00 193.60,208.26 190.76,206.42 187.98,204.47 185.28,202.44 182.65,200.31 180.09,198.09 177.62,195.78 175.22,193.38 172.91,190.91 170.69,188.35 168.56,185.72 166.53,183.02 164.58,180.24 162.74,177.40 161.00,174.50 159.35,171.54 157.82,168.52 156.39,165.45 155.06,162.34 153.85,159.18 152.75,155.97 151.76,152.74 150.88,149.47 150.12,146.17 149.47,142.84 148.94,139.50 148.53,136.14 148.24,132.77 148.06,129.39 148.00,126.00 148.06,122.61 148.24,119.23 148.53,115.86 148.94,112.50 149.47,109.16 150.12,105.83 150.88,102.53 151.76,99.26 152.75,96.03 153.85,92.82 155.06,89.66 156.39,86.55 157.82,83.48 159.35,80.46 161.00,77.50 162.74,74.60 164.58,71.76 166.53,68.98 168.56,66.28 170.69,63.65 172.91,61.09 175.22,58.62 177.62,56.22 180.09,53.91 182.65,51.69 185.28,49.56 187.98,47.53 190.76,45.58 193.60,43.74 196.50,42.00 199.46,40.35 202.48,38.82 205.55,37.39 208.66,36.06 211.82,34.85 215.03,33.75 218.26,32.76 221.53,31.88 224.83,31.12 228.16,30.47 231.50,29.94 234.86,29.53 238.23,29.24 241.61,29.06 245.00,29.00 248.39,29.06 251.77,29.24 255.14,29.53 258.50,29.94 261.84,30.47 265.17,31.12 268.47,31.88 271.74,32.76 274.97,33.75 278.18,34.85 281.34,36.06 284.45,37.39 287.52,38.82 290.54,40.35 293.50,42.00 296.40,43.74 299.24,45.58 302.02,47.53 304.72,49.56 307.35,51.69 309.91,53.91 312.38,56.22 314.78,58.62 317.09,61.09 319.31,63.65 321.44,66.28 323.47,68.98 325.42,71.76 327.26,74.60 329.00,77.50 330.65,80.46 332.18,83.48 333.61,86.55 334.94,89.66 336.15,92.82 337.25,96.03 338.24,99.26 339.12,102.53 339.88,105.83 340.53,109.16 341.06,112.50 341.47,115.86 341.76,119.23 341.94,122.61 342.00,126.00"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="345.00,126.00 352.00,126.00"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="344.52,135.80 347.50,136.10"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="343.08,145.51 346.02,146.09"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="340.69,155.03 343.56,155.90"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="337.39,164.27 340.16,165.42"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="333.19,173.14 335.84,174.55"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="328.15,181.56 330.64,183.22"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="322.30,189.44 324.62,191.34"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="315.71,196.71 320.66,201.66"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="308.44,203.30 310.34,205.62"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="300.56,209.15 302.22,211.64"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="292.14,214.19 293.55,216.84"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="283.27,218.39 284.42,221.16"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="274.03,221.69 274.90,224.56"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="264.51,224.08 265.09,227.02"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="254.80,225.52 255.10,228.50"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="245.00,226.00 245.00,233.00"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="235.20,225.52 234.90,228.50"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="225.49,224.08 224.91,227.02"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="215.97,221.69 215.10,224.56"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="206.73,218.39 205.58,221.16"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="197.86,214.19 196.45,216.84"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="189.44,209.15 187.78,211.64"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="181.56,203.30 179.66,205.62"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="174.29,196.71 169.34,201.66"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="167.70,189.44 165.38,191.34"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="161.85,181.56 159.36,183.22"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="156.81,173.14 154.16,174.55"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="152.61,164.27 149.84,165.42"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="149.31,155.03 146.44,155.90"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="146.92,145.51 143.98,146.09"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="145.48,135.80 142.50,136.10"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="145.00,126.00 138.00,126.00"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="145.48,116.20 142.50,115.90"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="146.92,106.49 143.98,105.91"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="149.31,96.97 146.44,96.10"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="152.61,87.73 149.84,86.58"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="156.81,78.86 154.16,77.45"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="161.85,70.44 159.36,68.78"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="167.70,62.56 165.38,60.66"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="174.29,55.29 169.34,50.34"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="181.56,48.70 179.66,46.38"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="189.44,42.85 187.78,40.36"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="197.86,37.81 196.45,35.16"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="206.73,33.61 205.58,30.84"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="215.97,30.31 215.10,27.44"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="225.49,27.92 224.91,24.98"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="235.20,26.48 234.90,23.50"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="245.00,26.00 245.00,19.00"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="254.80,26.48 255.10,23.50"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="264.51,27.92 265.09,24.98"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="274.03,30.31 274.90,27.44"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="283.27,33.61 284.42,30.84"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="292.14,37.81 293.55,35.16"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="300.56,42.85 302.22,40.36"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="308.44,48.70 310.34,46.38"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="315.71,55.29 320.66,50.34"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="322.30,62.56 324.62,60.66"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="328.15,70.44 330.64,68.78"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="333.19,78.86 335.84,77.45"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="337.39,87.73 340.16,86.58"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="340.69,96.97 343.56,96.10"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="343.08,106.49 346.02,105.91"/>
+<polyline stroke="#406472" stroke-width="0.74" fill="none" points="344.52,116.20 347.50,115.90"/>
+<polyline stroke="#15495C" stroke-width="11" fill="none" points="155.02,124.20 155.07,122.48 155.15,120.76 155.27,119.04 155.42,117.32 155.60,115.61 155.82,113.90 156.06,112.20 156.34,110.50 156.66,108.81 157.00,107.12 157.38,105.44 157.79,103.77 158.23,102.10 158.70,100.45 159.21,98.80 159.74,97.16 160.31,95.54 160.91,93.92 161.54,92.32 162.20,90.73 162.89,89.15 163.61,87.59 164.36,86.04 165.14,84.50 165.95,82.98 166.79,81.48 167.65,79.99 168.55,78.52 169.47,77.06 170.42,75.63 171.40,74.21 172.40,72.81 173.43,71.43 174.49,70.07 175.57,68.73 176.68,67.41 177.81,66.12 178.97,64.84 180.15,63.59 181.36,62.36 182.59,61.15 183.84,59.97 185.12,58.81 186.41,57.68 187.73,56.57 189.07,55.49 190.43,54.43 191.81,53.40 193.21,52.40 194.63,51.42 196.06,50.47 197.52,49.55 198.99,48.65 200.48,47.79 201.98,46.95 203.50,46.14 205.04,45.36 206.59,44.61 208.15,43.89 209.73,43.20 211.32,42.54 212.92,41.91 214.54,41.31 216.16,40.74 217.80,40.21 219.45,39.70 221.10,39.23 222.77,38.79 224.44,38.38 226.12,38.00 227.81,37.66 229.50,37.34 231.20,37.06 232.90,36.82 234.61,36.60 236.32,36.42 238.04,36.27 239.76,36.15 241.48,36.07 243.20,36.02"/>
+<polyline stroke="#102C3C" stroke-width="11" fill="none" points="246.80,36.02 248.52,36.07 250.24,36.15 251.96,36.27 253.68,36.42 255.39,36.60 257.10,36.82 258.80,37.06 260.50,37.34 262.19,37.66 263.88,38.00 265.56,38.38 267.23,38.79 268.90,39.23 270.55,39.70 272.20,40.21 273.84,40.74 275.46,41.31 277.08,41.91 278.68,42.54 280.27,43.20 281.85,43.89 283.41,44.61 284.96,45.36 286.50,46.14 288.02,46.95 289.52,47.79 291.01,48.65 292.48,49.55 293.94,50.47 295.37,51.42 296.79,52.40 298.19,53.40 299.57,54.43 300.93,55.49 302.27,56.57 303.59,57.68 304.88,58.81 306.16,59.97 307.41,61.15 308.64,62.36 309.85,63.59 311.03,64.84 312.19,66.12 313.32,67.41 314.43,68.73 315.51,70.07 316.57,71.43 317.60,72.81 318.60,74.21 319.58,75.63 320.53,77.06 321.45,78.52 322.35,79.99 323.21,81.48 324.05,82.98 324.86,84.50 325.64,86.04 326.39,87.59 327.11,89.15 327.80,90.73 328.46,92.32 329.09,93.92 329.69,95.54 330.26,97.16 330.79,98.80 331.30,100.45 331.77,102.10 332.21,103.77 332.62,105.44 333.00,107.12 333.34,108.81 333.66,110.50 333.94,112.20 334.18,113.90 334.40,115.61 334.58,117.32 334.73,119.04 334.85,120.76 334.93,122.48 334.98,124.20"/>
+<polyline stroke="#102C3C" stroke-width="11" fill="none" points="334.98,127.80 334.84,131.29 334.57,134.76 334.17,138.23 333.62,141.68 332.95,145.10 332.14,148.49 331.21,151.86 330.14,155.18 328.94,158.46 327.62,161.68 326.18,164.86 324.61,167.98 322.92,171.03 321.12,174.02 319.20,176.93 317.17,179.77 315.03,182.53 312.79,185.20 310.44,187.78 308.00,190.27 305.46,192.67 302.83,194.96 300.12,197.15 297.32,199.23 294.44,201.21 291.49,203.06 288.46,204.81 285.38,206.43 282.23,207.94 279.03,209.32 275.77,210.58 272.47,211.71 269.13,212.71 265.75,213.58 262.34,214.31 258.90,214.92 255.44,215.39 251.97,215.73 248.49,215.93 245.00,216.00 241.51,215.93 238.03,215.73 234.56,215.39 231.10,214.92 227.66,214.31 224.25,213.58 220.87,212.71 217.53,211.71 214.23,210.58 210.97,209.32 207.77,207.94 204.62,206.43 201.54,204.81 198.51,203.06 195.56,201.21 192.68,199.23 189.88,197.15 187.17,194.96 184.54,192.67 182.00,190.27 179.56,187.78 177.21,185.20 174.97,182.53 172.83,179.77 170.80,176.93 168.88,174.02 167.08,171.03 165.39,167.98 163.82,164.86 162.38,161.68 161.06,158.46 159.86,155.18 158.79,151.86 157.86,148.49 157.05,145.10 156.38,141.68 155.83,138.23 155.43,134.76 155.16,131.29 155.02,127.80"/>
+<polyline stroke="#406472" stroke-width="0.65" fill="none" points="272.00,126.00 341.00,126.00"/>
+<polyline stroke="#F1F1EA" stroke-width="2.6" fill="none" points="328.00,126.00 341.00,126.00"/>
+<polyline stroke="#406472" stroke-width="0.65" fill="none" points="264.09,145.09 312.88,193.88"/>
+<polyline stroke="#F1F1EA" stroke-width="2.6" fill="none" points="303.69,184.69 312.88,193.88"/>
+<polyline stroke="#406472" stroke-width="0.65" fill="none" points="245.00,153.00 245.00,222.00"/>
+<polyline stroke="#F1F1EA" stroke-width="2.6" fill="none" points="245.00,209.00 245.00,222.00"/>
+<polyline stroke="#406472" stroke-width="0.65" fill="none" points="225.91,145.09 177.12,193.88"/>
+<polyline stroke="#F1F1EA" stroke-width="2.6" fill="none" points="186.31,184.69 177.12,193.88"/>
+<polyline stroke="#406472" stroke-width="0.65" fill="none" points="218.00,126.00 149.00,126.00"/>
+<polyline stroke="#F1F1EA" stroke-width="2.6" fill="none" points="162.00,126.00 149.00,126.00"/>
+<polyline stroke="#406472" stroke-width="0.65" fill="none" points="225.91,106.91 177.12,58.12"/>
+<polyline stroke="#F1F1EA" stroke-width="2.6" fill="none" points="186.31,67.31 177.12,58.12"/>
+<polyline stroke="#406472" stroke-width="0.65" fill="none" points="245.00,99.00 245.00,30.00"/>
+<polyline stroke="#F1F1EA" stroke-width="2.6" fill="none" points="245.00,43.00 245.00,30.00"/>
+<polyline stroke="#406472" stroke-width="0.65" fill="none" points="264.09,106.91 312.88,58.12"/>
+<polyline stroke="#F1F1EA" stroke-width="2.6" fill="none" points="303.69,67.31 312.88,58.12"/>
+<polyline stroke="#406472" stroke-width="0.7" fill="none" points="164.00,126.00 326.00,126.00"/>
+<polyline stroke="#406472" stroke-width="0.7" fill="none" points="245.00,45.00 245.00,126.00"/>
+<circle cx="245.00" cy="126.00" r="26.00" stroke="none" stroke-width="0.8" fill="#F1F1EA"/>
+<text x="245.00" y="135.00" fill="#102C3C" font-size="29.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">1</text>
+<polyline stroke="#15495C" stroke-width="0.8" fill="none" points="167.93,48.93 109.00,48.93"/>
+<text x="84.00" y="53.93" fill="#15495C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">2 / 8</text>
+<polyline stroke="#102C3C" stroke-width="0.8" fill="none" points="322.07,48.93 382.00,48.93"/>
+<text x="407.00" y="53.93" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">2 / 8</text>
+<polyline stroke="#102C3C" stroke-width="0.8" fill="none" points="319.62,205.46 382.00,205.46"/>
+<text x="407.00" y="210.46" fill="#102C3C" font-size="14.00" font-family="Cambria Math, DejaVu Serif, serif" font-weight="400" text-anchor="middle" letter-spacing="0">4 / 8</text>
+</svg></div><figcaption><span class="ko" lang="ko">한 전체를 여덟 등분해 2칸, 2칸, 4칸씩 묶었습니다. 2/8 + 2/8 + 4/8 = 1입니다.</span><span class="en" lang="en">Eight equal parts form three groups of two, two and four. Their shares add up to one. &nbsp; 2/8 + 2/8 + 4/8 = 1.</span></figcaption></figure>
+    <p><span class="ko" lang="ko">두 몫을 비교할 때 우리는 전체 길이를 먼저 1로 놓았습니다. 전체를 1로 정규화하는 일과 물리적 우주가 오직 하나라고 주장하는 일에는 각각 어떤 근거가 필요할까요?</span><span class="en" lang="en">When comparing two shares, we first chose the whole strip as our unit. What justifies normalizing a whole to one? What further evidence would a claim that only one physical universe exists require?</span></p></section></main>
+    <footer class="night"><div class="shell"><div class="seal" aria-hidden="true"><svg font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;" font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(13, 13, 13)" viewBox="0 0 340 160" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="160" rx="0" fill="#090F1C"/><circle cx="170" cy="74" r="20" fill="none" stroke="#77D9D7" stroke-opacity="0.6000000000000001" stroke-width="0.8"/><circle cx="170" cy="74" r="32" fill="none" stroke="#77D9D7" stroke-opacity="0.48000000000000004" stroke-width="0.8"/><circle cx="170" cy="74" r="44" fill="none" stroke="#77D9D7" stroke-opacity="0.36000000000000004" stroke-width="0.8"/><circle cx="170" cy="74" r="58" fill="none" stroke="#77D9D7" stroke-opacity="0.22000000000000008" stroke-width="0.8"/><ellipse cx="170" cy="74" rx="82" ry="27" transform="rotate(-35 170 74)" fill="none" stroke="#A2EBEA" stroke-width="1"/><ellipse cx="170" cy="74" rx="82" ry="27" transform="rotate(35 170 74)" fill="none" stroke="#A2EBEA" stroke-width="1"/><path d="M95 74 H245 M170 10 V138" stroke="#5E7F92" stroke-dasharray="3 5" stroke-width=".7"/><circle cx="170" cy="74" r="5" fill="#E4FFFF"/><circle cx="228" cy="74" r="3" fill="#78DDDB"/><circle cx="112" cy="74" r="3" fill="#78DDDB"/><text x="170" y="151" text-anchor="middle" font-size="8" letter-spacing="4" fill="#9AC0CB">STRUCTURE · SCALE · INVARIANCE</text></svg></div><p><b>ZEROZONE</b> Research &nbsp; / &nbsp; 001<br><span class="ko" lang="ko">윤종석 &nbsp; · &nbsp; 동료심사 전 원고의 시각 해설</span><span class="en" lang="en">Yun Jong Seok &nbsp; · &nbsp; Visual companion to the preprint</span></p><a href="#top"><span class="ko" lang="ko">맨 위로</span><span class="en" lang="en">Back to top</span> ↑</a></div></footer>
+    </div><script>
+(()=>{'use strict';
+const el=id=>document.getElementById(id), lang=el('english'),
+ t=(ko,en)=>lang.checked?en:ko,
+ say=(id,v)=>{el(id).textContent=v},
+ signed=n=>String(n).replace('-','−'),
+ decimal=n=>signed((n/100).toFixed(2)),
+ vars=['height','share','sign','axis','slots'],
+ L=[80,10],U=[100,30];
+const current=k=>+(el(k)||document.querySelector('input[name="'+k+'"]:checked')).value;
+function draw(k,n){
+ const ink='#102C3C',sea='#15495C',foam='#71AEB5',paper='#F1F1EA';
+ const line=(x,y,a,b,c=ink,w=1.2,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>',
+ point=(x,y,r,c=sea)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+ink+'"/>',
+ label=(x,y,a,c=ink,align='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="14" font-family="Arial, sans-serif" text-anchor="'+align+'">'+a+'</text>';
+ let body='';
+ if(k === 'height'){
+  const y=68-n*5.5;
+  body=line(12,68,234,68)+line(111,4,111,132)+line(111,y,111,68,sea,2,'3 2')+point(111,68,6,paper)+point(111,y,4,foam)+label(221,61,'x')+label(95,15,'y')+label(95,85,'0')+label(128,n>=0?Math.min(61,y+4):Math.max(86,y+4),'(0, '+signed(n)+')',ink,'start');
+ }else if(k==='share'){
+  const a=n*Math.PI/50,x=120-48*Math.sin(a),y=68-48*Math.cos(a);
+  body='<circle cx="120" cy="68" r="48" fill="'+paper+'" stroke="'+ink+'" stroke-width="1.8"/>';
+  if(n===100)body=point(120,68,48,foam);
+  else if(n!==0)body+='<path d="M120 68 L120 20 A48 48 0 '+(n>50?1:0)+' 0 '+x+' '+y+'Z" fill="'+foam+'" stroke="'+ink+'"/>';
+  body+=line(120,9,120,127,ink,1.5,'4 3')+label(36,73,decimal(n))+label(205,73,decimal(100-n));
+ }else if(k==='sign'){
+  const y=n?120:16;
+  body=line(40,68,209,68)+line(77,5,77,132)+line(77,68,116,y,sea,2.3)+line(116,68,116,y,sea,2,'3 2')+line(77,68,116,68,ink,2)+point(116,y,4,foam)+label(129,y+5,n?'(3, −4)':'(3, 4)',ink,'start')+label(96,n?58:85,'3')+label(131,n?99:47,n?'−4':'4')+label(87,n?103:36,'5');
+ }else {
+  const bar=(v,y,caption,c)=>line(32,y,187,y,'#BEC7CA',2)+line(32,y,32+1.55*v,y,c,13)+label(15,y+5,caption)+label(196,y+5,v+'%',ink,'start');
+  if(k==='axis')body=bar(L[n],46,'L',foam)+bar(U[n],91,'U',sea)+line(32+1.55*L[n],25,32+1.55*L[n],112,ink,1.2,'3 3');
+  else body=bar(n?20:100,46,'x',sea)+bar(n===2?20:30,91,'y',foam)+line(63,25,63,112,ink,1.2,'3 3');
+ }
+ el(k+'demo').innerHTML='<svg viewBox="0 0 240 136" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>';
+}
+
+function run(k){
+ const n=current(k), out=k+'out', msg=k+'msg';
+ const limits={height:[-10,10],share:[0,100],sign:[0,1],axis:[0,1],slots:[0,2]}[k];
+ if(!Number.isInteger(n)||n<limits[0]||n>limits[1]){
+   el(k+'demo').innerHTML='';say(out,'—'); say(msg,t('범위 안의 값을 선택하세요.','Choose a value within the range.'));
+   if(el(k+'val'))say(k+'val','—');return;
+ }
+ draw(k,n);
+ if(k==='height'){
+   say(k+'val','y = '+signed(n));say(out,'(0, '+signed(n)+') → 0');
+   say(msg,n===0?t('이제 점이 원점과 겹칩니다.','The point is now at the origin.'):t('원점과 세로로 '+Math.abs(n)+'칸 떨어져도 가로 위치는 0입니다.','The point is '+Math.abs(n)+(Math.abs(n)===1?' unit':' units')+' from the origin. The horizontal reading stays zero.'));
+ }else if(k==='share'){
+   say(k+'val','u = '+decimal(n));el(k).setAttribute('aria-valuetext',decimal(n));
+   say(out,decimal(n)+' − '+decimal(100-n)+' = '+decimal(2*n-100));
+   say(msg,n===50?t('두 몫이 같습니다.','The shares are equal.'):n>50?t('첫 몫이 더 큽니다.','The first share is larger.'):t('둘째 몫이 더 큽니다.','The second share is larger.'));
+ }else if(k==='sign'){
+   say(out,'(3, '+(n?'−4':'4')+')  ·  9 + 16 = 25');
+   say(msg,n?t('가로축 아래쪽입니다. 원점까지 거리는 여전히 5입니다.','Below the horizontal axis, still five units from the origin.'):t('가로축 위쪽입니다. 원점까지 거리는 5입니다.','Above the horizontal axis, five units from the origin.'));
+ }else if(k==='axis'){
+   say(out,U[n]+'% − '+L[n]+'% = '+(U[n]-L[n])+t('%p',' pp'));
+   say(msg,t('함께 채울 수 있는 한도는 입력 제곱길이의 '+L[n]+'%입니다.','The shared record can cover at most '+L[n]+'% of the squared input length.'));
+ }else if(k==='slots'){
+   const floor=Math.max(...U.map((u,i)=>u-L[i])),rank=[...U].sort((a,b)=>b-a)[n]||0,
+   loss=U.map((u,i)=>u-(i<n?L[i]:0)),worst=Math.max(...loss);
+   say(out,'max { '+floor+'%, '+rank+'% } = '+worst+'%');
+   say(msg,t('U에서 남는 손실은 가로 '+loss[0]+'%, 세로 '+loss[1]+'%입니다.','Losses for U are '+loss[0]+'% horizontally and '+loss[1]+'% vertically.'));
+ }
+}
+function zoomLabel(btn){
+ const big=btn.getAttribute('aria-expanded')==='true';
+ btn.textContent=big?t('원래 크기','Fit figure'):t('도판 확대','Enlarge figure');
+}
+function language(){
+ document.documentElement.lang=t('ko','en');
+ document.title=t('없음은 없다','Nothingness Does Not Exist')+' · ZEROZONE Research 001';
+ vars.forEach(run);document.querySelectorAll('[data-zoom]').forEach(zoomLabel);
+}
+lang.addEventListener('change',language);el('korean').addEventListener('change',language);
+vars.forEach(k=>{
+ if(el(k))el(k).addEventListener('input',()=>run(k));
+ else document.querySelectorAll('input[name="'+k+'"]').forEach(r=>r.addEventListener('change',()=>run(k)));
+});
+document.querySelectorAll('[data-reset]').forEach(btn=>btn.addEventListener('click',()=>{
+ const k=btn.dataset.reset;
+ if(el(k)) el(k).value=el(k).defaultValue;
+ else document.querySelectorAll('input[name="'+k+'"]').forEach(r=>{r.checked=r.defaultChecked;});
+ run(k);
+}));
+document.querySelectorAll('[data-zoom]').forEach(btn=>btn.addEventListener('click',()=>{
+ const frame=el('frame'+btn.dataset.zoom), big=frame.toggleAttribute('data-big');
+ frame.scrollLeft=0;btn.setAttribute('aria-expanded',String(big));zoomLabel(btn);
+ if(big)frame.focus({preventScroll:true});
+}));
+language();document.documentElement.classList.add('js');
+})();
+</script></body></html>

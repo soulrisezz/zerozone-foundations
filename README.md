@@ -1,21 +1,26 @@
 # ZEROZONE Research
 
-**Foundations repository · Preparation stage**
+**From Unity to Structure · 하나의 근원에서 구조의 발생으로**
 
-An open research project for mathematical foundations, reproducible proofs, and accessible visual explanations.
+제로존의 기초 수학 연구와 시각 해설을 제공하는 공개 연구 저장소입니다.
 
-This repository currently contains administrative and contribution materials only. Research manuscripts, specific scientific claims, and release artifacts will be published after verification, rights review, and release authorization.
-
-## Start here
-
-- [Contribution and mathematical review policy](CONTRIBUTING.md)
-- [Existing repository license](LICENSE) — GPL-3.0; publication and licensing decisions for future manuscripts and software are pending separate review.
+- [공식 홈페이지 / Research website](https://soulrisezz.github.io/zerozone-foundations/)
+- [제1호 없음은 없다 / Paper 001](https://soulrisezz.github.io/zerozone-foundations/#research)
+- [기여 및 수학적 검토 정책 / Contribution and review policy](CONTRIBUTING.md)
 - [Research feedback](https://github.com/soulrisezz/zerozone-foundations/issues)
 
-Publication on GitHub does not imply independent peer review.
+## 001 — 없음은 없다
 
-## 한국어
+윤종석 (Yun Jong Seok) · 2026-12-15 · 동료심사 전 원고
 
-제로존 공개 연구 프로젝트의 기초 연구 저장소입니다. 현재 초기 구성 단계이며, 논문 및 시각적 해설서는 검증·권리 검토·공개 승인 후 등록합니다.
+| 자료 | 한국어 | English |
+|---|---|---|
+| 논문 / Paper | [PDF](https://soulrisezz.github.io/zerozone-foundations/ZZ001/Paper_KO.pdf) | [PDF](https://soulrisezz.github.io/zerozone-foundations/ZZ001/Paper_EN.pdf) |
+| 시각 해설 / Visual guide | [PDF](https://soulrisezz.github.io/zerozone-foundations/ZZ001/Guide_KO.pdf) | [PDF](https://soulrisezz.github.io/zerozone-foundations/ZZ001/Guide_EN.pdf) |
+| 체험 / Interactive | [한국어·English](https://soulrisezz.github.io/zerozone-foundations/ZZ001/Explore.html) | [한국어·English](https://soulrisezz.github.io/zerozone-foundations/ZZ001/Explore.html) |
 
-[기여 및 수학적 검토 정책](CONTRIBUTING.md)
+The open research project includes mathematical foundations, reproducible finite calculations, and accessible visual explanations.
+
+Publication on GitHub does not imply independent peer review or journal acceptance. See each manuscript for assumptions, proof, attribution, and research status.
+
+Existing repository license: [GPL-3.0](LICENSE). No separate licensing or copyright assignment for the manuscripts is asserted by this README.

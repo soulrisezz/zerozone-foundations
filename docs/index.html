@@ -1,16 +1,268 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ZEROZONE Research — mathematical foundations, reproducible proofs and visual explanations.">
-<title>ZEROZONE Research</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ZEROZONE Research — 윤종석(Yun Jong Seok)의 관측, 잔여, 복원에 관한 수학 연구와 시각 해설. Mathematical foundations, common residuals and visual experiments.">
+<meta name="theme-color" content="#0C2132">
+<title>ZEROZONE Research · 없음은 없다</title>
 <style>
-:root{color-scheme:light;--bg:#f5f5ed;--ink:#152c2e;--muted:#526365;--accent:#007c70;--line:#cbd5cd}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}main,header,footer{max-width:1040px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.brand{font-size:20px;font-weight:800;letter-spacing:.12em}nav a{font-size:14px;color:var(--ink)}.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:42px;min-height:440px;padding:70px 0 56px}.eyebrow{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.06em}h1{font-size:clamp(44px,7vw,88px);line-height:.98;letter-spacing:-.07em;margin:18px 0 28px}p{line-height:1.8;margin:0 0 14px;color:var(--muted)}.mark{min-height:290px;display:grid;place-items:center;background:#183b3b;border-radius:2px;position:relative;overflow:hidden}.circle{width:158px;height:158px;border-radius:50%;border:1px solid #92d9cd;position:relative;box-shadow:0 0 0 24px #183b3b,0 0 0 25px #63a397,0 0 0 50px #183b3b,0 0 0 51px #416d65}.circle:after,.circle:before{content:"";position:absolute;background:#e5ebd4;top:50%;left:50%;transform:translate(-50%,-50%)}.circle:before{width:252px;height:1px}.circle:after{height:252px;width:1px}.dot{position:absolute;top:50%;left:50%;width:10px;height:10px;transform:translate(-50%,-50%);background:#ecf7e4;border-radius:50%}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.action{background:var(--ink);color:white;padding:12px 18px;border-radius:2px;text-decoration:none;font-weight:650}.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}.note{border-top:1px solid var(--line);padding:25px 0 0}h2{font-size:22px;margin:0 0 14px}footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line)}a:focus-visible{outline:3px solid #008b7a;outline-offset:4px}@media(max-width:700px){.hero{grid-template-columns:1fr;gap:28px;padding:35px 0}.mark{min-height:235px}.circle{transform:scale(.76)}main,header,footer{padding:20px}}
+:root{--night:#0C2132;--midnight:#090F1C;--ice:#D1FFFF;--sky:#74D7DC;--light:#A6DDE2;--kicker:#8ECCD3;--credit:#9BB4BD;--paper:#F1F1EA;--ink:#102C3C;--teal:#15495C;--tint:#71AEB5;--line:#BEC7CA;--muted:#406472;--aqua:#D2E1DD}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;overflow-wrap:break-word}
+html[data-lang=ko] [lang=en],html[data-lang=en] [lang=ko]{display:none!important}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;accent-color:var(--teal)}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--tint);outline-offset:5px}
+.skip{position:absolute;left:12px;top:12px;z-index:10;background:var(--paper);color:var(--ink);padding:8px 18px;transform:translateY(-160%)}
+.skip:focus{transform:none}
+.wrap{width:min(1260px,calc(100% - 112px));margin-inline:auto}
+.top{background:var(--night);color:#FFF;border-bottom:1px solid #8eccd33a}
+.top-inner{display:flex;align-items:center;justify-content:space-between;min-height:80px;gap:16px}
+.brand{font-size:15px;font-weight:750;letter-spacing:.19em;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand svg{display:block;width:38px;height:38px;flex:none}
+.brand span{font-size:11px;letter-spacing:.11em;color:var(--kicker);display:block}
+.top nav{display:flex;gap:clamp(16px,3vw,36px);align-items:center;font-size:14px;color:var(--light)}
+.top nav a{padding:10px 0;position:relative}
+.top nav a:hover{text-decoration:underline}
+.languages{border:1px solid var(--cross-axis,#5E7F92);display:flex;flex:none}
+.languages button{min-width:44px;min-height:44px;padding:0 9px;color:var(--light);background:transparent;border:0;font-size:12px}
+.languages button[aria-pressed=true]{background:var(--ice);color:var(--night);font-weight:700}
+.hero{color:white;background:var(--night);position:relative}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.98fr);align-items:center;gap:34px;padding-top:78px;padding-bottom:72px;min-height:580px}
+.hero h1{font-size:clamp(38px,6.3vw,86px);line-height:1.11;letter-spacing:-.045em;margin:20px 0 26px;font-weight:750;word-break:keep-all}
+.hero h1 span{display:block}
+.kicker{font-size:12px;color:var(--kicker);letter-spacing:.16em;font-weight:650;margin:0;text-transform:uppercase}
+.hero p.lede{font-size:clamp(16px,1.6vw,21px);color:var(--light);max-width:36ch;line-height:1.75;margin:0 0 28px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.cta{display:inline-flex;min-height:48px;align-items:center;gap:14px;padding:8px 20px;border:1px solid var(--tint);font-weight:700;font-size:15px;transition:background .16s,color .16s}
+.cta.primary{background:var(--ice);color:var(--night);border-color:var(--ice)}
+.cta:hover{background:white;color:var(--night)}
+.hero-art{min-width:0;position:relative}
+.hero-art svg{display:block;width:100%;height:auto;overflow:visible}
+.art-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #8eccd33a;padding-top:13px;color:var(--credit);font-size:12px}
+.art-meta span{letter-spacing:.09em}
+#motion{background:transparent;border:1px solid #71aeb5;color:var(--ice);padding:8px 12px;min-height:44px}
+#motion:hover{background:#71aeb528}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes counter{to{transform:rotate(-360deg)}}
+.wheel{transform-origin:170px 94px;animation:rotate 100s linear infinite}
+.hero-art .rings{transform-origin:170px 94px;animation:counter 160s linear infinite}
+.core{animation:breathe 6s ease-in-out infinite}
+.cross-orbits{transform-origin:170px 74px;animation:rotate 55s linear infinite}
+.cover-rosette{transform-origin:84px 103px;animation:counter 100s linear infinite}
+.motion-paused .wheel,.motion-paused .rings,.motion-paused .core,.motion-paused .cross-orbits,.motion-paused .cover-rosette{animation-play-state:paused!important}
+html:not(.motion-ready) .wheel,html:not(.motion-ready) .rings,html:not(.motion-ready) .core,html:not(.motion-ready) .cross-orbits,html:not(.motion-ready) .cover-rosette{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wheel,.rings,.core,.cross-orbits,.cover-rosette{animation:none!important}*{transition:none!important}}
+.strip{background:var(--midnight);color:var(--credit);padding:14px 0;font-size:13px}
+.strip-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.strip-inner .author{color:var(--ice);font-weight:650}
+main section{scroll-margin-top:30px}
+.section{padding:86px 0}
+.section-alt{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-header{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--tint)}
+.section-header h2{font-size:clamp(28px,3.5vw,48px);line-height:1.2;letter-spacing:-.035em;margin:0}
+.section-header small{font-family:Arial,sans-serif;color:var(--muted);letter-spacing:.12em;font-size:11px;font-weight:700;text-align:right}
+.release{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start;gap:clamp(36px,6vw,85px);padding-top:42px}
+.cover{width:min(350px,100%);aspect-ratio: .72;background:var(--night);color:#fff;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;position:relative;margin:0 auto}
+.cover-top,.cover-bottom{font-size:11px;letter-spacing:.1em;color:var(--kicker)}
+.cover svg{display:block;width:100%;height:auto;max-height:65%}
+.cover-bottom{font-size:10px;color:var(--credit);display:flex;justify-content:space-between}
+.cover-title{font-size:clamp(24px,3vw,40px);line-height:1.1;font-weight:750;letter-spacing:-.035em;margin-bottom:10px}
+.cover-sub{font-size:13px;color:var(--light)}
+.release .edition-kicker{color:var(--muted);font-size:13px;font-weight:650;margin:0 0 10px;letter-spacing:.055em}
+.release h3{font-size:clamp(26px,3vw,36px);line-height:1.27;margin:0 0 12px;letter-spacing:-.03em}
+.release .subtitle{font-size:18px;color:var(--teal);margin:0 0 24px}
+.release p{max-width:68ch}
+.files{margin:30px 0 20px;border-top:1px solid var(--line)}
+.file-row{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:13px 0}
+.file-row>span{min-width:0;flex:1;font-weight:650}
+.file-row a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid var(--tint);color:var(--teal);white-space:nowrap;font-size:13px;font-weight:700;transition:background .16s}
+.file-row a:hover,.file-row a:focus-visible{background:var(--teal);color:white}
+.link-arrow::after{content:" ↗";font-weight:500}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--tint);padding-left:14px}
+.principle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(30px,6vw,74px);align-items:center}
+.math-copy h2{font-size:clamp(29px,3.6vw,44px);line-height:1.25;letter-spacing:-.032em;margin:0 0 22px}
+.math-copy p{max-width:58ch}
+.math{font-family:'STIX Two Math','Cambria Math','DejaVu Serif',Georgia,serif;font-size:clamp(20px,2.45vw,30px);color:var(--reference,#17495C);letter-spacing:.01em;line-height:1.5;margin:20px 0}
+.formula{padding:20px 0;border-block:1px solid var(--tint);font-variant-numeric:tabular-nums}
+.experiment{padding:30px 32px;background:var(--aqua);border-left:2px solid var(--tint)}
+.experiment h3{font-size:20px;color:var(--teal);margin:0}
+.experiment svg{display:block;width:100%;height:auto;margin:4px auto;max-width:320px}
+.experiment .formula-text{text-align:center;font-family:'STIX Two Math','Cambria Math',Georgia,serif;font-size:23px;color:var(--ink);margin:3px 0 22px}
+.control{display:flex;align-items:center;gap:12px;justify-content:space-between;font-size:13px;font-weight:700;color:var(--teal)}
+.control input{width:100%;min-height:44px;cursor:pointer}
+.control-output{display:flex;justify-content:space-between;font-size:15px;font-variant-numeric:tabular-nums;font-weight:700;color:var(--teal)}
+.midnight-section{background:var(--midnight);color:white}
+.midnight-section .section-header{border-color:#5E7F92}
+.midnight-section .section-header small{color:var(--kicker)}
+.theorem-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(36px,6vw,82px);align-items:center;margin-top:40px}
+.theorem{max-width:68ch;color:var(--light)}
+.theorem h3{color:var(--ice);font-size:25px;margin:0 0 10px}
+.theorem .math{color:var(--ice);border-color:#5e7f92}
+.theorem p{font-size:16px}
+.cross{width:100%;display:block;max-width:440px;margin:auto}
+.cross svg{width:100%;display:block}
+.cross figcaption{font-size:12px;letter-spacing:.11em;color:var(--credit);text-align:center;margin-top:8px}
+.midnight-section .cta{color:var(--night);background:var(--ice)}
+.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding-top:28px}
+.research-grid h3{font-size:22px;margin:0}
+.research-grid p{font-size:15px}
+.text-link{display:inline-block;color:var(--teal);font-size:15px;font-weight:700;border-bottom:1px solid var(--teal);padding:4px 0}
+footer{border-top:1px solid var(--line);padding:24px 0 44px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
+@media(max-width:1023px){.wrap{width:calc(100% - 64px)}.hero-inner{min-height:unset;padding:56px 0}.hero-art .art-meta span{letter-spacing:0}.section{padding:66px 0}}
+@media(max-width:760px){.top-inner{flex-wrap:wrap;justify-content:space-between;padding:13px 0 0;gap:0;min-height:0}.top .brand{order:0}.languages{order:1}.top nav{order:2;width:100%;justify-content:space-between;gap:10px;margin-top:10px}.top nav a{padding:11px 0}.brand svg{width:32px;height:32px}.brand{font-size:13px}.hero-inner,.release,.principle,.theorem-grid,.research-grid{grid-template-columns:1fr}.hero-inner{gap:36px;padding:44px 0 42px}.hero-art{max-width:480px;width:100%;margin:auto}.hero h1{font-size:clamp(40px,10vw,66px)}.hero p.lede{max-width:37ch}.section{padding:48px 0}.release{gap:32px}.release .cover{max-width:270px}.research-grid{gap:26px}.section-header{align-items:end}.experiment{padding:22px}.wrap{width:calc(100% - 40px)}.file-row{gap:8px}.file-row a{padding:0 10px}.theorem-grid{gap:20px}}
+@media(max-width:380px){.wrap{width:calc(100% - 32px)}.hero h1{font-size:39px}.cta{padding:8px 12px;font-size:14px}.file-row a{padding:0 7px;font-size:12px}.section-header small{font-size:9px}.art-meta span{font-size:10px}.cover{padding:21px}.top nav{font-size:12px}}
 </style>
 </head>
 <body>
-<header><div class="brand">ZEROZONE</div><nav><a href="https://github.com/soulrisezz/zerozone-foundations">GitHub</a></nav></header>
-<main><section class="hero"><div><div class="eyebrow">RESEARCH · PREPARATION STAGE</div><h1>ZEROZONE<br>Research</h1><p>제로존 공개 연구 프로젝트의 기초 연구 공간입니다.</p><p lang="en">An open research project for mathematical foundations, reproducible proofs, and accessible visual explanations.</p><div class="actions"><a class="action" href="https://github.com/soulrisezz/zerozone-foundations">연구 저장소 / Repository</a><a class="action secondary" href="https://github.com/soulrisezz/zerozone-foundations/issues">연구 검토 / Feedback</a></div></div><div class="mark" aria-hidden="true"><div class="circle"></div><div class="dot"></div></div></section>
-<section class="note"><h2>공개 준비 중 · In preparation</h2><p>학술 원고와 시각적 해설서는 검증, 권리 검토 및 공개 승인 후 등록합니다.</p><p lang="en">Research manuscripts, specific scientific claims, and release artifacts will be published after verification, rights review, and release authorization. Publication on GitHub does not imply independent peer review.</p></section></main>
-<footer>ZEROZONE Research · <a href="https://github.com/soulrisezz/zerozone-foundations/blob/main/CONTRIBUTING.md">Contribution &amp; review policy</a></footer>
-</body></html>
+<a class="skip" href="#main"><span lang="ko">본문으로 이동</span><span lang="en">Skip to content</span></a>
+<header class="top">
+<div class="wrap top-inner">
+<a href="./" class="brand" aria-label="ZEROZONE Research">
+<svg viewBox="90 14 160 160" aria-hidden="true"><g stroke="#74D7DC" fill="none" stroke-width="3"><ellipse cx="170" cy="94" rx="70" ry="24" transform="rotate(45 170 94)"/><ellipse cx="170" cy="94" rx="70" ry="24" transform="rotate(-45 170 94)"/><circle cx="170" cy="94" r="50" stroke-opacity=".5"/><circle cx="170" cy="94" r="8" fill="#D1FFFF" stroke="none"/></g></svg><div>ZEROZONE<span>RESEARCH</span></div></a>
+<nav aria-label="Navigation">
+<a href="#research"><span lang="ko">연구 논문</span><span lang="en">Papers</span></a>
+<a href="#experiment"><span lang="ko">시각 실험</span><span lang="en">Explore</span></a>
+<a href="#theorem"><span lang="ko">정리와 증명</span><span lang="en">Theorem</span></a>
+<a href="#review"><span lang="ko">연구 참여</span><span lang="en">Review</span></a>
+</nav>
+<div class="languages" aria-label="Language"><button type="button" id="ko" aria-pressed="true" lang="ko-KR">KO</button><button type="button" id="en" aria-pressed="false" lang="en-US">EN</button></div>
+</div></header>
+<main id="main">
+<section class="hero">
+<div class="wrap hero-inner">
+<div><p class="kicker">ZEROZONE / MATHEMATICAL FOUNDATIONS</p>
+<h1><span lang="ko">없음은 없다</span><span lang="en">Nothingness<br>does not exist</span></h1>
+<p class="lede" lang="ko">관측의 영점에서 잔여를 읽고, 구조가 어떻게 복원되는지를 수학으로 탐구합니다.</p>
+<p class="lede" lang="en">From a zero reading to what remains unseen. A mathematical study of structure and recovery.</p>
+<div class="actions"><a class="cta primary" href="#release"><span lang="ko">제1호 논문 읽기</span><span lang="en">Read paper 001</span><span aria-hidden="true">↗</span></a><a class="cta" href="ZZ001/Explore.html"><span lang="ko">인터랙티브 해설</span><span lang="en">Interactive guide</span><span aria-hidden="true">→</span></a></div>
+</div>
+<div class="hero-art">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="35 -41 270 270" role="img" aria-label="Twelve rotated ellipses surrounding five concentric circles and a central point">
+<g class="rings"><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" r="18" fill="none" stroke="#B5E9F3" stroke-opacity=".24" stroke-width=".7" /><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" r="35" fill="none" stroke="#B5E9F3" stroke-opacity=".24" stroke-width=".7" /><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" r="53" fill="none" stroke="#B5E9F3" stroke-opacity=".24" stroke-width=".7" /><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" r="75" fill="none" stroke="#B5E9F3" stroke-opacity=".24" stroke-width=".7" /><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" r="113" fill="none" stroke="#B5E9F3" stroke-opacity=".24" stroke-width=".7" /></g>
+<g class="wheel"><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(0 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(15 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(30 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(45 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(60 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(75 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(90 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(105 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(120 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(135 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(150 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(165 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /></g>
+<g class="core"><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" r="5" fill="#E3FEFF" /></g>
+</svg>
+<div class="art-meta"><span>STRUCTURE · SCALE · INVARIANCE</span><button type="button" id="motion" aria-pressed="false" hidden><span id="motion-ko" lang="ko">애니메이션 정지</span><span id="motion-en" lang="en">Pause motion</span></button></div>
+</div>
+</div>
+</section>
+<div class="strip"><div class="wrap strip-inner"><span class="author">윤종석 · Yun Jong Seok</span><span lang="ko">기초 연구 제1호 · 2026.12.15 · 동료심사 전 원고</span><span lang="en">Foundations 001 · 2026.12.15 · Pre-peer-review manuscript</span></div></div>
+<section class="section wrap" id="release"><span id="research"></span>
+<div class="section-header"><h2 lang="ko">논문과 시각 해설</h2><h2 lang="en">Paper & visual guide</h2><small>RESEARCH / 001</small></div>
+<div class="release">
+<div class="cover" aria-hidden="true"><div class="cover-top">ZEROZONE / VISUAL SERIES</div><svg viewBox="10 29 148 148"><g class="cover-rosette"><ellipse xmlns="http://www.w3.org/2000/svg" cx="84" cy="103" rx="61" ry="19" transform="rotate(0 84 103)" stroke="#74D7DC" fill="none" stroke-width=".7" stroke-opacity=".7" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="84" cy="103" rx="61" ry="19" transform="rotate(18 84 103)" stroke="#74D7DC" fill="none" stroke-width=".7" stroke-opacity=".7" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="84" cy="103" rx="61" ry="19" transform="rotate(36 84 103)" stroke="#74D7DC" fill="none" stroke-width=".7" stroke-opacity=".7" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="84" cy="103" rx="61" ry="19" transform="rotate(54 84 103)" stroke="#74D7DC" fill="none" stroke-width=".7" stroke-opacity=".7" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="84" cy="103" rx="61" ry="19" transform="rotate(72 84 103)" stroke="#74D7DC" fill="none" stroke-width=".7" stroke-opacity=".7" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="84" cy="103" rx="61" ry="19" transform="rotate(90 84 103)" stroke="#74D7DC" fill="none" stroke-width=".7" stroke-opacity=".7" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="84" cy="103" rx="61" ry="19" transform="rotate(108 84 103)" stroke="#74D7DC" fill="none" stroke-width=".7" stroke-opacity=".7" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="84" cy="103" rx="61" ry="19" transform="rotate(126 84 103)" stroke="#74D7DC" fill="none" stroke-width=".7" stroke-opacity=".7" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="84" cy="103" rx="61" ry="19" transform="rotate(144 84 103)" stroke="#74D7DC" fill="none" stroke-width=".7" stroke-opacity=".7" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="84" cy="103" rx="61" ry="19" transform="rotate(162 84 103)" stroke="#74D7DC" fill="none" stroke-width=".7" stroke-opacity=".7" /><circle xmlns="http://www.w3.org/2000/svg" cx="84" cy="103" r="4" fill="#D1FFFF" /></g></svg><div><div class="cover-title">ZEROZONE</div><div class="cover-sub">A VISUAL INTRODUCTION</div></div><div class="cover-bottom"><span>YUN JONG SEOK</span><span>VOL. 01</span></div></div>
+<div>
+<p class="edition-kicker" lang="ko">연구 제1호 · 한국어 및 영어</p><p class="edition-kicker" lang="en">Research 001 · Korean and English</p>
+<h3 lang="ko">없음은 없다</h3><h3 lang="en">Nothingness does not exist</h3>
+<p class="subtitle" lang="ko">영 관측과 공통 잔여의 최소 차원</p><p class="subtitle" lang="en">Zero observations and the minimum dimension of a common residual</p>
+<p lang="ko">관측값이 0인 입력들의 구조, 원래 입력의 정확한 복원 조건, 여러 관측에 공통으로 적용할 잔여의 최적 손실을 다룹니다. 논문과 해설서를 함께 읽으며 정의, 가정, 예시와 증명을 비교할 수 있습니다.</p><p lang="en">The paper studies inputs compatible with zero readings, exact reconstruction, and optimal loss when multiple observations share a residual. Read the papers alongside illustrated examples to examine definitions, hypotheses, and proofs.</p>
+<div class="files">
+<div class="file-row"><span lang="ko">학술 논문 (PDF)</span><span lang="en">Research paper (PDF)</span><a href="ZZ001/Paper_KO.pdf" aria-label="한국어 논문 PDF">한국어 ↗</a><a href="ZZ001/Paper_EN.pdf" aria-label="English paper PDF">English ↗</a></div>
+<div class="file-row"><span lang="ko">시각 해설 (PDF)</span><span lang="en">Visual guide (PDF)</span><a href="ZZ001/Guide_KO.pdf" aria-label="한국어 해설 PDF">한국어 ↗</a><a href="ZZ001/Guide_EN.pdf" aria-label="English guide PDF">English ↗</a></div>
+<div class="file-row"><span lang="ko">시각 실험 (HTML)</span><span lang="en">Visual experiments (HTML)</span><a href="ZZ001/Explore.html"><span lang="ko">실험실 열기 ↗</span><span lang="en">Open lab ↗</span></a></div>
+</div>
+<p class="note" lang="ko">본 자료는 연구자의 검토용 원고입니다. 독립 동료심사를 거치지 않았으며, 정리의 유효 범위는 논문에 명시된 가정으로 제한됩니다.</p><p class="note" lang="en">These are author manuscripts for research review. They have not undergone independent peer review. Theorems are restricted to their stated hypotheses.</p>
+</div>
+</div></section>
+<section class="section section-alt" id="experiment">
+<div class="wrap principle">
+<div class="math-copy"><p class="kicker" style="color:var(--muted)">01 / THE PRINCIPLE OF PARTITION</p>
+<h2 lang="ko">균형을 읽는 관측</h2><h2 lang="en">Measuring balance</h2>
+<p lang="ko">전체를 1로 정규화하고 두 몫 u와 1−u를 비교합니다. 차이가 영점에 이르면 각각의 몫이 1/2임을 알 수 있습니다.</p>
+<p lang="en">Normalize a whole to one and compare the shares u and 1−u. When their difference is zero, both shares equal one half.</p>
+<div class="math formula"><div>B(u) = u − (1−u) = 2u−1</div><div>B(u) = 0 ⇔ u = ½</div></div>
+<p lang="ko">아래 실험은 두 몫으로 이루어진 원을 분할해 균형점의 의미를 확인합니다.</p><p lang="en">Adjust the partition of a circle to see the meaning of the balance point.</p>
+<a class="text-link link-arrow" href="ZZ001/Explore.html"><span lang="ko">투영과 잔여의 다른 예제</span><span lang="en">More examples of projection and residuals</span></a></div>
+<div class="experiment">
+<h3 lang="ko">두 몫의 합은 하나</h3><h3 lang="en">Unity and division</h3>
+<svg viewBox="209 44 84 111" role="img" id="partition-svg" aria-label="A circle divided into two halves, each valued one half">
+<circle cx="251" cy="91" r="31" fill="none" stroke="#15495C" stroke-width="1.5"/>
+<path id="sector" d="M251 60 A31 31 0 0 0 251 122 Z" fill="#71AEB5"/>
+<circle cx="251" cy="91" r="31" fill="none" stroke="#15495C" stroke-width="1.5"/>
+<path id="divider" d="M251 53 L251 91 L251 129" fill="none" stroke="#17495C" stroke-dasharray="3 2"/>
+<text id="share-a" x="238" y="94" fill="#102C3C" text-anchor="middle" font-size="8" font-weight="bold">½</text>
+<text id="share-b" x="264" y="94" fill="#15495C" text-anchor="middle" font-size="8" font-weight="bold">½</text>
+<text x="251" y="147" fill="#15495C" text-anchor="middle" font-size="12" id="sum-equation">½ + ½ = 1</text>
+</svg>
+<div class="control"><label for="share" lang="ko">분할 비율</label><label for="share" lang="en">Share</label><input id="share" type="range" min="0" max="100" value="50" step="1" aria-label="Partition share" /></div>
+<div class="control-output"><span>u = <output id="share-value" for="share">0.50</output></span><span>B(u) = <output id="balance" for="share">0.00</output></span></div>
+</div>
+</div></section>
+<section class="section midnight-section" id="theorem">
+<div class="wrap">
+<div class="section-header"><h2 lang="ko">공통 잔여의 최적 손실</h2><h2 lang="en">Optimal common-residual loss</h2><small>THEOREM / 3.1</small></div>
+<div class="theorem-grid">
+<div class="theorem"><h3 lang="ko">유한차원 힐베르트 공간에서</h3><h3 lang="en">Finite-dimensional Hilbert spaces</h3>
+<p lang="ko">실수 또는 복소수 내적공간에서 수축 연산자 Tᵢ의 결손 Aᵢ = I−Tᵢ*Tᵢ가 있다고 하자. 결손들의 최소 원소 L과 최대 원소 U가 연산자 순서에 관해 실제 존재한다면, 제곱노름을 과대계상하지 않는 m차원 공통 잔여의 최소 최악 손실은 다음과 같습니다.</p>
+<p lang="en">For contractions Tᵢ in a real or complex finite-dimensional Hilbert space, let Aᵢ = I−Tᵢ*Tᵢ. If the family has a minimum L and a maximum U in the operator order, the minimum worst-case loss of an m-dimensional common residual without overcounting squared norms is</p>
+<div class="math formula" aria-label="delta m equals the maximum of the norm of U minus L and lambda m plus one of U">δ<sub>m</sub> = max{‖U−L‖, λ<sub>m+1</sub>(U)}</div>
+<p lang="ko">0 ≤ m ≤ n이며 λ는 내림차순 고유값, λ<sub>n+1</sub>(U)=0입니다. 논문은 가환성 가정 없이 하계의 달성을 구성합니다.</p>
+<p lang="en">Here 0 ≤ m ≤ n, λ denotes eigenvalues in decreasing order, and λ<sub>n+1</sub>(U)=0. The manuscript constructs an attaining residual without assuming commutativity.</p>
+<a class="cta" href="ZZ001/Paper_KO.pdf" id="theorem-paper"><span lang="ko">정리 3.1 증명 읽기</span><span lang="en">Read Theorem 3.1</span> ↗</a>
+</div>
+<figure class="cross" aria-label="Crossing ellipses on radial axes, a symbolic research motif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="69 -14 202 176" aria-hidden="true"><g><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="74" r="20" fill="none" stroke="#77D9D7" stroke-opacity="0.6000000000000001" stroke-width="0.8" /><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="74" r="32" fill="none" stroke="#77D9D7" stroke-opacity="0.48000000000000004" stroke-width="0.8" /><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="74" r="44" fill="none" stroke="#77D9D7" stroke-opacity="0.36000000000000004" stroke-width="0.8" /><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="74" r="58" fill="none" stroke="#77D9D7" stroke-opacity="0.22000000000000008" stroke-width="0.8" /></g><g class="cross-orbits"><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="74" rx="82" ry="27" transform="rotate(-35 170 74)" fill="none" stroke="#A2EBEA" stroke-width="1" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="74" rx="82" ry="27" transform="rotate(35 170 74)" fill="none" stroke="#A2EBEA" stroke-width="1" /></g><g><path xmlns="http://www.w3.org/2000/svg" d="M95 74 H245 M170 10 V138" stroke="#5E7F92" stroke-dasharray="3 5" stroke-width=".7" /><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="74" r="5" fill="#E4FFFF" /><circle xmlns="http://www.w3.org/2000/svg" cx="228" cy="74" r="3" fill="#78DDDB" /><circle xmlns="http://www.w3.org/2000/svg" cx="112" cy="74" r="3" fill="#78DDDB" /></g></svg><figcaption>STRUCTURE · SCALE · INVARIANCE</figcaption>
+</figure>
+</div>
+</div></section>
+<section class="section wrap" id="review">
+<div class="section-header"><h2 lang="ko">연구 검토에 참여하기</h2><h2 lang="en">Participate in review</h2><small>OPEN RESEARCH</small></div>
+<div class="research-grid">
+<div><h3 lang="ko">정의와 증명의 검토</h3><h3 lang="en">Review definitions and proofs</h3><p lang="ko">논문 번호, 정리 또는 수식 번호, 지적하려는 논증과 그 근거를 명시해 의견을 남길 수 있습니다. 가정과 결론을 구분하고 재현 가능한 반례를 환영합니다.</p><p lang="en">Identify the manuscript, theorem or equation number, and evidence for a specific concern. Please distinguish hypotheses from conclusions. Reproducible counterexamples are welcome.</p><a class="text-link link-arrow" href="https://github.com/soulrisezz/zerozone-foundations/issues"><span lang="ko">연구 의견 등록</span><span lang="en">Open research feedback</span></a></div>
+<div><h3 lang="ko">재현과 연구 이력</h3><h3 lang="en">Reproduction and research history</h3><p lang="ko">공개 저장소에서 문서와 변경 이력을 확인하고, 해설 페이지의 예제를 직접 계산해 보세요.</p><p lang="en">Inspect the documents and their change history in the public repository, and compute the examples yourself in the visual lab.</p><a class="text-link link-arrow" href="https://github.com/soulrisezz/zerozone-foundations"><span lang="ko">GitHub 저장소</span><span lang="en">GitHub repository</span></a><div class="file-row"><span lang="ko">정확연산 검산 코드 및 해시</span><span lang="en">Exact arithmetic / Checksums</span><a href="ZZ001/verify.py" download>Python ↓</a><a href="ZZ001/SHA256SUMS.txt">SHA-256 ↗</a></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span class="brand-mini">ZEROZONE RESEARCH</span><span>Yun Jong Seok · 2026</span><span lang="ko">연구 검토판 · 시각 디자인 2.0</span><span lang="en">Research review edition · Visual design 2.0</span></div></footer>
+<script>
+(() => {
+"use strict";
+const root=document.documentElement, $=id=>document.getElementById(id);
+let lang=root.lang;
+function setLanguage(next){
+ lang=next;root.lang=lang;root.dataset.lang=lang;
+ ['ko','en'].forEach(key=>$(key).setAttribute('aria-pressed',String(key===lang)));
+ $('theorem-paper').href=lang==='en'?'ZZ001/Paper_EN.pdf':'ZZ001/Paper_KO.pdf';
+ document.title=lang==='ko'?'ZEROZONE Research · 없음은 없다':'ZEROZONE Research · Nothingness does not exist';
+ $('share').setAttribute('aria-label',lang==='ko'?'분할 비율':'Partition share');
+}
+$('ko').addEventListener('click',()=>setLanguage('ko')); $('en').addEventListener('click',()=>setLanguage('en'));
+let paused=false, preference=matchMedia('(prefers-reduced-motion: reduce)');
+function syncMotion(){
+root.classList.add('motion-ready');
+const inactive=preference.matches||paused;
+root.classList.toggle('motion-paused',inactive);
+const button=$('motion');
+button.hidden=false;button.disabled=preference.matches;
+button.setAttribute('aria-pressed',String(inactive));
+$('motion-ko').textContent=preference.matches?'동작 줄이기 적용 중':paused?'애니메이션 재생':'애니메이션 정지';
+$('motion-en').textContent=preference.matches?'Reduced motion enabled':paused?'Resume motion':'Pause motion';
+}
+$('motion').addEventListener('click',()=>{paused=!paused;syncMotion()});if(preference.addEventListener)preference.addEventListener('change',syncMotion);else preference.addListener(syncMotion);syncMotion();
+function shareUpdate(){
+ const val=Number($('share').value)/100,v2=1-val,theta=2*Math.PI*val,
+  px=251-31*Math.sin(theta),py=91-31*Math.cos(theta), sector=$('sector'), divider=$('divider');
+ const complementary=v2.toFixed(2), first=val.toFixed(2);
+ sector.setAttribute('d',val===0?'M251 91 Z':val===1?'M251 60 A31 31 0 1 0 251 122 A31 31 0 1 0 251 60 Z':'M251 91 L251 60 A31 31 0 '+(val>0.5?'1':'0')+' 0 '+px+' '+py+' Z');
+ divider.setAttribute('d','M251 53 L251 91 L'+(251-38*Math.sin(theta))+' '+(91-38*Math.cos(theta)));
+ divider.style.visibility=val===0||val===1?'hidden':'visible';
+ $('share-a').textContent=val===.5?'½':first;$('share-b').textContent=val===.5?'½':complementary;
+ $('share-a').style.visibility=val<.18?'hidden':'visible';
+ $('share-b').style.visibility=v2<.18?'hidden':'visible';
+ const aAng=Math.PI*val,bAng=Math.PI+Math.PI*val;
+ [['share-a',aAng],['share-b',bAng]].forEach(([id,a])=>{$(id).setAttribute('x',251-14*Math.sin(a));$(id).setAttribute('y',94-14*Math.cos(a))});
+ $('sum-equation').textContent=val===.5?'½ + ½ = 1':first+' + '+complementary+' = 1';
+ $('share-value').textContent=first;$('balance').textContent=(2*val-1).toFixed(2);
+ $('partition-svg').setAttribute('aria-label','u = '+first+', 1 − u = '+complementary);
+}
+$('share').addEventListener('input',shareUpdate);shareUpdate();setLanguage('ko');
+})();
+</script>
+</body>
+</html>
