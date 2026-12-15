@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ZEROZONE Research — 윤종석(Yun Jong Seok)의 관측, 잔여, 복원에 관한 수학 연구와 시각 해설. Mathematical foundations, common residuals and visual experiments.">
+<meta name="description" content="ZEROZONE Research — NEW 푸리에 관측 이론: 경계 보정, 최소 관측 성분, 잡음 아래 최적 복원. 윤종석의 관측·잔여·복원 연구. Fourier observation and optimal recovery.">
 <meta name="theme-color" content="#0C2132">
 <title>ZEROZONE Research · 없음은 없다</title>
 <style>
@@ -120,6 +120,8 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 @media(max-width:760px){.top-inner{flex-wrap:wrap;justify-content:space-between;padding:13px 0 0;gap:0;min-height:0}.top .brand{order:0}.languages{order:1}.top nav{order:2;width:100%;justify-content:space-between;margin-top:10px}.top nav a{padding:11px 0}.top nav a+a{margin-left:8px}.brand svg{width:32px;height:32px}.brand{font-size:13px}.hero-inner,.release,.principle,.theorem-grid,.research-grid{grid-template-columns:1fr}.hero-inner{gap:36px;padding:44px 0 42px}.hero-art{max-width:480px;width:100%;margin:auto}.hero h1{font-size:clamp(40px,10vw,66px)}.hero p.lede{max-width:37ch}.section{padding:48px 0}.release{gap:32px}.release .cover{max-width:270px;min-height:350px}.research-grid{gap:26px}.section-header{align-items:end}.experiment{padding:22px}.wrap{width:calc(100% - 40px)}.file-row a{margin-left:8px;padding:0 10px}.theorem-grid{gap:20px}}
 @media(max-width:380px){.wrap{width:calc(100% - 32px)}.hero h1{font-size:39px}.cta{padding:8px 12px;font-size:14px}.file-row a{padding:0 7px;font-size:12px}.section-header small{font-size:9px}.art-meta span{font-size:10px}.cover{padding:21px}.top nav{font-size:12px}}
 .fourier-cover .fourier-equation{font-family:Cambria Math,Georgia,serif;font-size:clamp(17px,2.2vw,24px);line-height:1.6;color:var(--ice);padding:15px 0;border-top:1px solid var(--tint);border-bottom:1px solid var(--tint);overflow-wrap:anywhere}.fourier-cover .cover-title{word-break:keep-all}.fourier-cover{gap:20px}
+
+.new-fourier-label{display:inline-block;font:800 11px/1.25 Arial,sans-serif;letter-spacing:.08em;padding:5px 7px;color:#fff;background:#a94725;border-radius:3px;vertical-align:middle;white-space:nowrap}.new-fourier-cta{border-color:#e1a282!important}.new-fourier-cta .new-fourier-label{margin-right:4px}.fourier-lead{font-size:18px}.fourier-compare{margin:26px 0 30px;border-top:1px solid var(--line);padding-top:16px}.fourier-compare h4{font-size:21px;margin:0 0 14px}.fourier-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.fourier-pair b{font-size:14px;color:var(--teal)}.fourier-pair p,.fourier-metric p{font-size:14px;line-height:1.6;margin:5px 0}.fourier-metric{display:flex;align-items:flex-start;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}.fourier-metric>strong{font:700 clamp(30px,4vw,46px)/1.2 system-ui,sans-serif;color:var(--teal);white-space:nowrap}.fourier-metric b{font-size:16px}@media(max-width:480px){.fourier-pair{grid-template-columns:1fr;gap:10px}.fourier-metric{display:block}.fourier-metric>strong{display:block;margin-bottom:8px}}
 </style>
 </head>
 <body>
@@ -143,7 +145,7 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 <h1><span lang="ko">없음은 없다</span><span lang="en">Nothingness<br>does not exist</span></h1>
 <p class="lede" lang="ko">관측의 영점에서 잔여를 읽고, 구조가 어떻게 복원되는지를 수학으로 탐구합니다.</p>
 <p class="lede" lang="en">From a zero reading to what remains unseen. A mathematical study of structure and recovery.</p>
-<div class="actions"><a class="cta primary" href="#release"><span lang="ko">제1호 논문 읽기</span><span lang="en">Read paper 001</span><span aria-hidden="true">↗</span></a><a class="cta" href="ZZ001/Explore.html"><span lang="ko">인터랙티브 해설</span><span lang="en">Interactive guide</span><span aria-hidden="true">→</span></a><a class="cta" href="#fourier"><span lang="ko">제2호 푸리에 논문</span><span lang="en">Read paper 002</span><span aria-hidden="true">↗</span></a></div>
+<div class="actions"><a class="cta primary" href="#release"><span lang="ko">제1호 논문 읽기</span><span lang="en">Read paper 001</span><span aria-hidden="true">↗</span></a><a class="cta" href="ZZ001/Explore.html"><span lang="ko">인터랙티브 해설</span><span lang="en">Interactive guide</span><span aria-hidden="true">→</span></a><a class="cta new-fourier-cta" href="#fourier"><span class="new-fourier-label">NEW</span><span lang="ko">푸리에의 새 관측 이론</span><span lang="en">A new Fourier approach</span><span aria-hidden="true">↗</span></a></div>
 </div>
 <div class="hero-art">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="35 -41 270 270" role="img" aria-label="Twelve rotated ellipses surrounding five concentric circles and a central point">
@@ -175,7 +177,7 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 </div></section>
 
 <section class="section section-alt" id="fourier"><div class="wrap">
-<div class="section-header"><h2 lang="ko">경계 결합 푸리에 관측</h2><h2 lang="en">Boundary-Coupled Fourier Observations</h2><small>RESEARCH / 002</small></div>
+<div class="section-header"><h2 lang="ko">푸리에의 새로운 관측 이론</h2><h2 lang="en">A New Approach to Fourier Observation</h2><small><span class="new-fourier-label">NEW</span> / 002</small></div>
 <div class="release">
 <div class="cover fourier-cover"><div class="cover-top">ZEROZONE / RESEARCH 002</div>
 <div><div class="cover-title" lang="ko">최적 관측과<br>에너지 복원</div><div class="cover-title" lang="en">Optimal observation<br>&amp; energy recovery</div>
@@ -184,7 +186,15 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 <div class="cover-bottom"><span>JONG SEOK YUN</span><span>VOL. 02</span></div></div>
 <div><p class="edition-kicker" lang="ko">연구 제2호 · 한국어 및 영어 · 2026.12.15</p><p class="edition-kicker" lang="en">Research 002 · Korean and English · 2026.12.15</p>
 <h3 lang="ko">경계 결합 푸리에 관측의 최적 설계, 에너지 복원 및 잡음 안정성</h3><h3 lang="en">Optimal Design, Energy Recovery, and Noise Stability for Boundary-Coupled Fourier Observations</h3>
-<p lang="ko">경계 계수를 보존하는 푸리에 에너지, 채널수와 정밀도에 따른 최적 관측, 잡음 아래의 복원구간 및 개별 잔여 판정을 연구합니다.</p><p lang="en">Exact Fourier energy, optimal measurements under rank and precision budgets, noise-robust recovery intervals, and individual residual estimates.</p>
+<p class="fourier-lead" lang="ko">푸리에는 신호를 주파수로 분해합니다. 그렇다면 모두 관측하지 않고도, 놓친 에너지를 얼마나 정확하게 복원할 수 있을까요? 이 연구는 경계에 남는 잔여를 보존하고 <strong>무엇을, 얼마나, 어느 정밀도로 관측해야 하는가</strong>를 수학적으로 결정합니다.</p><p class="fourier-lead" lang="en">Fourier analysis decomposes signals into frequencies. How accurately can we recover unseen energy without observing every component? This work retains the boundary residual and determines <strong>what to measure, how much, and at what precision</strong>.</p>
+<div class="fourier-compare">
+<h4 lang="ko">기존 방식과 무엇이 다른가?</h4><h4 lang="en">What changes from the classical approach?</h4>
+<div class="fourier-pair"><div lang="ko"><b>기존 · 변환과 에너지 항등식</b><p>DFT와 Parseval은 전체 계수에서 신호와 에너지의 관계를 알려줍니다.</p></div><div lang="ko"><b>확장 · 관측 최적화</b><p>공통 경계항을 유지하면 관측하지 않은 에너지의 날카로운 상계와 최소 관측수를 구할 수 있습니다.</p></div><div lang="en"><b>Classical · Transform and energy identity</b><p>DFT and Parseval relate the complete coefficients to the signal and its energy.</p></div><div lang="en"><b>Extension · Optimal observation</b><p>Keeping a common boundary term gives sharp bounds on unseen energy and minimum observation counts.</p></div></div>
+<div class="fourier-pair"><div lang="ko"><b>기존 · 고정 관측에서 복원</b><p>주어진 관측 방식에서 복원과 오차를 분석합니다.</p></div><div lang="ko"><b>확장 · 관측 자체를 설계</b><p>채널수와 정밀도를 동시에 최적화하고 최악 복원오차 및 데이터에 맞는 에너지 구간을 계산합니다.</p></div><div lang="en"><b>Baseline · Recovery from fixed measurements</b><p>Analyze reconstruction and error for a prescribed measurement map.</p></div><div lang="en"><b>Extension · Design the measurements</b><p>Jointly optimize rank and precision, compute worst-case errors and data-conditioned energy intervals.</p></div></div>
+<div class="fourier-metric"><strong>≈19%</strong><div><b lang="ko">점근 관측 성분 수 감소</b><b lang="en">Asymptotic reduction in observed components</b><p lang="ko">같은 무잡음 비교 상계에서 좌표 선택 계수 0.3930 → 혼합 관측 0.3183 (논문의 λ=π²/2 모형). 두 관측 모형의 성분수 비교이며 FFT 속도나 원자료 수집 비용 절감률은 아닙니다.</p><p lang="en">For the same noiseless comparison bound: coordinate coefficient 0.3930 → mixed coefficient 0.3183 (λ=π²/2). This compares component counts in two observation models, not FFT speed or raw acquisition cost.</p></div></div>
+<p lang="ko">소수의 평활합·리만 영점에 대해서도 전 척도 관측 상계와 리만 가설의 동치 및 조건부 잔여 소멸 기준을 제시합니다. 필요한 산술 상계 자체는 미해결입니다.</p><p lang="en">Applications to smoothed prime sums establish equivalences between all-scale observation bounds and RH, and a conditional residual criterion. The required arithmetic bound remains open.</p>
+<a class="text-link" href="ZZ002/#comparison"><span lang="ko">증명 차이·개선 수치 자세히 보기</span><span lang="en">Explore the proofs and quantified improvements</span> →</a>
+</div>
 <div class="files">
 <div class="file-row"><span lang="ko">학술 논문 (PDF)</span><span lang="en">Research paper (PDF)</span><a href="ZZ002/article/Boundary_Coupled_Fourier_KO.pdf" aria-label="제2호 한국어 논문 PDF">한국어 ↗</a><a href="ZZ002/article/Boundary_Coupled_Fourier_EN.pdf" aria-label="Paper 002 English PDF">English ↗</a></div>
 <div class="file-row"><span lang="ko">시각 해설</span><span lang="en">Visual guide (Korean)</span><a href="ZZ002/guide/Fourier_Visual_Guide_KO.pdf">PDF ↗</a><a href="ZZ002/guide/Fourier_Visual_Guide_KO.html">HTML ↗</a></div>
