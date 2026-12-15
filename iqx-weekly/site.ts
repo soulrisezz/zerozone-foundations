@@ -1,4 +1,5 @@
-/*! IQX 3.2 · © 2026 윤종석 · ZEROZONE · Personal non-commercial use only · No unauthorized redistribution. */
+/*! SPARK Q 4.0 · © 2026 윤종석 · ZEROZONE · Personal non-commercial use only · No unauthorized redistribution. */
+import {exam,purgeExams} from './exam'
 import {api,housekeeping} from './api'
 import type {Bindings} from '../apps/worker/src/env'
 declare const ASSETS: Record<string,string>
@@ -11,12 +12,18 @@ const mime: Record<string,string> = {js:'text/javascript',css:'text/css',txt:'te
 export default {
  async fetch(req:Request,env:Bindings,ctx:ExecutionContext){
   const url=new URL(req.url), path=url.pathname
+  if(path.startsWith('/exam/')){
+   const r=await exam.fetch(req,env)
+   if(path==='/exam/start'&&r.ok)ctx.waitUntil(purgeExams(env).catch(()=>console.warn('Exam maintenance pending')))
+   return r
+  }
   if(path.startsWith('/api/')||path.startsWith('/v1/')){
    const response=await api.fetch(req,env)
-   if(path==='/api/board'&&response.ok)ctx.waitUntil(housekeeping(env).catch(()=>{console.warn('IQX maintenance pending')}))
+   if(path==='/api/board'&&response.ok)ctx.waitUntil(Promise.all([housekeeping(env),purgeExams(env)]).catch(()=>{console.warn('IQX maintenance pending')}))
    return response
   }
   if(req.method!=='GET'&&req.method!=='HEAD')return new Response(null,{status:405,headers:{...common,Allow:'GET, HEAD'}})
+  if(path==='/spark/guide/SPARK300_Guide_KO.pdf')return Response.redirect(url.origin+'/spark/guide.html',302)
   if(path==='/spark'){
    url.pathname='/spark/'
    return Response.redirect(url.toString(),308)

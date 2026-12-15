@@ -1,34 +1,50 @@
-/*! © 2026 윤종석 · ZEROZONE · IQX 3.2 · docs/spark/LICENSE.txt */
+/*! © 2026 윤종석 · ZEROZONE · SPARK Q 4.0 · docs/spark/LICENSE.txt */
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {Script} from 'node:vm'
 const load=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8')
-const app=load('docs/spark/index.html'),js=load('docs/spark/ranking.js')
-const member=load('iqx-weekly/page.html'),timed=load('docs/spark/timed.html')
-test('Native ranking tab, two exam sizes, two tracks and a complete 300-item bank',()=>{
+const web=p=>load('docs/spark/'+p)
+const app=web('index.html'),js=web('ranking.js'),shell=web('shell.js'),exam=web('assessment.js')
+const member=load('iqx-weekly/page.html'),timed=web('timed.html')
+const modules=['shell','assessment','results','ranking']
+test('Native ranking tab, two exam sizes, two tracks and SPARK Q entry points',()=>{
  assert.match(app,/id="rankTab"/)
- assert.match(app,/href="#ranking"/)
+ assert.match(shell,/href="#ranking"/)
  for(const t of ['human','ai'])assert.ok(app.includes('data-rk-track="'+t+'"'))
  for(const n of [30,300])assert.ok(app.includes('data-rk-n="'+n+'"'))
- const bank=JSON.parse(app.split('const BANK=')[1].split('</script>')[0].trim().replace(/;$/,''))
- assert.equal(bank.length,300)
- assert.equal(new Set(bank.map(x=>x.id)).size,300)
+ for(const name of modules){
+  assert.ok(app.includes('src="./'+name+'.js"'),name+' script')
+  assert.ok(app.includes('href="./'+name+'.css"'),name+' styles')
+  assert.ok(web(name+'.css').length>0)
+ }
+ assert.match(shell,/href="#timed"/)
+ assert.match(shell,/href="\.\/guide\.html"/)
+ assert.match(exam,/lengths\s*=\s*\[[^\]]*\b300\b/)
 })
 test('Member page, practice and agent all return to SPARK',()=>{
  assert.match(member,/href="\/spark\/#ranking/)
- assert.match(timed,/href="\.\/index\.html#ranking/)
+ assert.match(timed,/href="\.\/index\.html#timed"/)
  assert.match(load('iqx-weekly/agent.html'),/href="\/spark\//)
  assert.match(load('iqx-weekly/play.html'),/\/spark\/#ranking/)
- assert.ok(load('docs/spark/ranking.css').includes('#weekly'))
+ assert.ok(web('ranking.css').includes('#weekly'))
 })
-test('Check all served scripts before release',()=>{
- for (const page of [app,member,timed,load('iqx-weekly/play.html'),load('iqx-weekly/agent.html'),load('iqx-weekly/privacy.html')]){
-  for(const m of page.matchAll(/<script>([\s\S]*?)<\/script>/gi))new Script(m[1])
+test('Check syntax of every served UI script before release',()=>{
+ const pages=[app,member,timed,web('guide.html'),web('classic.html'),...['play','agent','privacy'].map(n=>load('iqx-weekly/'+n+'.html'))]
+ for(const page of pages){
+  for(const m of page.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi))new Script(m[1])
  }
- new Script(js)
- new Script(load('docs/spark/lab.js'))
+ for(const name of modules)new Script(web(name+'.js'),{filename:name+'.js'})
+})
+test('Public assessment assets omit answer keys, question banks and server secrets',()=>{
+ for(const asset of ['index.html','timed.html','classic.html','guide.html',...modules.flatMap(n=>[n+'.js',n+'.css'])]){
+  assert.doesNotMatch(web(asset),/\b(?:const|let|var)\s+(?:BANK|DEMO|ANSWER_?KEYS?)\s*=|\b(?:why[AB]|correct_choice|answer_?keys?|firstKey|secondKey)["']?\s*:|\b(?:TOKEN_PEPPER|SEED_SECRET|ADMIN_TOKEN)\b/i,asset)
+ }
+ assert.doesNotMatch(app,/<script\b(?![^>]*\bsrc=)[^>]*>/i)
+ assert.match(exam,/\/exam\//)
+ for(const action of ['start','step','state','discard'])assert.ok(exam.includes("api('"+action+"'"))
+ assert.match(exam,/credentials:\s*['"]omit['"]/)
 })
 test('Rankings use anonymous cross-origin reads and treat names as text',()=>{
  assert.match(js,/credentials:\s*local\s*\?\s*['"]same-origin['"]\s*:\s*['"]omit['"]/)
@@ -39,4 +55,3 @@ test('Rankings use anonymous cross-origin reads and treat names as text',()=>{
 test('Official Python participant file matches the displayed checksum',()=>{
  assert.ok(load('iqx-weekly/agent.html').includes(createHash('sha256').update(load('iqx-weekly/iqx_agent.py')).digest('hex')))
 })
-

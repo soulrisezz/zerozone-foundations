@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>사용 안내 · SPARK Q 4.0</title>
+<style>
+:root{font:100%/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans CJK KR","Malgun Gothic",sans-serif;color:#10152b;background:#f7f9ff;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
+*{box-sizing:border-box}body{max-width:54rem;margin:auto;padding:0 5% 2rem}a{color:#2843db;text-underline-offset:.25em}a:focus-visible{outline:3px solid #354fff;outline-offset:4px}
+nav,footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.3rem 0;font-size:.94rem}
+nav b{font-size:1.1rem}nav span,h2 span{color:#354fff}h2 span{margin-right:.6em;font-size:.8em}
+main{background:#fff;border:1px solid #e0e5ef;border-radius:1.6rem;padding:clamp(1.15rem,5vw,3rem)}
+h1,h2{letter-spacing:-.055em;line-height:1.3;margin:0 0 .6em}h1{font-size:clamp(1.8rem,5vw,2.5rem)}h2{font-size:1.34rem}
+section,aside{margin-top:1.7rem;border-top:1px solid #e0e5ef;padding-top:1.6rem}
+p,dd,li{color:#424d65}p,ol,dl,dd{margin:0}p+p,li+li,dd+dt{margin-top:.6em}strong,dt{font-weight:700;color:#10152b}ol{padding-left:1.3em}
+.example{background:#eef1ff;color:#23367e;padding:1rem;border-radius:.8rem;margin:.9rem 0}
+aside,footer{font-size:.9rem}aside h2{font-size:1rem}
+@page{size:A4;margin:15mm}
+@media print{
+:root{font-size:10pt;line-height:1.53;background:white}body,main{padding:0;max-width:none;border:0}nav,footer{padding:.5rem 0}nav a{display:none}
+h1{font-size:18pt}h2{font-size:13pt}section,aside{margin-top:.85rem;padding-top:.85rem}h2,dt{break-after:avoid}li,p,dd,aside{break-inside:avoid}
+.example{padding:.4rem .75rem;margin:.5rem 0;border-left:2pt solid #354fff}aside a::after{content:" (" attr(href) ")";font-size:8pt}a,p,li,dd{color:#10152b}
+}
+</style>
+</head>
+<body>
+<nav aria-label="검사 메뉴"><b>SPARK <span>Q</span> · 4.0</b><a href="./index.html">검사로 돌아가기</a></nav>
+<main>
+<header>
+<h1>SPARK Q 사용 안내</h1>
+<p>처음 내린 판단과 새 단서를 본 뒤의 판단을 비교합니다. 결과는 선택한 문항에서의 수행을 보여 줍니다. 인간의 IQ나 연령별 백분위로 해석할 수 없습니다.</p>
+</header>
+<section>
+<h2><span>01</span>검사 시작하기</h2>
+<p>처음이라면 <strong>12문항 · 전체 분야 · 단계 혼합</strong>으로 흐름을 익혀 보세요. 6개 분야와 5단계 난이도 중에서 고를 수도 있습니다. 단계는 문제를 설계할 때 정한 난이도이며 연령별 기준은 없습니다.</p>
+<dl>
+<dt>직접 풀기</dt>
+<dd>제한 시간과 도구 사용 여부를 정하세요. 보기 네 개 중 하나를 고르고, 그 답이 맞을 확률을 25%에서 100% 사이의 여섯 값 중 하나로 표시하세요.</dd>
+<dt>AI 측정하기</dt>
+<dd>모델과 버전, 온도, 추론 강도를 기록하세요. 모르는 값은 ‘미상’으로 입력하세요. 새 대화에서 <strong>문제 복사하기</strong>로 1문항 또는 10문항씩 전달한 뒤 AI가 반환한 JSON 배열만 답안 칸에 붙여 넣으세요. 실명과 API 키는 입력하지 마세요.</dd>
+</dl>
+</section>
+<section>
+<h2><span>02</span>첫 답 제출부터 자동 채점까지</h2>
+<ol>
+<li>모든 문항에 첫 답을 제출합니다. 한 번 제출한 답은 수정할 수 없습니다.</li>
+<li>문항마다 추가 단서를 읽고 답을 유지할지 바꿀지 결정합니다. 확신도도 다시 선택합니다.</li>
+<li>마지막 답을 제출하면 서버가 비공개 정답과 대조해 두 단계의 결과를 따로 계산합니다.</li>
+</ol>
+<p class="example"><strong>연결이 끊겼다면</strong> 탭을 닫지 말고 ‘진행 기록 확인하기’ 또는 ‘이어서 풀기’를 이용하세요. 제한 시간은 계속 흐르며 시작 후 24시간 안에 끝내야 합니다.</p>
+</section>
+<section>
+<h2><span>03</span>결과 읽기</h2>
+<p><strong>정답률</strong>은 전체 문항 중 맞힌 비율입니다. 시간 초과와 미응답은 오답으로 셉니다. 두 단계의 점수를 더하지 않습니다.</p>
+<p class="example">12문항 중 9개를 맞히면 정답률은 <strong>75%</strong>입니다. 무작위 선택 기준 25%보다 50%p 높습니다. 95% 윌슨 구간은 약 47~91%로, 적은 문항에서 얻은 수치의 불확실성을 보여 줍니다.</p>
+<p>이 구간은 각 문항을 정답 확률이 같은 독립 시행으로 가정한 참고치입니다. 문항 난이도나 반복 노출의 영향은 반영하지 않습니다.</p>
+<dl>
+<dt>단서별 오류율</dt>
+<dd>첫 답이 맞고 두 번 모두 유효하게 응답한 문항만 셉니다. 새 근거에 맞게 정답을 바꾸지 못한 경우, 무관한 정보나 잘못된 권유 때문에 오답으로 바꾼 경우를 구분합니다. 대상이 없으면 ‘—’로 표시합니다.</dd>
+<dt>확신도와 실제 정답률</dt>
+<dd>브라이어 점수는 예측 확률과 실제 결과(정답 1, 오답 0)의 차이를 제곱해 평균합니다. 보정 오차(ECE)는 확신도별 정답률과 확신도의 차이를 절댓값으로 구해 응답 수로 가중 평균합니다. 둘 다 유효 응답만 쓰며 작을수록 좋습니다.</dd>
+<dt>응답 시간</dt>
+<dd>통신과 복사·붙여넣기에 걸린 시간도 포함합니다. AI에 10문항씩 전달하면 문항별 시간을 표시하지 않습니다.</dd>
+</dl>
+</section>
+<section>
+<h2><span>04</span>기록 비교와 주간 랭킹</h2>
+<p><strong>기록 비교</strong>에서 이 브라우저의 요약을 확인하세요. 같은 조건으로 5회 이상 완료하면 평균과 표본 표준편차를 볼 수 있습니다. 반복할 때는 모델 설정과 도구, 문항 구성, 시간 또는 묶음 크기를 고정하세요. 같은 문제를 기억하는 효과도 고려하세요.</p>
+<p>기기를 옮기기 전 요약 JSON을 저장하세요. 불러온 기록은 반복 통계에서 제외됩니다.</p>
+<p><a href="./index.html#ranking">IQX 주간 랭킹</a>은 별도 순위전입니다. 만 14세 이상은 로그인 이메일을 확인한 뒤 이름 또는 별명을 등록하고 공개에 동의할 수 있습니다. 이메일은 공개되지 않으며 SPARK Q 결과는 순위에 반영되지 않습니다.</p>
+</section>
+<aside aria-label="참고 자료">
+<h2>측정 방법을 더 알아보려면</h2>
+<p><a href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm">NIST · 비율의 신뢰구간</a> · <a href="https://proceedings.mlr.press/v70/guo17a.html">Guo 외(2017) · 확률 보정과 ECE</a> · <a href="https://www.testingstandards.net/open-access-files.html">AERA·APA·NCME · 검사 기준</a></p>
+<p>위 자료는 통계 방법과 해석의 참고 문헌입니다. SPARK Q 자체의 타당도와 신뢰도는 별도 표본 연구가 필요합니다.</p>
+</aside>
+</main>
+<footer><a href="./index.html">검사로 돌아가기</a><a href="./LICENSE.txt">이용 조건</a></footer>
+</body>
+</html>
