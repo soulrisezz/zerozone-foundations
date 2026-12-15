@@ -14,6 +14,7 @@
 | 주논문 / Manuscript | [PDF · 17쪽](Manuscript/Manuscript_KO.pdf) · [TeX](Manuscript/Manuscript_KO.tex) | [PDF · 18 pp.](Manuscript/Manuscript_EN.pdf) · [TeX](Manuscript/Manuscript_EN.tex) |
 | 수학 보충 논문 / Supplement | [PDF · 4쪽](Technical_Supplement/Technical_Supplement_KO.pdf) · [TeX](Technical_Supplement/Technical_Supplement_KO.tex) | [PDF · 4 pp.](Technical_Supplement/Technical_Supplement_EN.pdf) · [TeX](Technical_Supplement/Technical_Supplement_EN.tex) |
 | 시각 해설 / Visual guide | [PDF · 7쪽](Guide/Visual_Guide_KO.pdf) · [HTML](Guide/Visual_Guide_KO.html) | [PDF · 7 pp.](Guide/Visual_Guide_EN.pdf) · [HTML](Guide/Visual_Guide_EN.html) |
+| 연구 개념 해설 / Concept guide | [PDF · 11쪽](Guide/Prime_Remainders_Concept_Guide_KO.pdf) · [HTML](Guide/Prime_Remainders_Concept_Guide_KO.html) · [MD](Guide/Prime_Remainders_Concept_Guide_KO.md) | [PDF · 11 pp.](Guide/Prime_Remainders_Concept_Guide_EN.pdf) · [HTML](Guide/Prime_Remainders_Concept_Guide_EN.html) · [MD](Guide/Prime_Remainders_Concept_Guide_EN.md) |
 
 오프라인에서는 START_HERE.html을 열어 자료를 탐색할 수 있습니다.  
 Open START_HERE.html offline to navigate the files.

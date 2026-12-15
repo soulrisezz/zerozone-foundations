@@ -8,7 +8,7 @@ Can the location of the zeros of the Riemann zeta function be expressed through 
 
 The manuscript distinguishes unconditional equivalences, finite certificates based on published results, and infinite-scale bounds conditional on RH. It is an author manuscript released for mathematical review; no unconditional proof of RH or journal acceptance is claimed.
 
-Read the paper, English/Korean illustrated guides, and reproduction materials:
+Read the paper, English/Korean illustrated and concept guides, and reproduction materials:
 https://soulrisezz.github.io/zerozone-foundations/rh-final/
 
 [한국어]
@@ -20,5 +20,5 @@ https://soulrisezz.github.io/zerozone-foundations/rh-final/
 
 동치 판정, 출판된 인증에 근거한 유한 결과, RH 아래의 무한 척도 귀결을 구분한 동료심사 전 원고입니다. 연구 내용에 대한 수학적 검토와 의견을 부탁드립니다.
 
-국·영문 논문, 시각 해설 및 재현자료:
+국·영문 논문, 시각 해설, 연구 개념 해설 및 재현자료:
 https://soulrisezz.github.io/zerozone-foundations/rh-final/
