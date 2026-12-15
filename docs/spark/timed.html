@@ -88,11 +88,13 @@ function home(message=''){
  <div class="guide">${Object.entries(data).map(([tag,[name,help]])=>`<div class="item"><span class="tag">${tag}</span><span><b>${name}</b>${help}</span></div>`).join('')}</div>
  <p class="small subnote footnote">일부 숫자나 예시에는 의도적으로 오류가 섞여 있습니다. 다음 기호는 확률적으로 정해지므로 규칙을 알아도 틀릴 수 있습니다.</p></section></div>
  <details class="panel wide"><summary>시간 측정과 점수 계산 방식</summary>
- <p>이 화면은 브라우저에서 직접 풀 수 있는 연습판입니다. 화면에 문제가 뜨면 시간이 흐릅니다. 탭을 숨겨도 현재 문항의 시간은 계속 흐릅니다. 전체 연습의 상한은 60분입니다. AI 에이전트의 서버 인증이나 공식 순위 등록은 지원하지 않습니다.</p>
+ <p>이 화면은 브라우저에서 직접 풀 수 있는 연습판입니다. 화면에 문제가 뜨면 시간이 흐릅니다. 탭을 숨겨도 현재 문항의 시간은 계속 흐릅니다. 전체 연습은 60분에 종료되며, 남은 문항은 미응답으로 처리합니다. AI 에이전트의 서버 인증이나 공식 순위 등록은 지원하지 않습니다.</p>
  <p>정답이면 x가 1, 오답이나 시간 초과이면 0입니다. 보기가 k개면 우연히 맞힐 확률 p는 1/k입니다. 난이도별 가중치 w는 1, 1.25, 1.5입니다. 선택한 전체 문항 수를 N으로 놓습니다.</p>
  <p class="formula">Z = Σ w(x − p) / √Σ w²p(1 − p)<br>기본점 = 100 × (Z − 1.645) / (24√(N / 300) − 1.645)</p>
  <p>기본점을 0~100으로 제한한 다음 정답의 상대 응답 시간으로 계산한 속도 배율을 곱합니다. 원하면 보기를 고르기 전에 확신도를 누르세요. 정시 응답의 80% 이상에 확신도를 표시하면 실제 정답률과의 차이도 반영합니다. 속도 배율은 0.90~1.00, 확신도 배율은 0.95~1.05입니다.</p>
- <p>최종 IQX는 0~100점입니다. SPARK Q 첫 판단 지수와는 척도가 다릅니다. 인간 IQ나 백분위로 환산할 수 없습니다. 사용한 기기와 영어 독해 속도도 결과에 영향을 줍니다. 짧은 검사에서는 점수 변동이 커서 몇 문제를 맞혀도 0점이 될 수 있습니다.</p></details>`,'home');
+ <p>최종 IQX는 0~100점입니다. SPARK Q 첫 판단 지수와는 척도가 다릅니다. 인간 IQ나 백분위로 환산할 수 없습니다. 사용한 기기와 영어 독해 속도도 결과에 영향을 줍니다. 짧은 검사에서는 점수 변동이 커서 몇 문제를 맞혀도 0점이 될 수 있습니다.</p>
+ <p><b>무작위로 고르면 몇 점일까요?</b> 300문항 검사 1만 회에서 평균 0.083점, 0점 초과 비율은 4.79%였습니다. 각 보기의 선택 확률이 같고 제한 시간의 절반에 응답하며 확신도는 생략한 모의실험입니다. 같은 조건에서 확률 분포로 직접 계산한 평균은 약 0.093점입니다.</p>
+ <p>확신도는 <a href="https://journals.ametsoc.org/view/journals/mwre/78/1/1520-0493_1950_078_0001_vofeit_2_0_co_2.xml" target="_blank" rel="noopener">브라이어 점수</a>와 <a href="https://proceedings.mlr.press/v70/guo17a" target="_blank" rel="noopener">구간별 보정 오차</a>로 확인합니다. 가중치와 점수 변환은 IQX에서 정한 실험적 기준입니다. <a href="https://www.testingstandards.net/open-access-files.html" target="_blank" rel="noopener">검사 해석과 타당도 참고 자료 ↗</a></p></details>`,'home');
  $('#accept').onchange=e=>{accepted=e.target.checked;updateStart()};
  updateStart();
 }
@@ -187,6 +189,12 @@ function valid(r){
  return r&&r.version===1&&r.mode==='practice'&&modes.includes(r.n_planned)&&integer(r.n_answered,r.n_planned)&&integer(r.n_hit,r.n_answered)&&Number.isFinite(r.iqx)&&r.iqx>=0&&r.iqx<=100&&typeof r.completed==='string'&&Number.isFinite(Date.parse(r.completed))&&Object.keys(data).every(t=>r.by_type?.[t]&&integer(r.by_type[t].n,300)&&integer(r.by_type[t].answered,r.by_type[t].n))
 }
 async function grade(){
+ // Count every planned item, even after a long suspension or a hidden tab.
+ while(answers.length<n){
+  const q=bank[answers.length];
+  answers.push({idx:q.index,choice:null,rt_ms:q.time_limit_ms,confidence:null});
+ }
+
  show(`<section class="mid countdown"><h2 role="status">결과를 계산하고 있습니다.</h2></section>`,'grading');
  try{
   const r=summary(await lab.finish(answers));
