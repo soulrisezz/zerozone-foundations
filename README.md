@@ -9,6 +9,17 @@
 - [기여 및 수학적 검토 정책 / Contribution and review policy](CONTRIBUTING.md)
 - [Research feedback](https://github.com/soulrisezz/zerozone-foundations/issues)
 
+## 소수 나머지의 최적 배율 부등식과 희소 격자에서의 제타 영점 복원
+
+**Sharp dilation inequalities for prime remainders and the recovery of zeta zeros on sparse grids**  
+윤종석 · Yun Jong Seok · 2026-12-16
+
+[한글 안내](https://soulrisezz.github.io/zerozone-foundations/rh-dilations/?lang=ko) · [English overview](https://soulrisezz.github.io/zerozone-foundations/rh-dilations/?lang=en) · [한국어 논문](docs/rh-dilations/RH_KO.pdf) · [English manuscript](docs/rh-dilations/RH_EN.pdf) · [전체 공개 자료 / Public ZIP](docs/rh-dilations/RH_Public_20261216.zip)
+
+제9절은 같은 산술 자료에서 모멘트와 국소 정수성, 높이와 공부피 비교를 가정해 잔차 상계의 로그 지수를 5에서 4로 낮춘다. 따름정리 9.4는 충분히 큰 모든 정수 척도에서 이 가정이 실현된다는 조건을 둔다. 따름정리 9.5는 이 유도와 선행 단측 정리의 적용을 분리한다.
+
+Under joint arithmetic assumptions, Section 9 saves one power of a logarithm. Corollary 9.4 requires realization at every sufficiently large integral scale. Corollary 9.5 distinguishes this derivation from an application of the existing one-sided theorem. The revised manuscript has not been formally verified.
+
 ## 리만 가설 형식증명 해설서 · A Reader’s Guide to the Lean 4 Formalization of RH
 
 **소수의 흔들림과 영점의 경계 · Prime Fluctuations and the Boundary of Zeros** — 윤종석 · Yun Jong Seok
@@ -21,7 +32,7 @@
 [인용된 Lean 4 원전 / Pinned Lean 4 source](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207) · 이 해설 원고의 전체 산술 적용에는 H7–H11의 조건이 남아 있습니다. The written reconstruction retains the arithmetic hypotheses in H7–H11. No new Lean kernel check was performed for this edition.
 
 
-## NEW — Final Riemann hypothesis research manuscript · 2026-12-15
+## Signed prime remainders and Möbius energies · 2026-12-15
 
 **부호 있는 소수 잔여와 비공명 뫼비우스 에너지: 네제곱 판정과 명시적 상계**  
 **Signed Prime Remainders and Nonresonant Möbius Energies: Fourth-Power Criteria and Explicit Bounds** — Yun Jong Seok
