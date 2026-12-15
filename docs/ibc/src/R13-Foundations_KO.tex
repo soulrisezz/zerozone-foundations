@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\usepackage{xeCJK}\xeCJKsetup{CJKspace=true}\setCJKmainfont{Noto Serif CJK KR}[Scale=.93,ItalicFont={Noto Serif CJK KR}]\setCJKsansfont{Noto Sans CJK KR}[Scale=.94]\linespread{1.085}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={잡음이 있는 세타 계수의 최적 선택과 점별 복원},pdfsubject={Information-based complexity, R13   /   II},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad R13   /   II}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{개정판 목록}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/rh-formal/R13/Internal_Proof_Supplement_R13_KO.pdf}}{원문 PDF}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}윤종석 \quad / \quad 2026년 12월 16일 \quad / \quad 정보기반복잡도 확장판 · 심사 전 원고}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}초록\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{정리}
+\newtheorem{lemma}[theorem]{보조정리}
+\newtheorem{proposition}[theorem]{명제}
+\newtheorem{corollary}[theorem]{따름정리}
+\newtheorem{remark}[theorem]{주석}
+\newtheorem{example}[theorem]{예}
+\renewcommand{\proofname}{증명}\renewcommand{\refname}{참고문헌}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{잡음이 있는 세타 계수의 최적 선택과 점별 복원}
+\Summary{유한 세타 전개를 이용하면 한 점의 함수값을 복원하는 문제를 정식화할 수 있다. 가중 에너지 제약과 좌표별 오차가 주어지면 해당 점에서 가중 절댓값이 가장 큰 이동들을 관측하는 것이 최적이다. 하나의 스칼라 방정식으로 최소 최악 오차와 이를 달성하는 추정량을 구한다.}
+\Keywords{Theta functions, coefficient selection, minimax recovery, deterministic noise}
+
+\section{유한 전개와 스칼라 관측}
+이어지는 보론의 식 (CF13)에 나오는 몫 $Y$의 대표원들을 고정한다. $|Y|=M=b^{2r}$이며 식 (CF15)는
+\[
+ MP_0T_yS=c_y\Theta_0,\qquad
+ S(z)=\frac1M\sum_{y\in Y} c_y(T_{-y}\Theta_0)(z)
+\]
+이다. 이동의 부호와 정규화 인자를 그대로 유지한다. 이 식에 의해 $M$개의 이동 함수가 공간을 생성하며 정리 CF.4의 차원 공식에 의해 기저를 이룬다. $z_0$와 양수 $w_y$를 고정하고 $\sum_y |x_y|^2\le1$인 $c_y=w_y x_y$의 타원체를 입력으로 삼는다. 목표량과 알려진 가중치는
+\[
+ S(z_0)=\sum_y \alpha_y x_y,\qquad
+ \alpha_y=\frac{w_y}{M}(T_{-y}\Theta_0)(z_0),\qquad a_y=|\alpha_y|
+\]
+이다. 비용 1로 $d_y=x_y+\nu_y$를 관측한다. 복소 오차는 알려진 $\eta\ge0$에 대해 $|\nu_y|\le\eta$이고 서로 독립일 필요가 없다. 가중치 계산은 질의 수에서 제외한다. 손실은 복소 목표량의 절대오차이다.
+
+\section{최적 문턱 추정량과 일치하는 하계}
+\begin{theorem}
+$0\le n\le M$일 때 $a_y$가 가장 큰 $n$개를 관측하는 방법은 적응적 선택까지 허용한 결정론적 방법 중에서도 최적이다. 동률은 임의로 처리한다. 고정된 관측 집합 $J$에 대한 최소 최악 오차는
+\[
+ R(J)=\max\left\{\sum_y a_y r_y:
+        r_y\ge0,\quad \sum_y r_y^2\le1,\quad r_y\le\eta\ (y\in J)\right\}
+\]
+이다. 양의 가중치를 갖는 좌표가 모두 $J$에 속하고 $\eta^2\,\#\{y:a_y>0\}\le1$이면 $R(J)=\eta\sum_y a_y$이다. 나머지 경우에는 다음 방정식의 해 $t>0$을 취한다.
+\[
+ \sum_{y\notin J}(a_y/t)^2+
+ \sum_{y\in J}\min\{\eta,a_y/t\}^2=1.
+\]
+$u_+=\max\{u,0\}$라 두면 최소 최악 오차와 이를 달성하는 추정량은 각각
+\[
+ R(J)=t+\eta\sum_{y\in J}(a_y-t\eta)_+,\qquad
+ \widehat S=\sum_{\substack{y\in J\\ a_y>0}}
+       \alpha_y(1-t\eta/a_y)_+\,d_y
+\]
+이다.
+\end{theorem}
+\begin{proof}
+허용된 반지름들에 대해 $a_y>0$이면 $x_y=r_y\overline{\alpha_y}/a_y$로 두고 나머지는 0으로 둔다. $x$와 $-x$ 모두 $J$에서 관측값 0을 허용한다. 두 목표량 사이 거리의 절반은 $\sum a_y r_y$이다. 첫 번째 경우에는 양의 가중치에 해당하는 반지름을 모두 $\eta$로 두면 하계를 얻고 측정한 좌표의 합에 $d_y$를 직접 대입하면 일치하는 상계를 얻는다.
+
+나머지 경우에는 방정식의 좌변이 $(0,\infty)$에서 연속이고 0에서의 우극한은 1보다 크거나 무한대이며 무한대에서는 0으로 수렴한다. $J$ 밖에서 $r_y=a_y/t$로 두고 $J$ 안에서 $r_y=\min\{\eta,a_y/t\}$로 둔다. 잡음이 없는 자료에 추정량을 적용한 뒤 남는 계수의 절댓값 벡터는 정확히 $(tr_y)_y$이다. 코시–슈바르츠 부등식으로 이 부분의 오차는 $t$ 이하이며 잡음의 기여는 $\eta\sum_{J}(a_y-t\eta)_+$ 이하이다. 다음 항등식에 의해 하계도 이 값에 도달한다.
+\[
+ \sum_y a_y r_y=t\sum_y r_y^2+\eta\sum_{y\in J}(a_y-t\eta)_+ .
+\]
+
+마지막으로 작은 가중치를 관측하고 큰 가중치를 관측하지 않았다고 하자. 상한 $\eta$를 큰 가중치 쪽으로 옮긴다. 옮긴 뒤 가능한 반지름 벡터가 원래 제약을 위반한다면 작은 가중치의 반지름이 $\eta$보다 크다. 이때 두 반지름을 맞바꾸면 목적값을 감소시키지 않으면서 원래 제약을 만족한다. 따라서 상한을 큰 가중치로 옮겨도 $R$은 증가하지 않는다. 이 과정을 반복하면 정렬 규칙을 얻는다. 적응적 알고리즘에서도 응답이 모두 0인 경로에 같은 두 입력을 적용하면 그 관측 집합에 해당하는 하계를 얻는다. 질의를 추가해도 $R$이 증가하지 않으므로 적응적 선택으로 정렬 방식의 오차를 더 낮출 수 없다.
+\end{proof}
+
+\begin{example}
+정규화한 가중치의 절댓값이 $(3,2,1,1)$이고 $n=2$, $\eta=1/2$이면 방정식에서 $t=2$를 얻는다. 최소 최악 오차는 $2+(2+1)/2=7/2$이다. 같은 두 좌표를 정확히 읽으면 오차는 생략한 가중치의 유클리드 노름 $\sqrt2$로 줄어든다.
+\end{example}
+
+\paragraph{적용 범위}
+타원체와 잡음 크기는 한 점의 함수값을 구하기 위해 추가한 명시적 가정이다. 이들로부터 $c_y$의 정수성이나 모든 $z$에 대한 균등 근사 정리가 따라오지는 않는다. H7–H11의 산술적 구성과 가정은 그대로 유지된다.
+\end{document}

@@ -1,0 +1,111 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\linespread{1.035}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={Precision allocation for the prime-power correction in a certified residual},pdfsubject={Information-based complexity, PAPER 04},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad PAPER 04}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{Research collection}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/papers/04/RH_Central_Reflection_EN.pdf}}{Original manuscript}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}Yun Jong Seok \quad / \quad 16 December 2026 \quad / \quad Extended edition · Preprint}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}Abstract\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{Precision allocation for the prime-power correction in a certified residual}
+\Summary{The passage from a von Mangoldt sum to a prime sum uses logarithms with unequal coefficients. We determine the exact minimax error when each comparison refines one uncertain logarithm. The optimal number of comparisons for absolute error $X^{-A}$ has leading term $(2A+1)\sqrt X/\log 2$. We distinguish this information cost from the bit complexity of evaluating the full residual.}
+\Keywords{interval certification, bit allocation, prime powers, minimax error, weighted sums}
+
+\section{Separate contributions to a certificate}
+
+For integer $X\geq64$, equation (16.6) of the accompanying article gives
+\[
+ E(X)=E_\Lambda(X)-\sum_{p^2<X}a_p\log p,\qquad
+ a_p=\sum_{\substack{j\geq2\\p^j\leq X}}K(p^j/X).
+\]
+Here $p$ runs over primes and the weight in (3.1) is
+\[
+ K(t)=(1-t)_+^2-\tfrac34(1-2t)_+^2+\tfrac18(1-4t)_+^2,\qquad
+ v_+=\max(v,0).
+\]
+It decreases weakly from $3/8$ to zero on $[0,1]$, is positive on $[0,1)$, and vanishes at $1$. Thus every included weight is positive.
+
+Suppose a table supplies each logarithm to within one unit of a known centre. To quantify the guarantee provided by such a table alone, allow the offsets $u_p$ from the centres to vary independently in $[-1,1]$. The target is the uncertain part $S(u)=\sum a_p u_p$. Each unit of information is one comparison $u_p\leq t$ at a chosen real threshold for one prime. Both choices may depend on previous answers. Arithmetic and the centres are free in this deterministic information model.
+
+\begin{theorem}
+The smallest possible worst-case absolute error using at most $B$ comparisons is
+\[
+ e_B=\min_{\substack{b_p\in\mathbb Z_{\geq0}\\\sum b_p\le B}}\sum_{p^2<X}a_p2^{-b_p}.
+\]
+Starting at $b_p=0$, repeatedly increment any $b_p$ maximizing $a_p2^{-b_p}$. Bisecting the chosen interval and using the final weighted midpoint attains $e_B$.
+\end{theorem}
+\begin{proof}
+For a fixed allocation, midpoint bisections give coordinate intervals of radii $2^{-b_p}$. Their weighted sum has the displayed radius. Conversely, at each comparison an adversary chooses the longer remaining interval, breaking ties arbitrarily. For any resulting counts $b_p$, the feasible set is a nonempty product of intervals of lengths at least $2^{1-b_p}$. The diameter of the possible sums is at least $2\sum a_p2^{-b_p}$. Open endpoints give the same supremum. Any estimate on this transcript has worst-case error at least half that diameter.
+
+The reductions on coordinate $p$ are $a_p 2^{-k}$ for $k=1,2,\ldots$ in order. Each list decreases, so the largest remaining reduction is always the first unused term of some list. Choosing it at each step realizes the largest possible total reduction.
+\end{proof}
+
+\section{The asymptotic budget}
+
+\begin{corollary}
+Fix $A\geq1$. If $B_A(X)$ is the least $B$ with $e_B\leq X^{-A}$, then
+\[
+ \lim_{X\to\infty}\frac{B_A(X)}{\sqrt X}=\frac{2A+1}{\log 2}.
+\]
+\end{corollary}
+\begin{proof}
+Let $d$ count the primes with $p^2<X$. By the prime number theorem, $d\sim2\sqrt X/\log X$ (see Montgomery and Vaughan, reference [9] in the article). Since $a_p\leq(3/8)\log_2 X$, using
+$\lceil \log_2(X^A d\log_2 X)\rceil$ comparisons for every prime suffices. This gives the asserted upper limit.
+
+For fixed $0<\beta<1$, restrict to $m=\pi(\beta\sqrt X)$ primes with $p\leq\beta\sqrt X$. Each has weight at least $c_\beta=K(\beta^2)>0$. For all sufficiently large $X$, convexity yields
+\[
+ e_B\geq c_\beta m\,2^{-B/m},\qquad
+ B_A(X)\geq m\log_2(c_\beta m X^A).
+\]
+Using $m\sim 2\beta\sqrt X/\log X$ gives a lower limit of at least $\beta(2A+1)/\log 2$. Letting $\beta$ increase to one completes the proof.
+\end{proof}
+
+\begin{example}
+At $X=64$ the four weights for $2,3,5,7$ are $(5632,2830,1374,225)/4096$. After the first bisection, $2830>5632/2$, so the second comparison switches to $3$. The first three choices are $2,3,2$ and the resulting radius is $4422/4096$.
+\end{example}
+
+\section{From information to computation}
+
+For an interval of width at most $X^{-A}$ for the correction, replace $X^{-A}$ by $X^{-A}/2$ in the radius requirement. The same leading term follows, since one more bisection per coordinate halves the radius. The table can be initialized arithmetically, for example with centre $\lfloor\log p\rfloor$ or any certified approximation within one unit. The actual logarithms are fixed numbers and obey additional relations.
+
+Theorem 16.2 budgets all operations, including the sieve, the three weighted Mertens recurrences, Bernoulli corrections and rigorous logarithm evaluation. Its $O_A(X^{2/3}(\log X)^C)$ bit bound yields intervals of width at most $4X^{-A}$ for each full residual. The comparison count above isolates only the precision of the prime-power correction. It gives no matching lower bound for that full algorithm.
+\end{document}

@@ -1,0 +1,111 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\usepackage{xeCJK}\xeCJKsetup{CJKspace=true}\setCJKmainfont{Noto Serif CJK KR}[Scale=.93,ItalicFont={Noto Serif CJK KR}]\setCJKsansfont{Noto Sans CJK KR}[Scale=.94]\linespread{1.085}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={차원 증가를 보장하는 군 원소의 탐색 비용},pdfsubject={Information-based complexity, R10   /   I},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad R10   /   I}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{개정판 목록}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/rh-formal/R10/Focused_Article_R10_KO.pdf}}{원문 PDF}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}윤종석 \quad / \quad 2026년 12월 16일 \quad / \quad 정보기반복잡도 확장판 · 심사 전 원고}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}초록\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{정리}
+\newtheorem{lemma}[theorem]{보조정리}
+\newtheorem{proposition}[theorem]{명제}
+\newtheorem{corollary}[theorem]{따름정리}
+\newtheorem{remark}[theorem]{주석}
+\newtheorem{example}[theorem]{예}
+\renewcommand{\proofname}{증명}\renewcommand{\refname}{참고문헌}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{차원 증가를 보장하는 군 원소의 탐색 비용}
+\Summary{평균의 하계는 생성공간을 넓히는 이동이 존재함을 보장한다. 해당 이동을 실제로 찾으려면 관측이 필요하다. 사영에서 스칼라 성분을 빼면 평균 하계가 개선된다. 점수의 범위와 평균 하계만 아는 경우에 필요한 결정론적 검사 횟수와 무작위 탐색의 실패확률을 정확히 구한다.}
+\Keywords{Translation selection, information complexity, trace inequalities, sampling without replacement}
+
+\section{같은 두 모멘트에서 얻는 더 강한 평균 하계}
+이어지는 원논문 정리 2.1의 한 단계를 살펴보자. 위수가 $N$인 유한군 $G$가 $v$차원 공간 $V$에 유니터리 표현 $\rho$로 작용한다. 영이 아닌 수축사상 $J:X\to V$와 선형사상 $Y:X\to V$의 상은 같다고 가정한다. 이미 생성된 공간 $W$에 대해 $W^\perp$로의 직교사영을 $P$라 쓰고 $t=\operatorname{rank}(P)/v$로 놓는다. 식 (P3)에 따라
+\[
+ \tau=\operatorname{tr}(JJ^*),\qquad
+ M=\frac1N\sum_{g\in G}\rho(g)JJ^*\rho(g)^*,\qquad
+ \kappa=\frac v{\tau^2}\left\|M-\frac{\tau}{v}I\right\|_{\rm HS}^2
+\]
+로 둔다. 한 번의 질의로 원소 $g$의 점수 $s_g=\|P\rho(g)J\|_{\rm HS}^2$를 정확히 얻으며 비용은 1이다. $J$의 구성과 행렬 성분에서 점수를 계산하는 비용은 따로 둔다.
+
+\begin{proposition}
+$B=\min\{\tau,vt\}$라 놓으면 모든 점수는 $[0,B]$에 속하고
+\[
+ \frac1N\sum_g s_g\ \ge\
+ \mu:=\tau\max\{0,\,t-\sqrt{\kappa t(1-t)}\}.
+\]
+따라서 $t>\kappa/(1+\kappa)$이면 평균은 양수이다.
+\end{proposition}
+\begin{proof}
+직교사영은 힐베르트–슈미트 노름을 증가시키지 않는다. $P\rho(g)J$의 특잇값은 모두 1 이하이고 계급은 $vt$ 이하이다. 이 계급은 $\rho(g)Y(X)$를 더할 때의 차원 증가량과 같다. $D=M-\tau I/v$라 두면 $\operatorname{tr}D=0$이므로 평균은
+\[
+ \operatorname{tr}(PM)=t\tau+\operatorname{tr}((P-tI)D)
+\]
+이다. $\|P-tI\|_{\rm HS}^2=vt(1-t)$이므로 코시–슈바르츠 부등식에서 하계가 나온다. $t>0$일 때 $t>\sqrt{\kappa t(1-t)}$의 양변을 제곱하면 제시한 문턱을 얻는다.
+\end{proof}
+
+식 (P5)의 손실 $\tau\sqrt{\kappa t}$가 $\tau\sqrt{\kappa t(1-t)}$로 줄어든다. 양수성을 보장하는 문턱은 일반적으로 더 낮출 수 없다. 자명군에 대해 $X=V$이고 $J=Y$가 계급 $k$인 직교사영이라고 하자. $0<k<v$이며 $W=\operatorname{im}J$이면 $\kappa=(v-k)/k$이고 $t=\kappa/(1+\kappa)$이나 모든 점수가 0이다.
+
+\newpage
+\section{평균 제약 아래에서의 정확한 탐색 복잡도}
+$0<h\le\mu$이고 $h<B$라고 하자. 입력은 $[0,B]$에 속하는 실수 $N$개로 이루어지고 평균이 $\mu$ 이상인 임의의 점수표이다. 실제로 질의한 원소 가운데 점수가 $h$ 이상인 원소를 제시하면 손실은 0이고, 그렇지 않으면 1이다. 앞의 산술적 점수표는 이 입력류에 속하므로 탐색 비용의 상계가 그대로 적용된다.
+
+\begin{theorem}
+다음과 같이 놓자.
+\[
+ b_*=\max\left\{0,\left\lceil \frac{N(B-\mu)}{B-h}\right\rceil-1\right\}.
+\]
+성공을 보장하는 결정론적 방법의 최소 최악 질의 횟수는 $b_*+1$이다. $1\le m\le N$일 때 최대 $m$회 질의하는 무작위 방법의 최소 최악 실패확률은
+\[
+ \frac{\binom{b_*}{m}}{\binom{N}{m}},
+ \qquad \binom{b_*}{m}=0 \quad(m>b_*)
+\]
+이다.
+\end{theorem}
+\begin{proof}
+점수가 $h$ 미만인 항목이 $b>0$개라면 $N\mu<bh+(N-b)B$이므로 $b\le b_*$이다. $b_*>0$이면 $b=b_*$에서 엄격한 부등식이 성립한다. 따라서 충분히 작은 $\epsilon>0$에 대해 정확히 $b_*$개의 점수를 $h-\epsilon$으로 두고 나머지를 모두 $B$로 둘 수 있다. $b_*=0$이면 모든 점수를 $B$로 둔다.
+
+서로 다른 항목을 차례로 질의하면 $b_*+1$회 안에 성공한다. 반대로 결정론적 절차가 처음 질의한 서로 다른 $b_*$개 항목에 모두 낮은 점수를 배정한 뒤 나머지를 채울 수 있다. 모든 점수가 높더라도 확인에는 한 번의 질의가 필요하다.
+
+균등 비복원 추출에서 높은 점수를 하나도 얻지 못할 확률은 위의 비율 이하이다. 역으로 낮은 점수 $b_*$개의 위치를 균등하게 정한다. 낮은 점수만 관측하는 동안 남은 위치는 여전히 조건부 균등분포를 따른다. 난수를 고정한 각 전략에서 중복 질의나 조기 종료는 도움이 되지 않으므로 실패확률은 위의 비율 이상이다. 따라서 적어도 한 고정 배치에서 난수에 대한 실패확률이 이 평균 이상이다.
+\end{proof}
+
+\begin{example}
+위수 8의 순환군이 $\mathbb C^8$의 좌표를 순환 이동하고, $J=Y$는 $\mathbb C^2$를 앞의 두 좌표에 매장한다고 하자. $M=I/4$, $\tau=2$, $\kappa=0$이다. 계급이 4인 $P$에 대해 $\mu=1$, $B=2$이다. $h=1/2$이면 $b_*=5$이므로 여섯 번 검사하면 한 차원 이상의 증가가 보장된다. 무작위로 세 번 검사할 때의 실패확률은 $10/56$ 이하이다.
+\end{example}
+
+\paragraph{적용 범위}
+$h=B=\mu$이면 모든 점수가 $B$이므로 한 번이면 충분하다. $\mu=0$이면 평균 제약만으로는 양의 차원 증가를 보장할 수 없다. 하계는 점수표 전체에 관한 것이며 구체적인 군 작용은 추가 정보를 줄 수 있다. $S\subset X$로 제한하면 식 (P9)와 같이 선택한 이동마다 최대 $\operatorname{codim}_X S$차원의 손실이 남는다. 산술적 적용에는 원논문 제3절과 제4절에서 명시한 실제 사상과 동일한 형식족에 관한 가정이 그대로 필요하다.
+\end{document}

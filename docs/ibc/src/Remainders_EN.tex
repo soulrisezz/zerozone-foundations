@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\linespread{1.035}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={How many fourth-power samples control the signed reconstruction?},pdfsubject={Information-based complexity, PRIME REMAINDERS},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad PRIME REMAINDERS}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{Research collection}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/rh-final/Manuscript/Manuscript_EN.pdf}}{Original manuscript}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}Yun Jong Seok \quad / \quad 16 December 2026 \quad / \quad Extended edition · Preprint}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}Abstract\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{How many fourth-power samples control the signed reconstruction?}
+\Summary{The signed reconstruction operator has three point masses and a continuous part. For piecewise linear interpolation on fourth powers, resolving at most six samples reduces the limiting error factor from ten to four. A fixed improvement below four costs on the order of \(X^{1/4}\) exact samples. We give the exact finite minimax error and explicit bounds for this transition.}
+\Keywords{optimal recovery, interpolation, fourth powers, signed measure, query complexity}
+
+\section{The cost of refining a table}
+In (5) and (6) of the accompanying article the knots are \(t_j=j^4\), \(j\ge1\), and the interpolated values are prime remainders \(D_r(t_j)\). For a real table \(d=(d_j)\), write \(P_d=\sum_j d_j\phi_j\) for its continuous piecewise linear interpolant, where the nodal functions satisfy \(\phi_j(t_i)=\mathbf1_{\{i=j\}}\). For \(X>2\) the target is
+\[
+ T_X(d)=LP_d(X)=\int P_d\,d\mu_X,\qquad
+ \mu_X=\underbrace{\delta_{X/2}-3\delta_X+2\delta_{2X}}_{\alpha}
+      +\underbrace{\frac4X\mathbf1_{(X/2,X)}\,dt
+                   -\frac2X\mathbf1_{(X,2X)}\,dt}_{\nu}.
+\]
+Only the finite set of hats meeting \([X/2,2X]\) matters. Assume known centers \(c_j\) and allow independent errors \(|d_j-c_j|\le1\). One query reveals \(d_j\) exactly. Denote by \(e_k(X)\) the smallest worst-case absolute error among deterministic algorithms with at most \(k\) possibly adaptive queries and unrestricted postprocessing. For common radius \(\tau>0\), all errors below scale by \(\tau\).
+
+\begin{theorem}
+Let \(b_j=\int\phi_j\,d\mu_X\) and let \(b_i^*\) be the numbers \(|b_j|\) in decreasing order, extended by zeros. Then \(e_k(X)=\sum_{i>k}b_i^*\). For \(N=X^{1/4}\ge64\),
+\[
+ 10-\frac{672}{N}\le e_0(X)\le10,\qquad
+ 4-\frac{56(k+6)}{N}\le e_k(X)\le4\quad(k\ge6).
+\]
+\end{theorem}
+\begin{proof}
+Interpolate the exact entries of largest \(|b_j|\) and use the centers elsewhere. This yields the tail upper bound. Conversely, on the path giving the center values, vary each unqueried entry by \(\pm\operatorname{sgn}(b_j)\), taking a common choice of the outer sign. Both inputs yield the same observations. Half their target separation is the sum of the unqueried \(|b_j|\), which is at least the tail.
+
+The hats are nonnegative and sum to one. Since \(\|\alpha\|_{\rm TV}=6\) and \(\|\nu\|_{\rm TV}=4\), the zero-query error is at most ten. Let \(A\) consist of hats positive at any of the three atoms. At most two are positive at a given point, hence \(|A|\le6\). Reading these entries leaves a total error at most four.
+
+For a cell \([j^4,(j+1)^4]\) meeting the integration interval, \(j+1\le2^{1/4}N+1<3N/2\), so its length is at most \(14N^3\). Each hat integrates over at most two such cells, with at most half the length on each. Thus
+\[
+                  u_j:=\int\phi_j\,d|\nu|\le 56/N,\qquad \sum_j u_j=4.
+\]
+No hat can be positive at two atoms since \(28N^3<X/2\). For \(j\notin A\), its positive support cannot cross \(X\), hence \(|b_j|=u_j\). Omitting \(A\) and the \(k\) queried indices leaves at least \(4-56(k+6)/N\) in the tail. Finally the absolute atomic coefficients sum to six, so the reverse triangle inequality on \(A\) gives
+\[
+ \sum_j|b_j|\ge 6-\sum_{j\in A}u_j+4-\sum_{j\in A}u_j\ge10-672/N .\qedhere
+\]
+\end{proof}
+
+\section{The sampling threshold}
+For \(6\le k=o(N)\) the error tends to four. Fix \(0<\epsilon<4\). To attain \(e_k(X)\le4-\epsilon\) one needs \(k\ge \epsilon N/56-6\), while reading at most \((2^{1/4}-2^{-1/4})N+3\) entries suffices for zero error. Indeed, all active knots are inside the interval or are its two outer neighbors. The cost for this accuracy is therefore of order \(N\).
+
+\begin{example}
+At \(X=16\) the knots involved are \(1,16,81\). Proposition 2.2 gives
+\[
+ T_{16}(d)=16\left(\frac{d_3-d_2}{65}-\frac{d_2-d_1}{15}\right).
+\]
+Thus \(e_0=512/195\), and querying \(d_2\) gives \(e_1=256/195\). The finite formula applies even when the mesh is too coarse for the asymptotic estimates.
+\end{example}
+
+With certified enclosures for \(D_r(j^4)\), this bounds the propagation of input uncertainty through \(LP(X)\). The separate approximation of the triangular sum \(B(X)\) in (14) still incurs its own error. Neither prime-generation costs nor a bound on all dyadic scales follows from this information model.
+\end{document}

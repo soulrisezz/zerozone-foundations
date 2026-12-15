@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\linespread{1.035}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={Optimal recovery of greatest common divisor layers from noisy squared projections},pdfsubject={Information-based complexity, PAPER 08},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad PAPER 08}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{Research collection}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/papers/08/Riemann_Subpower_Mellin_EN.pdf}}{Original manuscript}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}Yun Jong Seok \quad / \quad 16 December 2026 \quad / \quad Extended edition · Preprint}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}Abstract\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{Optimal recovery of greatest common divisor layers from noisy squared projections}
+\Summary{Divisor inversion can amplify errors in several coordinates at once. For squarefree indices we compute the exact worst-case error in the full vector of signed layers. A single pair of compatible inputs realizes all column losses simultaneously. This gives an optimal sampling rule even among adaptive deterministic procedures.}
+\Keywords{divisor inversion, noisy information, minimax recovery, M\"obius function}
+
+\section{Which projections should be read?}
+Fix $N\ge1$ and let $I$ be the squarefree integers at most $N$, including $1$. For real $a=(a_r)_{r\in I}$ define
+\[
+ B_q=\left(\sum_{q\mid r}a_r\right)^2,\qquad
+ \Gamma_g=\sum_{(r,s)=g}a_ra_s
+          =\sum_{q\in I:\,g\mid q}\mu(q/g)B_q .
+\]
+All indices belong to $I$. Expanding the square and inverting gives the last equality, as in (77)--(80) of the accompanying article. Here $(r,s)$ denotes the greatest common divisor. With dilation $a_0>1$, $N=\lfloor1024a_0Y\rfloor\ge1$ and $a_r=\mu(r)w_Y(r)$, the construction gives the layers of Section 12.
+
+Suppose $0\le B_q\le U_q$ for prescribed finite $U_q\ge0$. Every point of this box occurs. Indeed put $t_q=\sqrt{B_q}$ and take $a_r=\sum_{r\mid q}\mu(q/r)t_q$. Then $\sum_{q\mid r}a_r=t_q$ by finite inversion. The box is therefore an exact information model for this family of real coefficient vectors.
+
+A query at $q$ costs one unit and returns a real $y_q$ with $|y_q-B_q|\le\eta_q$, where $\eta_q\ge0$. Errors are adversarial, including on repeated queries. The target is $\Gamma$ with loss $\|\widehat\Gamma-\Gamma\|_1$. Define
+\[
+ w_q=2^{\omega(q)},\qquad
+ d_q=w_q\big(U_q/2-\eta_q\big)_+,
+\]
+where $\omega(q)$ counts distinct prime factors. Write $d_{(1)}\ge d_{(2)}\ge\cdots$ for the sorted gains padded by zeros.
+
+\begin{theorem}
+The minimal worst-case loss of any deterministic algorithm using at most $n$ queries is
+\[
+ e_n=\tfrac12\sum_{q\in I}w_qU_q-\sum_{j=1}^n d_{(j)}.
+\]
+A fixed choice of the largest gains attains the infimum.
+\end{theorem}
+\begin{proof}
+Read the selected coordinates once. For each read coordinate use the midpoint of $[0,U_q]\cap[y_q-\eta_q,y_q+\eta_q]$ and use $U_q/2$ elsewhere. The resulting scalar radii are at most $r_q=\min(U_q/2,\eta_q)$ on the selected set and $r_q=U_q/2$ off it. Apply the inversion formula to these estimates. The absolute column sum of the inversion matrix at $q$ is $\sum_{g\mid q}|\mu(q/g)|=w_q$, so the loss is at most $\sum_q w_q r_q$.
+
+For an adaptive procedure respond to every request with $U_q/2$. Let $J$ be the distinct queried coordinates and choose $r_q$ as above using $J$. The two inputs
+\[
+ B_q^\pm=U_q/2\pm\mu(q)r_q
+\]
+are feasible and compatible with every answer. As $q$ is squarefree, $\mu(q/g)\mu(q)=\mu(g)$ whenever $g\mid q$. Thus
+\[
+ \Gamma_g^+-\Gamma_g^-=2\mu(g)\sum_{g\mid q}r_q,\qquad
+ \|\Gamma^+-\Gamma^-\|_1=2\sum_q w_qr_q .
+\]
+At least one loss reaches half this distance. No $J$ of size at most $n$ removes more than the sum of the largest $n$ gains, proving equality.
+\end{proof}
+
+\section{A finite check and the arithmetic scope}
+For $N=6$, take $U_q=2$ and $\eta_q=1/4$. The indices $1,2,3,5,6$ have weights $1,2,2,2,4$. Reading $6$ and any prime gives $e_2=11-(4+2)\cdot3/4=13/2$. The gain at $6$ reflects simultaneous uncertainty in all four divisor layers.
+
+For the fixed arithmetic coefficients one may set $U_q=(\sum_{q\mid r}|\mu(r)w_Y(r)|)^2$ to obtain a valid upper bound. Arithmetic relations can substantially shrink the feasible set. The matching lower bound uses the entire box and concerns vector recovery. A single scalar such as $\sum_g |\Gamma_g|$ may be easier to estimate. The cost here counts supplied projections and excludes the work of evaluating each inner sum.
+\end{document}

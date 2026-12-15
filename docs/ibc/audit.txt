@@ -1,0 +1,21 @@
+checks/check_archives.py
+P07   3,480 pairs of masses and precisions, all sign thresholds agree
+P02   756 coefficient identities and all six third-difference witnesses agree
+P03   Euclidean norm < 1/6 < sum, by squaring positive quantities
+P04   weighted corrections at X=64 and 14 exhaustive allocation minima agree
+P05   37 partial tails and 3 repeated-coordinate prefix radii agree
+checks/check_dilations.py
+Dilation errors divided by log 16 [Fraction(96, 1), Fraction(57, 1), Fraction(33, 1), Fraction(18, 1), Fraction(9, 1), Fraction(0, 1)]
+N, e0, e6 64 9.504736304283142 3.304368391547739
+N, e0, e6 97 9.604430696777035 3.5068635878789074
+N, e0, e6 128 9.726988099515438 3.644421696662903
+N, e0, e6 256 9.839955480303615 3.7963011041283607
+N, e0, e6 512 9.896903503773501 3.8916154806502163
+N, e0, e6 1024 9.951659122021738 3.9430894716642797
+N, e0, e6 2048 9.979114565602117 3.9735493414573284
+Ramification consistency cases 4104
+checks/check_matrix.py
+R10 and R13 finite examples and 320 divisor-inversion cases passed.
+checks/verify_ZZ001_ZZ002.py
+Python 3.12.16 NumPy 2.3.5 SciPy 1.17.0
+Both examples and 400 seeded numerical radius checks passed.

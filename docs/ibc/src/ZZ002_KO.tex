@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\usepackage{xeCJK}\xeCJKsetup{CJKspace=true}\setCJKmainfont{Noto Serif CJK KR}[Scale=.93,ItalicFont={Noto Serif CJK KR}]\setCJKsansfont{Noto Sans CJK KR}[Scale=.94]\linespread{1.085}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={푸리에 관측을 통한 누적합 에너지의 추정 비용},pdfsubject={Information-based complexity, 002},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad 002}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{개정판 목록}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/ZZ002/article/Boundary_Coupled_Fourier_KO.pdf}}{원문 PDF}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}윤종석 \quad / \quad 2026년 12월 16일 \quad / \quad 정보기반복잡도 확장판 · 심사 전 원고}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}초록\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{정리}
+\newtheorem{lemma}[theorem]{보조정리}
+\newtheorem{proposition}[theorem]{명제}
+\newtheorem{corollary}[theorem]{따름정리}
+\newtheorem{remark}[theorem]{주석}
+\newtheorem{example}[theorem]{예}
+\renewcommand{\proofname}{증명}\renewcommand{\refname}{참고문헌}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{푸리에 관측을 통한 누적합 에너지의 추정 비용}
+\Summary{경계 계수와 정해진 개수의 푸리에 계수로 중심화한 누적합의 에너지를 추정할 때 최소 최악오차를 구한다. 임의의 양의 가중치에 대해 최적 정보 반경은 일변수 최솟값을 이용한 방정식의 해로 결정된다. 관측 결과에 따라 다음 좌표를 정해도 오차는 줄어들지 않는다. 희소한 순환 관측에서 총비용을 $k$로 맞추면 좌표 관측의 최소 오차와 임의의 선형 관측의 최소 오차의 비는 $2\sqrt{k/3}$에 점근한다. 좌표 하나를 가중합 관측으로 대체하면 최적 선도 상수를 회복한다. 이 설계의 유한차원 등호 조건과 추가 측정의 잡음에 대한 민감도를 밝힌다.}
+\Keywords{information complexity, optimal recovery, Fourier coefficients, quadratic functional, adaptive information}
+
+\section{스칼라 목표량과 정보의 비용}
+
+$n\ge1$, $E,\eta>0$이고 $1\le j\le n$에서 $w_j>0$이라고 하자. 입력 집합과 목표량은
+\[
+ F=\left\{B\in\mathbb C^{n+1}:\eta|B_0|^2+\sum_{j=1}^n|B_j|^2\le E\right\},
+ \qquad S(B)=\sum_{j=1}^n w_j|B_j-B_0|^2
+\]
+이다. $M=n+1$, $w_j=(4\sin^2(\pi j/M))^{-1}$인 경우에 $B$를 누적합 수열 $y_r$의 증가량에 대한 비정규화 이산 푸리에 변환으로 놓는다. 원논문 정리 3.1에 따르면
+\[
+ S(B)=M\sum_{r=0}^{M-1}|y_r-\bar y|^2,\qquad
+ \bar y=M^{-1}\sum_{r=0}^{M-1} y_r .
+\]
+따라서 평균제곱편차와 그 추정의 절대오차를 구하려면 각각 이 논문의 에너지와 오차에 $M^{-2}$을 곱한다.
+
+정확한 복소 선형 측정 하나에 비용 한 단위를 부과한다. 결정론적 절차가 지금까지 받은 답에 따라 다음 질문을 정할 수 있다. 전체 질문과 답의 기록을 $N(B)$라 하고 임의의 실숫값 복원법 $\phi$에 대해 다음과 같이 정의한다.
+\[
+ r(N)=\inf_\phi\sup_{B\in F}|S(B)-\phi(N(B))|,\qquad
+ e_k=\inf_{N:\,\mathrm{cost}\le k}r(N).
+\]
+비용 제한은 모든 관측 경로에서 지켜야 한다. 허용오차 $\varepsilon\ge0$에서 정보복잡도는 $e_k\le\varepsilon$인 최소 허용 비용 $k$이다. 좌표 관측은 먼저 $B_0$을 읽고 다른 좌표를 최대 $m=k-1$개 읽는다. 임의의 선형 관측은 $k$번을 모두 자유롭게 쓴다. 원래의 증가량 자료로 측정값을 계산하는 비용은 별도다.
+
+자료를 고정하면 가능한 에너지의 양 끝값의 중점을 택해 구간 길이의 절반을 최악 절대오차로 달성한다. 가능한 모든 구간에서 이 길이의 절반의 상한이 $r(N)$이다. 원논문 정리 6.1은 좌표가 주어졌을 때 끝값을 구한다. 여기서는 관측값과 질문의 선택까지 고려한다. 원논문 정리 4.1의 단측 부등식은 최적화의 목적이 다르다.
+
+\section{두 스칼라 매개변수로 구하는 정확한 반경}
+
+관측한 기준 외 좌표의 집합을 고정하고 미관측 지표들의 집합을 $H$로 쓴다. $H$가 공집합이면 오차는 0이다. 나머지 경우 $w_*=\max_{j\in H}w_j$, $W=(\sum_{j\in H}w_j^2)^{1/2}$로 둔다. $t>w_*$에 대해
+\[
+ g(t)=\min_{w_*<a\le t} f_t(a),\qquad
+ f_t(a)=\sum_{j\in H}\frac{w_j^2}{(a-w_j)(t-a+w_j)}
+\]
+로 정의한다.
+
+\begin{theorem}
+$g(t)=\eta$를 만족하는 $t>w_*$가 유일하게 존재하며 관측의 정보 반경은 $r_H=Et/2$이다. 특히
+\[
+ \frac{EW}{\sqrt\eta}\ \le\ r_H\ \le\
+ E\sqrt{\frac{W^2}{\eta}+\frac{w_*^2}{4}} .
+\]
+\end{theorem}
+
+\begin{proof}
+항등식
+\[
+ t f_t(a)=\sum_{j\in H} w_j^2\left(\frac1{a-w_j}+\frac1{t-a+w_j}\right)
+\]
+으로부터 $a$에 대한 엄밀한 볼록성과 열린 끝점에서의 발산을 얻는다. 최솟값은 $t$에 대해 연속이다. 실제로 각 $t>w_*$의 근방에서는 발산으로 인해 최소점이 $w_*$로부터 일정한 거리 이상 떨어져 있으므로 나머지 닫힌 구간을 $[0,1]$로 매개화할 수 있다. $t$를 늘리면 이전 최소점에서의 함숫값이 엄밀히 감소한다. 가중치 $w_*$인 항은 $w_*^2/((t-w_*)t)$ 이상이고, $t>2w_*$에서는 $a=t/2$를 택해 0으로 가는 상계를 얻는다. 따라서 해가 유일하게 존재한다.
+
+그 해에서 $f_t$의 최소점을 $a$, $c=t-a$라 하자. 두 입력의 관측값이 같고 기준값이 $b$, 미관측 벡터가 각각 $x,z$라고 하자. 완전제곱을 만들면
+\[
+\begin{aligned}
+ \Delta&=\sum_{j\in H}w_j\bigl(|x_j-b|^2-|z_j-b|^2\bigr)\\
+ &= a\|x\|^2+c\|z\|^2+t\eta |b|^2\\
+ &\quad-\sum_{j\in H}\left[
+ (a-w_j)\left|x_j+\frac{w_j b}{a-w_j}\right|^2+
+ (c+w_j)\left|z_j-\frac{w_j b}{c+w_j}\right|^2\right]\le tE.
+\end{aligned}
+\]
+등호를 얻기 위해 기준값을 제외한 관측 좌표를 모두 0으로 두고
+\[
+ x_j=-\frac{w_j b}{a-w_j},\qquad z_j=\frac{w_j b}{c+w_j},
+ \qquad b=\left(\frac{E}{\eta+\sum_{j\in H} w_j^2/(a-w_j)^2}\right)^{1/2}
+\]
+로 놓는다. 실제로 $tf_t'(a)=(\|z\|^2-\|x\|^2)/b^2$는 $a<t$이면 0이고 오른쪽 끝점에서 최소이면 0 이하이다. 따라서 $z$도 허용되며 $c>0$이면 $z$도 예산을 소진한다. 이로써 지름이 정확히 $tE$임을 얻는다.
+
+각 분모가 $t^2/4$ 이하이므로 하계가 따른다. 상계를 위해 $p=\sqrt{W^2/\eta+w_*^2/4}$로 놓고 $t'=2p$에서 $a'=p+w_*/2$를 택한다. 각 분모는 $p^2-(w_j-w_*/2)^2\ge W^2/\eta$이므로 $g(t')\le\eta$이다.
+\end{proof}
+
+\begin{corollary}
+총비용이 $k=m+1$, $0\le m\le n$일 때 $B_0$에 이어 가중치가 가장 큰 $m$개 좌표를 읽는 방법이 적응적 절차를 포함한 모든 결정론적 좌표 관측 중에서 최적이다.
+\end{corollary}
+
+\begin{proof}
+$b$를 고정하고 추가 좌표 질문에 모두 0이라고 답한다. 남은 공 $\|x\|^2,\|z\|^2\le E-\eta|b|^2$에서 $\Delta$의 최댓값은 미관측 가중치에 대해 대칭이며 각 가중치가 증가할 때 감소하지 않는다. 최대점에서 음의 항이 있다면 해당 $x_j,z_j$를 모두 0으로 바꾸어 $\Delta$를 키울 수 있기 때문이다. 따라서 가중치가 가장 작은 $n-m$개를 미관측 집합에 남기면 각 $b$에서 지름이 최소이다. 질문이 더 적으면 서로 다른 좌표가 $m$개가 될 때까지 추가로 0을 부여한다. 남은 좌표를 어떻게 채워도 원래의 관측 경로를 그대로 따른다. 가장 작은 가중치들로 이루어진 미관측 집합에 앞 증명의 극값 $b$를 택하면 모든 절차에 대한 하계를 얻는다. 고정 설계가 이를 달성하며 전 좌표를 관측하는 경우는 자명하다.
+\end{proof}
+
+\section{임의의 선형 관측과 추가 가중합 하나의 효과}
+
+$u=(\sqrt{\eta}B_0,B_1,\dots,B_n)$, $Tu=(\sqrt{w_j}(B_j-B_0))_{j=1}^n$으로 둔다. $T^*T$의 고윳값과 가중치를 각각 $\lambda_1\ge\cdots\ge\lambda_{n+1}=0$, $w_{(1)}\ge\cdots\ge w_{(n)}$ 순서로 나열한다.
+
+\begin{proposition}
+$0\le k\le n$에서 임의의 선형 관측의 최소 오차는
+\[
+ e_k^{\rm lin}=\tfrac12 E\lambda_{k+1}
+\]
+이다. $0\le m\le n-2$일 때 $B_0$, 다른 좌표 최대 $m$개, 임의의 선형 범함수 하나를 총비용 $m+2$로 읽는 절차의 최소 오차는
+\[
+ \tfrac12 E w_{(m+2)}\le e_{m+2}^{\rm mix}\le\tfrac12 E w_{(m+1)}
+\]
+을 만족한다. 가장 큰 가중치 $m$개를 관측한 뒤 남은 가장 큰 두 가중치가 같으면 상계와 하계가 일치한다.
+\end{proposition}
+
+\begin{proof}
+정규직교 고유기저에서 처음 $k$개 좌표 $u'_j$를 읽고 그 에너지에 $\lambda_{k+1}(E-\sum_{j\le k}|u'_j|^2)/2$를 더한다. 나머지 에너지는 0과 이 보정량의 두 배 사이에 있다. 역으로 모든 답이 0인 경로를 따라가면 질문들의 공통 영공간과 처음 $k+1$개 고유모드가 생성하는 공간의 교집합에 영벡터 외의 벡터가 있다. 그 노름을 $\sqrt E$로 조정해 영벡터와 비교하면 하계를 얻는다.
+
+혼합 관측의 하계를 위해 $B_0=0$으로 두고 가중치가 큰 순서로 처음 $m+2$개 좌표에 국한한다. 모든 답이 0인 경로에서 유효한 제약은 최대 $m+1$개이다. 같은 영공간 논증으로 하계를 얻는다. 상계를 위해서는 가중치가 가장 큰 $m$개 좌표를 관측하고
+\[
+ \ell_H(B)=W^{-1}\sum_{j\in H}w_jB_j
+\]
+를 읽는다. 미관측 에너지는
+\[
+ |B_0|^2\sum_{j\in H}w_j-2W\operatorname{Re}(\overline{B_0}\ell_H(B))
+     +\sum_{j\in H}w_j|B_j|^2
+\]
+이다. 마지막 항만 미지이고 그 범위가 $[0,Ew_*]$에 포함되므로 이 구간의 중점을 더하면 충분하다.
+\end{proof}
+
+\begin{example}
+$M=5$, $E=\eta=1$인 순환 가중치를 택한다. 총비용 4의 좌표 관측에서는 가중치 $w_*=(5-\sqrt5)/10$인 항 하나를 남긴다. 스칼라 판정식에 $t=2w_*$, $a=t$를 넣고 하계를 이용하면 정보 반경은 $w_*$이다. 혼합 설계는 $B_0,B_1,B_4$와 $\ell_{\{2,3\}}$을 읽어 오차 $w_*/2$를 얻는다. 목표 행렬의 랭크가 4이므로 임의의 선형 관측 네 번으로는 오차 0을 달성한다.
+\end{example}
+
+\newpage
+\section{희소 순환 관측의 극한과 정밀도}
+
+$\eta=1$, $k\to\infty$, $k/M\to0$이라고 하자. 기준 외에 $m=2K$개 좌표를 관측하면 미관측 순환 거리는 $K+1$에서 시작한다. $L=\lfloor\sqrt{KM}\rfloor$까지 균일하게 $\sin(\pi j/M)\sim\pi j/M$이고 $L$ 뒤부터 $M/2$까지는 $\sin(\pi j/M)\ge2j/M$이다. 양 끝에서 합하면 짝이 없는 중앙 주파수가 최대 하나이므로
+\[
+ W^2\sim\frac{M^4}{8\pi^4}\sum_{j>K}j^{-4}
+       \sim \frac{M^4}{3\pi^4m^3},\qquad
+ w_*\sim\frac{M^2}{\pi^2m^2}
+\]
+이다. $W^2$에서 생략한 꼬리는 $O(M^4/L^3)$이다. 홀수 예산은 양옆 짝수 예산 사이에 끼워 같은 결과를 얻는다. 원논문 정리 15.2에 따르면 $1\le j<M$에서 $\lambda_j=(4\sin^2(\pi j/(2M)))^{-1}$이다. 좌표 관측에는 $m=k-1$, 혼합 설계에는 $m=k-2$를 대입하면
+\[
+ e_k^{\rm coord}\sim\frac{EM^2}{\sqrt3\,\pi^2k^{3/2}},
+ \qquad e_k^{\rm mix}\sim e_k^{\rm lin}\sim\frac{EM^2}{2\pi^2k^2}
+\]
+를 얻는다. 같은 비용에서 가중합 관측은 교차항에서 오는 주된 불확실성을 제거한다.
+
+이 고정 혼합 설계의 마지막 정규화된 측정에만 절대오차 $\delta$ 이하의 임의 잡음을 허용하자. 정보 반경 $r_\delta$에 대해
+\[
+ W\min\{E,\sqrt{2E}\,\delta\}\le r_\delta
+ \le Ew_*/2+2W\sqrt E\,\delta
+\]
+이다. 상계는 측정값을 대입하면 따른다. 하계를 위해 $B_0=\sqrt{E/2}$로 놓고 기준 외의 관측 좌표를 모두 0으로 둔다. $H$에서는 공통 부호로 $B_j=\pm\min\{\delta,\sqrt{E/2}\}\,w_j/W$를 택한다. 두 입력 모두 마지막 관측값 0을 허용하며 두 에너지 차이의 절반이 하계를 준다. 따라서 잡음이 없을 때의 하계까지 이용하면 이 구간에서 오차 차수가 $EM^2/k^2$로 유지될 필요충분조건은 $\delta=O(\sqrt{E/k})$이다.
+
+\section{선행 결과와의 관계}
+
+Magaril-Il'yaev와 Osipenko는 부정확한 푸리에 자료로 선형 목표량을 복원하는 문제와 관측할 주파수 대역의 선택을 연구했다 \cite{mo02,mo12}. 여기서는 공통 경계값이 이차 목표량에 들어가며 가중합 하나로 미관측 좌표에 선형인 교차항 전체가 결정된다. Foucart \cite{foucart}는 고정된 선형 관측에서 전역 최적 이차 추정량을 연구한다. 위의 두 매개변수 공식은 특정한 관측 집합의 반경을 결정하고 같은 비용에서 서로 다른 관측 선택을 비교한다. 원논문의 전 채널 공동 잡음, 실수 신호의 켤레대칭 제약, 산술 응용에는 각각의 모형이 필요하다. 여기서 비교한 복소 입력의 최악오차만으로 특정 소수 수열의 성질을 추론할 수 없다.
+
+\begin{thebibliography}{3}
+\bibitem{foucart}
+S.~Foucart, \href{https://foucart.github.io/publi/OR_QuadraticQ_v3.pdf}{Worst-case-optimal estimation of a quadratic form by quadratic functionals of its linear observations}, author manuscript.
+\bibitem{mo02}
+G.~G.~Magaril-Il'yaev and K.~Yu.~Osipenko, Optimal recovery of functions and their derivatives from Fourier coefficients prescribed with an error, \emph{Sb. Math.} 193 (2002), 387--407.
+\href{https://doi.org/10.1070/SM2002v193n03ABEH000637}{doi:10.1070/SM2002v193n03ABEH000637}.
+\bibitem{mo12}
+G.~G.~Magaril-Il'yaev and K.~Yu.~Osipenko, How best to recover a function from its inaccurately given spectrum? \emph{Math. Notes} 92 (2012), 51--58.
+\href{https://doi.org/10.1134/S0001434612070061}{doi:10.1134/S0001434612070061}.
+\end{thebibliography}
+\end{document}

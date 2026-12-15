@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\linespread{1.035}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={The precision needed to certify a quantized arithmetic volume},pdfsubject={Information-based complexity, LATTICE GRAPHS},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad LATTICE GRAPHS}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{Research collection}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/papers/physics/Prime_Generator_Dimension_EN.pdf}}{Original manuscript}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}Yun Jong Seok \quad / \quad 16 December 2026 \quad / \quad Extended edition · Preprint}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}Abstract\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{The precision needed to certify a quantized arithmetic volume}
+\Summary{A small error near an integer height can change a lattice volume by a full cell. The logarithmic representation of the heights suggests a finite family of rational inputs. For this family we determine the exact worst-case precision cost of certifying the volume and the maximum height, allowing adaptive requests and bounded errors.}
+\Keywords{lattice volume, quantization, rational height, variable precision}
+
+\section{A finite family containing the arithmetic columns}
+Fix $d,L\ge1$ integral, $N=L^d$ and $\eta\in\{-1,1\}$. Equation (4.2) of the accompanying article gives
+\[
+ \eta m B(m)=\log R_m,\qquad
+ R_m=\left(\prod_{k=1}^{m-1}\frac{L_k}{L_{\lfloor k/2\rfloor}^{\,2}}\right)^{\!\eta},
+ \qquad L_k=\operatorname{lcm}(1,\ldots,k),\quad L_0=1 .
+\]
+Both numerator and denominator are bounded by $U_m=\prod_{k=1}^{m-1}(k!)^2$ since $L_k\le k!$. Smaller valid bounds may be used.
+
+For arbitrary integers $U_m\ge1$ let each $r_m$ vary independently over
+$\mathcal R_m=\{p/q:1\le p,q\le U_m,\ p,q\in\mathbb N\}$. Define
+\[
+ b_m(r)=\left\lfloor (\log r)_+/m\right\rfloor,\qquad
+ V=\sum_{m=1}^N b_m(r_m),\qquad H=\max_{1\le m\le N} b_m(r_m).
+\]
+The choice $r_m=R_m$ recovers (1.2) under the stated bounds. A query at cell $m$ and integer precision $b\ge1$ returns $y$ with $|y-\log r_m|\le2^{-b}$ at cost $b$. The goal is exact recovery of the pair $(V,H)$ for every input and every allowed error.
+
+\section{A separation formula}
+If $b_m$ is constant on $\mathcal R_m$, set $c_m=0$. Otherwise set
+\[
+ \delta_m=\min_{\substack{r,s\in\mathcal R_m\\ b_m(r)\ne b_m(s)}}
+ |\log r-\log s|,\qquad
+ c_m=\min\{b\in\mathbb N:b\ge1,\ 2^{1-b}<\delta_m\}.
+\]
+\begin{theorem}
+The minimum worst-case total cost of deterministic adaptive certification is $\sum_{m=1}^N c_m$. The same formula holds for $V$ alone. For every nonconstant cell,
+\[
+ c_m\le 2+\lceil 2\log_2 U_m\rceil .
+\]
+If $U_m\ge2(e^m+2)$, the cell is nonconstant and $c_m>\log_2 U_m$.
+\end{theorem}
+\begin{proof}
+At precision $c_m$ one reading determines the height since no two candidates of different heights can both be consistent with it. Constant cells need no reading. This gives the upper bound by summation.
+
+In each nonconstant cell fix a pair attaining $\delta_m$. For a request of precision below $c_m$, answer by the midpoint of the two logarithms. For a request at or above $c_m$, give the first logarithm exactly. These answers are all valid for the first choices. If a cell receives no query reaching $c_m$, its second choice remains possible with the identical transcript, including the adaptive selection of cells. Changing just that input changes $V$. Exact certification therefore forces at least the claimed cost on this transcript. Equality at $2^{1-b}=\delta_m$ still allows a common midpoint, explaining the strict inequality.
+
+For $p/q>u/v$ in $\mathcal R_m$,
+\[
+ \log\frac{pv}{uq}\ \ge\ \frac{pv-uq}{pv}\ \ge\ U_m^{-2}.
+\]
+This proves the upper bound for $c_m$. For the lower bound write $U=U_m$ and choose $q=\lfloor(U-1)e^{-m}\rfloor$, $p=\lceil qe^m\rceil-1$. Under the size assumption, $q\ge1$, $p\ge U-2-e^m\ge U/2$ and $p+1\le U$. The fractions $p/q<e^m\le(p+1)/q$ give different heights, so $\delta_m\le\log(1+1/p)<2/U$. It follows that $2^{1-c_m}<2/U$.
+\end{proof}
+
+\begin{example}
+In the auxiliary cell $m=1$, $U_1=3$, the largest ratio of height zero is $2$ and the smallest of height one is $3$. Thus $\delta_1=\log(3/2)$ lies strictly between $1/4$ and $1/2$, and $c_1=3$.
+\end{example}
+
+\section{Application to finite certificates}
+This is a cost in supplied precision units. The finite candidate tables and real comparisons are free in this model. For the arithmetic columns, the recurrence in Lemma 6.3 uses shared prime data, and a single enclosure with matching endpoint heights already certifies that cell. Independence of the rational inputs is essential to the lower bound. The precision estimate gives a sufficient information budget for each fixed lattice size and makes no inference about the growth exponents (1.3)--(1.4) or the arithmetic hypothesis of Theorem 6.1.
+\end{document}

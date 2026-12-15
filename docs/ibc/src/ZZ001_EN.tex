@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\linespread{1.035}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={Recovering a vector and its energy from a shared residual},pdfsubject={Information-based complexity, 001},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad 001}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{Research collection}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/ZZ001/Paper_EN.pdf}}{Original manuscript}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}Yun Jong Seok \quad / \quad 16 December 2026 \quad / \quad Extended edition · Preprint}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}Abstract\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{Recovering a vector and its energy from a shared residual}
+\Summary{Several instruments use the same auxiliary measurements. How many readings suffice to recover a vector, or just its squared norm, under bounded joint noise? We compute both minimax errors on the unit ball. A single optimal design serves the two targets, although their errors saturate at different noise levels. We compare auxiliary measurements that preserve the original upper bound on measured energy with arbitrary linear contractions. The distinction can decide whether a tolerance is attainable.}
+\Keywords{optimal recovery, noisy information, common residual, energy estimation, singular values}
+
+\section{What is being estimated?}
+
+An instrument can lose half the input energy and still identify the input exactly. For instance, if $T=I/\sqrt{2}$, multiplication by $\sqrt{2}$ recovers every vector from the noiseless output. With noise the same operation amplifies the disturbance. We therefore ask for the error of the best decoder for each of two targets, allowing the decoder to depend on the instrument.
+
+Let $H$ be an $n$-dimensional real or complex Hilbert space, $n\ge1$. The available instruments $T_i:H\to K_i$ are linear contractions between finite-dimensional Hilbert spaces. Their defects have a least and a greatest member in the order of quadratic forms,
+\[
+  L=A_a\le A_i=I-T_i^*T_i\le A_b=U .
+\]
+The index $i$ is known when decoding. The same linear map $R:H\to\mathbb F^m$ must be chosen in advance for all $i$, where $\mathbb F$ is the scalar field. Each extra scalar costs one unit, and the base instrument is given. For $0\le m\le n$ the data are
+\[
+  y=V_i x+e,\qquad V_i x=(T_i x,Rx),\qquad
+  \|x\|\le1,\qquad \|e\|\le\sigma .
+\]
+Here $\sigma\ge0$ bounds the joint Euclidean noise on both blocks. A complex scalar counts as one complex reading. We consider two classes of designs,
+\[
+ \mathcal C_m=\{R:R^*R\le L\},\qquad
+ \mathcal D_m=\{R:R^*R\le I\}.
+\]
+In $\mathcal C_m$ the two noiseless blocks together never overcount energy. In $\mathcal D_m$ only the auxiliary block is required to be contractive. The gain constraint fixes the scale of the noise. For example, with unrestricted gain and $m=n$, $R=tI$ gives vector error at most $\sigma/t$ for any $t>0$.
+
+Following the worst-case formulation of Plaskota \cite{plaskota}, define the radius for fixed $R$ and the minimal error for a design class $\mathcal A_m$ by
+\[
+ r(S,R)=\inf_{(\phi_i)}\ \sup_{i,\ \|x\|\le1,\ \|e\|\le\sigma}
+       \|S(x)-\phi_i(V_ix+e)\|,\qquad
+ e_m(S,\mathcal A)=\inf_{R\in\mathcal A_m}r(S,R).
+\]
+The decoders are arbitrary deterministic maps. We use $S_X(x)=x$ with the Hilbert norm and $S_Q(x)=\|x\|^2$ with absolute error.
+
+\section{Exact radii for a fixed design}
+
+Put $s^2=\lambda_{\min}(I-U+R^*R)$. Since $V_i^*V_i\ge V_b^*V_b$, the number $s$ is the smallest gain over all instruments and all unit vectors. For $s>0$ set $u=\min\{1,\sigma/s\}$, and set $u=1$ when $s=0$, including at zero noise. Write $z_+=\max\{z,0\}$.
+
+\begin{theorem}
+For every fixed linear auxiliary map,
+\[
+ r(S_X,R)=u,\qquad
+ r(S_Q,R)=\frac{1-(1-2u)_+^2}{2}.
+\]
+Thus maximal uncertainty in the energy begins at $\sigma=s/2$ for $s>0$, whereas maximal uncertainty in the vector begins at $\sigma=s$.
+\end{theorem}
+
+\begin{proof}
+Take a unit vector $v$ with $\|V_bv\|=s$. Both $uv$ and $-uv$ can produce the zero datum, so every vector decoder incurs error at least $u$. The zero decoder attains the bound when $u=1$. Otherwise the left inverse $(V_i^*V_i)^{-1}V_i^*$ has norm at most $1/s$ and gives the desired upper bound.
+
+For the scalar target, at each feasible datum take the midpoint of the least and greatest squared norms compatible with that datum. These values exist by compactness, and no answer can have error below half their difference on both endpoints. Two compatible vectors $x,z$ satisfy $\|V_i(x-z)\|\le2\sigma$. Hence $|\|x\|-\|z\||\le 2u$, using the unit ball when $s=0$ or $u=1$. For $0\le p\le q\le1$ with $q-p\le2u$,
+\[
+ q^2-p^2\le q^2-(q-2u)_+^2\le 1-(1-2u)_+^2 ,
+\]
+since the middle expression increases with $q$. Equality is attained by $v$ and $(1-2u)_+v$ at instrument $b$. The midpoint of their two noiseless data lies within $\sigma$ of each, also when $s=0$. This proves sharpness.
+\end{proof}
+
+\section{Choosing the shared measurements}
+
+Write $\lambda_1\ge\cdots\ge\lambda_n$ for the eigenvalues of $U$ and set $\lambda_{n+1}=0$. The following result reduces both optimizations over maps and decoders to one number.
+
+\begin{theorem}
+For either class, the minimal errors are given by the preceding theorem with $s$ replaced by the maximal gain $s_{\mathcal A,m}$, where
+\[
+\begin{aligned}
+ s_{\mathcal C,m}^2&=1-\max\{\|U-L\|,\lambda_{m+1}\},\\
+ s_{\mathcal D,m}^2&=
+ \begin{cases}1-\lambda_{m+1},&m<n,\\
+               2-\lambda_1,&m=n .
+ \end{cases}
+\end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+Both errors decrease weakly with $s$. Write $P=R^*R$. Every positive semidefinite $P$ of rank at most $m$ factors in this way. For $m<n$, $\ker P$ meets the span of the first $m+1$ eigenvectors of $U$ in a nonzero vector, giving $s^2\le 1-\lambda_{m+1}$. For $\mathcal D_m$ the projection onto the first $m$ eigenvectors attains this bound. On that subspace the squared gain is at least one. For $m=n$, $P\le I$ yields the bound $2-\lambda_1$ attained at $P=I$.
+
+For $\mathcal C_m$, $P\le L$ gives $s^2\le 1-\|U-L\|$. Put $d=\max\{\|U-L\|,\lambda_{m+1}\}$ and $C=L+\tau I$, $\tau>0$. Since $U-dI\le L$, the matrix $B=C^{-1/2}(U-dI)C^{-1/2}$ satisfies $B\le I$. Let $B_+$ retain its positive eigenvalues and set all others to zero. Then
+\[
+ P_\tau=C^{1/2}B_+C^{1/2},\quad
+ 0\le P_\tau\le C,\quad P_\tau\ge U-dI,\quad
+ \operatorname{rank}P_\tau=\#\{j:\lambda_j>d\}\le m.
+\]
+The rank identity follows from invariance of inertia under invertible congruence. A subsequential limit as $\tau\downarrow0$ has rank at most $m$ by continuity of minors, satisfies $0\le P\le L$ and gives $s^2\ge1-d$. This is the construction of Theorem~3.1 of the accompanying paper, now applied to both recovery tasks.
+\end{proof}
+
+\section{From error to information cost}
+
+The information complexity is the least $m$ with $e_m\le\varepsilon$, or $+\infty$ if none exists. For vector tolerance $0<\varepsilon<1$ put $t=\varepsilon$. For energy tolerance $0<\varepsilon<1/2$ put
+\[
+ t=\frac{1-\sqrt{1-2\varepsilon}}{2}.
+\]
+For $\sigma>0$, either test becomes $s_{\mathcal A,m}\ge\sigma/t$. In particular, putting $d_0=1-(\sigma/t)^2$, we obtain
+\[
+ n_{\mathcal C}(\varepsilon)=
+ \begin{cases}
+ +\infty,& d_0<\|U-L\|,\\
+ \#\{j:\lambda_j>d_0\},&d_0\ge\|U-L\|.
+ \end{cases}
+\]
+For $\mathcal D$ the same gain test uses the separate full-rank case above. A tolerance at least the maximal radius costs zero. At positive noise, zero error is impossible. At zero noise, any tolerance below the maximal radius requires and suffices to have $s_{\mathcal A,m}>0$.
+
+\begin{example}
+In the first example of \S4 of the accompanying paper, $L=\operatorname{diag}(4/5,1/10)$ and $U=\operatorname{diag}(1,3/10)$. For $m=0,1,2$ the optimal squared gains are $(0,7/10,4/5)$ in $\mathcal C$ and $(0,7/10,1)$ in $\mathcal D$. At $\sigma=1/10$ the vector tolerance $1/10$ and the energy tolerance $9/50$ both require $s\ge1$. Each costs two readings in $\mathcal D$ and is infeasible in $\mathcal C$.
+\end{example}
+
+The distinction concerns which measurements are allowed. Both classes permit arbitrary reconstruction. The loss in the original energy identity, the vector error after decoding and the error of an energy estimate are three different quantities.
+
+\begin{thebibliography}{1}
+\bibitem{plaskota}
+L.~Plaskota, \emph{Noisy Information and Computational Complexity}, Cambridge University Press, 1996, Ch.~2, pp.~5--120.
+\href{https://doi.org/10.1017/CBO9780511600814.003}{doi:10.1017/CBO9780511600814.003}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\linespread{1.035}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={Optimal refinement of overlapping prime-sum observations},pdfsubject={Information-based complexity, DILATIONS},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad DILATIONS}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{Research collection}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/rh-dilations/RH_EN.pdf}}{Original manuscript}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}Yun Jong Seok \quad / \quad 16 December 2026 \quad / \quad Extended edition · Preprint}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}Abstract\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{Optimal refinement of overlapping prime-sum observations}
+\Summary{A single prime sum can enter several three-scale differences, sometimes with opposite signs. We determine the exact deterministic error for recovering both signed profiles from a table of enclosures and a limited number of exact entries. A parity rule aligns all row errors at once. The resulting bound also gives finite error bars for the logarithmic statistic used in zero detection.}
+\Keywords{optimal recovery, prime sums, dilation, sparse sampling, deterministic error}
+
+\section{Information shared between scales}
+The prime sum in (1.1) of the accompanying article is
+\(A(m)=\sum_{p\le m}(1-\{m/p\})\log p\), with \(p\) prime.
+To evaluate the two signs in (1.6), fix \(Y>1\), \(\lambda>1\), \(b\in\mathbb R\) and an increasing sequence of positive integers \(n_j\). Write
+\[
+ J=\{j:Y\le n_j\le Y^\lambda\},\quad
+ a_j=n_j^{-b}\log(n_{j+1}/n_j),\qquad
+ M=\bigcup_{j\in J}\{n_j,16n_j,81n_j\}.
+\]
+Suppose we are given centers \(c_m\in\mathbb R\) and finite radii \(d_m\ge0\).
+The input class consists of all real tables \(x\) with \(|x_m-c_m|\le d_m\) for \(m\in M\). One query reveals one exact entry, reusable in every row. The target is the full array
+\[
+ B_j(x)=15x_{n_j}-6x_{16n_j}+x_{81n_j}=\sum_{m\in M}C_{jm}x_m,
+ \qquad T(x)_{j,\eta}=a_j[\eta B_j(x)]_+,\quad \eta=\pm1,
+\]
+where \([z]_+=\max(z,0)\). For \(x=A\) these are the contributions of (1.3) to (1.6). Let \(e_k\) be the infimum, over deterministic algorithms using at most \(k\) adaptive queries, of the worst-case \(\ell_1\) error on this array. Postprocessing is unrestricted.
+
+\begin{theorem}
+Put \(s_m=d_m\sum_{j\in J}a_j|C_{jm}|\) and arrange these scores as \(s_{(1)}\ge\cdots\ge s_{(|M|)}\). Then
+\[
+                 e_k=\sum_{i>k}s_{(i)} .
+\]
+Querying the \(k\) highest scores, or all entries if fewer, and retaining the other centers is optimal.
+\end{theorem}
+\begin{proof}
+The two-part encoding \(z\mapsto([z]_+,[-z]_+)\) preserves distances from the real line to \(\ell_1^2\). Thus, for a queried set \(Q\), the triangle inequality bounds the error of the proposed reconstruction by \(\sum_{m\notin Q}s_m\).
+
+Follow any algorithm on the center table and let \(Q\) be its queried indices. With \(v_2(m)\) the exponent of two in \(m\), define
+\[
+ \sigma_m=(-1)^{\lfloor v_2(m)/4\rfloor},\qquad
+ h_m=d_m\sigma_m\,\mathbf 1_{\{m\notin Q\}} .
+\]
+Multiplication by \(16\) reverses the sign and multiplication by \(81\) preserves it. Consequently every nonzero term in \(B_j(h)\) has sign \(\sigma_{n_j}\), even when rows share entries. The two tables \(c\pm h\) produce exactly the same responses along this path. Their target distance equals
+\[
+ 2\sum_{j\in J}a_j|B_j(h)|=2\sum_{m\notin Q}s_m .
+\]
+A common answer incurs at least half this distance on one table. Removing at most \(k\) scores leaves at least the stated tail.
+\end{proof}
+
+\section{A finite error bar for each sign}
+Let \(S_\eta=\sum_{j\in J} T(x)_{j,\eta}\) and let \(\widehat S_\eta\) be the sum from the proposed reconstruction. If \(x=A\) lies in the supplied box, then
+\[
+ \frac{\log(1+[\widehat S_\eta-e_k]_+)}{\log Y}
+ \le \frac{\log(1+S_\eta)}{\log Y}
+ \le \frac{\log(1+\widehat S_\eta+e_k)}{\log Y}.
+\]
+Indeed summation at either sign has norm one for nonempty \(J\), and empty windows give zero throughout. The exact minimax assertion concerns the array. A single sum may admit a smaller error.
+
+\begin{example}
+Take \(Y=16,\lambda=2,b=1/2\), consecutive grid points \(16,256,4096\) and \(d_m=\sqrt m\). Each of the two rows contributes \(15,24,9\) in units of \(\log16\). The shared entry \(256\) has score \(39\log16\), so one exact query reduces \(e_0=96\log16\) to \(e_1=57\log16\).
+\end{example}
+
+The lower bound uses the whole box of possible tables. It does not charge for generating the enclosures or computing a prime sum. A finite interval gives no convergence rate for (1.7). The grid condition (1.5) and the hypotheses of Theorem 1.2 still govern the limiting statement.
+\end{document}

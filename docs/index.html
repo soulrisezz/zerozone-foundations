@@ -145,7 +145,18 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 @media(max-width:470px){.lean-jump{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:3px 8px}.lean-jump a{justify-content:center}.lean-jump .read{grid-column:1/-1}.lean-feature .wrap{padding-bottom:9px}.lean-jump .source:last-child{border-left:1px solid #9fc8c9}}
 @media(max-width:355px){.lean-jump a{font-size:13px}.lean-jump .read{padding-inline:10px}.lean-jump{column-gap:13px}}
 </style>
-</head>
+<style>
+.ibc-head{display:block;margin:0;padding:0;background:#daeeeb;border-bottom:1px solid #95bbb9;color:#123e4a;font:500 15px/1.6 system-ui,'Apple SD Gothic Neo',sans-serif}
+.ibc-head .ibc-box{margin:auto;width:min(1160px,90%);padding:6px 0;display:flex;gap:0 24px;align-items:center;flex-wrap:wrap}
+.ibc-head .ibc-box div{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ibc-head .ibc-box b{color:#0c4951;font:bold 13px/1.6 Arial,sans-serif;letter-spacing:.08em}
+.ibc-head .ibc-box a{display:inline-block;color:#114a57;min-height:44px;padding:10px 0;text-decoration:none;white-space:normal;font-weight:600}
+.ibc-head .ibc-box a:hover,.ibc-head .ibc-box a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){.ibc-head .ibc-box{gap:0 12px;padding:3px 0;font-size:13px}.ibc-head .ibc-box a{flex:1;min-width:0}.ibc-head .ibc-box div{gap:10px;width:100%}.ibc-head .ibc-box div a{flex:none}.ibc-head .ibc-box div b{font-size:11px}.ibc-head .ibc-box>div{border-top:1px solid #b1cccb}}
+</style><style>
+@media(max-width:850px){#rh-final-research .release{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:520px){.file-row.ibc-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.file-row.ibc-row>span{grid-column:1/-1}.file-row.ibc-row a{margin-left:0}}
+</style></head>
 <body>
 <a class="skip" href="#main"><span lang="ko">본문으로 이동</span><span lang="en">Skip to content</span></a>
 <header class="top">
@@ -160,7 +171,7 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 </nav>
 <div class="languages" aria-label="Language"><button type="button" id="ko" aria-pressed="true" lang="ko-KR">KO</button><button type="button" id="en" aria-pressed="false" lang="en-US">EN</button></div>
 </div></header>
-<main id="main">
+<main id="main"><aside class="ibc-head"><div class="ibc-box"><b>IBC</b><a href="ibc/"><span lang="ko">정보기반복잡도 확장판 &nbsp; · &nbsp; 논문 17편과 보론 2편</span><span lang="en">Information-based complexity &nbsp; · &nbsp; 17 papers and two supplements</span> <span aria-hidden="true">↗</span></a></div></aside>
 <section class="lean-feature" id="lean" aria-labelledby="lean-title">
 <div class="wrap">
 <div class="lean-intro">
@@ -205,6 +216,7 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 <a class="cta" style="background:var(--teal);color:white" href="rh-dilations/"><span lang="ko">그래프와 개정 논문 보기</span><span lang="en">Explore the graph and revised paper</span> ↗</a>
 </div><div class="files" style="margin-top:0">
 <div class="file-row"><span lang="ko">논문 PDF</span><span lang="en">Paper PDF</span><a href="rh-dilations/RH_KO.pdf">KO · 19p</a><a href="rh-dilations/RH_EN.pdf">EN · 20p</a></div>
+<div class="file-row ibc-row"><span lang="ko"> IBC 확장판</span><span lang="en"> IBC edition</span><a href="ibc/editions/Dilations_KO.pdf">한국어 PDF ↗</a><a href="ibc/editions/Dilations_EN.pdf">English PDF ↗</a></div>
 <div class="file-row"><span lang="ko">시각 해설 HTML</span><span lang="en">Interactive guide</span><a href="rh-dilations/RH_Guide_KO.html">KO</a><a href="rh-dilations/RH_Guide_EN.html">EN</a></div>
 <div class="file-row"><span lang="ko">해설서 PDF</span><span lang="en">Guide PDF</span><a href="rh-dilations/RH_Guide_KO.pdf">KO · 10p</a><a href="rh-dilations/RH_Guide_EN.pdf">EN · 10p</a></div>
 <div class="file-row"><span lang="ko">논문·해설·원본·검산</span><span lang="en">Papers, guides, sources &amp; checks</span><a download href="rh-dilations/RH_Public_20261216.zip">ZIP</a></div>
@@ -217,6 +229,10 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 <div class="files" style="margin-top:0"><div class="file-row"><span lang="ko">해설서 HTML</span><span lang="en">Online guide</span><a href="rh-formal/Guide/Prime_Fluctuations_Research_Guide_KO.html">KO</a><a href="rh-formal/Guide/Prime_Fluctuations_Research_Guide_EN.html">EN</a></div>
 <div class="file-row"><span lang="ko">해설서 PDF</span><span lang="en">Guide PDF</span><a href="rh-formal/Guide/Prime_Fluctuations_Research_Guide_KO.pdf">KO · 13p</a><a href="rh-formal/Guide/Prime_Fluctuations_Research_Guide_EN.pdf">EN · 13p</a></div>
 <div class="file-row"><span lang="ko">한영 논문과 보론</span><span lang="en">Papers and supplements</span><a href="rh-formal/R10/R10_Papers_KO_EN.zip">R10 ZIP</a><a href="rh-formal/R13/R13_Papers_KO_EN.zip">R13 ZIP</a></div>
+<div class="file-row ibc-row"><span lang="ko">R10 · I IBC 확장판</span><span lang="en">R10 · I IBC edition</span><a href="ibc/editions/R10-Selection_KO.pdf">한국어 PDF ↗</a><a href="ibc/editions/R10-Selection_EN.pdf">English PDF ↗</a></div>
+<div class="file-row ibc-row"><span lang="ko">R10 · II IBC 확장판</span><span lang="en">R10 · II IBC edition</span><a href="ibc/editions/R10-Transfer_KO.pdf">한국어 PDF ↗</a><a href="ibc/editions/R10-Transfer_EN.pdf">English PDF ↗</a></div>
+<div class="file-row ibc-row"><span lang="ko">R13 · I IBC 확장판</span><span lang="en">R13 · I IBC edition</span><a href="ibc/editions/R13-Comparison_KO.pdf">한국어 PDF ↗</a><a href="ibc/editions/R13-Comparison_EN.pdf">English PDF ↗</a></div>
+<div class="file-row ibc-row"><span lang="ko">R13 · II IBC 확장판</span><span lang="en">R13 · II IBC edition</span><a href="ibc/editions/R13-Foundations_KO.pdf">한국어 PDF ↗</a><a href="ibc/editions/R13-Foundations_EN.pdf">English PDF ↗</a></div>
 <div class="file-row"><span lang="ko">Lean 4 형식증명 원전</span><span lang="en">Lean 4 formal proof</span><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Main.lean#L4-L8">Main.lean</a><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/README.md#checks"><span lang="ko">검증 기록</span><span lang="en">Checks</span></a></div>
 <div class="record">
 <p lang="ko"><a href="https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/README.md">lsernau/grh-lean</a>은 Levent Alpöge와 Claude의 논증을 Lean 4로 다시 작성한 단축판입니다. MIT의 Andrew Sutherland는 이 저장소의 두 판에서 리만 가설을 포함한 다섯 정리를 확인하고 <a href="https://math.mit.edu/~drew/shortgrh/">Lean 커널 재검증 결과</a>를 공개했습니다.</p>
@@ -233,6 +249,8 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 <p class="note" lang="ko">동치의 증명과 RH 아래의 무한 척도 부등식은 구분됩니다. 동료심사 전 원고로서 전체 척도의 충분조건이 무조건 성립한다고 주장하지 않습니다.</p><p class="note" lang="en">Equivalences are distinguished from unbounded-scale inequalities under RH. This author manuscript does not establish the sufficient condition unconditionally at all scales.</p>
 </div><div>
 <div class="files" style="margin-top:0"><div class="file-row"><span lang="ko">최종 주논문 PDF</span><span lang="en">Final manuscript PDF</span><a href="rh-final/Manuscript/Manuscript_KO.pdf">KO · 17p</a><a href="rh-final/Manuscript/Manuscript_EN.pdf">EN · 18p</a></div>
+<div class="file-row ibc-row"><span lang="ko"> IBC 확장판</span><span lang="en"> IBC edition</span><a href="ibc/editions/Remainders_KO.pdf">한국어 PDF ↗</a><a href="ibc/editions/Remainders_EN.pdf">English PDF ↗</a></div>
+<div class="file-row ibc-row"><span lang="ko">보론 IBC 확장판</span><span lang="en">Supplement IBC edition</span><a href="ibc/editions/Remainders-Supplement_KO.pdf">한국어 PDF ↗</a><a href="ibc/editions/Remainders-Supplement_EN.pdf">English PDF ↗</a></div>
 <div class="file-row"><span lang="ko">시각 해설 HTML</span><span lang="en">Visual guide HTML</span><a href="rh-final/Guide/Visual_Guide_KO.html">KO</a><a href="rh-final/Guide/Visual_Guide_EN.html">EN</a></div>
 <div class="file-row"><span lang="ko">공개 연구자료 일괄 다운로드</span><span lang="en">Download all public materials</span><a href="rh-final/ZEROZONE_RH_Final_Public_20261215.zip" download>ZIP</a></div></div>
 <a class="cta" style="background:var(--teal);color:white" href="rh-final/"><span lang="ko">최종 논문 전용 페이지</span><span lang="en">Final manuscript research page</span><span aria-hidden="true">↗</span></a>
@@ -249,6 +267,7 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 <p lang="ko">관측값이 0인 입력들의 구조, 원래 입력의 정확한 복원 조건, 여러 관측에 공통으로 적용할 잔여의 최적 손실을 다룹니다. 논문과 해설서를 함께 읽으며 정의, 가정, 예시와 증명을 비교할 수 있습니다.</p><p lang="en">The paper studies inputs compatible with zero readings, exact reconstruction, and optimal loss when multiple observations share a residual. Read the papers alongside illustrated examples to examine definitions, hypotheses, and proofs.</p>
 <div class="files">
 <div class="file-row"><span lang="ko">학술 논문 (PDF)</span><span lang="en">Research paper (PDF)</span><a href="ZZ001/Paper_KO.pdf" aria-label="한국어 논문 PDF">한국어 ↗</a><a href="ZZ001/Paper_EN.pdf" aria-label="English paper PDF">English ↗</a></div>
+<div class="file-row ibc-row"><span lang="ko"> IBC 확장판</span><span lang="en"> IBC edition</span><a href="ibc/editions/ZZ001_KO.pdf">한국어 PDF ↗</a><a href="ibc/editions/ZZ001_EN.pdf">English PDF ↗</a></div>
 <div class="file-row"><span lang="ko">시각 해설 (PDF)</span><span lang="en">Visual guide (PDF)</span><a href="ZZ001/Guide_KO.pdf" aria-label="한국어 해설 PDF">한국어 ↗</a><a href="ZZ001/Guide_EN.pdf" aria-label="English guide PDF">English ↗</a></div>
 <div class="file-row"><span lang="ko">시각 실험 (HTML)</span><span lang="en">Visual experiments (HTML)</span><a href="ZZ001/Explore.html"><span lang="ko">실험실 열기 ↗</span><span lang="en">Open lab ↗</span></a></div>
 </div>
@@ -277,6 +296,7 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 </div>
 <div class="files">
 <div class="file-row"><span lang="ko">학술 논문 (PDF)</span><span lang="en">Research paper (PDF)</span><a href="ZZ002/article/Boundary_Coupled_Fourier_KO.pdf" aria-label="제2호 한국어 논문 PDF">한국어 ↗</a><a href="ZZ002/article/Boundary_Coupled_Fourier_EN.pdf" aria-label="Paper 002 English PDF">English ↗</a></div>
+<div class="file-row ibc-row"><span lang="ko"> IBC 확장판</span><span lang="en"> IBC edition</span><a href="ibc/editions/ZZ002_KO.pdf">한국어 PDF ↗</a><a href="ibc/editions/ZZ002_EN.pdf">English PDF ↗</a></div>
 <div class="file-row"><span lang="ko">시각 해설</span><span lang="en">Visual guide (Korean)</span><a href="ZZ002/guide/Fourier_Visual_Guide_KO.pdf">PDF ↗</a><a href="ZZ002/guide/Fourier_Visual_Guide_KO.html">HTML ↗</a></div>
 <div class="file-row"><span lang="ko">재현 코드 및 결과</span><span lang="en">Reproduction</span><a href="https://github.com/soulrisezz/zerozone-foundations/tree/main/docs/ZZ002/reproduction">GitHub ↗</a></div>
 <div class="file-row"><span lang="ko">전체 공개자료</span><span lang="en">All public materials</span><a href="ZZ002/ZEROZONE_002_Fourier_Public_20261215.zip" download>ZIP ↓</a></div>
@@ -340,7 +360,7 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 const root=document.documentElement, $=id=>document.getElementById(id);
 let lang=root.lang;
 function setLanguage(next){
- lang=next;root.lang=lang;root.dataset.lang=lang;document.querySelectorAll('a[href^=papers],a[href="rh-dilations/"],a[href^="rh-dilations/?"],a[href="rh-formal/"],a[href^="rh-formal/?"],a[href="rh-final/"],a[href^="rh-final/?"]').forEach(a=>{const h=a.getAttribute('href').split('?')[0];a.setAttribute('href',h+(lang==='en'?'?lang=en':h==='rh-formal/'?'?lang=ko':''));});
+ lang=next;root.lang=lang;root.dataset.lang=lang;document.querySelectorAll('a[href^=papers],a[href="ibc/"],a[href^="ibc/?"],a[href="rh-dilations/"],a[href^="rh-dilations/?"],a[href="rh-formal/"],a[href^="rh-formal/?"],a[href="rh-final/"],a[href^="rh-final/?"]').forEach(a=>{const h=a.getAttribute('href').split('?')[0];a.setAttribute('href',h+(lang==='en'?'?lang=en':h==='rh-formal/'?'?lang=ko':''));});
  ['ko','en'].forEach(key=>$(key).setAttribute('aria-pressed',String(key===lang)));
  $('theorem-paper').href=lang==='en'?'ZZ001/Paper_EN.pdf':'ZZ001/Paper_KO.pdf';
  document.title=lang==='ko'?'ZEROZONE Research · 없음은 없다':'ZEROZONE Research · Nothingness does not exist';

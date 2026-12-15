@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\linespread{1.035}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={Optimal noisy measurements of an odd-prime reflection},pdfsubject={Information-based complexity, PAPER 03},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad PAPER 03}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{Research collection}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/papers/03/Prime_Residues_and_Mellin_Poles_EN.pdf}}{Original manuscript}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}Yun Jong Seok \quad / \quad 16 December 2026 \quad / \quad Extended edition · Preprint}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}Abstract\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{Optimal noisy measurements of an odd-prime reflection}
+\Summary{How accurately does a finite collection of prime reflections locate a real displacement from the centre? With a joint Euclidean noise budget and disjoint measurement blocks, a single sum over the smallest odd primes attains the minimax error. We also determine the exact error for separate readings and the precision limit imposed by the infinite series.}
+\Keywords{prime zeta function, optimal recovery, deterministic noise, inverse stability}
+
+\section{Observation design}
+
+Fix $0<a<1/2$ and an unknown displacement $h\in[-a,a]$. For each odd prime $p$ let
+\[
+ f_p(h)=p^{-2+2h}-p^{-2-2h}=2p^{-2}\sinh(2h\log p).
+\]
+By equations (1) and (5) of the accompanying article, their sum is $-B_o(h)$. The input here is a real parameter. It is not necessary to assume that it arises from a zeta zero.
+
+One measurement returns
+\[
+ y_j=\sum_{p\in I_j}w_{jp}f_p(h)+e_j,\qquad
+ |w_{jp}|\leq 1,\qquad \sum_j |e_j|^2\leq\delta^2 .
+\]
+All quantities are real, $\delta\geq0$, and the nonempty finite blocks $I_j$ are disjoint. A deterministic algorithm can adapt its blocks and weights to earlier readings. Each prime used costs one unit, with total cost at most $n\geq1$. Grouping occurs before noise enters. The minimax error is the infimum over designs and estimates of the largest absolute error in $h$ over parameters and admissible noise.
+
+Write $p_1=3,p_2=5,\ldots$ for the odd primes in order, and define, for $0\le t\le a$,
+\[
+ F_n(t)=\sum_{i=1}^n f_{p_i}(t),\qquad
+ G_n(t)=\left(\sum_{i=1}^n f_{p_i}(t)^2\right)^{1/2},
+ \qquad R(H)=\max\{t\in[0,a]:H(t)\le\delta\}.
+\]
+Both functions increase strictly from zero. The maximum may equal $a$.
+
+\begin{theorem}
+The minimax error is $R(F_n)$, attained by one block of the first $n$ odd primes with weights one. If only singleton blocks are permitted, the error is $R(G_n)$, attained by reading those primes separately with weights one.
+\end{theorem}
+\begin{proof}
+For $t>0$ the function $2e^{-2u}\sinh(2tu)$ decreases for $u\geq\log 3$. Its logarithmic derivative is $-2+2t\coth(2tu)$. The function $s\coth s$ is increasing for $s>0$ because $\sinh s\cosh s>s$. Thus
+\[
+ t\coth(2tu)\leq \tfrac12\coth(u)\leq\tfrac12\coth(\log 3)=\tfrac58 .
+\]
+Consequently the largest $n$ amplitudes at any positive displacement come from the first $n$ odd primes.
+
+\newpage
+Consider the queries selected when every answer is zero. At displacement $t$, the norm of their noiseless answers is at most $F_n(t)$ by the triangle inequality and disjointness. For singleton blocks the bound is $G_n(t)$. Write $H$ for the applicable function. At $t=R(H)$, noise of norm at most $\delta$ can cancel the answers for both $t$ and $-t$. Induction over the queries then forces the same transcript for both, giving the lower bound even for adaptive designs.
+
+For the asserted fixed designs, let $h_1\leq h_2$ be compatible with the same data, $m=(h_1+h_2)/2$, $s=(h_2-h_1)/2$. Then
+\[
+ f_p(h_2)-f_p(h_1)=2\cosh(2m\log p)\, f_p(s)\geq 2 f_p(s).
+\]
+The noiseless data differ in norm by at least $2H(s)$ and at most $2\delta$. Hence $s\leq R(H)$. The feasible set is compact and nonempty for any admissible data. The midpoint of its two extremes attains the claimed bound.
+\end{proof}
+
+\section{Accuracy and the infinite tail}
+
+For $0<\varepsilon<a$, cost $n$ suffices in the block model precisely when $F_n(\varepsilon)\geq\delta$. Thus some finite budget suffices precisely when $\delta<-B_o(\varepsilon)$, since the positive partial sums strictly increase to that limit. For $N=p_n$, Corollary 3.2 gives the computable enclosure
+\[
+ F_n(\varepsilon)<-B_o(\varepsilon)\leq F_n(\varepsilon)
+               +\frac{N^{-1+2\varepsilon}}{1-2\varepsilon}.
+\]
+For instance, at $a=1/3$ and $\varepsilon=1/4$, the first channel has amplitude $2/(9\sqrt3)$ and the second $4/(25\sqrt5)$. Their sum exceeds $1/6$ while their Euclidean norm is below $1/6$. At $\delta=1/6$, two primes suffice in a single block and fail in separate readings.
+
+This comparison uses a noise budget on the reported values. Noise applied separately to each prime before aggregation would lead to a different design problem. The recovery estimate alone supplies no arithmetic implication from $\xi(\rho)=0$ to a vanishing reflection.
+\end{document}

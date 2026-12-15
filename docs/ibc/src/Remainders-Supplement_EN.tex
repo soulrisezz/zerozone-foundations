@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\linespread{1.035}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={Exact input precision for simultaneous local power pullbacks},pdfsubject={Information-based complexity, SUPPLEMENT},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad SUPPLEMENT}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{Research collection}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/rh-final/Technical_Supplement/Technical_Supplement_EN.pdf}}{Original manuscript}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}Yun Jong Seok \quad / \quad 16 December 2026 \quad / \quad Extended edition · Preprint}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}Abstract\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{Exact input precision for simultaneous local power pullbacks}
+\Summary{Given a residue class of \(x\) near zero, how accurately can one choose a root of \(1+x\) for each exponent up to \(m\)? We compute the exact deterministic error in the algebraic closure of the \(p\)-adic field. The required precision is a piecewise linear function whose slopes are determined by the distances between roots of unity.}
+\Keywords{local fields, optimal recovery, ramification, precision, roots of unity}
+
+\section{A precision model for several exponents}
+Fix a prime \(p\), an integer \(m\ge1\), and \(K=\overline{\mathbb Q}_p\) with \(v(p)=1\), \(v(0)=+\infty\) and \(|z|_p=p^{-v(z)}\). For \(v(x)>0\) define
+\[
+ R_j(x)=\{y\in K:(1+y)^j=1+x\}\qquad(1\le j\le m).
+\]
+Lemma 1.4 of the accompanying supplement guarantees at least one root with \(v(y)\ge r/p^{v(j)}\) when \(v(x)\ge r>0\). To measure the effect of unresolved input digits, a query of rational precision \(s>0\) returns the class of \(x\) modulo \(\{z:v(z)\ge s\}\). The cost of finitely many queries is their maximum precision, since finer classes determine all coarser ones. The output \(u\in K^m\) has error
+\[
+                  \mathcal E(u,x)=\max_{1\le j\le m}\min_{y\in R_j(x)}|u_j-y|_p .
+\]
+We charge only for precision. Choosing class representatives and taking algebraic roots are free in this model, which permits an infinite residue alphabet.
+
+\begin{theorem}
+Put \(A=\lfloor\log_p m\rfloor\) and, for \(a\ge0\), define
+\[
+ H_a(t)=t+\sum_{b=1}^{a}\min\{p^{b-1}(p-1)t,1\}\qquad(t\ge0).
+\]
+With rational budget \(r>0\), the smallest worst-case error over all deterministic adaptive rules is \(p^{-H_A^{-1}(r)}\). Equivalently, for rational \(t>0\), the least input precision that guarantees error at most \(p^{-t}\) is \(H_A(t)\).
+\end{theorem}
+
+\begin{proof}
+Each \(H_a\) is continuous, strictly increasing from zero and unbounded. Take two distinct admissible inputs \(x,x'\), fix a \(j\)-th root \(z'\) of \(1+x'\), and choose a \(j\)-th root \(z\) of \(1+x\) closest to \(z'\). Both are units. Put \(T=v(z'-z)\ge0\). For every \(\zeta^j=1\),
+\[
+                  v(z'-z\zeta)=\min\{T,v(1-\zeta)\}.
+\]
+When the valuations on the right differ this follows from the ultrametric inequality with equality. When they coincide, maximality of \(T\) gives the reverse bound. Factoring the monic polynomial at \(z'\) now gives
+\[
+ v(x'-x)=\sum_{\zeta^j=1}\min\{T,v(1-\zeta)\}=H_{v(j)}(T).
+\]
+Indeed, a root of unity with a nontrivial prime-to-\(p\) part cannot reduce to one, since for \(p\nmid d\) the sum \(1+\cdots+\xi^{d-1}\) is a unit when \(\xi\) reduces to one. A primitive \(p^b\)-th root contributes valuation \(1/(p^{b-1}(p-1))\), by the cyclotomic identity used in Corollary 1.5. There are \(p^{b-1}(p-1)\) such roots, and the identity contributes \(T\).
+
+Choose a representative \(x'\) of the observed class at precision \(r\), and output \(z'_j-1\) for any \(j\)-th root \(z'_j\) of \(1+x'\). If \(x=x'\) the error vanishes. Otherwise \(v(x'-x)\ge r\), and \(H_{v(j)}\le H_A\) gives the asserted upper bound.
+
+For the converse take \(x=0\) and \(x'\) with \(v(x')=r\), possible since \(r\) is rational. Every query of precision at most \(r\) gives identical answers. For \(j=p^A\) the calculation above gives minimum distance \(p^{-H_A^{-1}(r)}\) between the two root sets. No single output can be closer to both, by the ultrametric inequality.
+\end{proof}
+
+\section{The two precision regimes}
+Since \(H_A(t)\le p^At\), the uniform guarantee \(H_A^{-1}(r)\ge r/p^A\) recovers the radius in Lemma 1.4. For \(A\ge1\) it is exact when \(0<r\le p/(p-1)\). At the other end \(H_A(t)=t+A\) for \(t\ge1/(p-1)\). Thus at high precision the loss in valuation is additive.
+
+\begin{example}
+For \(p=2\) and \(m=4\), \(H_2(t)=t+\min(t,1)+\min(2t,1)\). Precision \(r=3\) guarantees valuation \(1\) for the error, compared with \(3/4\) from the uniform bound. The indistinguishable inputs \(0\) and \(8\) show sharpness.
+\end{example}
+
+The output may use any root for each exponent. The theorem imposes no compatibility across fields or exponents and supplies neither the simultaneous arithmetic construction nor the twist selection assumed in Theorem 1.3.
+\end{document}

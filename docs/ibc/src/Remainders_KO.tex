@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\usepackage{xeCJK}\xeCJKsetup{CJKspace=true}\setCJKmainfont{Noto Serif CJK KR}[Scale=.93,ItalicFont={Noto Serif CJK KR}]\setCJKsansfont{Noto Sans CJK KR}[Scale=.94]\linespread{1.085}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={부호 잔여의 복원에는 네제곱 표본이 얼마나 필요한가},pdfsubject={Information-based complexity, PRIME REMAINDERS},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad PRIME REMAINDERS}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{개정판 목록}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/rh-final/Manuscript/Manuscript_KO.pdf}}{원문 PDF}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}윤종석 \quad / \quad 2026년 12월 16일 \quad / \quad 정보기반복잡도 확장판 · 심사 전 원고}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}초록\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{정리}
+\newtheorem{lemma}[theorem]{보조정리}
+\newtheorem{proposition}[theorem]{명제}
+\newtheorem{corollary}[theorem]{따름정리}
+\newtheorem{remark}[theorem]{주석}
+\newtheorem{example}[theorem]{예}
+\renewcommand{\proofname}{증명}\renewcommand{\refname}{참고문헌}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{부호 잔여의 복원에는 네제곱 표본이 얼마나 필요한가}
+\Summary{부호 잔여의 복원 연산자는 세 점질량과 연속 부분으로 이루어진다. 네제곱 격자에서 조각선형 보간을 할 때 최대 여섯 표본을 정확히 읽으면 극한 오차 계수가 10에서 4로 줄어든다. 4보다 고정된 양만큼 더 낮추려면 \(X^{1/4}\) 차수의 정확한 관측이 필요하다. 유한 표본에 대한 최소 오차의 정확한 식과 이 전환을 설명하는 명시적 부등식을 구한다.}
+\Keywords{optimal recovery, interpolation, fourth powers, signed measure, query complexity}
+
+\section{표의 정밀도를 높이는 비용}
+뒤에 실은 논문의 식 (5), (6)에서 보간점은 \(t_j=j^4\), \(j\ge1\)이고 해당 값은 소수 잔여 \(D_r(t_j)\)이다. 실수 표 \(d=(d_j)\)의 연속 조각선형 보간함수를 \(P_d=\sum_j d_j\phi_j\)라 하자. 여기서 각 기저함수는 \(\phi_j(t_i)=\mathbf1_{\{i=j\}}\)를 만족한다. \(X>2\)에서 목표는 다음 값이다.
+\[
+ T_X(d)=LP_d(X)=\int P_d\,d\mu_X,\qquad
+ \mu_X=\underbrace{\delta_{X/2}-3\delta_X+2\delta_{2X}}_{\alpha}
+      +\underbrace{\frac4X\mathbf1_{(X/2,X)}\,dt
+                   -\frac2X\mathbf1_{(X,2X)}\,dt}_{\nu}.
+\]
+지지가 \([X/2,2X]\)와 만나는 유한 개의 기저함수만 고려하면 된다. 중심 \(c_j\)를 알고 있으며 각 항의 오차는 \(|d_j-c_j|\le1\)의 범위에서 독립적으로 변할 수 있다고 하자. 한 번 관측하면 \(d_j\) 하나를 정확히 얻는다. 최대 \(k\)회까지 적응적 관측을 허용하고 후속 계산에는 제한이 없을 때, 결정론적 알고리즘의 최소 최악 절대오차를 \(e_k(X)\)라 하자. 오차 반경이 모두 \(\tau>0\)이면 아래 오차에 \(\tau\)를 곱하면 된다.
+
+\begin{theorem}
+\(b_j=\int\phi_j\,d\mu_X\)라 하고 \(|b_j|\)를 내림차순으로 나열한 뒤 0으로 연장한 수열을 \(b_i^*\)라 하자. 그러면 \(e_k(X)=\sum_{i>k}b_i^*\)이다. \(N=X^{1/4}\ge64\)이면
+\[
+ 10-\frac{672}{N}\le e_0(X)\le10,\qquad
+ 4-\frac{56(k+6)}{N}\le e_k(X)\le4\quad(k\ge6).
+\]
+\end{theorem}
+\begin{proof}
+\(|b_j|\)가 큰 순서로 정확한 값을 읽고 나머지에는 중심값을 써서 보간하면 꼬리합이 오차의 상계이다. 반대로 각 관측에서 중심값이 나오는 경로를 고정하자. 관측하지 않은 항의 중심값에 \(\pm\operatorname{sgn}(b_j)\)를 더하되 바깥 부호를 일괄적으로 선택한다. 두 입력의 관측값은 모두 일치한다. 목표값 차이의 절반은 관측하지 않은 \(|b_j|\)의 합으로서 꼬리합 이상이다.
+
+기저함수들은 음이 아니고 합은 1이다. \(\|\alpha\|_{\rm TV}=6\), \(\|\nu\|_{\rm TV}=4\)이므로 관측 전의 오차는 10 이하이다. 세 점질량 중 하나에서 양수인 기저함수들의 지표 집합을 \(A\)라 하자. 각 점에서 양수인 기저함수는 최대 두 개이므로 \(|A|\le6\)이다. 이 항들을 읽으면 남은 오차는 4 이하이다.
+
+적분 구간과 만나는 셀 \([j^4,(j+1)^4]\)에서는 \(j+1\le2^{1/4}N+1<3N/2\)이므로 셀의 길이가 \(14N^3\) 이하이다. 기저함수 하나는 최대 두 셀에서 기여하며 각 셀에서 적분값은 길이의 절반 이하이다. 따라서
+\[
+                  u_j:=\int\phi_j\,d|\nu|\le 56/N,\qquad \sum_j u_j=4.
+\]
+\(28N^3<X/2\)이므로 한 기저함수가 두 점질량에서 동시에 양수일 수 없다. \(j\notin A\)이면 \(\phi_j\)가 양수인 구간이 \(X\)를 가로지를 수 없어 \(|b_j|=u_j\)이다. \(A\)와 관측한 지표 \(k\)개를 제외해도 꼬리합에는 적어도 \(4-56(k+6)/N\)이 남는다. 끝으로 점질량에서 나온 계수들의 절댓값 합은 6이다. \(A\)에서 역삼각부등식을 적용하면
+\[
+ \sum_j|b_j|\ge 6-\sum_{j\in A}u_j+4-\sum_{j\in A}u_j\ge10-672/N .\qedhere
+\]
+\end{proof}
+
+\section{필요한 관측 수의 전환}
+\(6\le k=o(N)\)이면 오차는 4에 수렴한다. \(0<\epsilon<4\)를 고정하자. \(e_k(X)\le4-\epsilon\)을 달성하려면 \(k\ge \epsilon N/56-6\)이어야 하며, 최대 \((2^{1/4}-2^{-1/4})N+3\)개를 읽으면 오차는 0이다. 실제로 필요한 보간점은 구간 내부와 양 끝점을 포함한 부분 및 바로 바깥 이웃 두 점에 한정된다. 따라서 이 정확도에 필요한 관측 수의 차수는 \(N\)이다.
+
+\begin{example}
+\(X=16\)에서 필요한 보간점은 \(1,16,81\)이다. 명제 2.2로부터
+\[
+ T_{16}(d)=16\left(\frac{d_3-d_2}{65}-\frac{d_2-d_1}{15}\right).
+\]
+따라서 \(e_0=512/195\)이고 \(d_2\)를 관측하면 \(e_1=256/195\)이다. 격자 간격이 커서 점근 추정을 쓸 수 없을 때도 유한 오차 공식이 성립한다.
+\end{example}
+
+\(D_r(j^4)\)의 인증된 구간이 주어지면 이 결과로 입력의 불확실성이 \(LP(X)\)에 미치는 영향을 제어한다. 식 (14)에서 삼각 가중합 \(B(X)\)을 근사할 때는 별도의 오차가 남는다. 이 정보 모형만으로 소수 생성 비용이나 모든 이진 척도에 걸친 상계를 얻을 수는 없다.
+\end{document}

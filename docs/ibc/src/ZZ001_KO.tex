@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\usepackage{xeCJK}\xeCJKsetup{CJKspace=true}\setCJKmainfont{Noto Serif CJK KR}[Scale=.93,ItalicFont={Noto Serif CJK KR}]\setCJKsansfont{Noto Sans CJK KR}[Scale=.94]\linespread{1.085}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={공통 잔여 관측을 이용한 벡터와 에너지의 최적 복원},pdfsubject={Information-based complexity, 001},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad 001}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{개정판 목록}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/ZZ001/Paper_KO.pdf}}{원문 PDF}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}윤종석 \quad / \quad 2026년 12월 16일 \quad / \quad 정보기반복잡도 확장판 · 심사 전 원고}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}초록\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{정리}
+\newtheorem{lemma}[theorem]{보조정리}
+\newtheorem{proposition}[theorem]{명제}
+\newtheorem{corollary}[theorem]{따름정리}
+\newtheorem{remark}[theorem]{주석}
+\newtheorem{example}[theorem]{예}
+\renewcommand{\proofname}{증명}\renewcommand{\refname}{참고문헌}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{공통 잔여 관측을 이용한 벡터와 에너지의 최적 복원}
+\Summary{여러 장비가 같은 보조 관측 장치를 쓸 때, 전체 잡음의 크기가 제한되어 있다면 벡터를 복원하거나 그 제곱노름을 추정하는 데 몇 개의 측정값이 필요한가? 단위공 위에서 두 목표의 최소 최악오차를 정확히 구한다. 하나의 최적 설계로 두 오차를 동시에 최소화할 수 있지만, 오차가 최댓값에 도달하는 잡음의 크기는 서로 다르다. 결합 관측이 입력 에너지를 넘지 않게 하는 경우와 임의의 선형 수축을 보조 관측으로 허용하는 경우를 비교해, 이 제약이 허용오차의 달성 가능성을 바꿀 수 있음을 보인다.}
+\Keywords{optimal recovery, noisy information, common residual, energy estimation, singular values}
+
+\section{복원 대상과 관측 비용}
+
+관측 과정에서 에너지가 절반으로 줄어도 입력을 정확히 알아낼 수 있다. 가령 $T=I/\sqrt{2}$이면 잡음 없는 출력에 $\sqrt{2}$를 곱하면 된다. 잡음이 섞이면 같은 연산이 잡음까지 증폭한다. 여기서는 관측 장비에 따라 복원법을 달리할 수 있을 때 두 가지 목표에 대한 최적 오차를 구한다.
+
+$H$를 실수체 또는 복소수체 $\mathbb F$ 위의 $n$차원 힐베르트 공간으로 두고 $n\ge1$이라 하자. 각 장비의 관측은 유한차원 힐베르트 공간 사이의 선형 수축 $T_i:H\to K_i$이다. 결손 연산자들의 집합에 이차형식의 순서에 관한 최소 원소와 최대 원소가 있다고 가정한다.
+\[
+ L=A_a\le A_i=I-T_i^*T_i\le A_b=U .
+\]
+복원할 때 장비의 지표 $i$를 안다. 보조 관측에는 모든 장비에 공통으로 쓸 선형사상 $R:H\to\mathbb F^m$을 미리 정해야 한다. 기본 장비는 주어지며 추가 스칼라 측정값 하나에 비용 한 단위를 부과한다. $0\le m\le n$일 때 자료는
+\[
+ y=V_i x+e,\qquad V_i x=(T_i x,Rx),\qquad
+ \|x\|\le1,\qquad \|e\|\le\sigma
+\]
+로 주어진다. $\sigma\ge0$은 두 관측을 합친 잡음의 유클리드 노름 상계다. 복소수 하나는 복소 측정 한 번으로 센다. 다음 두 설계 집합을 비교한다.
+\[
+ \mathcal C_m=\{R:R^*R\le L\},\qquad
+ \mathcal D_m=\{R:R^*R\le I\}.
+\]
+$\mathcal C_m$에서는 잡음이 없는 두 관측의 에너지 합이 입력 에너지 이하이다. $\mathcal D_m$에서는 보조 관측 자체가 수축이기만 하면 된다. 이득의 상계는 잡음 크기의 기준을 정한다. 예를 들어 이득에 제한이 없으면 $m=n$일 때 임의의 $t>0$에 대해 $R=tI$를 써서 벡터 오차를 $\sigma/t$ 이하로 줄일 수 있다.
+
+Plaskota의 최악오차 모형 \cite{plaskota}에 따라 고정된 $R$의 정보 반경과 설계 집합 $\mathcal A_m$의 최소 오차를 다음과 같이 정의한다.
+\[
+ r(S,R)=\inf_{(\phi_i)}\ \sup_{i,\ \|x\|\le1,\ \|e\|\le\sigma}
+       \|S(x)-\phi_i(V_ix+e)\|,\qquad
+ e_m(S,\mathcal A)=\inf_{R\in\mathcal A_m}r(S,R).
+\]
+복원법은 임의의 결정론적 사상이다. 목표 $S_X(x)=x$에는 힐베르트 노름을, $S_Q(x)=\|x\|^2$에는 절대오차를 쓴다.
+
+\section{고정 설계의 정확한 정보 반경}
+
+$s^2=\lambda_{\min}(I-U+R^*R)$로 둔다. $V_i^*V_i\ge V_b^*V_b$이므로 $s$는 모든 장비와 단위벡터에 대한 최소 이득이다. $s>0$이면 $u=\min\{1,\sigma/s\}$로 두고, $s=0$이면 잡음이 없을 때도 $u=1$로 둔다. $z_+=\max\{z,0\}$로 쓴다.
+
+\begin{theorem}
+임의로 고정한 선형 보조 관측에 대하여
+\[
+ r(S_X,R)=u,\qquad
+ r(S_Q,R)=\frac{1-(1-2u)_+^2}{2}.
+\]
+따라서 $s>0$이면 에너지의 불확실성은 $\sigma=s/2$에서, 벡터의 불확실성은 $\sigma=s$에서 최댓값에 도달한다.
+\end{theorem}
+
+\begin{proof}
+$\|V_bv\|=s$인 단위벡터 $v$를 택한다. $uv$와 $-uv$에서 모두 관측값 0이 나올 수 있으므로 벡터 복원의 최악오차는 적어도 $u$이다. $u=1$이면 항상 영벡터를 출력해 이 하계를 달성한다. 나머지 경우에는 왼쪽 역행렬 $(V_i^*V_i)^{-1}V_i^*$의 노름이 $1/s$ 이하이므로 원하는 상계를 얻는다.
+
+스칼라 목표에 대해서는 가능한 관측값마다 그와 양립하는 입력의 제곱노름 중 최솟값과 최댓값의 중점을 택한다. 콤팩트성으로 양 끝값이 존재하며 어떤 추정값도 양쪽 끝에서 동시에 구간 길이의 절반보다 작은 오차를 낼 수 없다. 동일한 자료와 양립하는 두 벡터 $x,z$에 대해 $\|V_i(x-z)\|\le2\sigma$이다. 따라서 $|\|x\|-\|z\||\le 2u$이며, $s=0$이거나 $u=1$이면 단위공 조건만으로 충분하다. $0\le p\le q\le1$이고 $q-p\le2u$이면
+\[
+ q^2-p^2\le q^2-(q-2u)_+^2\le 1-(1-2u)_+^2
+\]
+이다. 가운데 식이 $q$에 대해 단조증가하기 때문이다. 장비 $b$에서 $v$와 $(1-2u)_+v$를 택하면 등호가 성립한다. 잡음 없는 두 관측값의 중점은 각각에서 $\sigma$ 이내에 있고 이는 $s=0$일 때도 성립한다.
+\end{proof}
+
+\section{공통 보조 관측의 최적 설계}
+
+$U$의 고윳값을 $\lambda_1\ge\cdots\ge\lambda_n$으로 나열하고 $\lambda_{n+1}=0$으로 둔다. 두 목표 모두 관측과 복원법의 최적화를 하나의 수로 환원할 수 있다.
+
+\begin{theorem}
+앞 정리의 $s$를 각 집합에서 달성 가능한 최대 최소이득 $s_{\mathcal A,m}$으로 바꾸면 최소 오차를 얻는다. 그 값은 다음과 같다.
+\[
+\begin{aligned}
+ s_{\mathcal C,m}^2&=1-\max\{\|U-L\|,\lambda_{m+1}\},\\
+ s_{\mathcal D,m}^2&=
+ \begin{cases}1-\lambda_{m+1},&m<n,\\
+               2-\lambda_1,&m=n .
+ \end{cases}
+\end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+두 오차는 $s$가 커질수록 증가하지 않는다. $P=R^*R$로 두면 랭크가 $m$ 이하인 모든 양의 준정부호 행렬을 이 꼴로 쓸 수 있다. $m<n$일 때 $\ker P$와 $U$의 상위 고유벡터 $m+1$개가 생성하는 공간의 교집합에는 영벡터 외의 벡터가 있다. 따라서 $s^2\le1-\lambda_{m+1}$이다. $\mathcal D_m$에서는 상위 고유벡터 $m$개가 생성하는 공간으로의 직교사영을 $P$로 택하면 이 상계에 도달한다. 그 공간에서 제곱 이득은 1 이상이다. $m=n$이면 $P\le I$로부터 얻는 상계 $2-\lambda_1$을 $P=I$가 달성한다.
+
+$\mathcal C_m$에서는 $P\le L$이므로 $s^2\le1-\|U-L\|$이다. $d=\max\{\|U-L\|,\lambda_{m+1}\}$, $C=L+\tau I$, $\tau>0$으로 둔다. $U-dI\le L$이므로 $B=C^{-1/2}(U-dI)C^{-1/2}\le I$이다. $B$의 양의 고윳값만 남기고 나머지를 0으로 바꾼 행렬을 $B_+$라 놓으면
+\[
+ P_\tau=C^{1/2}B_+C^{1/2},\quad
+ 0\le P_\tau\le C,\quad P_\tau\ge U-dI,\quad
+ \operatorname{rank}P_\tau=\#\{j:\lambda_j>d\}\le m.
+\]
+마지막 등식은 가역 합동변환이 관성지수를 보존하기 때문이다. $\tau\downarrow0$일 때 수렴 부분열을 택하면 소행렬식의 연속성으로 극한 $P$의 랭크는 $m$ 이하이고 $0\le P\le L$, $s^2\ge1-d$가 성립한다. 이는 원논문 정리 3.1의 구성을 두 복원 문제에 적용한 것이다.
+\end{proof}
+
+\section{허용오차에서 정보 비용으로}
+
+정보복잡도는 $e_m\le\varepsilon$인 최소 $m$이며 없으면 $+\infty$이다. 벡터 허용오차 $0<\varepsilon<1$에는 $t=\varepsilon$을, 에너지 허용오차 $0<\varepsilon<1/2$에는
+\[
+ t=\frac{1-\sqrt{1-2\varepsilon}}{2}
+\]
+를 쓴다. $\sigma>0$이면 두 판정 모두 $s_{\mathcal A,m}\ge\sigma/t$가 된다. 특히 $d_0=1-(\sigma/t)^2$로 놓으면
+\[
+ n_{\mathcal C}(\varepsilon)=
+ \begin{cases}
+ +\infty,& d_0<\|U-L\|,\\
+ \#\{j:\lambda_j>d_0\},&d_0\ge\|U-L\|.
+ \end{cases}
+\]
+$\mathcal D$에도 같은 이득 판정을 쓰되, 위의 $m=n$인 경우를 따로 적용한다. 허용오차가 최대 반경 이상이면 추가 비용은 0이다. 양의 잡음 한도에서 오차 0은 불가능하다. 잡음이 없고 허용오차가 최대 반경보다 작을 때의 필요충분조건은 $s_{\mathcal A,m}>0$이다.
+
+\begin{example}
+원논문 제4절의 첫 예에서 $L=\operatorname{diag}(4/5,1/10)$, $U=\operatorname{diag}(1,3/10)$이다. $m=0,1,2$의 순서로 최적 제곱 이득은 $\mathcal C$에서 $(0,7/10,4/5)$, $\mathcal D$에서 $(0,7/10,1)$이다. $\sigma=1/10$에서 벡터 허용오차 $1/10$과 에너지 허용오차 $9/50$에는 모두 $s\ge1$이 필요하다. 각 목표는 $\mathcal D$에서 측정 두 번으로 달성되며 $\mathcal C$에서는 달성할 수 없다.
+\end{example}
+
+두 집합은 허용하는 관측의 범위가 다르다. 복원법은 양쪽 모두 자유롭다. 원래의 에너지 항등식에서 발생하는 손실, 복원한 벡터의 오차, 에너지 추정 오차는 서로 다른 양이다.
+
+\begin{thebibliography}{1}
+\bibitem{plaskota}
+L.~Plaskota, \emph{Noisy Information and Computational Complexity}, Cambridge University Press, 1996, Ch.~2, pp.~5--120.
+\href{https://doi.org/10.1017/CBO9780511600814.003}{doi:10.1017/CBO9780511600814.003}.
+\end{thebibliography}
+\end{document}

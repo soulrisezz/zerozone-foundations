@@ -1,0 +1,104 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=162mm,textheight=239mm,top=29mm,headheight=22pt,headsep=10mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{fontspec}
+\IfFileExists{/usr/share/fonts/opentype/urw-base35/P052-Roman.otf}{
+\setmainfont{P052}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Roman,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{NimbusSans}[Path=/usr/share/fonts/opentype/urw-base35/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX,Scale=.96]
+}{\setmainfont{TeX Gyre Pagella}\setsansfont{TeX Gyre Heros}}
+\usepackage{xeCJK}\xeCJKsetup{CJKspace=true}\setCJKmainfont{Noto Serif CJK KR}[Scale=.93,ItalicFont={Noto Serif CJK KR}]\setCJKsansfont{Noto Sans CJK KR}[Scale=.94]\linespread{1.085}
+\usepackage[unicode,bookmarksnumbered,breaklinks]{hyperref}
+\definecolor{Ink}{HTML}{102C3C}
+\definecolor{Sea}{HTML}{116269}
+\definecolor{Grey}{HTML}{3A5963}
+\definecolor{Light}{HTML}{87B2AF}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={여러 배율에서 공유하는 소수합의 최적 정밀화},pdfsubject={Information-based complexity, DILATIONS},colorlinks=true,linkcolor=Sea,urlcolor=Sea,citecolor=Sea}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\color{Ink}\bfseries\fontsize{9}{11}\selectfont ZEROZONE\quad\normalfont\sffamily\color{Sea}\fontsize{9}{11}\selectfont RESEARCH}
+\fancyhead[R]{\sffamily\color{Grey}\fontsize{9}{11}\selectfont INFORMATION-BASED COMPLEXITY\quad /\quad DILATIONS}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Sea}\rule{17mm}{1.2pt}\color{Light}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\sffamily\fontsize{9}{11}\selectfont\color{Grey}\href{https://soulrisezz.github.io/zerozone-foundations/ibc/}{개정판 목록}\enspace /\enspace \href{\detokenize{https://soulrisezz.github.io/zerozone-foundations/rh-dilations/RH_KO.pdf}}{원문 PDF}}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Ink}IBC\enspace\textbf{\thepage}}
+\titleformat{\section}{\large\bfseries\color{Ink}}{\sffamily\color{Sea}\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{Ink}}{\sffamily\color{Sea}\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.3ex plus 0.5ex minus .2ex}{.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{.5ex}
+\newcommand{\PaperTitle}[1]{\par\begingroup\raggedright\color{Ink}\bfseries\fontsize{21}{25.5}\selectfont #1\par\endgroup\vspace{2.5mm}\noindent{\sffamily\small\color{Grey}윤종석 \quad / \quad 2026년 12월 16일 \quad / \quad 정보기반복잡도 확장판 · 심사 전 원고}\par\vspace{2.5mm}}
+\newcommand{\Summary}[1]{\par\begingroup\small\noindent\textbf{\color{Sea}초록\quad}#1\par\endgroup}
+\newcommand{\Keywords}[1]{{\noindent\sffamily\fontsize{9.4}{11.8}\selectfont\color{Grey}\textbf{Keywords}\quad #1\par}\vspace{.6mm}{\color{Light}\hrule}\vspace{2mm}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=*,nosep}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newtheoremstyle{ibc}{5pt}{4pt}{\normalfont}{}{\bfseries\color{Sea}}{.}{.5em}{}
+\theoremstyle{ibc}
+\newtheorem{theorem}{정리}
+\newtheorem{lemma}[theorem]{보조정리}
+\newtheorem{proposition}[theorem]{명제}
+\newtheorem{corollary}[theorem]{따름정리}
+\newtheorem{remark}[theorem]{주석}
+\newtheorem{example}[theorem]{예}
+\renewcommand{\proofname}{증명}\renewcommand{\refname}{참고문헌}
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\PaperTitle{여러 배율에서 공유하는 소수합의 최적 정밀화}
+\Summary{소수합 하나가 여러 세 배율 차분에 서로 다른 부호로 참여할 수 있다. 각 소수합의 값이 속한 구간을 알고 그중 일부만 정확히 관측할 때, 양과 음의 기여분을 동시에 복원하는 결정론적 최소 오차를 구한다. 2의 지수로 부호를 선택하면 모든 행에서 동시에 최대 오차를 실현할 수 있다. 이 결과로 영점 검출에 쓰이는 로그 통계량의 유한 구간 오차도 계산한다.}
+\Keywords{optimal recovery, prime sums, dilation, sparse sampling, deterministic error}
+
+\section{여러 배율에 공통으로 쓰이는 관측값}
+뒤에 실은 논문의 식 (1.1)에서 소수합은 \(A(m)=\sum_{p\le m}(1-\{m/p\})\log p\)이며 \(p\)는 소수이다. 식 (1.6)의 두 부호를 조사하기 위해 \(Y>1\), \(\lambda>1\), \(b\in\mathbb R\)와 양의 정수의 엄격한 증가 수열 \(n_j\)를 고정한다. 다음과 같이 놓는다.
+\[
+ J=\{j:Y\le n_j\le Y^\lambda\},\quad
+ a_j=n_j^{-b}\log(n_{j+1}/n_j),\qquad
+ M=\bigcup_{j\in J}\{n_j,16n_j,81n_j\}.
+\]
+중심 \(c_m\in\mathbb R\)과 유한한 반경 \(d_m\ge0\)을 알고 있다고 하자. 입력은 모든 \(m\in M\)에서 \(|x_m-c_m|\le d_m\)을 만족하는 실수 표 \(x\) 전체이다. 한 번 관측하면 한 항의 정확한 값을 얻고, 이 값을 모든 행에서 다시 쓸 수 있다. 목표는 다음 배열 전체를 복원하는 것이다.
+\[
+ B_j(x)=15x_{n_j}-6x_{16n_j}+x_{81n_j}=\sum_{m\in M}C_{jm}x_m,
+ \qquad T(x)_{j,\eta}=a_j[\eta B_j(x)]_+,\quad \eta=\pm1.
+\]
+여기서 \([z]_+=\max(z,0)\)이다. \(x=A\)일 때 이 배열의 항들은 식 (1.3)의 차분이 식 (1.6)에 기여하는 양이다. 최대 \(k\)회까지 적응적으로 관측하는 모든 결정론적 알고리즘에 대해 배열의 최악 \(\ell_1\) 오차의 하한을 \(e_k\)로 정의한다. 관측 후 계산에는 제한을 두지 않는다.
+
+\begin{theorem}
+\(s_m=d_m\sum_{j\in J}a_j|C_{jm}|\)을 내림차순으로 정렬하여 \(s_{(1)}\ge\cdots\ge s_{(|M|)}\)라 하면
+\[
+                 e_k=\sum_{i>k}s_{(i)} .
+\]
+\(s_m\)이 가장 큰 항부터 최대 \(k\)개를 정확히 관측하고 나머지 항에는 중심값을 쓰는 방법이 최적이다.
+\end{theorem}
+\begin{proof}
+\(z\mapsto([z]_+,[-z]_+)\)는 실수의 거리를 \(\ell_1^2\)에서 그대로 보존한다. 따라서 관측 집합을 \(Q\)라 할 때 삼각부등식으로 위 복원법의 오차는 \(\sum_{m\notin Q}s_m\) 이하이다.
+
+임의의 알고리즘이 중심값 표를 입력받아 관측한 지표 집합을 \(Q\)라 하자. \(v_2(m)\)을 \(m\)의 소인수분해에서 2의 지수라 하고 다음과 같이 놓는다.
+\[
+ \sigma_m=(-1)^{\lfloor v_2(m)/4\rfloor},\qquad
+ h_m=d_m\sigma_m\,\mathbf 1_{\{m\notin Q\}} .
+\]
+\(m\)에 \(16\)을 곱하면 부호가 바뀌고 \(81\)을 곱하면 보존된다. 그러므로 여러 행이 항을 공유해도 \(B_j(h)\)의 영이 아닌 각 항은 모두 부호가 \(\sigma_{n_j}\)이다. 두 표 \(c\pm h\)에서는 관측 순서와 응답이 모두 일치한다. 두 목표 배열 사이의 거리는
+\[
+ 2\sum_{j\in J}a_j|B_j(h)|=2\sum_{m\notin Q}s_m
+\]
+이다. 같은 답을 출력하면 두 표 중 하나에서 적어도 이 거리의 절반만큼 오차가 생긴다. 최대 \(k\)개를 제거하고 남은 합은 정리의 꼬리합 이상이다.
+\end{proof}
+
+\section{부호별 로그 통계량의 유한 오차 구간}
+\(S_\eta=\sum_{j\in J} T(x)_{j,\eta}\)라 하고 위 복원법으로 계산한 합을 \(\widehat S_\eta\)라 하자. 실제 소수합 \(x=A\)가 주어진 구간들에 속하면
+\[
+ \frac{\log(1+[\widehat S_\eta-e_k]_+)}{\log Y}
+ \le \frac{\log(1+S_\eta)}{\log Y}
+ \le \frac{\log(1+\widehat S_\eta+e_k)}{\log Y}.
+\]
+실제로 \(J\)가 비어 있지 않으면 부호 하나의 항들을 합하는 연산의 노름은 1이다. 빈 구간에서는 세 값이 모두 0이다. 최소 오차의 등식은 배열 전체에 대한 결과이며 한 부호의 합만 계산할 때는 오차가 더 작을 수 있다.
+
+\begin{example}
+\(Y=16,\lambda=2,b=1/2\), 연속한 격자점 \(16,256,4096\), \(d_m=\sqrt m\)을 택한다. 두 행은 각각 \(\log16\) 단위로 \(15,24,9\)를 기여한다. 공통 지표 \(256\)의 값은 \(s_{256}=39\log16\)이다. 이 항을 한 번 정확히 관측하면 \(e_0=96\log16\)에서 \(e_1=57\log16\)으로 줄어든다.
+\end{example}
+
+하계는 주어진 구간들에서 허용되는 모든 표를 사용한다. 각 구간을 만들거나 소수합을 계산하는 비용은 따로 든다. 유한 구간의 오차만으로 식 (1.7)의 수렴 속도를 알 수 없으며 극한에 관해서는 격자 조건 (1.5)와 정리 1.2의 가정이 유지된다.
+\end{document}
