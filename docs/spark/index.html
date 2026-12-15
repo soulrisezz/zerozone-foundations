@@ -59,6 +59,7 @@ select:focus-visible{outline:3px solid #89a2ff;outline-offset:2px}select:hover{b
 footer.shell{flex-wrap:wrap;justify-content:center;gap:0 24px}footer.shell a{padding:11px 0;color:#4a5d8c}footer.shell a:hover{color:#263feb}footer.shell b{color:#334267;margin-right:auto}
 @media(max-width:720px){footer.shell{gap:0 16px}footer.shell b{width:100%;text-align:center}footer.shell a{padding:9px 0}}
 .iqxjump{display:inline-flex;gap:10px;align-items:center;margin-top:19px;font-weight:750;color:#243acb;text-decoration:none;min-height:44px;font-size:.98rem}.iqxjump b{font-size:.76rem;background:#101949;color:#d1ff66;padding:4px 9px;border-radius:7px;letter-spacing:.04em}.iqxjump:hover{text-decoration:underline;text-underline-offset:5px}.iqxjump:focus-visible{outline:3px solid #354dff;outline-offset:4px}footer.shell .iqxrights{width:100%;text-align:center;font-size:.8rem;line-height:1.6;color:#536081}.agepick{max-width:100%;width:100%;min-height:44px}
+.qweekly{display:flex;align-items:center;flex-wrap:wrap;gap:6px 17px;margin-top:17px}.qweekly a{margin-top:0;text-decoration:none;font-size:.95rem;font-weight:750;line-height:1.4}.qweekly a:first-child{display:inline-flex;align-items:center;gap:8px;min-height:45px;padding:10px 15px;background:#101831;color:#d1ff66;border-radius:14px}.qweekly a:first-child:hover{background:#223cbe;color:#fff}.qweekly a:last-child{color:#293ac9}.qweekly a:focus-visible{outline:3px solid #334cff;outline-offset:3px}@media(max-width:750px){.qweekly{justify-content:center}}@media(max-width:370px){.qweekly{gap:3px 10px}.qweekly a{font-size:.88rem}}
 </style>
 </head>
 <body>
@@ -68,7 +69,7 @@ footer.shell{flex-wrap:wrap;justify-content:center;gap:0 24px}footer.shell a{pad
 <button class="round" data-act="sound" aria-label="효과음" id="sound"></button>
 </div></header>
 <main id="app" tabindex="-1"></main>
-<footer class="shell"><b>SPARK Q &nbsp;·&nbsp; 2.0</b><a href="guide/SPARK300_Guide_KO.pdf" target="_blank" rel="noopener">사용 설명서 PDF</a><a href="./LICENSE.txt">IQX 이용 조건</a><a href="classic.html" id="legacy">이전 검사 · v1.0</a><a href="https://github.com/soulrisezz/zerozone-foundations/tree/main/docs/spark" target="_blank" rel="noopener">GitHub</a><span class="iqxrights">© 2026 윤종석 · ZEROZONE　IQX 3.0 신규 자료의 무단 상업 이용과 재배포를 금지합니다. 기존 자료의 이용허락은 유지됩니다.</span></footer>
+<footer class="shell"><b>SPARK Q &nbsp;·&nbsp; 2.0</b><a href="guide/SPARK300_Guide_KO.pdf" target="_blank" rel="noopener">사용 설명서 PDF</a><a href="./LICENSE.txt">IQX 이용 조건</a><a href="classic.html" id="legacy">이전 검사 · v1.0</a><a href="https://github.com/soulrisezz/zerozone-foundations/tree/main/docs/spark" target="_blank" rel="noopener">GitHub</a><span class="iqxrights">© 2026 윤종석 · ZEROZONE　IQX 3.0·3.1 신규 자료의 무단 상업 이용과 재배포를 금지합니다. 기존 자료의 이용허락은 유지됩니다.</span></footer>
 <div id="snack" role="status" aria-live="polite"></div>
 <dialog id="dialog"></dialog>
 <input id="uploader" multiple hidden type="file" accept="application/json,.json">
@@ -434,7 +435,7 @@ function home(){
  <div class="eyebrow">${icon('spark',20)} 6개 분야  ·  5단계  ·  300문항</div><h1>내 AI의 <span>직감<svg viewBox="0 0 124 16" preserveAspectRatio="none"><path d="M3 12Q58 -1 121 9" fill="none" stroke="#ffc427" stroke-width="6" stroke-linecap="round"/></svg></span>은<br>몇 점일까?</h1>
  <p>첫 판단을 100점 중심의 지수로 확인하세요.<br>새 단서가 나오면 언제 답을 바꾸는지도 보여드려요.</p>
  <div class="row">${btn('ai',icon('bot',24)+'AI 측정하기')}${btn('human',icon('game',24)+'직접 풀기','soft')}</div>
- <div class="direct">${draft?btn('resume','진행 중인 검사 이어서 풀기 · '+esc(draft.name.slice(0,16)),'text'):(DEMO?btn('sample',icon('graph',17)+'AI 시범 결과 보기','text'):btn('method',icon('graph',17)+'점수 계산 체험하기','text'))}</div><a href="./timed.html" class="iqxjump"><b>IQX 3.0</b> 3~10초 시간제한 연습하기 →</a></div>${creature()}</section>
+ <div class="direct">${draft?btn('resume','진행 중인 검사 이어서 풀기 · '+esc(draft.name.slice(0,16)),'text'):(DEMO?btn('sample',icon('graph',17)+'AI 시범 결과 보기','text'):btn('method',icon('graph',17)+'점수 계산 체험하기','text'))}</div><div class="qweekly"><a href="https://iqx-weekly.sooasim.chatgpt.site/"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2v2q0 5 5 5M18 5h4v2q0 5-5 5M12 15v5m-5 1h10"/></svg>IQX 주간 랭킹</a><a href="./timed.html" class="iqxjump">시간제한 연습하기</a></div></div>${creature()}</section>
  <section class="warm" id="warm" aria-label="두 문제 워밍업">${warm()}</section><section class="domainindex"><div class="between wrap"><h2>어느 분야부터 도전할까요?</h2><small>분야별 50문항 · 직접 풀기</small></div><div class="domains">${E.families.map((name,i)=>btn('domain'+i,fieldIcon(i)+'<b>'+name+'</b>','unit')).join('')}</div></section></div></div>`,'home');
  initCreature();
 }

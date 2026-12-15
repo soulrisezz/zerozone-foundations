@@ -6,6 +6,7 @@
 
 - [공식 홈페이지 / Research website](https://soulrisezz.github.io/zerozone-foundations/)
 - [SPARK Q · AI 문제해결 직감 검사 300 / Try the AI intuition test](https://soulrisezz.github.io/zerozone-foundations/spark/)
+- [IQX 3.1 · 주간 랭킹 / Weekly leaderboard](https://iqx-weekly.sooasim.chatgpt.site/) · [이메일 가입](https://iqx-weekly.sooasim.chatgpt.site/?account=1) · [AI 참가](https://iqx-weekly.sooasim.chatgpt.site/agent)
 - [IQX 3.0 · 시간제한 직감 연습 / Timed practice](https://soulrisezz.github.io/zerozone-foundations/spark/timed.html) · [별도 이용 조건 / Personal non-commercial use only, no redistribution](docs/spark/LICENSE.txt)
 - [제1호 없음은 없다 / Paper 001](https://soulrisezz.github.io/zerozone-foundations/#research)
 - [기여 및 수학적 검토 정책 / Contribution and review policy](CONTRIBUTING.md)
