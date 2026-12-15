@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "seed": 20261215,
+  "exact_assertions": 4792,
+  "groups": {
+    "cost_budget": 240,
+    "ratio_and_value": 240,
+    "allocation_KKT": 955,
+    "allocation_competitor": 720,
+    "gain_budget": 240,
+    "gain_root": 240,
+    "gain_AMGM": 955,
+    "slice_dual_attainment": 160,
+    "slice_square_identity": 640,
+    "pair_aggregation": 320,
+    "complex_gap_witness": 1,
+    "real_gap_identity": 80,
+    "gap_incompatible_polynomials": 1
+  },
+  "numeric_cases": 20,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "limitations": "Numerical crossover diagnostics are float64; all other assertions are exact rational. Not a proof of an asymptotic or RH."
+}

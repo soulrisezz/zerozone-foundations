@@ -1,0 +1,234 @@
+{
+  "status": "PASS",
+  "precision_bits": 96,
+  "finite_design_cases": [
+    {
+      "M": 256,
+      "tau": 256,
+      "case": "linear_threshold",
+      "count": 14,
+      "compulsory": 4,
+      "pass_margin": [
+        0.05310968018909064,
+        0.05310968018909064
+      ],
+      "previous_margin": [
+        -0.10679707273496145,
+        -0.10679707273496145
+      ]
+    },
+    {
+      "M": 256,
+      "tau": 1024,
+      "case": "fixed_reference",
+      "count": 4,
+      "compulsory": 2,
+      "pass_margin": [
+        0.23319186560718796,
+        0.23319186560718796
+      ],
+      "previous_margin": [
+        -0.5108452363437808,
+        -0.5108452363437808
+      ]
+    },
+    {
+      "M": 256,
+      "tau": 1024,
+      "case": "noiseless",
+      "count": 2,
+      "compulsory": 2,
+      "pass_margin": [
+        0.01236761509093179,
+        0.01236761509093179
+      ],
+      "previous_margin": null
+    },
+    {
+      "M": 256,
+      "tau": 1024,
+      "case": "exact_reference",
+      "count": 3,
+      "compulsory": 2,
+      "pass_margin": [
+        0.25748231730097376,
+        0.25748231730097376
+      ],
+      "previous_margin": [
+        -0.8242408287282901,
+        -0.8242408287282901
+      ]
+    },
+    {
+      "M": 4096,
+      "tau": 4096,
+      "case": "linear_threshold",
+      "count": 210,
+      "compulsory": 20,
+      "pass_margin": [
+        0.0070210501775897745,
+        0.0070210501775897745
+      ],
+      "previous_margin": [
+        -0.0025247318336211167,
+        -0.0025247318336211167
+      ]
+    },
+    {
+      "M": 4096,
+      "tau": 32768,
+      "case": "fixed_reference",
+      "count": 27,
+      "compulsory": 6,
+      "pass_margin": [
+        0.008433201189274481,
+        0.008433201189274481
+      ],
+      "previous_margin": [
+        -0.06422581364664337,
+        -0.06422581364664337
+      ]
+    },
+    {
+      "M": 4096,
+      "tau": 32768,
+      "case": "noiseless",
+      "count": 8,
+      "compulsory": 6,
+      "pass_margin": [
+        0.44304703283745606,
+        0.44304703283745606
+      ],
+      "previous_margin": [
+        -4.636004426777899,
+        -4.636004426777899
+      ]
+    },
+    {
+      "M": 4096,
+      "tau": 32768,
+      "case": "exact_reference",
+      "count": 10,
+      "compulsory": 6,
+      "pass_margin": [
+        0.015771090762501543,
+        0.015771090762501543
+      ],
+      "previous_margin": [
+        -1.4805253949684094,
+        -1.4805253949684094
+      ]
+    },
+    {
+      "M": 65536,
+      "tau": 65536,
+      "case": "linear_threshold",
+      "count": 3322,
+      "compulsory": 80,
+      "pass_margin": [
+        0.0003559428293513422,
+        0.0003559428293513422
+      ],
+      "previous_margin": [
+        -0.0002474758796851456,
+        -0.0002474758796851456
+      ]
+    },
+    {
+      "M": 65536,
+      "tau": 1048576,
+      "case": "fixed_reference",
+      "count": 210,
+      "compulsory": 20,
+      "pass_margin": [
+        0.0028173447369302476,
+        0.0028173447369302476
+      ],
+      "previous_margin": [
+        -0.0067077200762785715,
+        -0.0067077200762785715
+      ]
+    },
+    {
+      "M": 65536,
+      "tau": 1048576,
+      "case": "noiseless",
+      "count": 25,
+      "compulsory": 20,
+      "pass_margin": [
+        2.009061439282408,
+        2.009061439282408
+      ],
+      "previous_margin": [
+        -0.33292777052287925,
+        -0.33292777052287925
+      ]
+    },
+    {
+      "M": 65536,
+      "tau": 1048576,
+      "case": "exact_reference",
+      "count": 32,
+      "compulsory": 20,
+      "pass_margin": [
+        1.0635561871831305,
+        1.0635561871831305
+      ],
+      "previous_margin": [
+        -0.017920985320878,
+        -0.017920985320878
+      ]
+    }
+  ],
+  "real_gap_grid": [
+    {
+      "L": 16,
+      "max_lower": 9.0,
+      "max_upper": 10.3984375,
+      "min_lower": 0.0,
+      "min_upper": 0.0,
+      "upper_exact": "1331/128"
+    },
+    {
+      "L": 32,
+      "max_lower": 9.1884765625,
+      "max_upper": 9.8857421875,
+      "min_lower": 0.0,
+      "min_upper": 0.0,
+      "upper_exact": "10123/1024"
+    },
+    {
+      "L": 64,
+      "max_lower": 9.283447265625,
+      "max_upper": 9.631591796875,
+      "min_lower": 0.0,
+      "min_upper": 0.0,
+      "upper_exact": "39451/4096"
+    },
+    {
+      "L": 128,
+      "max_lower": 9.33111572265625,
+      "max_upper": 9.50506591796875,
+      "min_lower": 0.0,
+      "min_upper": 0.0,
+      "upper_exact": "155731/16384"
+    },
+    {
+      "L": 256,
+      "max_lower": 9.37890625,
+      "max_upper": 9.441940307617188,
+      "min_lower": 0.0,
+      "min_upper": 0.0,
+      "upper_exact": "618787/65536"
+    },
+    {
+      "L": 512,
+      "max_lower": 9.37890625,
+      "max_upper": 9.422386169433594,
+      "min_lower": 0.0,
+      "min_upper": 0.0,
+      "upper_exact": "1235011/131072"
+    }
+  ],
+  "notes": "Finite cyclic counts are certified by outward integer intervals. Grid upper and lower bounds use exact integer comparisons; displayed decimals are illustrative."
+}

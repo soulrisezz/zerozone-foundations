@@ -1,0 +1,1184 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,array,hyperref,geometry,xcolor}
+\geometry{left=29mm,right=29mm,top=27mm,bottom=29mm}
+
+\usepackage[no-math]{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf,SmallCapsFont=lmromancaps10-regular.otf]
+\usepackage{xeCJK}
+\xeCJKsetup{CJKspace=true}
+\setCJKmainfont{Noto Serif CJK KR}[ItalicFont={Noto Serif CJK KR},BoldItalicFont={Noto Serif CJK KR Bold},SmallCapsFont={Noto Serif CJK KR}]
+\setCJKsansfont{Noto Sans CJK KR}
+\renewcommand{\proofname}{증명}
+\renewcommand{\abstractname}{초록}
+\renewcommand{\refname}{참고문헌}
+\title[경계 결합 푸리에 관측]{경계 결합 푸리에 관측의 최적 설계, 에너지 복원 및 잡음 안정성}
+\author{윤종석}
+\newtheorem{theorem}{정리}[section]
+\newtheorem{lemma}[theorem]{보조정리}
+\newtheorem{proposition}[theorem]{명제}\newtheorem{example}[theorem]{예}
+\newtheorem{corollary}[theorem]{따름정리}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{주}
+
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\N}{\mathbb N}
+\newcommand{\abs}[1]{\left|#1\right|}\newcommand{\norm}[1]{\left\|#1\right\|}
+\DeclareMathOperator{\Var}{Var}\DeclareMathOperator{\Rea}{Re}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]\setlength{\parindent}{1em}\setlength{\parskip}{3pt}\emergencystretch=2em
+\hypersetup{pdftitle={경계 결합 푸리에 관측의 최적 설계, 에너지 복원 및 잡음 안정성},pdfauthor={윤종석},colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black}
+\date{2026년 12월 15일}
+\subjclass[2020]{Primary 42A38, 15A42; Secondary 11M26, 11N05, 41A65.}
+\keywords{유한 푸리에 변환, 경계 보정, 최적 관측, 에너지 복원, 소수합}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\Feas}{\mathcal F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\pmin}{p_{-}}
+\newcommand{\pmax}{p_{+}}
+\newcommand{\one}{\mathbf 1}
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\begin{document}
+\begin{abstract}
+유한 누적합의 순환 차분에서 공통 경계 기준계수가 나타나는 푸리에 에너지의 관측과 복원 문제를 연구한다. 모든 입력에 대한 미관측 에너지 상계의 최적 계수를 정확한 스칼라 방정식으로 구하고, 최소 관측수, 가중 기준좌표와 잡음 정밀도에 따른 척도 전이, 관측집합의 정량적 강성을 도출한다. 공동 에너지·잡음 예산에서 가능한 에너지의 정확한 끝점을 구하며, 실수 신호를 위한 켤레대칭 보존 단면 환원과 복소 완화의 엄격한 손실을 증명한다. 고정 선형 혼합 관측에 대해서는 랭크와 측정행의 제곱노름 예산 아래 최악 복원오차를 최소화하는 고윳값 절단법칙을 제시한다. 경로 차분의 사인·코사인 고유모드에서 정확한 채널수, 정밀도 배분, 자료별 에너지 구간이 따른다. 개별 잔여 좌표에 관한 날카로운 상계와 평활 소수합의 희소 관측 판정으로 이론을 확장한다. 산술 응용은 리만 가설과 동치인 전 척도 상계 및 명시적인 조건부 소멸 판정을 제공하지만, 해당 상계나 리만 가설을 무조건 증명하지는 않는다.
+\end{abstract}
+\maketitle
+\section{서론과 주요 기여}
+유한 누적합을 순환 차분할 때 첫 번째 차분은 경계의 불연속을 포함한다. 이 결손은 모든 비영 푸리에 좌표에 동일한 기준계수로 들어간다. 따라서 해당 계수를 보존하면 전체 신호를 복원하지 않아도 필요한 에너지의 범위와 관측 비용을 정량화할 수 있다. 본문은 관측의 영공간과 복원 목표를 구분하고 표준 선형대수, 해석학 및 볼록 최적화로 이 관계를 정식화한다.
+Parseval 항등식과 화살촉 고유값 이론 \cite{oleary}은 표준 도구이다. 그래프 정점 표본화 \cite{anis}와 행렬식 최대화 \cite{althani}는 목적함수가 다르다. 신뢰영역 이론 \cite{more}, 복소 SDP의 랭크 축소 \cite{HZ}와 타원체 제한의 최적 복원 \cite{EF,foucart}은 본 논증의 배경이다. 최근 Foucart의 이차량 추정 연구 \cite{foucartQ} 및 Ardizzoni 등의 분리가능 이차계획 연구 \cite{ACL}도 고려한다. 일반 SDP, KKT 이론, Fourier 변환 자체가 새로운 것은 아니다. 이 논문의 구체적 성과는 하나의 공통 경계 모형에서 다음 결과를 도출하는 것이다.
+\begin{enumerate}
+\item 최적 관측집합, 최소 관측수, 가중 기준좌표 전이 및 거리별 강성.
+\item 비균일 비용의 최적 배분과 최소 잡음 증폭, 희소·중간·밀집 관측의 전체 척도 전이.
+\item 공동 예산의 정확한 복소·실수 에너지 복원 및 저차원 인증.
+\item 같은 평활 소수합에 대한 명시적 전달과 희소 푸리에 영점 판정.
+\item 임의의 선형 혼합관측을 허용한 랭크·정밀도 동시 최적화와 비용 역산, 실수 고유모드에서의 정확한 복원.
+\item 분석행렬의 전체 최소고윳값 대신 개별 잔여 좌표의 날카로운 상계를 이용하는 국소 소멸 판정.
+\end{enumerate}
+최적성은 각 정리에 명시한 정보 모형에 상대적이며, FFT 속도나 원시 데이터 취득량의 보편적 개선을 뜻하지 않는다. 핵심 최적화 정리는 리만 가설을 전제로 하지 않는다.
+\section{관찰과 안정 복원의 원리}
+이 연구의 출발점은 관찰값이 같아지는 상태의 차이를 따로 기록하고, 주어진 정보에서 복원 가능한 양과 필요한 정밀도를 구분하는 것이다. 유한차원 Hilbert 공간에서 관찰 $A$와 목표 $T$를 선형사상으로 두면 다음 명제가 이 원리를 정확히 나타낸다.
+\begin{proposition}[관찰몫의 안정성]
+\[
+ \ker A\subseteq\ker T\quad\Longleftrightarrow\quad T=RA\quad\Longleftrightarrow\quad
+ \exists c<\infty:\ \|Tx\|^2\le c\|Ax\|^2\quad(\forall x).
+\]
+최소 계수는 $\|TA^\dagger\|_{\rm op}^2$이다. $R$은 $\operatorname{ran}A$에서 유일하다.
+\end{proposition}
+\begin{proof}
+핵포함 아래 $R(Ax)=Tx$가 잘 정의되며 유한차원에서 유계이다. 반대로 부등식에 핵의 벡터를 대입하면 포함관계가 따른다. $T=TA^\dagger A$이고 $A^\dagger$가 $\operatorname{ran}A$의 직교여공간에서 영이므로 최적 계수는 표시한 연산자 노름이다.
+\end{proof}
+이 명제 자체는 표준 선형대수이다. 아래에서는 이 구조에 공통 기준계수와 이차 에너지 예산을 결합한다. 완전 복원과 에너지의 최적 인증은 서로 다른 문제이다. 이하 실수 $u$에 대해 $u_+=\max(u,0)$로 쓰고 기호 $\dagger$는 Moore--Penrose 역행렬을 나타낸다. 무한차원에서 핵포함만으로 유계성을 결론내리지 않는다.
+\section{경계 결손과 정확한 푸리에 복원}
+$M\ge2$인 정수, $a_0,\ldots,a_{M-1}\in\C$, 시작값 $s\in\C$를 고정한다. 비정규화 DFT와 누적값을 다음과 같이 정의한다.
+\begin{equation}\label{eq:dft}
+ y_r=s+\sum_{t=0}^r a_t,\quad
+ B_j=\sum_{r=0}^{M-1}a_r e^{-2\pi ijr/M},\quad
+ Y_j=\sum_{r=0}^{M-1}y_r e^{-2\pi ijr/M},\quad c=M^{-1}\sum_r y_r.
+\end{equation}
+\begin{theorem}[경계 보정 Parseval 항등식]\label{thm:boundary}
+모든 $1\le j<M$에서
+\begin{equation}\label{eq:diff}
+ (1-e^{-2\pi ij/M})Y_j=B_j-B_0.
+\end{equation}
+따라서 $w_j=(4\sin^2(\pi j/M))^{-1}$라 두면
+\begin{align}
+ y_r-c&=\frac1M\sum_{j=1}^{M-1}\frac{B_j-B_0}{1-e^{-2\pi ij/M}}e^{2\pi ijr/M},\label{eq:recon}\\
+ \mathcal P_M&:=\sum_{j=1}^{M-1}w_j\abs{B_j-B_0}^2
+ = M\sum_{r=0}^{M-1}\abs{y_r-c}^2.\label{eq:energy}
+\end{align}
+\end{theorem}
+\begin{proof}
+순환차분 $Dy_r=y_r-y_{r-1\pmod M}$의 $r>0$ 성분은 $a_r$이고, $r=0$ 성분은 $a_0-B_0$이다. 따라서 DFT의 차분 승수와 경계의 한 점 델타함수 변환이 \eqref{eq:diff}를 준다. 기하급수 합 $\sum_{r=0}^{M-1}e^{2\pi ijr/M}=M\mathbf1_{M\mid j}$에서 DFT 역변환과 Parseval 항등식이 따른다. 비영 주파수만 취하고 승수의 절댓값 제곱 $4\sin^2(\pi j/M)$으로 나누면 두 식을 얻는다.
+\end{proof}
+예를 들어 $a_r=1$이면 $B_j=0$ ($j\ne0$)이지만 $B_0=M$이며 중심화 누적합의 제곱합은 $M(M^2-1)/12$이다. 이는 기존 DFT가 틀렸다는 뜻이 아니라, 비주기 자료의 순환 차분에서 경계 델타를 생략한 모델이 정확한 에너지를 보존하지 못함을 보여준다.
+
+\section{최적 주파수 선택과 최소 관측수}
+이 절에서는 일반적인 $n\ge1$개의 양의 가중치 $w_j$를 사용한다. $S$를 관측집합, $H=\{1,\dots,n\}\setminus S$를 미관측집합이라 한다. $\lambda>0,\eta>0$를 고정하고
+\begin{equation}\label{eq:model}
+ L_S=\sum_{j\in S}w_j\abs{B_j-B_0}^2,\quad
+ H_S=\sum_{j\in H}w_j\abs{B_j-B_0}^2,\quad E_\eta=\eta\abs{B_0}^2+\sum_{j=1}^n\abs{B_j}^2.
+\end{equation}
+$C_\eta(S;\lambda)$는 모든 $B\in\C^{n+1}$에 대해 $H_S\le\lambda L_S+CE_\eta$를 보장하는 최소 계수이다.
+\begin{theorem}[정확한 판정과 최적 선택]\label{thm:optimal}
+$H=\varnothing$이면 $C_\eta=0$이다. 그 밖에는 $C_\eta>\max_{j\in H}w_j$이며, $C_\eta$는 다음 식의 유일근이다.
+\begin{equation}\label{eq:secular}
+ \sum_{j\in H}\frac{w_j}{C-w_j}-\sum_{j\in S}\frac{\lambda w_j}{C+\lambda w_j}=\eta.
+\end{equation}
+$H\ne\varnothing$에서 임계값 $\tau>0$에 대한 $C_\eta\le\tau$의 필요충분조건은 $\tau>\max_{H}w_j$와 \eqref{eq:secular}의 좌변($C=\tau$)이 $\eta$ 이하라는 것이다. 주어진 관측수 $m$에서 최적집합은 정확히 가장 큰 가중치 $m$개를 고른 집합이다. 경계 가중치가 같을 때만 여러 선택이 가능하다.
+\end{theorem}
+\begin{proof}
+$\alpha_j=w_j$ ($j\in H$), $\alpha_j=-\lambda w_j$ ($j\in S$)로 둔다. $C>\max_H w_j$에서 완전제곱으로
+\begin{align}
+ CE_\eta-H_S+\lambda L_S
+ &=\sum_j(C-\alpha_j)\left|B_j+\frac{\alpha_j}{C-\alpha_j}B_0\right|^2
+ +F(C)|B_0|^2,\label{eq:squares}\\
+ F(C)&=\eta C-\sum_j\alpha_j-\sum_j\frac{\alpha_j^2}{C-\alpha_j}.
+\end{align}
+$F'(C)=\eta+\sum_j\alpha_j^2/(C-\alpha_j)^2>0$이며 양 끝에서 $-\infty,+\infty$로 간다. 유일근에서 모든 제곱을 동시에 0으로 만드는 비영 벡터가 존재하므로 계수가 최적이다. $C<\max_Hw_j$는 해당 미관측 좌표만 취하여 배제된다. 등호 $C=\max_Hw_j$는 그 좌표와 $B_0$ 사이의 비영 교차항 때문에 배제된다. $F(C)=C(\eta-\sum_j\alpha_j/(C-\alpha_j))$로부터 판정식이 따른다. $H=\varnothing$에서는 $C=0$이 가능하며 모든 $B_j=B_0\ne0$인 벡터가 음의 계수를 배제한다.
+관측된 가중치 $a$보다 큰 $b$가 미관측이라고 하자. 기존 최적근 $C>b$에서 둘을 교환하면 \eqref{eq:secular}의 좌변은 $r_C(a)-r_C(b)$만큼 변한다. 여기서
+\[
+ r_C(w)=\frac{w}{C-w}+\frac{\lambda w}{C+\lambda w}.
+\]
+$r_C'(w)>0$ ($0<w<C$)이므로 새 $F(C)>0$이고 새 최적근은 엄격히 작다. 유한한 교환 반복으로 결론을 얻는다.
+\end{proof}
+따라서 가중치를 정렬하고 임계값에서 유한 합을 계산하는 것만으로 최소 관측수를 결정할 수 있다. 서로 독립인 여러 후보집합의 고유값을 모두 계산할 필요가 없다. 정확한 근 자체는 단조 스칼라 함수 $F$의 이분법으로 계산할 수 있다.
+\begin{corollary}[고정 이탈 수의 최적 보정]
+가중치 내림차순으로 $T_m=\{1,\ldots,m\}$라 하자. 정확히 $k$개의 지표를 $T_m$ 밖에서 선택해야 하며 $0\le k\le\min(m,n-m)$이면, 최적값을 달성하는 한 집합은
+\[
+ T_{m-k}\cup(T_{m+k}\setminus T_m).
+\]
+동일 가중치의 교환은 같은 값을 준다.
+\end{corollary}
+\begin{proof}두 영역 $T_m$과 그 여집합에서 관측 수가 각각 고정되어 있다. 앞 정리의 교환 논증을 각 영역 안에서 반복한다.\end{proof}
+
+\begin{theorem}[순환 가중치의 점근 관측수]\label{thm:asymp}
+$n=M-1$, $w_j=(4\sin^2(\pi j/M))^{-1}$이고 $\lambda,\eta>0$가 고정되었다고 하자. $m\to\infty$, $m/M\to0$이면 최적계수 $C_m$은
+\begin{equation}\label{eq:asympC}
+ C_m\sim\kappa_\lambda^2\frac{M^2}{m^2},\quad \kappa_\lambda=\frac{a_\lambda}{\pi},\qquad
+ \log\frac{a_\lambda+1}{a_\lambda-1}=2\sqrt\lambda\arctan\frac{a_\lambda}{\sqrt\lambda},\quad a_\lambda>1.
+\end{equation}
+따라서 $\tau_M\to\infty$, $\tau_M=o(M^2)$에서 최소 관측수는
+\begin{equation}\label{eq:asympm}
+ m_{\min}(\tau_M)\sim\kappa_\lambda M/\sqrt{\tau_M}.
+\end{equation}
+켤레쌍을 함께 선택하는 경우 최소 지표수는 복소수 모형의 최소값보다 최대 하나 더 많다.
+\end{theorem}
+\begin{proof}
+먼저 $m=2K$, $K\to\infty$, $K/M\to0$로 두고 순환 거리 $\min(j,M-j)\le K$인 주파수를 관측한다. $C=cM^2/K^2$, $c>1/(4\pi^2)$에서 \eqref{eq:secular}의 좌변을 $K$로 나눈 값은 리만합에 의해
+\[
+ 2\int_1^\infty\frac{dt}{4\pi^2ct^2-1}-2\int_0^1\frac{\lambda\,dt}{4\pi^2ct^2+\lambda}
+ =\frac1a\left(\log\frac{a+1}{a-1}-2\sqrt\lambda\arctan\frac a{\sqrt\lambda}\right),\quad a=2\pi\sqrt c.
+\]
+이 극한은 유한 구간에서 $\sin(\pi Kt/M)/(\pi Kt/M)\to1$의 균등수렴으로 얻는다. 꼬리는 $j\le M/2$에서 $\sin(\pi j/M)\ge2j/M$를 적용하여 $O_c(T^{-1})$로 제한한 뒤 $T\to\infty$로 보낸다. 짝수 $M$의 중앙 지표 하나는 $K^{-1}$ 정규화에서 사라진다. 괄호는 $a>1$에서 엄격히 감소하고 양 끝의 극한은 $+\infty$와 $-\pi\sqrt\lambda$이다. 그러므로 유일근의 양쪽에서 극한의 부호가 반대이다. 우변 $\eta/K\to0$이고 $F$가 단조이므로 정규화된 실제 근을 두 값 사이에 끼울 수 있다. 이로부터 $C_{2K}\sim a_\lambda^2 M^2/(4\pi^2K^2)$이다. 홀수 $m$은 인접 짝수 관측수 사이의 단조성으로 처리한다. \eqref{eq:asympm}은 $(1\pm\epsilon)\kappa_\lambda M/\sqrt{\tau_M}$에 해당하는 정수 관측수를 대입하여 임계값의 양쪽으로 끼운 뒤 $\epsilon\downarrow0$으로 보내면 따른다. 가중치는 켤레쌍에서 같으므로 최적집합이 쌍을 하나만 고른 경우 그 나머지 하나를 더한다. 전체 관측 경계에서도 성립한다.
+\end{proof}
+예컨대 $\lambda=\pi^2/2$에서 $\kappa_\lambda=0.392999946\ldots$이다. 이 상수는 고정된 $\eta$에 대해 동일하다. 관측수는 비영 주파수 지표 수이며 원자료의 시간 표본수와 동일하지 않다.
+
+\section{가중 기준좌표와 관측집합의 정량적 강성}
+정리의 가중 기준좌표 비용 $\eta$를 척도와 함께 변화시킨다. 순환 가중치에서 $K=M/\sqrt{\tau}$, $\tau\to\infty$, $\tau=o(M^2)$로 두고
+\[
+ \Phi(z)=2\int_z^\infty\frac{dt}{4\pi^2t^2-1}
+ -2\int_0^z\frac{\lambda\,dt}{4\pi^2t^2+\lambda},\quad z>c_0=1/(2\pi).
+\]
+\begin{theorem}[기준좌표 비용의 전이와 수렴률]\label{thm:weighted}
+$\eta/K\to r_0\in[0,\infty]$이면 $m_{\min}/K\to 2z_*$이다. 유한 $r_0$에서는 $\Phi(z_*)=r_0$인 유일근이며, $r_0=\infty$에서는 $z_*=c_0$이다. 고정 $\eta,\lambda>0$에서 거리 $j\le J$를 관측할 때의 최적 계수는 $J\to\infty$, $J/M\to0$에서
+\[
+ \frac{J^2}{M^2}C_\eta=\frac{a_\lambda^2}{4\pi^2}+O_{\eta,\lambda}(J^{-1}+(J/M)^2).
+\]
+\end{theorem}
+\begin{proof}
+거리 $\lfloor zK\rfloor$에서의 판정합을 $K$로 나누면 앞 절의 리만합 논증으로 $\Phi(z)$에 수렴한다. $\Phi$는 엄격히 감소하고 양 끝 극한은 $+\infty,-\sqrt\lambda/2$이다. 유한 $r_0$에서 근의 양쪽을 끼운다. 무한 끝점에서는 반드시 $w_j\ge\tau$인 지표를 관측해야 하고 그 수를 $K$로 나눈 극한은 $2c_0$이다. 임의의 $z>c_0$에서는 판정합의 정규화 값이 유한하므로 결국 허용된다.
+수렴률에서는 $C=bM^2/J^2$, $\delta=J/M$로 두고, 극한근 주변의 $b>1/(4\pi^2)$인 닫힌 구간을 고정한다. 단조인 고·저주파 합과 적분의 차이는 $O(J^{-1})$이다. $v=\tan(\pi\delta t)/\delta$로 치환하면 대응 적분의 정확한 차는
+\[
+ \frac2\pi\int_{v_0}^\infty\frac{dv}{(4b-\delta^2)v^2-1}
+ -\frac2\pi\int_0^{v_0}\frac{\lambda\,dv}{(4b+\lambda\delta^2)v^2+\lambda},\quad
+ v_0=\tan(\pi\delta)/\delta.
+\]
+$v_0=\pi+O(\delta^2)$이고 분모는 특이점에서 떨어져 있으므로 적분 차의 변화는 $O(\delta^2)$이다(미분한 꼬리도 $O(v^{-2})$). 극한 함수의 단순근과 우변 $\eta/J$를 사용하면 결과를 얻는다.
+\end{proof}
+\begin{theorem}[유한 거리 프로필과 제곱근 강성]\label{thm:rigidity}
+$w_1\ge\cdots\ge w_n>0$, $T_m=\{1,\dots,m\}$, $r_\tau(w)=w/(\tau-w)+\lambda w/(\tau+\lambda w)$로 둔다. $k$개를 교체한 최적집합은 $A_{m,k}=T_{m-k}\cup(T_{m+k}\setminus T_m)$이다. $k\ge1$이고 관련 가중치가 모두 $\tau$보다 작을 때 그 판정합의 정확한 손실은
+\[
+ \Delta_{m,k}=\sum_{i=1}^k[r_\tau(w_{m-i+1})-r_\tau(w_{m+i})],\qquad
+ k^2\gamma\le\Delta_{m,k}\le k^2\Gamma,
+\]
+여기서 $\gamma,\Gamma$는 관련 인접 차이의 최솟값과 최댓값이다. $k=0$이면 손실은 0이다. 순환 가중치에서 켤레쌍을 단위로 선택하고 $J/K\to z>z_*$, $\eta/K\to r_0<\infty$라 하면 최대 허용 교체 쌍의 수를 $K$로 나눈 값은 $h(z)$에 수렴한다. 이 값은 $0<h<z-c_0$에서
+\[
+ \Phi(z-h)+\Phi(z+h)-\Phi(z)=r_0.
+\]
+$R(z)=-\Phi'(z)/2>0$라 쓰면 $z\downarrow z_*$에서 $h(z)=\sqrt{R(z_*)/(-R'(z_*))}\sqrt{z-z_*}+O((z-z_*)^{3/2})$이다. $r_0=\infty$의 극한 프로필은 $z-c_0$이다.
+\end{theorem}
+\begin{proof}
+각 영역 내 교환 정리로 $A_{m,k}$가 최적이다. 누락·추가 항의 차이를 취하면 $\Delta_{m,k}$이다. 각 차이는 $2i-1$개의 인접 차이의 합이므로 합계 $k^2$를 얻는다. 미관측 가중치가 임계값 이상이면 그 집합은 허용되지 않는다. 거리 $j\le J$의 켤레쌍을 관측했을 때 \eqref{eq:secular}의 $C=\tau$에서의 좌변을 $q(J)$라 하자. 경계에서 $L$쌍을 교환한 판정합은 정확히 $q(J-L)+q(J+L)-q(J)$이다. 이를 $K$로 나누고 앞 정리를 적용한다. $\Phi'<0,\Phi''>0$이며 $h\uparrow z-c_0$에서 무한대로 가므로 유일근과 양쪽 끼우기가 성립한다. 대칭 Taylor 전개는
+\[
+ 0=\Phi'(z_*)(z-z_*)+\Phi''(z_*)h^2+O((z-z_*)^2+(z-z_*)h^2+h^4).
+\]
+먼저 $h\to0$ 및 $h^2=O(z-z_*)$를 얻고 대입한다. $R'= -\Phi''/2<0$이다. 무한 끝점에서는 필수 관측쌍의 개수로 상한을 얻고, 임의의 $h<z-c_0$에서 세 판정합이 $O(K)$라는 사실로 하한을 얻는다. 순서는 먼저 척도 극한, 이후 $z\downarrow z_*$이다.
+\end{proof}
+\section{관측값을 이용한 정확한 에너지 복원구간}
+앞 절은 모든 입력에 공통인 비교상수를 구했다. 실제 기준계수와 입력 에너지 예산이 이미 주어지면 더 정밀한 질문을 할 수 있다. $B_0$와 $B_j$ ($j\in S$)를 알고 전체 입력 에너지 $E_\eta\le E_0$를 안다고 하자.
+\begin{equation}\label{eq:residual}
+ b=|B_0|,\qquad R=E_0-\eta b^2-\sum_{j\in S}|B_j|^2\ge0,\qquad h=|H|.
+\end{equation}
+여기서 $R$은 미관측 원계수들의 제곱노름 상계이다. 에너지 등호를 요구하지 않는다.
+\begin{theorem}[조건부 최적 에너지 구간]\label{thm:interval}
+$h>0$, $b>0$, $R>0$이면 미관측 목표 에너지 $H_S$의 최댓값은
+\begin{equation}\label{eq:upper}
+ U=tR+b^2\sum_{j\in H}\frac{tw_j}{t-w_j},\qquad
+ b^2\sum_{j\in H}\frac{w_j^2}{(t-w_j)^2}=R,\quad t>\max_Hw_j.
+\end{equation}
+위의 $t$는 유일하다. 최솟값 $D$는 $R\ge hb^2$이면 $0$이고, $0<R<hb^2$이면
+\begin{equation}\label{eq:lower}
+ D=b^2\sum_{j\in H}\frac{qw_j}{q+w_j}-qR,\qquad
+ b^2\sum_{j\in H}\frac{w_j^2}{(q+w_j)^2}=R,\quad q>0.
+\end{equation}
+퇴화 경우의 값은 $h=0$이면 $U=D=0$, $R=0$이면 $U=D=b^2\sum_Hw_j$, $b=0$이면 $U=R\max_H w_j$, $D=0$이다. 가능한 모든 $H_S$의 값은 정확히 닫힌 구간 $[D,U]$이다. $B_0$가 실수이고 관측집합·가중치·관측값이 켤레대칭이면 같은 결론은 실수 신호의 DFT에도 성립한다.
+\end{theorem}
+\begin{proof}
+공통 위상 회전 후 $B_0=b>0$이라 가정한다. 미관측 벡터를 $z$라 한다. $t>\max_H w_j$에서
+\[
+ \sum_H w_j|z_j-b|^2
+ = t\norm{z}^2+b^2\sum_H\frac{tw_j}{t-w_j}
+ -\sum_H(t-w_j)\left|z_j+\frac{w_jb}{t-w_j}\right|^2.
+\]
+마지막 제곱을 버리고 $\norm z^2\le R$을 적용한다. 근 방정식의 좌변은 $t$에 대해 연속이고 엄격히 감소하며 양 끝에서 $+\infty,0$이다. 따라서 유일근을 고르고 $z_j=-w_jb/(t-w_j)$로 두면 노름 예산과 모든 제곱의 등호를 동시에 달성한다.
+하한에서는 $q\ge0$에 대해
+\[
+ \sum_H w_j|z_j-b|^2
+ =\sum_H(w_j+q)\left|z_j-\frac{w_jb}{w_j+q}\right|^2
+ +b^2\sum_H\frac{qw_j}{w_j+q}-q\norm z^2.
+\]
+$R<hb^2$에서는 $q>0$의 근 방정식이 $hb^2$에서 0으로 엄격히 감소하므로 유일근과 양의 등호벡터를 얻는다. $R\ge hb^2$에서는 $z_j=b$를 택한다. 나머지는 직접 대입한다. 유한차원 닫힌 공은 연결되고 콤팩트이며 목표함수는 연속이므로 모든 중간값이 실현된다. 켤레쌍에는 같은 가중치를 사용하므로 위 등호벡터는 켤레대칭이다. $b=0$의 최대치는 최대 가중치의 켤레쌍에 노름을 분배하거나 자기켤레 지표의 실수 성분에 집중하여 얻는다.
+\end{proof}
+\begin{corollary}[최적 절대오차 추정]
+정보 \eqref{eq:residual}만을 사용하는 전체 목표 에너지 $L_S+H_S$의 최적 최악 절대오차는 $(U-D)/2$이며 추정값은 $L_S+(D+U)/2$이다. 또한 안전한 상한으로
+\begin{equation}\label{eq:hybrid}
+ L_S+H_S\le \min\{L_S+U,\ (1+\lambda)L_S+C_\eta(S;\lambda)E_0\}.
+\end{equation}
+\end{corollary}
+\begin{proof}두 끝값이 실제로 달성되므로 어떤 추정값도 둘의 거리 절반보다 작은 최악오차를 가질 수 없다. 중점이 그 하계를 달성한다. 두 상한의 최소는 정리 \ref{thm:optimal}과 \ref{thm:interval}에서 따른다.\end{proof}
+이 정리는 관측값을 실제로 이용한다는 점에서 앞 절의 전 입력 비교와 다르다. 기준값 $b$와 잔여 예산 $R$을 고정한 상태에서 관측 수가 주어지면 미관측 최대값을 최소화하기 위해 큰 가중치부터 관측하는 것이 최적이다. 이는 공의 좌표대칭성과 목표의 가중치별 단조성에서 따른다. 이 대각 이차형식 최적화는 고전적인 신뢰영역 문제의 특수형이다 \cite{more}. 실제 관측값에 따라 $R$이 변하는 적응적 설계 전체의 최적성까지 주장하지 않는다.
+미관측 좌표가 하나이면 더 간단히 $U=w(b+\sqrt R)^2$, $D=w(b-\sqrt R)_+^2$이다. 일반적으로 두 스칼라 근의 계산만 필요하며, 모든 가능한 원신호를 복원할 필요가 없다.
+
+예를 들어 미관측 가중치가 $w=4$ 하나이고 $b=2$, $R=1$이면 $D=4$, $U=36$이다. 관측 에너지가 $L_S=3$이면 실제 전체 에너지의 정확한 범위는 $[7,39]$, 최악 절대오차를 최소화하는 추정값은 $23$이고 그 오차는 $16$이다.
+
+\section{공동 예산 모형}
+이제 $w_j>0$를 임의의 가중치로 허용한다. 특히 \eqref{eq:energy}의 순환 차분 가중치를 사용할 수 있다. $B=(B_0,\ldots,B_n)^T$, $D_\eta=\diag(\eta,1,\ldots,1)$, $\eta>0$, 그리고 표준기저 $e_j$에 대해
+\begin{equation}\label{eq:p}
+ K=\sum_{j=1}^n w_j(e_j-e_0)(e_j-e_0)^*,\qquad
+ p(B)=B^*KB=\sum_{j=1}^n w_j|B_j-B_0|^2.
+\end{equation}
+관측 집합 $I=\{0\}\cup S$에서 좌표를 제한하는 선형사상을 $A$라 하고, $Q=\diag(q_i:i\in I)>0$를 관측 가중치 행렬이라 한다. 관측값 $y\in\C^{|I|}$, 전체 에너지 한계 $E\ge0$, 잡음 크기 한계 $\delta\ge0$에 대하여 허용집합을
+\begin{equation}\label{eq:F}
+ \Feas=\{B\in\C^{n+1}:B^*D_\eta B\le E,
+        \ (AB-y)^*Q(AB-y)\le\delta^2\}.
+\end{equation}
+두 이차 제한은 같은 벡터 $B$에 부과된다. 통계적 독립성이나 잡음 분포는 가정하지 않는다. 실수 신호가 만드는 DFT에는 추가적인 켤레대칭 조건이 있다. 이 조건을 부과하지 않은 본문의 복소 모형은 그러한 실수 문제에 항상 외부 포함구간을 제공하지만, 별도의 증명 없이 실수 제한에서 최적이라고 주장하지 않는다.
+
+\section{실현가능성과 정확한 영공간 판정}
+$d_0^{(D)}=\eta$, $d_i^{(D)}=1$ ($i>0$)라 하고 관측 불일치의 최소값을
+\[
+ \Delta_{\mathrm{all}}^2=\min_{B^*D_\eta B\le E}\norm{AB-y}_Q^2,
+ \qquad \norm{x}_Q^2=x^*Qx.
+\]
+\begin{theorem}[두 종류의 실현가능성 판정]\label{thm:null}
+(i) $\Feas\ne\varnothing$일 필요충분조건은 $\delta^2\ge\Delta_{\mathrm{all}}^2$이다. $E=0$에서는 $\Delta_{\mathrm{all}}^2=y^*Qy$이고, $E\ge\sum_{i\in I}d_i^{(D)}|y_i|^2$에서는 $\Delta_{\mathrm{all}}^2=0$이다. 나머지 경우에는 유일한 $\lambda>0$를
+\begin{equation}\label{eq:lambda}
+ \sum_{i\in I}d_i^{(D)}\left|\frac{q_i y_i}{q_i+\lambda d_i^{(D)}}\right|^2=E,
+\end{equation}
+로 결정하면
+\begin{equation}\label{eq:all}
+ \Delta_{\mathrm{all}}^2=\sum_{i\in I}q_i
+ \left|\frac{\lambda d_i^{(D)}y_i}{q_i+\lambda d_i^{(D)}}\right|^2.
+\end{equation}
+(ii) 다음 양을 정의하자.
+\begin{equation}\label{eq:variance}
+ Q_\Sigma=\sum_{i\in I}q_i,\quad
+ y_* = Q_\Sigma^{-1}\sum_{i\in I}q_i y_i,\quad
+ V_q=\sum_{i\in I}q_i|y_i-y_*|^2,\quad
+ r_E=\sqrt{\frac{E}{\eta+n}}.
+\end{equation}
+그러면 $p(B)=0$인 허용 벡터가 존재할 필요충분조건은
+\begin{equation}\label{eq:null}
+ \boxed{\delta^2\ge\Delta_0^2:=V_q+Q_\Sigma(|y_*|-r_E)_+^2},\qquad x_+=\max\{x,0\}.
+\end{equation}
+특히 $\Delta_{\mathrm{all}}\le\delta<\Delta_0$이면 허용 신호는 존재하지만 모든 허용 신호의 목표 에너지는 양수이다.
+\end{theorem}
+\begin{proof}
+(i) 미관측 계수를 0으로 두어도 관측 불일치는 변하지 않고 에너지는 증가하지 않는다. 양수 $\lambda$에 대해 다음 완전제곱 항등식을 관측 좌표별로 적용한다.
+\[
+ q_i|b-y_i|^2+\lambda d_i^{(D)}|b|^2
+ =(q_i+\lambda d_i^{(D)})
+ \left|b-\frac{q_i y_i}{q_i+\lambda d_i^{(D)}}\right|^2
+ +\frac{q_i\lambda d_i^{(D)}}{q_i+\lambda d_i^{(D)}}|y_i|^2.
+\]
+\eqref{eq:lambda}의 좌변은 $\lambda=0$의 값에서 0으로 연속적으로 엄격하게 감소한다($y\ne0$). 따라서 내부 예산에서는 유일한 해가 존재한다. 그 해로 얻은 벡터는 에너지 제한을 정확히 포화하며 위 완전제곱을 최소화하므로 잡음의 전역 최소점이다. 경계 예산은 명시한 벡터 0 또는 관측값 그대로의 벡터로 처리한다.
+
+(ii) $w_j>0$이므로 $p(B)=0$은 모든 좌표가 하나의 복소수 $b$와 같다는 것과 동치이다. 에너지 조건은 $|b|\le r_E$가 된다. 가중 평균의 직교분해
+\[
+ \sum_{i\in I}q_i|y_i-b|^2=V_q+Q_\Sigma|b-y_*|^2.
+\]
+원판 $|b|\le r_E$ 위의 최근점으로 $y_*$를 사영하면 \eqref{eq:null}의 최솟값이 달성된다. 두 조건을 결합하여 마지막 진술을 얻는다.
+\end{proof}
+
+\eqref{eq:null}은 목표의 영값이 \emph{가능한지} 판정한다. 영값이 가능하더라도 실제 신호가 반드시 영에너지를 갖는 것은 아니다. 모든 허용 신호가 영에너지를 갖는다는 진술에는 뒤 절의 상한 $p_+=0$이 필요하다.
+
+\begin{proposition}[영공간으로부터의 정량적 분리]\label{prop:margin}
+$W=\diag(w_1,\ldots,w_n)$ 및 $v_j=B_j-B_0$라 하자. $s_v=\sum_j v_j/(\eta+n)$으로 두고
+\[
+ Rv=(-s_v,v_1-s_v,\ldots,v_n-s_v)^T,\qquad
+ \Gamma=\norm{Q^{1/2}ARW^{-1/2}}_{\op}.
+\]
+그러면 모든 $B\in\Feas$에 대해
+\begin{equation}\label{eq:margin}
+ p(B)\ge \frac{(\Delta_0-\delta)_+^2}{\Gamma^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$Z$를 상수 벡터의 공간 위의 $D_\eta$-직교사영이라 하면 $B-ZB=Rv$이고 $(ZB)^*D_\eta ZB\le E$이다. 기준 좌표가 관측되며 $q_0>0$이므로 $\Gamma>0$이다. 정의와 삼각부등식에 의해
+\[
+ \Delta_0\le\norm{AZB-y}_Q\le\delta+\norm{ARv}_Q
+ \le\delta+\Gamma\sqrt{p(B)}.
+\]
+이를 정리한다. $\Gamma$는 모든 $v$에 대한 마지막 노름 비교의 최적 상수이지만, \eqref{eq:margin}이 모든 자료에 대해 최적 하한이라는 뜻은 아니다.
+\end{proof}
+
+\section{정확한 에너지 구간의 복원}
+이 절은 결합 제한의 정확한 해를 제공한다. 허용집합이 비어 있지 않다고 가정하고
+\begin{equation}\label{eq:endpoints}
+ p_-=\min_{B\in\Feas}p(B),\qquad p_+=\max_{B\in\Feas}p(B).
+\end{equation}
+다음 결과의 계수 축소 단계는 알려진 복소 SDP 이론\cite{HZ}의 특수한 경우이다. 본 모형에서 필요한 세 제약만 사용하여 증명한다.
+\begin{theorem}[두 결합 제한에서 정확한 복원]\label{thm:sdp}
+$\sigma\in\{-1,1\}$로 두고 다음 행렬을 정의한다.
+\[
+ D^{\#}=\begin{pmatrix}D_\eta&0\\0&0\end{pmatrix},\quad
+ K^{\#}=\begin{pmatrix}K&0\\0&0\end{pmatrix},\quad J=\diag(0,\ldots,0,1),
+\]
+\[
+ d=A^*Qy,\quad c=y^*Qy,\quad
+ N^{\#}=\begin{pmatrix}A^*QA&-d\\-d^*&c\end{pmatrix}.
+\]
+그러면 $m_\sigma=\max_{B\in\Feas}\sigma p(B)$는 다음 복소 Hermitian SDP의 최적값과 정확히 같다.
+\begin{equation}\label{eq:sdp}
+ \begin{aligned}
+ &\max_{X\succeq0}\ \tr(\sigma K^{\#}X),\\
+ &\tr(D^{\#}X)\le E,\quad \tr(N^{\#}X)\le\delta^2,\quad \tr(JX)=1.
+ \end{aligned}
+\end{equation}
+최적해 중 랭크 1인 행렬이 존재하며, 실제 허용 벡터로 복원할 수 있다. 가능한 에너지의 집합은 정확히 폐구간 $[p_-,p_+]$이고 $p_+=m_1$, $p_-=-m_{-1}$이다.
+\end{theorem}
+\begin{proof}
+모든 허용 벡터는 $X=(B,1)(B,1)^*$로 들어 올릴 수 있으므로 SDP 값은 원래 최댓값 이상이다. 반대로 SDP 허용집합은 콤팩트하다. $D_\eta>0$이므로 상단 주대각 블록의 trace가 유계이고, 마지막 대각 원소는 1이며, 양의 준정부호성에 따른 $|X_{ij}|^2\le X_{ii}X_{jj}$가 모든 원소를 제어한다. 따라서 최적면에 원래 허용집합의 극점 $X_*$가 존재한다.
+
+$X_*=UU^*$이고 $U$가 열 랭크 $r$를 갖는다고 하자. $r\ge2$라면 $r\times r$ Hermitian 행렬의 실수 차원 $r^2$는 3보다 크다. 그러므로 다음 세 실수 동차 선형 방정식을 만족하는 영이 아닌 Hermitian 행렬 $T$가 존재한다.
+\[
+ \tr(D^{\#}UTU^*)=\tr(N^{\#}UTU^*)=\tr(JUTU^*)=0.
+\]
+충분히 작은 $\epsilon>0$에서 $I\pm\epsilon T\succeq0$이므로 $U(I\pm\epsilon T)U^*$는 서로 다른 허용 행렬이며 그 평균은 $X_*$이다. 이는 극점 조건에 모순이다. 따라서 $r=1$이고, 마지막 좌표의 절댓값이 1인 생성 벡터를 위상 조정하여 $(B,1)$로 표현할 수 있다. 이 $B$는 원래 제한을 만족하고 SDP 최적값을 달성한다. 마지막으로 $\Feas$는 콤팩트 볼록집합이므로 연결되어 있으며 연속함수 $p$의 상은 폐구간이다.
+\end{proof}
+
+\begin{corollary}[최적 추정과 오차 보증]\label{cor:minimax}
+절대오차 손실에 대한 최악경우 최적 추정값은 $(p_-+p_+)/2$이고 정확한 최악오차는 $(p_+-p_-)/2$이다.
+\end{corollary}
+\begin{proof}
+두 끝점은 실제로 달성 가능하다. 임의의 추정값에서 두 끝점까지의 거리 중 큰 값은 구간 길이의 절반 이상이고, 중점에서 정확히 달성된다.
+\end{proof}
+
+\subsection{두 매개변수로 이루어진 쌍대 공식}
+\begin{theorem}[화살촉 쌍대 계산]\label{thm:dual}
+$\mu,\nu\ge0$ 및 $\sigma\in\{-1,1\}$에 대해
+\[
+ G_\sigma=\mu D_\eta+\nu A^*QA-\sigma K.
+\]
+그러면 정확한 끝점은
+\begin{equation}\label{eq:dual}
+ \boxed{m_\sigma=\inf_{\substack{\mu,\nu\ge0\\G_\sigma\succ0}}
+ \left\{\mu E+\nu(\delta^2-c)+\nu^2d^*G_\sigma^{-1}d\right\}.}
+\end{equation}
+미관측 좌표의 $q_i,d_i$를 0으로 확장하고
+\begin{equation}\label{eq:schur}
+ \begin{aligned}
+ g_j&=\mu+\nu q_j-\sigma w_j\quad(j\ge1),\\
+ h&=\mu\eta+\nu q_0-\sigma\sum_{j=1}^n w_j
+                -\sum_{j=1}^n\frac{w_j^2}{g_j}.
+ \end{aligned}
+\end{equation}
+$G_\sigma\succ0$일 필요충분조건은 모든 $g_j>0$와 $h>0$이며, 이때
+\begin{equation}\label{eq:contraction}
+ d^*G_\sigma^{-1}d=\sum_{j=1}^n\frac{|d_j|^2}{g_j}
+ +\frac{\left|d_0-\displaystyle\sum_{j=1}^n\frac{\sigma w_j d_j}{g_j}\right|^2}{h}.
+\end{equation}
+따라서 하나의 쌍대값은 $O(n)$회 산술연산으로 계산할 수 있다.
+\end{theorem}
+\begin{proof}
+\eqref{eq:sdp}의 쌍대는 $\mu E+\nu\delta^2+t$를 최소화하며
+\[
+ \mu D^{\#}+\nu N^{\#}+tJ-\sigma K^{\#}
+ =\begin{pmatrix}G_\sigma&-\nu d\\-\nu d^*&t+\nu c\end{pmatrix}\succeq0.
+\]
+충분히 큰 양수 $\mu,t$와 양수 $\nu$를 선택하면 엄격 실현가능한 쌍대점이 존재한다. 표준 SDP 강한 쌍대성\cite{BV}에 의해 원문제와 쌍대 최적값이 같다. 만일 쌍대의 상단 블록이 특이하더라도 $\mu$를 양수 $\varepsilon$만큼 증가시키면 전체 블록의 양의 준정부호성을 보존하면서 상단이 양의 정부호가 되고 목적값 증가는 $\varepsilon E$에 그친다. 그러므로 상단이 양의 정부호인 점으로 제한해도 infimum은 변하지 않는다. Schur 여행렬로 $t$를 최소화하면 \eqref{eq:dual}이 나온다. $G_\sigma$의 비대각 성분은 첫 행과 열에만 있으며 $(G_\sigma)_{0j}=\sigma w_j$이다. 대각 블록 $\diag(g_j)$에 대해 다시 Schur 여행렬을 적용하면 \eqref{eq:schur}와 \eqref{eq:contraction}을 얻는다.
+\end{proof}
+
+임의의 허용 쌍대점에서 \eqref{eq:dual}의 괄호 안은 $m_\sigma$의 인증 상한이다. 이는 다음 항등식으로도 직접 검산할 수 있다.
+\begin{align*}
+ &\mu B^*D_\eta B+\nu\norm{AB-y}_Q^2-\sigma p(B)\\
+ &\qquad=\norm{G_\sigma^{1/2}(B-\nu G_\sigma^{-1}d)}^2
+     +\nu c-\nu^2d^*G_\sigma^{-1}d.
+\end{align*}
+따라서 수치 최적화의 종료 자체를 증명의 근거로 삼을 필요가 없다. 유리수 입력에서 양의 정부호 조건과 쌍대식을 정확 연산으로 확인하면 안전한 포함구간을 얻는다. 두 제한을 포화하는 벡터 $B=\nu G_\sigma^{-1}d$가 있으면 해당 쌍대값은 정확한 끝점이다. \eqref{eq:dual}은 infimum의 도달을 항상 주장하지 않으며, $O(n)$은 한 번의 값 계산에 관한 복잡도이지 전체 최적화 또는 FFT의 복잡도에 대한 주장이 아니다.
+
+\begin{example}[독립 완화에서 생기는 엄격한 손실]\label{ex:gap}
+$n=1$, $\eta=w_1=q_0=q_1=1$, $y=(1,1)$, $E=\delta^2=1$을 취한다. $u=(B_0+B_1)/\sqrt2$, $v=(B_1-B_0)/\sqrt2$로 바꾸면 두 제한은
+\[
+ |u|^2+|v|^2\le1,\qquad |u-\sqrt2|^2+|v|^2\le1.
+\]
+평균을 취하면 $|u-1/\sqrt2|^2+|v|^2\le1/2$이므로 $p=2|v|^2\le1$이다. $B=(0,1)$과 $(1/2,1/2)$가 각각 상한과 하한을 달성하여 정확한 구간은 $[0,1]$이다. 그런데 공동 잡음 제한을 두 개별 원판 $|B_i-1|\le1$로 완화하면, 에너지 제한을 그대로 보존해도 $B_0=(1+i\sqrt7)/4$, $B_1=(1-i\sqrt7)/4$가 가능해져 $p=7/4$를 얻는다. 원판 완화의 상한은 정확한 상한보다 적어도 $3/4$ 크다.
+\end{example}
+
+\section{실수 신호의 정확한 공동 예산 복원}\label{sec:real}
+실수 입력의 DFT는 $B_{M-j}=\overline{B_j}$이고 $B_0$와 (짝수 길이의) Nyquist 좌표 $B_{M/2}$는 실수이다. 복소 모형의 최적값이 실수 제약에서도 자동으로 달성되는 것은 아니다. 다음 반례는 전체 공동 예산에서의 엄격한 차이를 보인다.
+\begin{example}[복소 완화의 엄격한 차이]
+$M=2$, $\eta=w_1=1$, $q_0=2,q_1=1/2$, $y=(1,2)$, $E=\delta^2=6$을 취한다. 복소 벡터 $B=(1+i,-2i)$는 두 예산을 포화하고 $p(B)=10$이다. 모든 복소 $u,v$에 대해
+\[
+ |u|^2+|v|^2+2|u-1|^2+\tfrac12|v-2|^2-|v-u|^2
+ =2|u+v/2-1|^2+2.
+\]
+따라서 복소 최대값은 10이다. 실수에서 등호를 얻으려면 $u=1+s,v=-2s$, $s\in\R$이고 두 예산이 모두 포화되어야 한다. 이들은 $5s^2+2s-5=0$과 $s^2+s-1=0$을 요구한다. 소거하면 $s=0$인데 두 식을 만족하지 않는다. 실수 허용집합은 콤팩트하고 $(1,0)$을 포함하므로 실수 최대값은 엄격히 10보다 작다.
+\end{example}
+이제 정확한 실수 복원으로 돌아간다. 미관측 지표에는 $q_i=0$을 부여한다. 켤레쌍마다 대표 $j$를 고르고 상대편 측정값을 켤레화하여 같은 방향으로 쓴다. $q=q_j+q_{M-j}$, $a=w_j+w_{M-j}$, $d=2$로 놓는다. $q>0$이면 $y=(q_jy_j+q_{M-j}\overline{y_{M-j}})/q$ 및 $k=q_j|y_j-y|^2+q_{M-j}|\overline{y_{M-j}}-y|^2$로 둔다. $q=0$이면 $y=k=0$으로 둔다. 각 쌍의 원래 잡음 합은 정확히 $q|z-y|^2+k$이다. 관측이 비대칭이거나 가중치가 달라도 성립한다.
+실수 기준값 $b=B_0$ 및 짝수 길이이면 실수 $c=B_{M/2}$를 고정한다. 이 고정 좌표의 에너지와 잡음 비용 및 위 $k$들을 원래 예산에서 빼서 각각 $E',D'$를 얻는다. Nyquist의 목표 에너지는 $p_0=w_{M/2}|c-b|^2$이며 홀수 길이에서는 $p_0=0$이다. 홀수 길이에서는 $c$ 관련 항을 모두 생략한다. 남은 독립 복소변수 $z_j$의 모형은
+\begin{equation}\label{eq:real_slice}
+ \sum_j d_j|z_j|^2\le E',\qquad \sum_j q_j|z_j-y_j|^2\le D',\qquad
+ p=p_0+\sum_j a_j|z_j-b|^2.
+\end{equation}
+여기서 첨자들은 이제 켤레쌍을 뜻한다. $E',D'$가 음수이면 이 단면은 불가능하다. 그렇지 않으면 관측좌표의 최소 불일치 판정과 동일한 1변수 완전제곱 계산으로 단면의 실현가능성을 정확히 시험한다. $q_j=0$인 좌표는 불일치 최소화에서 0으로 둘 수 있다.
+\begin{theorem}[실수 신호의 정확한 저차원 환원]\label{thm:real}
+원래 실수 신호의 허용집합이 비어 있지 않다고 하자. 각 허용 단면 및 부호 $\sigma=\pm1$에 대해 $g_j=\mu d_j+\nu q_j-\sigma a_j$로 두면 그 단면의 정확한 $\max\sigma p$는 다음과 같다.
+\begin{equation}\label{eq:slicedual}
+ \inf_{\substack{\mu,\nu\ge0\\g_j>0\ (\forall j)}}
+ \left[\sigma p_0+\mu E'+\nu D'+\sum_j\left(\sigma a_j b^2-\nu q_j|y_j|^2+
+ \frac{|\nu q_j y_j-\sigma a_j b|^2}{g_j}\right)\right].
+\end{equation}
+쌍이 없으면 그 합은 비어 있고 단면의 값은 $\sigma p_0$이다. 전체 최대값은 허용 단면들의 최대값이다. 따라서 실수 신호 문제의 비볼록 외부 탐색은 홀수 길이에서 실수 변수 하나, 짝수 길이에서 두 개만 필요하다. 각 단면의 내부 쌍대값은 두 비음수 매개변수와 $O(M)$ 산술연산으로 평가된다.
+\end{theorem}
+\begin{proof}
+각 쌍은 실수 원신호를 정확히 나타내는 하나의 독립 복소변수이다. 고정 좌표의 에너지, 불일치와 목표를 제거하고 나면 \eqref{eq:real_slice}에는 두 이차 부등식만 남는다. $(z,1)(z,1)^*$로 들어 올린 복소 Hermitian SDP는 마지막 대각좌표 1을 포함해 세 개의 선형 제약을 갖는다. 양의 에너지 가중치로 허용집합이 콤팩트하며 앞의 계수 축소 증명에 의해 랭크 1의 최적해가 존재한다. 쌍대의 큰 양수 $\mu$와 마지막 대각 스칼라로 엄격 실현가능성이 성립한다. 특이 상단 블록은 $\mu$를 양의 작은 양만큼 늘려 처리한다. 각 복소 좌표의 완전제곱으로 쌍대식을 계산하면 \eqref{eq:slicedual}이다. 원래 실수 제약 전체를 풀어 버린 것이 아니라 켤레쌍마다 정확하게 하나의 복소변수로 대응시켰으므로 그 값은 실수 단면에서 달성된다. 바깥쪽 최적점의 존재는 원래 실수 허용집합의 콤팩트성에서 따른다.
+\end{proof}
+영에너지가 가능한지의 판정도 정확히 바뀐다. $p=0$이면 모든 $B_j=b\in\R$, $|b|\le\sqrt{E/(\eta+n)}$이다. 원래 관측값의 가중평균 $y_*$와 분산 $V_q$를 사용하면 필요한 최소 잡음 제곱은
+\[
+ V_q+Q_\Sigma\left[(\Im y_*)^2+
+ (|\Rea y_*|-\sqrt{E/(\eta+n)})_+^2\right].
+\]
+이는 복소 평균을 실수 제한 구간으로 사영한 정확한 값이다. 관측 가능성과 모든 허용 신호의 영에너지는 구분한다.
+
+\begin{proposition}[실수 전체 복원의 격자 인증]\label{thm:realgrid}
+원래 에너지 행렬 $D_\eta$의 최소·최대 고유값을 $d_{\min},d_{\max}$, 관측 가중치의 최댓값을 $q_{\max}$, 목표행렬 $K$의 노름 상계를 $L_K\ge\|K\|_{\rm op}$라 한다(예: $2\sum_jw_j$). 가능한 모든 고정좌표를 포함하는 닫힌 상자를 택하고 그 상자의 Euclidean $h$-net을 만든다. 각 격자점에서 원래의 전체 예산을
+\[
+ E_h=(\sqrt E+\sqrt{d_{\max}}h)^2,\qquad
+ D_h=(\delta+\sqrt{q_{\max}}h)^2.
+\]
+허용 격자 단면들의 최소 및 최대 목표값을 $l_h,u_h$라 하면 실수 전체의 끝점은
+\[
+ p_-\ge \max(0,l_h-e_h),\quad p_+\le u_h+e_h,\qquad
+ e_h=L_K(2\sqrt{E/d_{\min}}+h)h.
+\]
+$h\downarrow0$이면 이 두 인증 경계는 정확한 끝점으로 수렴한다.
+\end{proposition}
+\begin{proof}
+임의의 원래 허용 실수 DFT를 취하고 고정좌표만 가장 가까운 격자점으로 옮긴다. 벡터 차의 노름은 $h$ 이하이며 에너지와 잡음의 제곱근은 삼각부등식으로 위 확대예산 이하이다. 이차형식의 차는 $|p(B')-p(B)|\le L_K\|B'-B\|(\|B'\|+\|B\|)\le e_h$이다. 따라서 모든 원래 신호는 두 인증 경계 안에 있다. 반대로 확대예산에서 최적화된 격자 벡터들은 $h\le1$에서 공통 유계이다. 임의의 $h\downarrow0$ 부분열에서 극값 벡터의 수렴 부분열을 택하면 예산의 연속성으로 그 극한은 원래 허용집합에 속한다. 목표의 연속성과 이미 얻은 경계를 결합하면 수렴이 따른다. 이 인증은 단면 끝점의 정확한 계산 또는 안전한 쌍대 상·하한을 요구한다. 단순 부동소수점 최적화의 종료가 인증은 아니다.
+\end{proof}
+\section{보편 관측 부등식과 정밀도 배분}
+자료를 고정한 에너지 복원과 달리 모든 신호와 모든 잡음 벡터에 대한 보편 부등식을 다룬다. $H=\{1,\ldots,n\}\setminus S$, $\varepsilon_i=y_i-B_i$로 두고
+\[
+ P_H=\sum_{j\in H}w_j|B_j-B_0|^2,\quad
+ \widetilde L_S=\sum_{j\in S}w_j|y_j-y_0|^2,\quad
+ N_q=\sum_{i\in I}q_i|\varepsilon_i|^2.
+\]
+\begin{theorem}[정확한 보편 부등식]\label{thm:selection}
+$H\ne\varnothing$, $\lambda,C,D>0$에 대해 다음 부등식이 모든 $B,\varepsilon$에 성립할 필요충분조건은
+\begin{equation}\label{eq:universal}
+ P_H\le\lambda\widetilde L_S+CB^*D_\eta B+DN_q
+\end{equation}
+(i) $C>\max_{j\in H}w_j$이고 (ii) 아래 조건이 성립하는 것이다.
+\begin{equation}\label{eq:criterion}
+ U\le\eta+\frac{gT}{g+T},\quad
+ U=\sum_{j\in H}\frac{w_j}{C-w_j},\quad
+ g=\frac{Dq_0}{C},\quad
+ T=\sum_{j\in S}\left(1+\frac{C}{Dq_j}+\frac{C}{\lambda w_j}\right)^{-1}.
+\end{equation}
+$H=\varnothing$이면 좌변 목표는 0이므로 \eqref{eq:universal}은 자동 성립한다.
+\end{theorem}
+\begin{proof}
+차이를 최소화한다. $b=B_0$를 고정하면 미관측 항 $C|B_j|^2-w_j|B_j-b|^2$의 최소값은 $-Cw_j|b|^2/(C-w_j)$이다. $C<w_j$이면 이차항이 음수이고 $C=w_j$이면 $b\ne0$에서 선형항이 제한 없이 감소하므로 조건 (i)가 필요하다. 관측 좌표의 경우 $z=b+\varepsilon_0$를 고정하면 세 이차항 $C|B_j|^2+Dq_j|\varepsilon_j|^2+\lambda w_j|B_j+\varepsilon_j-z|^2$의 최솟값은
+\[
+ \frac{C|z|^2}{1+C/(Dq_j)+C/(\lambda w_j)}.
+\]
+이는 가중 Cauchy--Schwarz 또는 완전제곱으로 얻어지며 달성된다. 합한 후 $CT|b+\varepsilon_0|^2+Dq_0|\varepsilon_0|^2$를 최소화하면 $C gT|b|^2/(g+T)$를 얻는다. 따라서 전체 최소값은 $C(\eta-U+gT/(g+T))|b|^2$이다. 모든 $b$에서 비음수일 조건이 \eqref{eq:criterion}이며 각 최소화가 달성되므로 충분조건인 동시에 필요조건이다.
+\end{proof}
+\begin{corollary}[균일 관측정밀도에서의 선택]
+기준 좌표는 항상 관측하고 비영주파수의 $q_j$가 동일하다고 하자. 관측할 비영주파수 개수가 고정되어 있을 때 \eqref{eq:universal}의 가능성을 최대로 만드는 선택은 가장 큰 가중치부터 관측하는 것이다. 순환 차분의 가중치에서는 낮은 순환 주파수부터 관측한다.
+\end{corollary}
+\begin{proof}
+작은 관측 가중치와 큰 미관측 가중치를 교환하면 허용 $C$에서 $U$는 감소하고 $T$는 증가한다. 미관측 가중치에 대한 $C$ 조건도 악화되지 않는다. 이를 반복하면 가장 큰 가중치부터 선택한 집합이 얻어진다.
+\end{proof}
+\begin{corollary}[선형 정밀도 예산의 최적 배분]\label{cor:alloc}
+$S\ne\varnothing$, 고정된 $C,D,\lambda>0$와 총 예산 $\mathcal Q>0$에서 $q_0+\sum_{j\in S}q_j=\mathcal Q$ 및 모든 $q_i>0$를 가정한다. 다음을 정의하면
+\[
+ r=D/C,\qquad a_j=1+C/(\lambda w_j),\qquad s=\sum_{j\in S}a_j^{-1}.
+\]
+$gT/(g+T)$의 최대값과 이를 달성하는 배분은
+\begin{equation}\label{eq:alloc}
+ G_{\max}=\left(\frac1s+\frac4{r\mathcal Q}\right)^{-1},\qquad
+ q_0=\frac{\mathcal Q}{2},\quad q_j=\frac{\mathcal Q}{2s a_j}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+$Q_1=\sum_{j\in S}q_j$라 하자. 오목함수 $x/(1+x)$에 Jensen 부등식을 가중치 $a_j^{-1}/s$로 적용하면
+\[
+ T=\sum_{j\in S}\frac1{a_j}\frac{ra_j q_j}{1+ra_j q_j}
+ \le\frac{s rQ_1}{s+rQ_1}.
+\]
+따라서 $1/g+1/T\ge1/s+r^{-1}(1/q_0+1/Q_1)\ge1/s+4/(r\mathcal Q)$이고, $q_0=Q_1=\mathcal Q/2$ 및 모든 $a_jq_j$가 같을 때 등호가 성립한다.
+\end{proof}
+이 최적화는 명시된 선형 정밀도 비용 모형에 한정된다. 실제 센서의 비용, 잡음 통계 또는 취득시간에 대한 결론을 추가로 가정하지 않는다. 관측 후에는 정리 \ref{thm:dual}이 실제 데이터와 전체 예산을 함께 사용한다.
+
+\begin{corollary}[고정 잡음 비용의 최적 비교계수]
+$D>0$, $q_i>0$와 $H\ne\varnothing$를 고정하면 최적 $C$는 $C>\max_Hw_j$에서 다음 증가함수의 유일근이다.
+\[
+ F(C)=\eta C-\sum_H\frac{Cw_j}{C-w_j}+\frac{Dq_0 h(C)}{Dq_0+h(C)},\qquad
+ h(C)=\sum_S(C^{-1}+(Dq_j)^{-1}+(\lambda w_j)^{-1})^{-1}.
+\]
+\end{corollary}
+\begin{proof}
+앞 정리의 최소값 계수가 $F(C)$이다. 첫 항은 엄격히 증가하고 음의 합의 각 항의 도함수는 $w_j^2/(C-w_j)^2>0$이다. $h$와 조화결합 항은 비감소한다. 양 끝 극한은 $-\infty,+\infty$이다. $F(C)=0$에서 모든 최소화가 동시에 달성되어 날카롭다.
+\end{proof}
+정밀도와 가중치, 관측집합이 켤레대칭인 경우 위 최소화의 달성벡터는 실수인 $B_0,\varepsilon_0$와 같은 값을 갖는 켤레쌍으로 선택할 수 있다. 따라서 이 보편 비교의 최적값은 실수 신호 제한에서도 유지된다. 실제 관측값을 고정하는 공동 예산에서는 이 결론이 자동으로 성립하지 않는다.
+\section{서로 다른 측정비용의 최적 설계}
+앞의 보편 잡음 모형에서 $C,D,\lambda>0$와 비어 있지 않은 $S$를 고정한다. $r=D/C$, $a_j=1+C/(\lambda w_j)$, $g=rq_0$, $T=\sum_{j\in S}rq_j/(1+a_jrq_j)$로 둔다. $q_i$는 정밀도 가중치이며 비용은 $c_iq_i$, $c_i>0$이다. $q_j=0$은 선택한 좌표의 정밀도 제한이 사라지는 극한 모형이다.
+\begin{theorem}[비균일 비용에서의 정확한 정밀도 배분]\label{thm:cost}
+$c_0q_0+\sum_S c_jq_j=Q>0$에서 $G=gT/(g+T)$를 최대화한다. $h_j=\sqrt{c_j/c_0}$라 하면 다음 단조 조각선형 방정식의 유일근 $z>\min h_j$로 최적 배분을 계산한다.
+\begin{equation}\label{eq:costroot}
+ \sum_{j\in S}\frac{(1+h_j)(z-h_j)_+}{a_j}=\frac{rQ}{c_0}
+\end{equation}
+가 다음 정확한 최적해를 준다.
+\begin{equation}\label{eq:costalloc}
+ q_0=\frac1r\sum_S\frac{(z-h_j)_+}{a_j},\quad
+ q_j=\frac{(z/h_j-1)_+}{ra_j},\quad
+ G_{\max}=\frac{1}{1+z}\sum_S\frac{(z-h_j)_+}{a_j}.
+\end{equation}
+모든 비용이 $c$로 같으면 $q_0=Q/(2c)$, $q_j=Q/(2c a_j\sum a_k^{-1})$로 환원된다.
+\end{theorem}
+\begin{proof}
+$T$는 각 $q_j$에 대해 엄격히 오목이고, $G$는 비음수 사분면에서 증가하며 오목인 조화 결합이다. 따라서 $q$에서 오목이다. 경계 $gT=0$에서는 값이 0이고 양의 배분으로 양의 값을 얻으므로 최적점에서 $g,T>0$이다. 단위비용당 편미분은
+\[
+ \frac r{c_0}\left(\frac{T}{g+T}\right)^2,
+ \qquad\frac r{c_j}\left(\frac{g}{g+T}\right)^2(1+a_jrq_j)^{-2}.
+\]
+활성 좌표에서 이들을 같게 하고 비활성 좌표의 한계이득을 그 이하로 둔다. $z=g/T$로 쓰면 $q_j=(z/h_j-1)_+/(ra_j)$이다. 대입하면 $g=\sum(z-h_j)_+/a_j$이고 비용식이 \eqref{eq:costroot}이다. 이 함수는 최소 $h_j$ 이후 엄격히 증가하여 무한대로 가므로 근이 존재하고 유일하다. 계산된 해는 KKT 조건을 만족하며 오목성으로 전역 최적이다. 모든 최적점은 같은 근을 만족하므로 유일하다. 양의 정밀도만 허용하여 0인 좌표를 금지하면 이 값은 상한극한이며 양의 배분으로 접근할 수 있다.
+\end{proof}
+필요한 보정량이 $\Delta=\sum_H w_j/(C-w_j)-\eta>0$이면, $C>\max_H w_j$에서 $G_{\max}\ge\Delta$를 시험한다. $G_{\max}$는 $z$에 대해 연속 증가하고 극한이 $s=\sum_S1/a_j$이므로 $\Delta\ge s$는 유한 비용으로 불가능하다. $0<\Delta<s$이면 최소 비용을 정확히 역산할 수 있다. 활성 집합 $I$에서 $A=\sum_I1/a_j$, $B=\sum_I h_j/a_j$라 하면 $z=(\Delta+B)/(A-\Delta)$이고 $h_j<z$ 조건을 확인한다. 비용을 오름차순으로 정렬하면 유한 탐색으로 충분하다. 이 정리는 고정 $S$에 대한 결과이며 임의의 비균일 비용에서 최대 가중치 정렬이 최적이라는 주장은 하지 않는다.
+
+\begin{theorem}[최적 잡음 증폭과 비용]\label{thm:noisegain}
+비어 있지 않은 $S$와 양의 정밀도에서 $\sum_Sw_j|e_j-e_0|^2\le\Gamma(q_0|e_0|^2+\sum_Sq_j|e_j|^2)$를 모든 오류에 대해 만족시키는 최소 계수는
+\begin{equation}\label{eq:gain}
+ \Gamma>\max_S w_j/q_j,\qquad \sum_{j\in S}\frac{w_j}{\Gamma-w_j/q_j}=q_0.
+\end{equation}
+비용 제약 $c_0q_0+\sum c_jq_j=Q$를 추가하면 가능한 모든 배분 중 최소 잡음 증폭은
+\begin{equation}\label{eq:gainopt}
+ \Gamma_{\min}=\frac{\sum_S w_j(\sqrt{c_j}+\sqrt{c_0})^2}{Q}.
+\end{equation}
+등호 배분은 $q_j=(w_j/\Gamma_{\min})(1+\sqrt{c_0/c_j})$와 $q_0=\sum_S(w_j/\Gamma_{\min})(1+\sqrt{c_j/c_0})$이다. 기준값이 정확한 경우에는 $\Gamma=\max_S w_j/q_j$이고 빈 관측집합에서는 0이다.
+\end{theorem}
+\begin{proof}
+완전제곱에서 각 관측 오차를 최소화하면 남는 기준좌표 계수는 $\Gamma(q_0-\sum_S w_j/(\Gamma-w_j/q_j))$이다. $\Gamma\le\max w_j/q_j$는 단일좌표 또는 기준좌표 교차항에 의해 배제된다. 유일근에서 $e_j=-w_j e_0/(\Gamma q_j-w_j)$가 등호를 준다. 이제 목표 $\Gamma>0$에서 $x_j=\Gamma q_j/w_j>1$이라 두면 필요한 최소 비용은
+\[
+ \frac1\Gamma\sum_S w_j\left(c_jx_j+c_0\frac{x_j}{x_j-1}\right)
+ \ge\frac1\Gamma\sum_S w_j(\sqrt{c_j}+\sqrt{c_0})^2.
+\]
+마지막 부등식은 $t=x_j-1>0$에서 $c_jt+c_0/t\ge2\sqrt{c_jc_0}$이다. 모든 항의 등호와 기준좌표의 최소 비용을 동시에 선택할 수 있으므로 결과가 날카롭다. 이 최적화는 앞 정리의 보편 비교 보정량 최대화와 다른 목적함수이다.
+\end{proof}
+
+\section{잡음 정밀도의 전체 척도 전이}
+순환 가중치, $C=\tau$, $D=r\tau$ 및 $q_j=1$ ($j>0$), 고정 $\lambda,r,\eta>0$를 취한다. $\tau\to\infty$, $\tau=o(M^2)$, $K=M/\sqrt\tau$, $g=rq_0$라 한다. $m_\tau$는 보편 잡음 부등식을 만족시키는 최소 비영 주파수 지표수이다. 기준값은 별도이며 $q_0$는 척도에 따라 변할 수 있다.
+\begin{theorem}[희소·중간·밀집 관측의 전이]\label{thm:phase}
+(i) $g/K\to\gamma\in(0,\infty]$이면 $m_\tau/K\to a_*>1/\pi$이며 $a_*$는 다음 식의 유일해이다.
+\begin{align}
+ U_*(a)&=\frac1{2\pi}\log\frac{\pi a+1}{\pi a-1},\quad
+ T_*(a)=\frac{\sqrt\lambda}{\pi\sqrt{1+1/r}}\arctan\frac{\pi a}{\sqrt{\lambda(1+1/r)}},\notag\\
+ U_*(a_*)&=\frac{\gamma T_*(a_*)}{\gamma+T_*(a_*)}.\label{eq:phase1}
+\end{align}
+무한 $\gamma$에서는 우변은 $T_*$이다. (ii) $g=o(K)$라 하고 $A_M=(\eta+g)\tau/M$로 놓는다. $A_M\to\infty$이면
+\begin{equation}\label{eq:phase2}
+ m_\tau\sim\frac{M^2}{\pi^2\tau(\eta+g)}.
+\end{equation}
+(iii) 같은 $g=o(K)$에서 $A_M\to A\in[0,\infty)$이면
+\begin{equation}\label{eq:phase3}
+ \boxed{\frac{m_\tau}{M}\longrightarrow\frac2\pi\operatorname{arccot}(2\pi A)},\quad \operatorname{arccot}(0)=\pi/2.
+\end{equation}
+모든 세 경우에서 켤레쌍 제한은 지표수를 최대 하나 늘린다.
+\end{theorem}
+\begin{proof}
+균일 $q_j$에 대한 교환 정리로 가장 큰 가중치부터 관측한다. 첫 미관측 가중치가 $\tau$보다 작아야 한다. $m=\lfloor aK\rfloor$, $a>1/\pi$에서 $U/K$와 $T/K$는 각각
+\[
+ 2\int_{a/2}^\infty\frac{dx}{4\pi^2x^2-1},\qquad
+ 2\int_0^{a/2}\frac{dx}{1+1/r+4\pi^2x^2/\lambda}.
+\]
+앞의 꼬리 지배와 원점 유계성을 적용하여 리만합을 정당화한다. 적분의 정확한 값이 $U_*,T_*$이다. $U_*$는 무한대에서 0까지 감소하고 $T_*$는 양수이며 증가한다. 판정식의 양쪽을 $K$로 나누어 근 양쪽을 끼우면 (i)가 성립한다.
+(ii)--(iii)에서는 $m/K\to\infty$인 시험 절단을 사용한다. 이때 $T\ge cK$인 상수 $c>0$가 존재한다. 실제 거리 $K\le d\le2K$에서 각 항이 일정한 양수 이상이고 그 항이 모두 관측된다. 따라서
+\[
+ \eta+\frac{gT}{g+T}=(\eta+g)(1+o(1)),
+\]
+$g=o(K)$이기 때문이다. (ii)의 시험 개수 $m=\lfloor b K^2/(\eta+g)\rfloor$ ($b>0$)에서는 $m/K\to\infty$, $m/M\to0$이다. 첫 미관측 $w_j/\tau=o(1)$이고 거리 제곱 역수 꼬리를 합하면 $U\sim K^2/(\pi^2 m)$. 구체적으로 $m/2\le d\le\epsilon M$에서 $w_d=M^2(1+O(\epsilon^2))/(4\pi^2d^2)$이며 나머지는 $O_\epsilon(M)$이므로 $M^2/m$에 비해 작다. $\epsilon\downarrow0$으로 보낸 뒤 $b$를 $1/\pi^2$의 양쪽에서 끼운다.
+(iii)에서는 $m=\lfloor fM\rfloor$, $0<f<1$을 시험한다. 첫 미관측 가중치가 유계이므로
+\[
+ \frac\tau M U\to 2\int_{f/2}^{1/2}\frac{dx}{4\sin^2(\pi x)}
+ =\frac1{2\pi}\cot(\pi f/2).
+\]
+판정식 우변에 $\tau/M$을 곱한 값은 $A_M(1+o(1))\to A$이다. $A>0$이면 유일한 해의 양쪽을 끼운다. $A=0$이면 모든 고정 $f<1$이 결국 실패하고 전체 관측은 허용되므로 극한은 1이다. 홀짝 경계의 지표 하나는 모든 극한에 영향을 주지 않는다.
+\end{proof}
+(ii)에서 $g$가 고정되고 $M=o(\tau)$이면 관측수는 $M^2/\tau$에 비례한다. $\tau=M$, $\eta=g=1$에서는 (iii)의 관측비가 $(2/\pi)\arctan(1/(4\pi))$이다. $\tau=o(M)$이고 기준 정밀도가 고정이면 전체에 가까운 관측이 필요하다.
+\begin{corollary}[중심화 신호의 직접 복원 오차]\label{thm:stable}
+순환 차분 가중치에서 관측된 차분계수 $y_j-y_0$를 사용하여 $S$ 밖의 비영 주파수를 0으로 채우고 \eqref{eq:recon}의 역변환을 적용한 결과를 $\widehat v$라 하자. 원래 중심화 누적신호를 $v$라 하면
+\[
+ M\|\widehat v-v\|^2=H_S+\sum_{j\in S}w_j|\varepsilon_j-\varepsilon_0|^2\le H_S+\Gamma N_q,
+\quad |\sqrt{\widetilde L_S}-\sqrt{L_S}|\le\sqrt{\Gamma N_q}.
+\]
+$\Gamma$는 정리 \ref{thm:noisegain}의 상수이며 빈 관측집합에서는 0이다. 따라서 
+\[
+ M\|\widehat v-v\|^2\le\lambda\widetilde L_S+CE_\eta+(D+\Gamma)N_q.
+\]
+\end{corollary}
+\begin{proof}
+서로소인 관측·미관측 Fourier 성분의 직교성과 Parseval 항등식이 첫 식을 준다. 가중 벡터의 역삼각부등식이 둘째 식을 주고 \eqref{eq:universal}을 적용한다. 마지막 상계의 개별 계수는 각각의 목적에 대해 날카롭지만 그 합이 전체 복원오차에 대해 항상 날카롭다고 주장하지 않는다.
+\end{proof}
+\begin{proposition}[개별 원판 오차의 정확한 복원]
+$B_0=b$가 정확히 알려지고 각 $B_j$가 $|B_j-y_j|\le d_j$를 만족할 때, 별도의 에너지 결합 제약이 없다면 $p(B)$의 정확한 양 끝값은
+\[
+ \sum_jw_j(|y_j-b|-d_j)_+^2,\qquad \sum_jw_j(|y_j-b|+d_j)^2.
+\]
+\end{proposition}
+\begin{proof}
+각 원판에서 중심 $b$까지의 최소·최대거리는 표시한 거리이며 달성된다. 곱 원판에서 모든 극값을 동시에 선택할 수 있다. 공동 예산을 추가하면 이 끝값은 달성되지 않을 수 있어 앞의 공동 복원 정리를 사용해야 한다.
+\end{proof}
+\section{선형 혼합 관측의 최적 설계}\label{sec:mixed}
+좌표를 직접 고르는 모형을 임의의 고정 선형 측정을 설계하는 모형으로 확장한다. 유한차원 실수 또는 복소 Hilbert 공간에서 입력 에너지의 양의 정부호 행렬을 $D_0$라 하고, 원신호 $B$에 대해 $z=D_0^{1/2}B$로 놓는다. 목표 선형사상을 이 좌표에서의 $T$라 하며 $K_T=T^*T$로 쓴다. 관측자료는 $y^{\rm obs}=Az+e$이다. 정보와 비용 모형은 다음과 같다.
+\begin{equation}\label{eq:mx:model}
+ \|z\|^2\le E,\quad \|e\|^2\le\delta^2,\quad
+ \operatorname{rank}A\le m,\quad \tr(A^*A)\le Q.
+\end{equation}
+$E,Q,\delta>0$를 먼저 고정한다. 비용은 백색화한 입력좌표에서 관측행의 제곱노름 합이며, 물리 장비 비용과 동일하다고 가정하지 않는다. 목표는 실제 $Tz$의 복원이다. $\lambda_1\ge\cdots\ge\lambda_d\ge0$를 $K_T$의 고윳값으로 쓰고 $\lambda_{d+1}=0$으로 약속한다. 여기서 $d$는 입력 차원이다.
+\[
+ \mathcal R(A)=\inf_{\mathcal D}\sup_{\|z\|^2\le E,\ \|e\|\le\delta}
+       \|Tz-\mathcal D(Az+e)\|.
+\]
+여기서 하한은 모든 결정론적 복원함수에 대해 취한 것이다. 측정 $A$는 자료를 얻기 전에 고정하며 적응형 관측은 별도 모형이다.
+\begin{proposition}[영공간 제거의 정보 절약]\label{prop:mx:quotient}
+$P$를 $(\ker T)^\perp$ 위의 직교사영이라 하자. 측정 $A$를 $AP$로 바꾸면 랭크와 제곱노름 비용이 증가하지 않고, 최적 최악복원오차도 증가하지 않는다. 따라서 최적 혼합 관측은 목표가 소거하는 방향을 측정할 필요가 없다.
+\end{proposition}
+\begin{proof}
+$TP=T$, $\|Pz\|\le\|z\|$, $\tr(PA^*AP)\le\tr(A^*A)$이다. 원래 $A$에 대한 임의의 복원함수 $\mathcal D$를 $APz+e$에 그대로 적용한다. 이는 허용 입력 $Pz$와 같은 오류 $e$에 대해 원래 함수를 적용하는 것과 같고 목표는 $Tz=TPz$이다. 최악오차의 상한을 취한 뒤 모든 복원함수에 대해 하한을 취하면 결과가 따른다.
+\end{proof}
+이 명제는 관찰몫을 단지 상태의 이름으로 바꾸는 데 그치지 않고 측정 비용의 실제 감소로 연결한다. 다음에 사용하는 고정 관측의 최적복원 원리는 두 중심 타원체의 정확한 S-절차와 관련된 알려진 이론이다\cite{foucart}. 본 모형에서는 직접 유도하여 이후의 채널 최적화에 필요한 모든 정량자를 고정한다.
+잡음이 있는 정보의 비용과 최악 복잡도에 관한 Plaskota--Siedlecki\cite{PS2023}의 연구는 밀접한 비교 대상이다. 그 연구의 개별 평가 정밀도와 비용함수 모형에 비해, 여기서는 고정 비적응 선형 관측, 하나의 결합 유클리드 잡음 예산, 백색화된 행렬의 랭크 및 trace 예산을 동시에 명시한다. 이 제한된 모형의 정확한 유한차원 최적값을 제시하며 더 일반적인 복잡도 문제까지 해결한다고 주장하지 않는다.
+\begin{lemma}[고정 관측의 정확한 최악오차]\label{lem:mx:fixed}
+$G=A^*A$라 하자. 선형, 비선형을 포함한 모든 복원함수의 최악 제곱오차의 최솟값은 다음 두 식으로 정확하게 주어진다.
+\begin{align}
+ \mathcal R(A)^2&=\sup_{\|z\|^2\le E,\ \|Az\|^2\le\delta^2}z^*K_Tz,\label{eq:mx:radius}\\
+ &=\min_{\alpha,\beta\ge0}\{\alpha E+\beta\delta^2:
+ K_T\preceq\alpha I+\beta G\}.\label{eq:mx:dual}
+\end{align}
+최적 쌍 $\alpha,\beta$에서 다음 선형 복원함수가 최적이다.
+\begin{equation}\label{eq:mx:decoder}
+ \widehat t(y^{\rm obs})=T(\alpha I+\beta G)^\dagger\beta A^* y^{\rm obs}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+자료 0은 $z,-z$ 모두에서 오류 $-Az,Az$를 택해 만들 수 있다. 삼각부등식으로 어느 복원함수라도 이 두 상태 중 하나에서 $\|Tz\|$ 이상의 오차를 갖는다. 따라서 \eqref{eq:mx:radius}는 최악 제곱오차의 하한이다. 이 최대화에서 $zz^*$를 $X\succeq0$으로 완화하고 $\tr X\le E$, $\tr(GX)\le\delta^2$를 부과한다. 허용집합은 콤팩트하고 선형 목적함수는 극점에서 최대가 된다. 극점의 랭크가 $r\ge2$라면 실수 대칭 공간의 차원 $r(r+1)/2$ 또는 복소 Hermitian 공간의 차원 $r^2$가 두 제약수보다 크다. 두 trace를 보존하는 영이 아닌 대칭 또는 Hermitian 섭동으로 극점성을 위배한다. 따라서 랭크 1 또는 0의 최적해가 존재하고 완화는 정확하다. 양의 $E,\delta$에서는 작은 양의 스칼라배의 항등행렬이 엄격한 허용점을 주므로 SDP 강쌍대성\cite{BV}으로 \eqref{eq:mx:dual}과 최적 쌍의 존재를 얻는다.
+$H=\alpha I+\beta G$라 하고 $\widehat z=H^\dagger\beta A^*y^{\rm obs}$라 둔다. 우변은 $H$의 치역 안에서 정규방정식을 만족한다. 특히 $\alpha=0$, $\beta>0$에서도 $\operatorname{ran}A^*=\operatorname{ran}G$이므로 성립한다. $\alpha=\beta=0$이면 $T=0$인 자명한 경우다. 완전제곱으로
+\[
+ \|T(z-\widehat z)\|^2\le(z-\widehat z)^*H(z-\widehat z)
+ \le\alpha\|z\|^2+\beta\|Az-y^{\rm obs}\|^2
+ \le\alpha E+\beta\delta^2.
+\]
+가운데 부등식은 최소화된 비음수 이차비용을 뺀 항등식이다. 이 상계와 앞의 하한이 같으므로 증명이 끝난다.
+\end{proof}
+\begin{theorem}[최적 혼합 채널과 정밀도 절단법칙]\label{thm:mx:design}
+$0\le m\le d$에서 \eqref{eq:mx:model} 아래 가능한 모든 선형 관측과 복원함수 중 최적 제곱오차는
+\begin{equation}\label{eq:mx:design}
+ \boxed{\mathcal R_m^2=\min_{a\ge\lambda_{m+1}}
+ \left\{Ea+\frac{\delta^2}{Q}\sum_{i=1}^d(\lambda_i-a)_+\right\}.}
+\end{equation}
+구체적으로 $t=EQ/\delta^2$, $\ell=\min\{m,\lfloor t\rfloor\}$, $a_*=\lambda_{\ell+1}$을 택할 수 있고,
+\begin{equation}\label{eq:mx:value}
+ \mathcal R_m^2=Ea_*+\frac{\delta^2}{Q}\sum_{i\le\ell}(\lambda_i-a_*).
+\end{equation}
+$s_*:=\sum_i(\lambda_i-a_*)_+>0$이면 최적 관측은 $K_T$의 정규직교 고유벡터 $v_i$ 방향에 다음 정밀도를 배분하여 달성된다.
+\begin{equation}\label{eq:mx:allocation}
+ \boxed{q_i=\frac{Q(\lambda_i-a_*)_+}{s_*},\qquad
+ (Az)_i=\sqrt{q_i}\,v_i^*z\quad(q_i>0).}
+\end{equation}
+$s_*=0$이면 무관측과 영 추정량이 최적이다. 고윳값 동률에서는 양의 정밀도를 가진 채널 수가 $\ell$보다 작을 수 있고, 유일성을 주장하지 않는다.
+\end{theorem}
+\begin{proof}
+고정 $A$의 쌍대식에서 $a=\alpha$라 두자. $a<\lambda_{m+1}$이면 상위 $m+1$개의 고유벡터가 생성하는 공간에 $A$의 영벡터가 존재한다. 그 벡터에 대한 $K_T\preceq aI+\beta G$가 모순이므로 $a\ge\lambda_{m+1}$은 필수다. $P_a$를 $\lambda_i>a$인 고유공간의 직교사영이라 하면 같은 행렬 부등식의 trace에서
+\[
+ s(a)=\sum_i(\lambda_i-a)_+\le\beta\tr(P_aG)\le\beta Q.
+\]
+따라서 \eqref{eq:mx:design}의 목적함수는 모든 관측의 하한이다. 역으로 $s(a)>0$이면
+\[
+ G=\frac Q{s(a)}(K_T-aI)_+,\qquad \beta=s(a)/Q.
+\]
+이 행렬은 랭크가 $m$ 이하이고 trace가 $Q$이며 $K_T\preceq aI+\beta G$이다. 고유벡터에 따라 실제 관측행을 구성하면 하한이 달성된다. $s(a)=0$은 $G=0$과 $\beta=0$으로 처리한다. 마지막으로 목적함수는 볼록 조각선형이고 고윳값이 아닌 점에서 기울기는 $E-(\delta^2/Q)\#\{i:\lambda_i>a\}$이다. 허용 하단과 기울기의 부호를 대조하면 $a_*=\lambda_{\ell+1}$이 최소점이다. $t$가 정수이면 평탄 구간이 생길 수 있으며 제시한 끝점도 최소점이다.
+\end{proof}
+이는 고정 관측의 최적 정칙화가 아니라, 허용 관측채널 전체에 대한 랭크와 비용의 동시 최적화이다. $\alpha=a_*$, $\beta=s_*/Q$일 때 \eqref{eq:mx:decoder}의 활성 고유좌표에는 단순한 수축 $\beta\sqrt{q_i}/(a_*+\beta q_i)$를 적용한다. $Q=0$이면 $\mathcal R_m^2=E\lambda_1$이고, $E=0$이면 0이다. 정확한 측정($\delta=0$, $Q>0$)에서는 상위 $m$개 방향의 투영을 이용하여 $\mathcal R_m^2=E\lambda_{m+1}$를 얻는다. 역방향은 같은 영공간 차원 논증으로 성립한다.
+\begin{corollary}[목표오차의 정확한 최소 비용]\label{cor:mx:inverse}
+$E\lambda_{m+1}<R<E\lambda_1$인 목표 제곱오차 $R$에서 필요한 최소 비용은
+\begin{equation}\label{eq:mx:inverse}
+ Q_{\min}(R,m)=\delta^2\min_{\substack{a\in\{\lambda_{m+1},\lambda_1,\ldots,\lambda_d\}\\\lambda_{m+1}\le a<R/E}}
+ \frac{\sum_i(\lambda_i-a)_+}{R-Ea}.
+\end{equation}
+$R\ge E\lambda_1$이면 비용 0으로 충분하고, $R\le E\lambda_{m+1}<E\lambda_1$이면 양의 잡음에서 유한 비용으로 불가능하다.
+\end{corollary}
+\begin{proof}
+정리 \ref{thm:mx:design}의 $a$에 대해 $R-Ea>0$이어야 하고 부등식을 $Q$에 대해 풀면 비율식이 된다. 각 연속 고윳값 사이의 비율은 분자·분모가 아핀인 함수이므로 도함수의 부호가 일정하다. 상단 $a\uparrow R/E$에서는 분자가 양수이고 비율은 발산한다. 따라서 유한 후보 끝점에서 최소값이 달성된다. 나머지 경계는 정리의 식을 직접 적용한다.
+\end{proof}
+
+\section{경계 결합 푸리에의 고유 관측과 척도 법칙}\label{sec:mx:fourier}
+길이 $M\ge2$인 누적합 $y_r=s+\sum_{t=0}^r a_t$와 비정규화 DFT $B_j=\sum_r a_r e^{-2\pi ijr/M}$를 고정한다. 평균 $c=M^{-1}\sum_r y_r$에 대해 순환차분의 경계 결손을 보존하면
+\begin{equation}\label{eq:mx:p}
+ p(B)=\sum_{j=1}^{M-1}w_j|B_j-B_0|^2=M\sum_{r=0}^{M-1}|y_r-c|^2,
+ \qquad w_j=(4\sin^2(\pi j/M))^{-1}.
+\end{equation}
+이 항등식은 정리 \ref{thm:boundary}이다. 이제 일반 양의 가중치 $w_j$와 $D_\eta=\operatorname{diag}(\eta,1,\ldots,1)$, $\eta>0$를 허용한다. $z=D_\eta^{1/2}B$에서 목표 $Tz=(\sqrt{w_j}(B_j-B_0))_{j=1}^{M-1}$를 사용한다.
+\begin{proposition}[가중 경계 결합의 스펙트럼]\label{prop:mx:spectrum}
+목표의 영공간은 $\operatorname{span}(\sqrt\eta,1,\ldots,1)$이며, $T^*T$의 영이 아닌 고윳값은
+\begin{equation}\label{eq:mx:rankone}
+ TT^*=W+\eta^{-1}vv^*,\qquad W=\operatorname{diag}(w_j),\quad v_j=\sqrt{w_j}.
+\end{equation}
+서로 다른 가중치를 $u_1>\cdots>u_b>0$, 그 중복도를 $d_i$라 하면 $u_i$는 $d_i-1$개의 고윳값을 제공한다. 나머지 $b$개의 고윳값은
+\begin{equation}\label{eq:mx:secular}
+ 1=\eta^{-1}\sum_{i=1}^b\frac{d_i u_i}{\lambda-u_i}.
+\end{equation}
+가장 큰 $u_1$ 위에 하나, 각 인접한 서로 다른 가중치 사이에 하나가 존재한다.
+\end{proposition}
+\begin{proof}
+목표의 행은 $\sqrt{w_j}(e_j-\eta^{-1/2}e_0)^*$이므로 곱과 영공간을 직접 계산할 수 있다. 같은 가중치 블록 안에서 합이 0인 벡터와 블록별 상수 벡터로 직교분해한다. 후자에서 행렬식 보조정리로 \eqref{eq:mx:secular}을 얻는다. 각 구간에서 우변은 엄격 감소하며 양끝의 극한으로 유일근이 결정된다. 최하위 가중치 아래에서는 우변이 음수이다.
+\end{proof}
+특히 $\eta=1$과 순환 가중치에서는 경계 결합이 잘 알려진 비주기 경로차분의 사인·코사인 고유기저와 정확히 대응한다\cite{strangDCT}. 아래에서 이 대응을 전개한다.
+\begin{theorem}[최적 경로 모드와 정확한 무잡음 관측수]\label{thm:mx:path}
+$\eta=1$ 및 순환 가중치 $w_j=(4\sin^2(\pi j/M))^{-1}$에서 $T^*T$의 $M-1$개 양의 고윳값은
+\begin{equation}\label{eq:mx:pathspec}
+ \lambda_k=\frac{1}{4\sin^2(\pi k/(2M))},\quad 1\le k<M,
+ \qquad \sum_{k=1}^{M-1}\lambda_k=\frac{M^2-1}{6}.
+\end{equation}
+입력 시간좌표 $x=\sqrt M(a_0,\ldots,a_{M-1})^T$에서 해당 입력 모드는
+\begin{equation}\label{eq:mx:sine}
+ u_k(0)=0,\qquad u_k(r)=\sqrt{2/M}\sin(\pi kr/M),\quad 1\le r<M.
+\end{equation}
+복원 목표 $\sqrt M(y-c\mathbf 1)$의 대응 출력 모드는 $c_k(r)=\sqrt{2/M}\cos(\pi k(r+1/2)/M)$이며 그 계수는 $-\sqrt{\lambda_k}\langle u_k,x\rangle$이다. $0\le m\le M-1$ 및 임의의 랭크 $m$ 직교 목표투영 $\Pi$에 대해 $L=\|\Pi Tz\|^2$, $H=\|(I-\Pi)Tz\|^2$라 하자. 고정 $\lambda\ge0$에서 $H\le\lambda L+C\|z\|^2$를 모든 입력에 보장하는 최소 가능 $C$는 정확히 $\lambda_{m+1}$이다. 따라서 목표계수 $\tau\ge0$에 필요한 최소 혼합 관측수는
+\begin{equation}\label{eq:mx:noiselesscount}
+ m_{\rm mix}(\tau)=\#\{k:1\le k<M,\ \lambda_k>\tau\}.
+\end{equation}
+$\tau\to\infty$, $\tau=o(M^2)$이면 $m_{\rm mix}(\tau)\sim M/(\pi\sqrt\tau)$이다.
+\end{theorem}
+\begin{proof}
+$D$를 비주기 경로차분 $Dv=(v_r-v_{r-1})_{r=1}^{M-1}$라 한다. 평균 0인 출력 $v=\sqrt M(y-c\mathbf1)$는 $Dv=(x_1,\ldots,x_{M-1})^T$를 만족하는 유일한 평균 0의 해이다. 따라서 $v=D^\dagger x_{1:M-1}$. $DD^*$는 대각 2, 인접대각 $-1$인 행렬이며, 경계값 0인 사인벡터를 대입하면 고윳값 $4\sin^2(\pi k/(2M))$가 나온다. 서로 다른 고윳값과 $\sum_{r=1}^{M-1}\sin^2(\pi kr/M)=M/2$로 정규직교성이 성립한다. 코사인 모드에 $D$를 적용하면 $-2\sin(\pi k/(2M))$배의 해당 사인 모드이므로 출력계수가 결정된다. 단위 DFT $F$에서 $B=Fx$이고 \eqref{eq:mx:p}의 목표노름은 이 경로 적분의 제곱노름과 같으므로 같은 고윳값을 갖는다.
+$(DD^*)^{-1}_{ij}=\min(i,j)(M-\max(i,j))/M$ ($1\le i,j<M$)이다. 각 열은 $i=j$에서 기울기가 한 단위 감소하고 양끝에서 0인 조각선형 함수이므로 삼중대각행렬을 곱하여 검증된다. 대각합 $\sum_i i(M-i)/M=(M^2-1)/6$이 trace 식을 준다.
+최적성의 하한은 $K_T$의 처음 $m+1$개 고유방향의 공간에서 $\Pi T$의 영공간을 취하여 얻는다. 그 영벡터에서 $L=0$, $H\ge\lambda_{m+1}\|z\|^2$이다. 상위 출력 특이벡터로 투영하면 $H\le\lambda_{m+1}\|z\|^2$가 모든 입력에서 성립해 하한이 달성된다. $m=M-1$에서는 전체 목표를 관측하여 $C=0$이다. 카운트와 극한은 고윳값 공식을 푸는 것으로 끝난다.
+\end{proof}
+이 기저는 고전적인 DCT 및 DST이다. 해당 경계 결합 모형에서 정리 \ref{thm:mx:path}의 목표 투영 최적성과 정리 \ref{thm:mx:design}의 잡음 비용 법칙을 함께 적용할 수 있다. 정리 \ref{thm:asymp}의 좌표 관측 계수 $\kappa_{\pi^2/2}=0.392999946\ldots$에 비해 혼합 관측의 계수는 $1/\pi=0.318309886\ldots$이다. 같은 무잡음 에너지 비교계수에서 목표 성분 개수는 약 19.0\% 감소하지만, 혼합 측정은 다른 취득 모형이며 기준계수나 원자료 접근 비용을 동일하게 가정하지 않는다.
+\begin{example}[한 개의 혼합 채널이 주는 엄격한 개선]
+$M=4$, $\eta=1$인 복소 Fourier 좌표 모형에서 $w=(1/2,1/4,1/2)$이다. $E=1$, $Q=4$, $\delta^2=1$, $m=1$에서 정리 \ref{thm:mx:design}의 최적 제곱오차는
+\[
+ \mathcal R_1^2=\frac{5+\sqrt2}{8}=0.8017766\ldots .
+\]
+반면 한 개의 좌표 차 $B_j-B_0$만 측정하면, 정밀도와 무관하게 다음 영자료 증인이 존재한다. $j=1$에는 $(-2,-2,1,3)$, $j=3$에는 $(-2,3,1,-2)$, $j=2$에는 $(-1,1,-1,1)$을 단위노름으로 정규화한다. 첫 두 증인의 $p(B)$는 $59/72$, 셋째는 1이다. 따라서 정확한 단일 좌표 차 관측도 $59/72>(5+\sqrt2)/8$의 하한을 갖는다. 이는 같은 사전 에너지와 채널수 아래의 엄격한 비교이다. 복소 좌표 한 개를 실수 채널 한 개로 세는 비교는 아니다.
+\end{example}
+\begin{corollary}[측정 수와 정밀도 사이의 전이]\label{cor:mx:scales}
+$M\to\infty$, $t=EQ/\delta^2\to\infty$, $m\to\infty$, $m\le M-1$인 수열에서 다음 점근식이 성립한다. $m\ll\sqrt t$인 첫 경우에는 $m=o(M)$도 가정한다.
+\begin{equation}\label{eq:mx:scales}
+ \mathcal R_m^2\sim
+ \begin{cases}
+ EM^2/(\pi^2m^2), & m/\sqrt t\to0,\\
+ (EM^2/t)(1/(\pi^2b^2)+1/6), & m/\sqrt t\to b\in(0,\infty),\quad m=o(M),\\
+ EM^2/(6t), & m/\sqrt t\to\infty.
+ \end{cases}
+\end{equation}
+\end{corollary}
+\begin{proof}
+정리 \ref{thm:mx:design}에서 $\ell=\min(m,\lfloor t\rfloor)$이고, $\ell<M$에 대해 $\lambda_M=0$으로 둔다. 정확식은 $\mathcal R_m^2/E=(1-\ell/t)\lambda_{\ell+1}+t^{-1}\sum_{k\le\ell}\lambda_k$이다. 모든 경우 $\ell\to\infty$이고 $\sin(\pi k/(2M))\ge k/M$이므로 $\lambda_k\le M^2/(4k^2)$. trace 공식과 꼬리 상계 $O(M^2/\ell)$에서 부분합은 $M^2(1/6+o(1))$이다. 처음 두 경우 $\ell=m$, $m=o(M)$이므로 $\lambda_{m+1}\sim M^2/(\pi^2m^2)$ 및 $m/t\to0$을 적용한다. 마지막 경우 $\ell/\sqrt t\to\infty$이고 $0\le(1-\ell/t)\lambda_{\ell+1}=o(M^2/t)$이므로 결과가 성립한다.
+\end{proof}
+따라서 채널을 늘리는 것만으로 모든 잡음오차를 줄일 수 있는 것은 아니다. $m\gg\sqrt t$에서는 정밀도 비용이 주항을 지배한다. 이것은 좌표관측에서의 공통 기준잡음 전이와 다른 목적함수에 대한 최적복원 법칙이다.
+
+\section{고유 관측의 실수·복소 에너지 복원}\label{sec:mx:energy}
+실제 관측값을 조건으로 한 에너지 극값과 앞의 전역 복원반경은 다른 문제이다. 이제 고유모드 관측에서 실제 자료의 공동 예산을 다시 사용한다. $z_i$는 고유기저 입력계수이고 $q_i\ge0$이며 자료 $d_i$는 양의 $q_i$에 대해서만 존재한다. 편의상 미관측 $q_i=0$에서는 $d_i=0$으로 놓는다.
+\begin{theorem}[고유모드 공동 예산의 실수·복소 정확성]\label{thm:mx:interval}
+허용집합 $\sum_i|z_i|^2\le E$, $\sum_i|\sqrt{q_i}z_i-d_i|^2\le\delta^2$이 비어 있지 않다고 하자. 목표 $p=\sum_i\lambda_i|z_i|^2$의 모든 가능한 값은 다음 볼록 허용집합에서의 선형 목적함수의 상이다.
+\begin{equation}\label{eq:mx:energyset}
+ x_i\ge0,\quad\sum_i x_i\le E,\quad
+ \sum_i(\sqrt{q_i x_i}-|d_i|)^2\le\delta^2,
+ \qquad p=\sum_i\lambda_i x_i.
+\end{equation}
+따라서 실수 고유기저와 실수 자료에서 실수·복소 모형의 극값은 동일하다. 각 부호 $\sigma=\pm1$에 대한 $p$의 부호 있는 최대값은 두 실수 매개변수의 정확한 쌍대 하한으로 계산된다.
+\begin{equation}\label{eq:mx:energydual}
+ \inf_{\alpha,\beta\ge0}
+ \left\{\alpha E+\beta(\delta^2-\|d\|^2)+
+ \sum_i\frac{\beta^2 q_i|d_i|^2}{\alpha+\beta q_i-\sigma\lambda_i}\right\}.
+\end{equation}
+분모가 음수이면 해당 목적값은 $+\infty$이고, 분모가 0이면 분자가 0인 경우에만 해당 항을 0으로 해석한다. 이 규약은 영예산과 특이 경계에도 적용된다.
+\end{theorem}
+\begin{proof}
+$x_i=|z_i|^2$를 고정하면 관측오차는 $z_i$의 위상을 $d_i$와 일치시킬 때 최소다. $d_i=0$이면 위상은 임의다. 이는 $|\sqrt{q_i}z_i-d_i|\ge|\sqrt{q_i x_i}-|d_i||$에서 성립하고 실수 자료에서는 부호 선택만으로 등호를 달성할 수 있다. 따라서 \eqref{eq:mx:energyset}은 필요충분하다. 각 비용은 $q_i x_i+|d_i|^2-2\sqrt{q_i}|d_i|\sqrt{x_i}$이므로 볼록이고, 집합은 콤팩트 볼록이다. 에너지 상은 정확히 하나의 폐구간이다.
+두 제약에 승수 $\alpha,\beta\ge0$를 붙이고 $x_i=s_i^2$, $s_i\ge0$로 각 Lagrangian 항의 상한을 구한다. 이는 $-(\alpha+\beta q_i-\sigma\lambda_i)s_i^2+2\beta\sqrt{q_i}|d_i|s_i$의 최댓값이며 완전제곱이 \eqref{eq:mx:energydual}을 준다. 엄격 허용점에서는 볼록쌍대성으로 정확하다. 일반 허용점에서는 두 예산을 $\epsilon>0$씩 확대하면 원래 허용점에 작은 양의 $x_i$ 섭동을 주어 엄격 허용점을 만들 수 있다. 확대된 최적값은 콤팩트성과 연속성으로 $\epsilon\downarrow0$에서 원래 값으로 수렴한다. 원래 쌍대값은 약쌍대성으로 원래 최적값 이상이며 확대된 쌍대값 이하이므로 등호가 성립한다.
+\end{proof}
+앞의 원래 Fourier 좌표 공동 예산에서는 켤레대칭의 자기켤레 성분 때문에 복소 완화가 엄격할 수 있었다. 이 정리는 새로운 고유모드 측정에서 생기는 분리가능성을 이용하여 그 격차를 제거한다. 원래의 비대각 관측에서도 동일한 결론이 자동 성립한다고 주장하지 않는다. 실제 구간 양끝의 중점은 에너지의 최악 절대오차를 최소화하고 반폭이 그 오차이다. 별도로 선형 목표의 전역 반경 $\mathcal R_m$을 쓰면
+\[
+ (\|\widehat t\|-\mathcal R_m)_+^2\le p\le(\|\widehat t\|+\mathcal R_m)^2,
+\]
+라는 보증을 즉시 얻지만 이 마지막 구간이 모든 실제 자료에 대해 날카롭다는 뜻은 아니다.
+
+\section{여러 구간을 하나의 푸리에 에너지로 결합}
+$A(t)$를 정수점에서만 점프하는 우연속 실수 계단함수, $e(t)=A(t)-t$라 하자. 정수 $a,M$ ($M\ge2$)에 대해 $y_r=e(a+r)$, $a_r=A(a+r)-A(a+r-1)-1$을 쓴다. 평균을 $d_I=M^{-1}\int_I e(t)dt$로 정의한다.
+\begin{theorem}[단일 긴 구간과 여러 구간의 정확한 등가]\label{thm:join}
+$I=[a,a+M]$에서, 그리고 정수 경계를 갖는 연속 부분구간 $I_i$의 분할에서
+\begin{align}
+ V_I:=\int_I|e(t)-d_I|^2dt&=\frac{\mathcal P_M}{M}+\frac M{12},\label{eq:long}\\
+ \frac{\mathcal P_M}{M}&=\sum_i\left(\frac{\mathcal P_{M_i}}{M_i}+M_i|d_{I_i}-d_I|^2\right).\label{eq:join}
+\end{align}
+부분구간의 $\mathcal P_{M_i}$는 각자의 시작 경계에 보정한 별도의 DFT로 계산한다.
+\end{theorem}
+\begin{proof}
+단위 셀에서 $e(a+r+u)=y_r-u$ ($0\le u<1$)이므로 $d_I=c-1/2$이다. 제곱적분에서 $\int_0^1(u-1/2)du=0$과 $\int_0^1(u-1/2)^2du=1/12$를 사용한다. 정리 \ref{thm:boundary}가 \eqref{eq:long}을 준다. 각 부분구간의 중심화 오차와 평균 차이의 교차항은 적분에서 0이므로
+\[
+ V_I=\sum_i\{V_{I_i}+M_i|d_{I_i}-d_I|^2\}.
+\]
+\eqref{eq:long}을 모든 구간에 대입하고 $\sum_i M_i=M$을 적용하면 \eqref{eq:join}이 성립한다.
+\end{proof}
+이진 척도 $Y=2^m\ge8$에서는 $I_Y=[Y/4,4Y]$, $M=15Y/4$로 두고 길이 $Y/4,Y/2,Y,2Y$인 네 구간을 선택한다. 식 \eqref{eq:join}은 구간별 평균 차이의 제곱합을 한 번의 긴 DFT에 정확히 흡수한다. 평균 차이를 영으로 가정하지 않는다. 일반 신호의 경우 각 구간에서 작은 중심화 에너지만 알아서는 이 차이를 제어할 수 없다.
+
+\section{평활 산술합의 전달과 임계 판정}
+$\Lambda$는 von Mangoldt 함수이고 $\psi(t)=\sum_{n\le t}\Lambda(n)$, $\vartheta(t)=\sum_{p\le t}\log p$이다. 위 긴 구간에 이 두 함수를 각각 적용한 중심화 에너지를 $V_Y^\psi,V_Y^\vartheta$로 표기한다. 다음의 같은 커널과 실제 합을 고정한다.
+\begin{equation}\label{eq:kernel}
+\begin{aligned}
+ w(u)&=\begin{cases}8u-2&1/4\le u\le1/2,\\5-6u&1/2\le u\le1,\\u-2&1\le u\le2,\\0&\text{otherwise},\end{cases}\\
+ S(X)&=\sum_n\Lambda(n)w(n/X),\quad P(X)=\sum_p(\log p)w(p/X).
+\end{aligned}
+\end{equation}
+$J_Y(F)=\int_Y^{2Y}(F(X))_+dX$, $(v)_+=\max(v,0)$와 $\mathcal E_Y=\int_Y^{2Y}X^2|S(X)|^2dX$로 놓는다. 직접 적분하면 $\int w=0$, $\int w'=0$, $\int|w'|^2=35$이다.
+\begin{theorem}[직접 전달의 명시적 상계]\label{thm:transfer}
+모든 이진 $Y\ge8$, 양쪽 부호에 대해
+\begin{align}
+ J_Y(\pm S)&\le c_w\sqrt{Y V_Y^\psi},\qquad
+ J_Y(\pm P)\le c_w\sqrt{Y V_Y^\vartheta},\label{eq:transfer}\\
+ \mathcal E_Y&\le\frac{105}{2}Y^2 V_Y^\psi,\qquad c_w=2(\sqrt2-1)\sqrt{35}.
+ \label{eq:quadtransfer}
+\end{align}
+\end{theorem}
+\begin{proof}
+Stieltjes 부분적분, 지지 양끝에서의 소멸과 $\int w=0$에서 임의의 상수 $d$에 대해
+\[
+ S(X)=-\int_{1/4}^2(\psi(Xu)-Xu-d)w'(u)du.
+\]
+$d=d_{I_Y}$로 두면 $X\in[Y,2Y]$에서 $[X/4,2X]\subset I_Y$이다. Cauchy--Schwarz와 $t=Xu$로
+\[
+ |S(X)|^2\le35\int_{1/4}^2|\psi(Xu)-Xu-d|^2du\le35 V_Y^\psi/X.
+\]
+$X^{-1/2}$의 적분이 \eqref{eq:transfer}를, $35V_Y^\psi X$의 적분이 \eqref{eq:quadtransfer}를 준다. $P$에는 $\vartheta$를 같은 방법으로 적용한다.
+\end{proof}
+이 계수 $c_w=4.901040964\ldots$는 $\int|w'|u^{-1/2}du=2+4\sqrt2$에 따른 절댓값 전달계수 $7.656854249\ldots$보다 작다. 최적 연산자 노름을 구했다는 주장은 하지 않는다. 특히 $\psi$를 직접 쓰면 고차 소수거듭제곱의 별도 보정상수가 필요하지 않다.
+\begin{lemma}[초등적 산술 예산]\label{lem:budget}
+모든 $t\ge1$에서 $0\le\psi(t)-\vartheta(t)\le12\sqrt t$이다. 이진 $Y\ge8$에서 $\psi$와 $\vartheta$ 각각의 긴 구간 입력 에너지 $E_1$은
+\begin{equation}\label{eq:budget}
+ \frac{E_1}{M}\le M+8(\log2)Y\log(4Y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+소수거듭제곱 $p^j\in(n,2n]$의 각 기여는 중앙이항계수의 로그에 포함되고 그 밖의 차분도 음이 아니다. 그러므로 $\psi(2n)-\psi(n)\le2n\log2$이다. 이진 합산은 $\psi(2^k)\le2(2^k-1)\log2$, 단조성은 $\psi(t)\le4t\log2$를 준다. $t\ge4$이면
+\[
+ \psi(t)-\vartheta(t)=\sum_{j\ge2}\vartheta(t^{1/j})
+ \le4\log2\sqrt t+4t^{1/3}\log t
+ \le(4\log2+24/e)\sqrt t<12\sqrt t.
+\]
+$t<4$에는 차가 0이다. 긴 구간의 각 증가량을 $l_r\ge0$로 쓰면 $a_r=l_r-1$, $l_r^2\le\log(4Y)l_r$이다. Parseval로 $E_1/M=\sum_r(l_r-1)^2\le M+\log(4Y)\psi(4Y)$이고 이진 상계에서 \eqref{eq:budget}가 나온다.
+\end{proof}
+특히 상수에 대한 직교사영을 이용하면 $|\sqrt{V_Y^\psi}-\sqrt{V_Y^\vartheta}|\le\norm{(\psi-\vartheta)}_{L^2(I_Y)}=O(Y)$이다. 두 중심화 에너지의 임계 차수는 같다.
+\begin{lemma}[Mellin 극과 단측 적분 판정]\label{lem:mellin}
+고정 $\alpha\in[1/2,1]$에 대해 모든 비자명 제타 영점이 $\Rea\rho\le\alpha$라는 조건은, 어느 한 부호에 대해 모든 충분히 큰 이진 $Y$에서 $J_Y(\pm S)=O(Y^{1+\alpha}\log^A(2Y))$ ($A\ge0$ 고정)인 조건과 동치이다. 또한 $\Theta=\sup_\rho\Rea\rho$라 하면
+\begin{align}
+ \limsup_{m\to\infty}\frac{\log(1+J_{2^m}(\pm S))}{m\log2}&=1+\Theta,\label{eq:growJ}\\
+ \limsup_{m\to\infty}\frac{\log(1+\mathcal E_{2^m})}{m\log2}&=3+2\Theta.\label{eq:growE}
+\end{align}
+\end{lemma}
+\begin{proof}
+핵의 세 조각을 직접 적분하여 전해석 함수
+\begin{equation}\label{eq:mellin}
+ W(s)=\int w(u)u^{s-1}du=-\frac{(2^s-2)(2^{s+1}-1)(2^s-1)}{2^{2s}s(s+1)}.
+\end{equation}
+표시된 특이점은 제거가능하고, $W(1)=0$이며 $0<\Rea s<1$에서 비소멸한다. $\Rea s>1$에서 절대수렴하는 Euler 곱의 로그미분과 $u=n/X$ 치환으로
+\[
+ \int_1^\infty S(X)X^{-s-1}dX=-W(s)\frac{\zeta'(s)}{\zeta(s)}.
+\]
+여기서 $\Lambda(1)=0$이고 $n\ge2$이면 핵의 지지 전체가 치환 범위 안에 있다. 제타함수의 고전적 연속과 함수방정식, 영점 개수 $O(T\log(2+T))$를 사용한다 \cite{titchmarsh}. 실수 $0<s<1$에서 교대 제타급수의 양성으로 $\zeta(s)\ne0$이다. 따라서 위 우변은 양의 실수축에서 정칙이고, 임계띠의 영점에서는 비영 유수를 갖는다.
+다음 정방향 논증은 임의의 $\alpha>0$에도 성립한다. 한쪽 적분의 가정 아래 그 양의 Mellin 부분은 $\Rea s>\alpha$에서 국소 균등 절대수렴한다. 다른 부호의 부분은 처음에는 $\Rea s>1$에서 수렴하며, 비음수 적분의 수렴가로좌표가 $b>\alpha$라면 실수 $b$에서 특이점이 있어야 한다. 이를 확인하려면 $b$ 근방의 정칙 연속을 가정하고 $s_0>b$를 충분히 가깝게 잡아 Taylor 급수를 $b$ 왼쪽으로 전개한다. $(-1)^j$를 곱한 도함수의 적분이 모두 비음수이므로 Tonelli 정리가 그 점에서 원적분의 수렴을 강제한다. 이는 $b$의 정의와 모순이다. 그런데 두 부호 Mellin 변환의 차는 위 유리형 함수이고 실수 $b$에서 정칙이다. 따라서 $b\le\alpha$이며 두 부호의 차가 $\Rea s>\alpha$에서 정칙이다. 비영 유수 때문에 이 영역에는 영점이 없다.
+역방향에는 같은 핵의 평활 명시공식을 사용한다. $X\ge16$에서
+\begin{equation}\label{eq:explicit}
+ S(X)=-\sum_\rho W(\rho)X^\rho-\sum_{k\ge1}W(-2k)X^{-2k}.
+\end{equation}
+구체적으로 $\Psi_1(x)=\sum_{n\le x}\Lambda(n)(x-n)$라 두면, $c>1$에서
+\[
+\Psi_1(x)=-\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}
+ \frac{\zeta'(s)}{\zeta(s)}\frac{x^{s+1}}{s(s+1)}\,ds.
+\]
+Perron 핵의 이차 감쇠로 초기 교환은 절대수렴한다. 수평 경로는 영점 높이와 $\gg1/\log T$만큼 떨어진 높이를 사용하여 표준 국소 로그미분 상계 $O(\log^2 T)$를 적용한다. 왼쪽 홀수 수직선 $\Rea s=-2K-1$에서는 함수방정식과 Stirling 상계를 쓰면 적분은 $O(x^{-2K}\log(K+2)/(K+1))$이다. $x>1$에서 유수를 합하면
+\begin{align*}
+\Psi_1(x)={}&\frac{x^2}{2}-\sum_\rho\frac{x^{\rho+1}}{\rho(\rho+1)}-x\log(2\pi)
+ +\frac{\zeta'(-1)}{\zeta(-1)}\\
+ &-\sum_{k\ge1}\frac{x^{1-2k}}{(-2k)(1-2k)}.
+\end{align*}
+핵의 네 경계를 대입하여
+\[
+ S(X)=X^{-1}\{8\Psi_1(X/4)-14\Psi_1(X/2)+7\Psi_1(X)-\Psi_1(2X)\}.
+\]
+주항, 선형항, 상수항이 소거되고 \eqref{eq:explicit}가 된다. 영점합은 $W(\rho)=O((1+|\Im\rho|)^{-2})$와 영점 개수 추정으로 절대수렴한다. 자명 영점항은 $O(X^{-2})$이다. 따라서 $|S(X)|\ll X^\Theta$이고 역방향 및 \eqref{eq:growJ}의 상방이 성립한다. 성장률이 $1+\Theta$보다 작다면 앞의 단측 판정을 $\alpha<\Theta$에 적용할 수 있어 모순이다. $\Theta=1/2$일 때도 같은 논증을 $0<\alpha<1/2$에 적용하면 비자명 영점의 대칭과 존재에 모순이다.
+마지막으로 \eqref{eq:explicit}는 $\mathcal E_Y=O(Y^{3+2\Theta})$를 준다. $J_Y(\pm S)\le Y^{-1/2}\sqrt{\mathcal E_Y}$는 Cauchy--Schwarz에서 바로 따른다. \eqref{eq:growJ}의 하방 지수와 결합하면 \eqref{eq:growE}가 성립한다.
+\end{proof}
+
+\section{희소 푸리에 영점 판정}
+정리 \ref{thm:optimal}과 \ref{thm:asymp}의 $\eta=1$, 고정 $\lambda>0$를 사용한다. 각 이진 $Y\ge8$에서 $M=15Y/4$의 긴 구간 DFT에 가중치를 적용한다. 임의의 고정 $A\ge0$에 대해
+\begin{equation}\label{eq:tau}
+ \tau_Y=Y(\log(4Y))^{A-1}.
+\end{equation}
+$S_Y$는 이 임계값을 만족하는 최소 관측집합으로 고르며, $L_Y^\psi,L_Y^\vartheta$는 각각 실제 두 산술 입력에서의 관측 가중 에너지이다.
+\begin{theorem}[로그 허용도에 따른 희소 관측과 RH]\label{thm:main}
+관측수는
+\begin{equation}\label{eq:countmain}
+ |S_Y|\sim\frac{15}{4}\kappa_\lambda\sqrt{Y}\,(\log(4Y))^{(1-A)/2}.
+\end{equation}
+다음 명제들은 동치이다. 모든 점근 상수는 충분히 큰 모든 이진 $Y$에 공통이다.
+\begin{enumerate}
+\item 리만 가설.
+\item $L_Y^\psi=O(Y^3(\log(4Y))^A)$.
+\item $L_Y^\vartheta=O(Y^3(\log(4Y))^A)$.
+\item $V_Y^\psi=O(Y^2(\log(4Y))^A)$.
+\item $V_Y^\vartheta=O(Y^2(\log(4Y))^A)$.
+\item $J_Y(S)=O(Y^{3/2})$.
+\item $\mathcal E_Y=O(Y^4)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$\tau_Y\to\infty$이고 $\tau_Y=o(M^2)$이므로 \eqref{eq:asympm}이 \eqref{eq:countmain}을 준다. 두 산술 입력 각각에서 \eqref{eq:long}, 정리 \ref{thm:optimal}, 보조정리 \ref{lem:budget}을 결합하면
+\begin{align}
+ V_Y&\le \frac{1+\lambda}{M}L_Y +\tau_Y\bigl(M+8(\log2)Y\log(4Y)\bigr)+M/12\notag\\
+ &=\frac{1+\lambda}{M}L_Y+O(Y^2(\log(4Y))^A).\label{eq:maintransfer}
+\end{align}
+역방향 $L_Y\le MV_Y$는 \eqref{eq:long}에서 따른다. 보조정리 \ref{lem:budget} 뒤의 비교로 두 중심화 에너지 조건도 동치이다. 정리 \ref{thm:transfer}가 $J_Y(S)=O(Y^{3/2}(\log(4Y))^{A/2})$를 주고 보조정리 \ref{lem:mellin}이 RH를 준다. 반대로 RH 아래의 고전적 평균제곱 상계 $\int_N^{2N}|\psi(t)-t|^2dt=O(N^2)$ \cite{brent}를 네 구간에 합하면 $V_Y^\psi=O(Y^2)$이다. 중심화 상수가 최소 제곱편차를 주는 성질을 사용했다. 그러므로 앞선 모든 조건과 $J_Y(S)=O(Y^{3/2})$, $\mathcal E_Y=O(Y^4)$가 성립한다. 나머지 역함의는 보조정리 \ref{lem:mellin} 또는 Cauchy--Schwarz이다.
+\end{proof}
+예를 들어 $\lambda=\pi^2/2$이면 점근계수 $(15/4)\kappa_\lambda=1.473749798\ldots$이다. $A=0$은 로그 없는 직접 에너지 상계를 위한 $\asymp\sqrt{Y\log Y}$개 관측, $A=4$는 로그 네 거듭제곱을 허용하는 $\asymp\sqrt Y/(\log Y)^{3/2}$개 관측에 대응한다. 이는 지정한 보편 비교상수의 최소 예산이다. 실제 소수의 특수한 상쇄가 더 작은 예산을 허용할 가능성과는 구별한다.
+
+\begin{theorem}[잡음이 있는 희소 산술 관측]\label{thm:noisyRH}
+긴 구간의 실제 소수 DFT에 대해 $C_Y=Y(\log(4Y))^{A-1}$ ($A\ge0$ 고정), $\eta=1$, $\lambda>0$ 고정으로 두고, 관측집합과 $D_Y>0$ 및 양의 정밀도는 \eqref{eq:universal}을 만족하도록 고른다. 실제 오차에 대해 $N_q\le\delta_Y^2$이며 모든 충분히 큰 이진 $Y$에서
+\[
+ (D_Y+\Gamma_Y)\delta_Y^2=O(Y^3(\log(4Y))^A),
+\]
+여기서 $\Gamma_Y$는 최적 잡음 증폭 계수이다. 이때 RH와 $\widetilde L_{S_Y}=O(Y^3(\log(4Y))^A)$는 동치이다.
+\end{theorem}
+\begin{proof}
+안정성 부등식은 $L_S\le2\widetilde L_S+2\Gamma_Y\delta_Y^2$를, 보편 부등식은 $H_S\le\lambda\widetilde L_S+C_YE_1+D_Y\delta_Y^2$를 준다. 보조정리 \ref{lem:budget}과 $M=15Y/4$에서 목표 에너지는 $O(Y^3(\log(4Y))^A)$이다. 긴 구간 항등식, 평활 전달 및 Mellin 판정을 적용하면 RH가 따른다. 역방향은 RH 아래의 고전 평균제곱 상계로 $L_S=O(Y^3)$임을 이용하고 $\sqrt{\widetilde L_S}\le\sqrt{L_S}+\sqrt{\Gamma_Y}\delta_Y$를 적용한다.
+\end{proof}
+이 정리는 실제 소수의 전 척도 관측 에너지 상계를 자동으로 증명하지 않는다. 정확한 산술 상계가 여전히 필요한 반면, 이 논문의 주된 최적 관측 이론은 그 상계의 참·거짓과 독립적으로 성립한다.
+\subsection{혼합 관측의 산술 판정}
+\begin{corollary}[긴 소수 블록에서 혼합 관측의 임계 판정]\label{cor:mx:prime}
+이진 $Y\ge8$, $M=15Y/4$, $A_0\ge0$를 고정하고 $[Y/4,4Y]$의 실제 소수 또는 소수거듭제곱 누적오차에 \eqref{eq:mx:p}를 적용한다. $\tau_Y=Y(\log(4Y))^{A_0-1}$, $m=m_{\rm mix}(\tau_Y)$로 놓는다. 상위 모드의 가중 에너지 $L_Y=\sum_{k\le m}\lambda_k|\langle u_k,x\rangle|^2$에 대해
+\begin{equation}\label{eq:mx:primecount}
+ m\sim\frac{15}{4\pi}\sqrt Y(\log(4Y))^{(1-A_0)/2},\qquad
+ \mathrm{RH}\ \Longleftrightarrow\ L_Y=O(Y^3(\log(4Y))^{A_0}).
+\end{equation}
+점근 상계는 모든 충분히 큰 이진 $Y$를 뜻한다. 잡음 자료에서도 $E_Y$를 실제 $\|x\|^2$의 상계로, $\delta_Y^2/Q_Y=O(Y(\log(4Y))^{A_0})$를 잡음-비용 조건으로 두고 정리 \ref{thm:mx:design}의 최적 관측과 복원을 사용하면 $\|\widehat t_Y\|^2=O(Y^3(\log(4Y))^{A_0})$라는 동치 조건을 얻는다. 여기서 $E_Y=O(Y^2\log(4Y))$를 택한다.
+\end{corollary}
+\begin{proof}
+보조정리 \ref{lem:budget}에서 실제 증분 $a_r=l_r-1$에 대해 $0\le l_r\le\log(4Y)$, $\sum l_r\le\psi(4Y)\le8Y\log2$임을 보였다. 따라서 $\|x\|^2=M\sum_r a_r^2\le M(M+8Y\log2\log(4Y))$이다. 정리 \ref{thm:join}에 의해 긴 구간의 연속 중심화 에너지는 $V_Y=p/M+M/12$이다. 정리 \ref{thm:mx:path}로 $0\le p-L_Y\le\tau_Y\|x\|^2=O(Y^3(\log(4Y))^{A_0})$이다. 따라서 관측 에너지 조건은 $V_Y=O(Y^2(\log(4Y))^{A_0})$와 동치이다. RH에서 후자가 성립한다는 것은 고전적 평균제곱 정리 \cite{brent}와 구간의 유한 분할에서 따른다. $\psi$와 $\vartheta$의 차 $O(\sqrt{x})$는 중심화 에너지의 임계 차수를 바꾸지 않는다.
+역방향에서는 보조정리 \ref{lem:budget} 뒤의 비교를 이용하여 두 산술 입력의 중심화 에너지가 같은 임계 차수를 갖는다는 사실을 적용한다. 이어서 커널 \eqref{eq:kernel}에 관한 정리 \ref{thm:transfer}로 $J_Y(\pm S)=O(Y^{3/2}(\log(4Y))^{A_0/2})$를 얻는다. 보조정리 \ref{lem:mellin}의 증명에서 Mellin 변환 \eqref{eq:mellin}은 열린 임계띠에서 영점이 없으므로 제타 로그미분의 영점 극을 소거하지 못한다. 따라서 그 단측 적분 판정을 $\alpha=1/2$에 적용하면 RH가 따른다. 관측수의 점근식은 \eqref{eq:mx:noiselesscount}에서 얻는다.
+잡음의 경우 $a=\tau_Y$는 \eqref{eq:mx:design}에서 허용된다. trace 상계로
+\[
+ \mathcal R_m^2\le\tau_Y E_Y+(\delta_Y^2/Q_Y)(M^2-1)/6
+ =O(Y^3(\log(4Y))^{A_0}).
+\]
+역삼각부등식 $|\|Tz\|-\|\widehat t_Y\||\le\mathcal R_m$으로 두 제곱노름 조건의 동치를 얻는다.
+\end{proof}
+이 결과는 소수 증분을 새 모드로 직접 관측할 수 있는 경우의 판정이다. 원데이터 수집시간의 감소 또는 실제 산술 상계의 무조건 증명을 뜻하지 않는다.
+
+\section{개별 잔여 좌표의 최적 소멸 판정}\label{sec:mx:residual}
+전체 상태의 안정성과 특정 좌표의 안정성은 구별되어야 한다. 분석행렬의 전역 최소고윳값을 반드시 추정하지 않고도 주어진 좌표의 최적 상계를 계산할 수 있다. 마지막 따름정리에서 첨자 $T$는 높이 절단을 뜻하며 앞에서 사용한 목표 연산자 $T$와는 다르다.
+\begin{theorem}[좌표별 정확한 잔여 상계]\label{thm:mx:local}
+임의 유한차원 벡터 $c$, 분석행렬 $A$, $G=A^*A$, 목표벡터 $v$에 대해 $\|c\|^2\le E$, $\|Ac\|\le\epsilon$라 하자. 그러면 $|v^*c|^2$의 최적 상계는
+\begin{equation}\label{eq:mx:local}
+ \boxed{\inf_{t\ge0}(E+t\epsilon^2)\,v^*(I+tG)^{-1}v.}
+\end{equation}
+$E,\epsilon>0$에서 성립하고, $\epsilon=0$에서는 $E\|P_{\ker A}v\|^2$로 연속적인 의미를 갖는다. $E=0$은 0이다. 특히 $v=e_j$이면 전체 Gram 최소고윳값보다 훨씬 작은 해당 대각 resolvent를 사용할 수 있다.
+\end{theorem}
+\begin{proof}
+$I+tG>0$에 대한 Cauchy--Schwarz가
+\[
+ |v^*c|^2\le(v^*(I+tG)^{-1}v)c^*(I+tG)c
+ \le(E+t\epsilon^2)v^*(I+tG)^{-1}v.
+\]
+날카로움에는 보조정리 \ref{lem:mx:fixed}의 영자료 최대화와 쌍대식에 목표 $vv^*$를 넣는다. $\alpha>0$, $t=\beta/\alpha$일 때 $vv^*\preceq\alpha(I+tG)$의 필요충분조건은 $\alpha\ge v^*(I+tG)^{-1}v$이다. 이는 $I+tG$의 제곱근으로 합동변환한 랭크 1 행렬의 고윳값으로 확인한다. $\alpha=0$인 허용쌍은 $\alpha\downarrow0$인 양의 쌍으로 접근할 수 있으므로 하한값이 같다. $\epsilon=0$이면 $c\in\ker A$에서 직접 극값을 계산한다.
+\end{proof}
+\begin{proposition}[불필요한 좌표를 제거한 직접 잔여 검출]\label{prop:mx:column}
+$A$의 열을 $a_i$라 하고 $d_j=\operatorname{dist}(a_j,\operatorname{span}\{a_i:i\ne j\})$라 하면 $d_j>0$에서
+\begin{equation}\label{eq:mx:column}
+ |c_j|\le \|Ac\|/d_j.
+\end{equation}
+에너지 사전정보를 사용하지 않는 이 상수는 최적이다. $G$가 가역이면 $d_j^2=1/(G^{-1})_{jj}$이다. $d_j=0$이면 잔여만으로 해당 좌표를 제한하는 유한 상수는 없다.
+\end{proposition}
+\begin{proof}
+다른 모든 열의 생성공간에 대한 직교여사영을 $Ac$에 적용하면 $c_j$와 해당 잔차 열만 남아 하한 $|c_j|d_j\le\|Ac\|$를 얻는다. $c_j=1$이고 다른 좌표를 $a_j$의 직교사영을 상쇄하도록 선택하면 등호다. 가역 Gram의 식은 다른 좌표를 최소화하는 Schur 보완에서 따른다. $d_j=0$에서는 $c_j=1$인 영벡터를 얻으므로 유한 상수는 불가능하다.
+\end{proof}
+예를 들어 정수 $T\ge2$에서 $A_T=\operatorname{diag}(1,\ldots,1,T^{-2})$가 $T$차원에 작용하고 $\epsilon_T=T^{-1}$이면 $\epsilon_T^2/\lambda_{\min}(A_T^*A_T)=T^2$로 발산한다. 반면 고정 좌표 $j<T$의 상계는 \eqref{eq:mx:column}에서 $|c_{T,j}|\le T^{-1}$이다. 모든 고정 좌표는 소멸하더라도 전체 최소고윳값 조건은 실패할 수 있음을 정확히 보인다. 이 예는 두 충분조건의 엄격한 차이를 보이며, 실제 제타 영점의 분석행렬을 지정한 것은 아니다.
+\begin{corollary}[실제 제타 잔여에 대한 조건부 국소 소멸]\label{cor:mx:zeros}
+고정 소수 $p$와 실제 비자명 영점 $\rho=1/2+h_\rho+i\gamma_\rho$에 대해
+\[
+ r_p(h)=p^{-2-2h}-p^{-2+2h},\qquad c_T=(r_p(h_\rho))_{|\gamma_\rho|\le T}.
+\]
+중복도를 유지하고 각 고정 영점의 좌표를 절단 증가에 따라 식별한다. $N_T$를 좌표수로 놓으면 무조건 $\|c_T\|^2\le E_T=N_T(p^{-1}-p^{-3})^2$이다. 실제 명시공식의 분석항등식 $A_Tc_T=\eta_T$와 전체 잔차 상계 $\|\eta_T\|\le\epsilon_T$가 성립한다고 하자. 모든 고정 영점의 좌표 $j(T)$에 대해
+\begin{equation}\label{eq:mx:localclosure}
+ \inf_{t\ge0}(E_T+t\epsilon_T^2)
+ \big[(I+tA_T^*A_T)^{-1}\big]_{j(T),j(T)}\longrightarrow0,
+\end{equation}
+리만 가설이 성립한다. 유한 절단에서 $|h_\rho|$의 보증 상계는 $p^2/(4\log p)$ 곱하기 \eqref{eq:mx:localclosure}의 왼쪽 제곱근이다.
+\end{corollary}
+\begin{proof}
+$|h_\rho|<1/2$에서 $|r_p(h_\rho)|\le p^{-1}-p^{-3}$이므로 사전 에너지 예산을 얻는다. 또 $|r_p(h)|=2p^{-2}|\sinh(2h\log p)|\ge4p^{-2}\log p\,|h|$이다. 정리 \ref{thm:mx:local}을 같은 실제 벡터의 해당 좌표에 적용하여 유한 상계와 고정 좌표의 소멸을 얻는다. 고정 영점의 $h_\rho$는 절단에 따라 변하지 않으므로 극한이 0이면 $h_\rho=0$이다.
+\end{proof}
+전체 Gram 행렬의 하계 $A_T^*A_T\succeq m_TI$ ($m_T>0$) 및 $\epsilon_T^2/m_T\to0$은 $t\to\infty$를 취하여 \eqref{eq:mx:localclosure}를 함의한다. 역함의는 일반 행렬족에서 거짓이다(앞의 대각 예). 실제 영점에 적용하려면 각 절단에서 명시공식으로부터 분석항등식과 잔차 상계를 도출하고, 높은 영점의 꼬리와 보정항을 제어한 상태에서 \eqref{eq:mx:localclosure}를 증명해야 한다. 이 산술 입력은 본문에서 확립되지 않았다.
+
+
+\section{계산 검증과 적용 범위}
+본문 정리는 대수적·해석적 증명에 의하며, 유한 계산은 정규화, 경계 사례, 구현 및 수치 인증을 검사한다. 좌표 관측과 정밀도 배분에 관한 Python 코드는 4,792개의 정확한 유리수 단언을 검사하고, 공동 예산 코드의 1,766개 단언도 검사하였다. 순환 척도 진단 20개는 배정밀도 계산이다.
+유한 관측수의 인증에는 96비트 고정점 바깥쪽 반올림을 사용한다. Machin 공식으로 원주율의 포함구간을 계산하고 $|x|<2$의 사인 Taylor 나머지를 $2^{40}/40!$로 제한한다. 필수 관측 가중치의 분모 부호와 통과한 최소 정수 및 그 직전 정수의 판정식을 각각 인증한다. 표의 수는 비영 주파수 지표 개수이며 공통 기준좌표는 별도이다.
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+$M$ & 무잡음 & 정확 기준 & $q_0=1$ & $q_0=1,\ \tau=M$\\\midrule
+256 & 2 & 3 & 4 & 14\\
+4096 & 8 & 10 & 27 & 210\\
+65536 & 25 & 32 & 210 & 3322\\\bottomrule
+\end{tabular}
+\end{center}
+처음 세 수열은 $\tau=M^{5/4}$, 전체에서 $\lambda=\pi^2/2$, $\eta=1$, 잡음 모형에서는 $D=\tau$, $q_j=1$이다. 세 번째 수열과 마지막 수열은 정리 \ref{thm:phase}의 다른 영역을 예시한다. 실수 신호 반례의 최댓값은 정수 격자와 확대 예산의 바깥 인증으로 $9.37890625\le p_+\le 1235011/131072<10$을 얻었다. 이 격자 인증은 복소 완화의 값 10과 엄격한 차이를 독립적인 유한 정수 계산으로 확인한다.
+실제 소수 블록 18개에 대한 수치 검사와 부록의 세 영점 원판 포함구간에 대한 정수 구간 계산도 재현하였다. 실행 코드와 결과는 재현 자료로 제공한다. 유한 계산은 전 척도 산술 상계의 증명이나 물리 센서 및 전체 FFT 시스템의 성능 실측을 대신하지 않는다.
+본 논문의 핵심 결과는 공통 경계 기준의 정밀도와 다른 관측량 사이의 정량적 관계이다. 복소·실수 최적화의 차이를 보존하고, 에너지 증명과 관측 비용을 명시함으로써 검증 가능한 신호 분석의 한 가지 완결된 모형을 제공한다.
+혼합 관측의 계산 검증에는 독립적인 유한 LP 꼭짓점 열거와 비교한 720개 유리수 설계 사례, 실수·복소 에너지 극값의 유리수 증인 240개, 좌표별 resolvent 증인 90개, 정수 길이 2--30의 경로 Green 행렬의 정확한 행렬곱을 포함한다. 총 18,426개의 정확연산 단언을 검사하였다. 132개 실수·복소 신호의 수치 복원에서 이론 반경과의 차이가 양수로 나타나는 경우 그 크기는 반올림 수준이었고, 최대 정규화 재구성 오차는 $3.12\times10^{-15}$ 이하였다. 별도의 부동소수점 진단은 동일한 trace 예산에서 좌표 차 관측과 혼합 관측의 최악오차를 비교한다.
+\subsection*{연구윤리 및 재현}
+재현 자료에는 유리수·정수 구간 검산과 수치 예제의 코드, 입력 생성 규칙 및 결과가 포함된다. 생성형 AI는 수학적 전개, 번역, 편집, 코드 작성 및 검산을 보조하였다.
+\appendix
+\section{복소 원판에서의 단순 영점 인증}
+이 절은 정리 \ref{thm:noisyRH}의 전 척도 상계를 가정하지 않는 유한 인증이다. 푸리에 코사인 적분에 대한 값과 미분의 포함구간을 이용하여 복소 원판에 영점이 유일함을 증명한다.
+
+\subsection{일반 국소 판정}
+\begin{lemma}[잔여와 미분의 국소 인증]\label{lem:rouche}
+$f$가 $|z-t|\le r$의 근방에서 해석적이고 $t\in\R$, $r>0$, $f(\overline z)=\overline{f(z)}$라 하자. 인증된 양 $a,b,M_2\ge0$에 대해
+\begin{equation}\label{eq:rouche}
+ |f(t)|\le a,\quad |f'(t)|\ge b,\quad
+ \sup_{|z-t|\le r}|f''(z)|\le M_2,\qquad a+M_2r^2/2<br,
+\end{equation}
+이면 원판 내부에 중복도를 포함하여 정확히 하나의 영점이 있으며, 그 영점은 실수이고 단순하다.
+\end{lemma}
+\begin{proof}
+직선 경로에서의 Taylor 적분 나머지로 경계 원 위에서 $|f(z)-f'(t)(z-t)|\le a+M_2r^2/2<|f'(t)(z-t)|$이다. Rouch\'e 정리에 의해 원판에는 일차함수와 같은 수의 영점이 있다. 켤레대칭으로 비실수 영점은 두 개씩 나타나야 하므로 유일한 영점은 실수이다. 중복도 포함 개수가 1이므로 단순하다.
+\end{proof}
+
+\subsection{완비 제타함수의 코사인 적분}
+$\theta(x)=\sum_{k\in\mathbb Z}e^{-\pi k^2x}$, $\phi(x)=(\theta(x)-1)/2$라 하고
+\[
+ \xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),\qquad
+ \Xi(z)=\xi(\tfrac12+iz).
+\]
+Poisson 합 공식으로 $\theta(x)=x^{-1/2}\theta(1/x)$이다. $\Re s>1$에서 Mellin 적분을 $x=1$에서 나누고 이 항등식을 사용하면
+\[
+ \pi^{-s/2}\Gamma(s/2)\zeta(s)=\frac1{s(s-1)}
+ +\int_1^\infty\phi(x)(x^{s/2}+x^{(1-s)/2})\frac{dx}{x}.
+\]
+절대수렴은 $\Re s>1$에서 합과 적분의 교환을 허용하고 우변의 적분은 지수감쇠로 모든 콤팩트 집합에서 균등 수렴한다. 따라서 해석적 연속과 $x=e^{2u}$ 치환으로
+\begin{equation}\label{eq:xi}
+ \boxed{\Xi(z)=\frac12-2(z^2+1/4)\int_0^\infty f_\theta(u)\cos(zu)\,du},\qquad
+ f_\theta(u)=e^{u/2}\sum_{k\ge1} e^{-\pi k^2e^{2u}}.
+\end{equation}
+$f_\theta$는 실수 양의 함수이고 초지수적으로 감쇠한다. 따라서 $\Xi$는 전해석이며 $\Xi(\bar z)=\overline{\Xi(z)}$이다. 이는 영점 위치 가정 없이 얻은 표준 코사인 적분 표현이다.
+
+\subsection{엄밀한 적분 오차}
+실수 중심 $t\in[0,26)$에서
+\[
+ I_0(t)=\int_0^\infty f_\theta(u)\cos(tu)du,\quad
+ I_1(t)=\int_0^\infty u f_\theta(u)\sin(tu)du.
+\]
+\eqref{eq:xi}에서 미분하면
+\begin{equation}\label{eq:derivative}
+ \Xi'(t)=-4tI_0(t)+2(t^2+1/4)I_1(t).
+\end{equation}
+다음의 구체적인 절단과 보간 규칙을 사용한다. $u\in[0,2]$, 세타 합 $k=1,\ldots,4$로 자르고 $128$개의 길이 $h=1/64$인 소구간에 각각 $24$개의 등간격 절점을 둔다. 23차 Lagrange 다항식의 적분 가중치는 유리수로 정확히 계산한다.
+
+\begin{lemma}[보간 및 절단 오차]\label{lem:quadrature}
+위 방법의 정확한 절점 평가를 사용한 적분값 $Q_0,Q_1$에 대해
+\begin{equation}\label{eq:qerror}
+ |I_0-Q_0|\le64\cdot8^{-24}+2^{-68},\qquad
+ |I_1-Q_1|\le192\cdot8^{-24}+2^{-68}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+$f_4$를 네 항으로 자른 함수라 하자. $[0,2]$의 각 실수점 중심 반지름 $1/8$의 복소 원판에서 $\Re z\ge-1/8$, $|\Im z|\le1/8$이므로
+\[
+ \Re(\pi k^2e^{2z})\ge\pi k^2 e^{-1/4}\cos(1/4)>2k^2.
+\]
+$e^{17/16}<3$이고 $\sum_{k\ge1} e^{-2k^2}<1/3$이므로 $|f_4(z)|<1$이다. 또한 $|\cos(tz)|,|\sin(tz)|\le e^{26/8}<32$, $|z|<3$이므로 두 피적분함수의 상계는 각각 32와 96이다. Cauchy 미분 추정은 24차 미분을 $24!\,8^{24}$ 곱하기 해당 상계로 제한한다. 실수 Lagrange 보간 나머지에 의해 각 소구간의 점별 오차는 각각 $32(8h)^{24}$와 $96(8h)^{24}$ 이하이며 전체 길이 2를 곱하면 보간 오차가 나온다.
+
+절단 오차를 확인한다. $[0,2]$에서 $k\ge5$인 꼬리는 $3e^{-75}/(1-e^{-3})<6\cdot2^{-75}$이고 두 적분에 대한 기여는 각각 $12\cdot2^{-75}$보다 작다. $u=2+v$, $v\ge0$에서 $\pi e^{2u}>150(1+2v)$를 사용하면
+\[
+ f_\theta(2+v)\le6\cdot2^{-150}e^{-(300-1/2)v}.
+\]
+$1$ 또는 $2+v$를 곱한 두 꼬리 적분은 각각 $2^{-145}$보다 작다. 합하면 두 적분 모두의 전체 절단 오차가 $2^{-68}$보다 작다. 사용한 기본 지수 부등식은 동봉한 유리수 구간 코드에서도 검사한다.
+\end{proof}
+
+복소 미분의 상계도 별도로 제어한다. 모든 $u\ge0$에서 $\pi e^{2u}>3(1+2u)$ 및 $k^2\ge k$로부터
+\[
+ f_\theta(u)<\tfrac17 e^{-11u/2}.
+\]
+$|z|<26$, $|\Im z|\le10^{-4}$에서 $a=11/2-10^{-4}$로 두면 \eqref{eq:xi}의 두 번 미분과 $\int_0^\infty u^j e^{-au}du=j!/a^{j+1}$에 의해
+\begin{equation}\label{eq:second}
+ |\Xi''(z)|\le\frac4{7a}+\frac{8\cdot26}{7a^2}
+             +\frac{2(26^2+1/4)}7\frac{2}{a^3}<4.
+\end{equation}
+마지막 부등식은 양의 유리수 분모를 곱하여 확인할 수 있다.
+
+\subsection{세 원판의 재현 가능한 인증}
+\begin{theorem}[세 단순 제타 영점의 인증]\label{thm:three}
+다음 세 실수 중심
+\[
+ t_1=14.13472514,\qquad t_2=21.02203964,\qquad t_3=25.01085758,
+\]
+각 원판 $|z-t_j|<10^{-8}$ 안에 $\Xi$의 영점이 중복도 포함 정확히 하나 있다. 세 영점은 모두 실수이며 단순하다. 따라서 대응하는 $\rho_j=1/2+iz_j$는 실제 제타함수의 서로 다른 단순 비자명 영점이다.
+\end{theorem}
+\begin{proof}
+\eqref{eq:qerror}의 오차에 더하여 모든 절점 계산을 간격 $2^{-160}$의 정수 구간으로 수행한다. 유리수는 양방향 바깥쪽 반올림으로 변환하고, 사칙연산에서 항상 포함관계를 보존한다. $\pi$는 Machin 항등식 $16\arctan(1/5)-4\arctan(1/239)$과 각 교대급수의 처음 80항 및 첫 생략항으로 둘러싼다. 지수함수는 인자를 절댓값 $1/2$ 이하로 절반씩 축소하여 48차 Taylor 다항식과 오차 $2(1/2)^{49}/49!<2^{-160}$를 적용한 뒤 제곱하여 복원한다. 충분히 큰 음수 인자는 $0\le e^x<2^{-160}$로 처리한다. 삼각함수는 $2\pi$의 정수배를 빼고 절댓값 4 이하에서 코사인 96차 및 사인 97차 Taylor 다항식과 각 Taylor 나머지 상계를 사용한다. 절점 평가, 보간 가중치, 적분 오차 및 \eqref{eq:derivative}의 계산에는 부동소수점 판정을 사용하지 않는다.
+
+정확한 절점 가중치는 $x_j=j/23$에서
+\[
+ \omega_j=\int_0^1\prod_{\substack{0\le l\le23\\l\ne j}}\frac{x-x_l}{x_j-x_l}\,dx,
+ \qquad x_j=j/23.
+\]
+다항식 계수와 위 적분은 유리수이며 $\sum_j\omega_jx_j^m=1/(m+1)$ ($0\le m\le23$)도 정확히 검사하였다. 공유 절점을 한 번씩만 사용하면 서로 다른 절점은 2,945개이다. 실행한 코드의 포함구간에서 바깥쪽으로 더 완화한 다음 부등식을 얻는다.
+\begin{center}
+\small
+\begin{tabular}{@{}rcc@{}}
+\toprule
+중심 $t_j$ & $|\Xi(t_j)|$ 상한 & $|\Xi'(t_j)|$ 하한\\
+\midrule
+14.13472514 & $2.399\cdot10^{-12}$ & $1.3827\cdot10^{-3}$\\
+21.02203964 & $2.182\cdot10^{-14}$ & $1.7749\cdot10^{-5}$\\
+25.01085758 & $2.056\cdot10^{-16}$ & $1.2652\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+각 원판에서 \eqref{eq:second}를 사용할 수 있다. $r=10^{-8}$, $M_2=4$로 보조정리 \ref{lem:rouche}를 적용하면 세 행 모두 $a+2\cdot10^{-16}<br$이다. 따라서 결론이 성립한다. 원판은 서로소이고 대응하는 $s$의 감마 인자와 다항식 인자는 영이 아니므로 $\Xi$의 단순 영점은 실제 $\zeta$의 단순 비자명 영점이다.
+\end{proof}
+이 결과는 이미 알려진 낮은 높이의 영점에 대한 독립적인 재현 계산이다. 다른 영점이 이 원판들 바깥에 없다는 명제나, 이들이 처음 세 영점이라는 순서 판정은 본문의 인증 범위가 아니다. 모든 영점의 실수성은 정리 \ref{thm:noisyRH}에서 남긴 전 척도 상계와 별개의 유한 결과를 넘어야 한다.
+
+
+\begin{thebibliography}{99}
+\bibitem{oleary} D. P. O'Leary and G. W. Stewart, Computing the eigenvalues and eigenvectors of symmetric arrowhead matrices, \emph{J. Comput. Phys.} \textbf{90} (1990), 497--505. \href{https://doi.org/10.1016/0021-9991(90)90177-3}{doi:10.1016/0021-9991(90)90177-3}.
+\bibitem{anis} A. Anis, A. Gadde and A. Ortega, Efficient sampling set selection for bandlimited graph signals using graph spectral proxies, \emph{IEEE Trans. Signal Process.} \textbf{64} (2016), 3775--3789. \href{https://doi.org/10.1109/TSP.2016.2546233}{doi:10.1109/TSP.2016.2546233}.
+\bibitem{althani} H. Al-Thani and J. Lee, Tridiagonal maximum-entropy sampling and tridiagonal masks, arXiv:2112.12814; \emph{Discrete Appl. Math.} (2023). \href{https://arxiv.org/abs/2112.12814}{arXiv:2112.12814}.
+\bibitem{foucart} S. Foucart and C. Liao, Radius of information for two intersected centered hyperellipsoids and implications in optimal recovery from inaccurate data, \emph{J. Complexity} (2024), 101841. \href{https://doi.org/10.1016/j.jco.2024.101841}{doi:10.1016/j.jco.2024.101841}.
+\bibitem{more} J. J. Mor\'e and D. C. Sorensen, Computing a trust region step, \emph{SIAM J. Sci. Stat. Comput.} \textbf{4} (1983), 553--572. \href{https://doi.org/10.1137/0904038}{doi:10.1137/0904038}.
+\bibitem{brent} R. P. Brent, D. J. Platt and T. S. Trudgian, The mean square of the error term in the prime number theorem, \emph{J. Number Theory} \textbf{238} (2022), 740--762. \href{https://doi.org/10.1016/j.jnt.2021.09.016}{doi:10.1016/j.jnt.2021.09.016}.
+\bibitem{titchmarsh} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986.
+\bibitem{HZ} Y. Huang and S. Zhang, Complex matrix decomposition and quadratic programming, \emph{Math. Oper. Res.} \textbf{32} (2007), 758--768. \doi{10.1287/moor.1070.0268}
+\bibitem{EF} M. Ettehad and S. Foucart, Instances of computational optimal recovery: dealing with observation errors, \emph{SIAM/ASA J. Uncertain. Quantif.} \textbf{9} (2021), 1438--1456. \doi{10.1137/20M1328476}
+\bibitem{BV} S. Boyd and L. Vandenberghe, \emph{Convex Optimization}, Cambridge University Press, 2004.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, Chapter 25, \S25.2 and \S25.4, \url{https://dlmf.nist.gov/25.4}.
+\bibitem{foucartQ} S. Foucart, Worst-case-optimal estimation of a quadratic form by quadratic functionals of its linear observations, author manuscript, \url{https://foucart.github.io/publi/OR_QuadraticQ_v3.pdf}.
+\bibitem{ACL} S. Ardizzoni, L. Consolini and M. Locatelli, Exactness conditions for the dual Lagrangian bound of separable quadratically constrained quadratic programming problems, \emph{J. Global Optim.} \textbf{95} (2026), 359--381. \doi{10.1007/s10898-026-01616-7}
+\bibitem{strangDCT} G. Strang, The discrete cosine transform, \emph{SIAM Review} \textbf{41} (1999), 135--147. \doi{10.1137/S0036144598336745}
+\bibitem{PS2023} L. Plaskota and P. Siedlecki, Worst case tractability of linear problems in the presence of noise: Linear information, \emph{J. Complexity} \textbf{79} (2023), 101782. \doi{10.1016/j.jco.2023.101782}
+\end{thebibliography}
+\end{document}

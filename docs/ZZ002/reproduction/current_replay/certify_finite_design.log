@@ -1,0 +1,20 @@
+256 linear_threshold 14
+256 fixed_reference 4
+256 noiseless 2
+256 exact_reference 3
+4096 linear_threshold 210
+4096 fixed_reference 27
+4096 noiseless 8
+4096 exact_reference 10
+65536 linear_threshold 3322
+65536 fixed_reference 210
+65536 noiseless 25
+65536 exact_reference 32
+{
+  "L": 512,
+  "max_lower": 9.37890625,
+  "max_upper": 9.422386169433594,
+  "min_lower": 0.0,
+  "min_upper": 0.0,
+  "upper_exact": "1235011/131072"
+}

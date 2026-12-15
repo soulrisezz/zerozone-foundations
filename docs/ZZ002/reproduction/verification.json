@@ -1,0 +1,21 @@
+{
+  "symbolic_identities": 7,
+  "exact_rational_psd_cases": 240,
+  "numeric_secular_eigenvalue_cases": 1240,
+  "numeric_selection_comparisons": 1240,
+  "max_relative_or_scaled_eigenvalue_error": 1.7964088017064783e-13,
+  "conditional_endpoint_witnesses": 320,
+  "random_ball_checks": 4800,
+  "degenerate_or_scalar_examples": 4,
+  "actual_arithmetic_block_cases": 18,
+  "Y_max": 2048,
+  "max_relative_join_error": 3.770546041084753e-16,
+  "bridge_constant": 4.90104096448228,
+  "kappa_lambda": 0.39299994617322404,
+  "long_block_coefficient": 1.4737497981495902,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "sympy": "1.14.0",
+  "status": "PASS_FINITE_CHECKS_ONLY",
+  "RH_uniform_arithmetic_bound_proved": false
+}

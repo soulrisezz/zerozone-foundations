@@ -19,6 +19,18 @@
 | 시각 해설 / Visual guide | [PDF](https://soulrisezz.github.io/zerozone-foundations/ZZ001/Guide_KO.pdf) | [PDF](https://soulrisezz.github.io/zerozone-foundations/ZZ001/Guide_EN.pdf) |
 | 체험 / Interactive | [한국어·English](https://soulrisezz.github.io/zerozone-foundations/ZZ001/Explore.html) | [한국어·English](https://soulrisezz.github.io/zerozone-foundations/ZZ001/Explore.html) |
 
+## 002 — 경계 결합 푸리에 관측 / Boundary-Coupled Fourier Observation
+
+윤종석 (Jong Seok Yun) · 2026-12-15 · 동료심사 전 원고 / Preprint
+
+- [연구 자료 폴더 / Research folder](docs/ZZ002/)
+- [국문 논문 PDF (29쪽)](docs/ZZ002/article/Boundary_Coupled_Fourier_KO.pdf) · [English paper PDF (30 pp.)](docs/ZZ002/article/Boundary_Coupled_Fourier_EN.pdf)
+- [시각 해설 PDF](docs/ZZ002/guide/Fourier_Visual_Guide_KO.pdf) · [HTML 해설](https://soulrisezz.github.io/zerozone-foundations/ZZ002/guide/Fourier_Visual_Guide_KO.html)
+- [공개용 전체 ZIP / Download public materials](docs/ZZ002/ZEROZONE_002_Fourier_Public_20261215.zip)
+- [재현 코드 / Reproduction](docs/ZZ002/reproduction/)
+
+This manuscript concerns exact optimal observation and recovery in a boundary-coupled Fourier model, with conditional arithmetic applications. It does not claim an unconditional proof of the Riemann hypothesis.
+
 The open research project includes mathematical foundations, reproducible finite calculations, and accessible visual explanations.
 
 Publication on GitHub does not imply independent peer review or journal acceptance. See each manuscript for assumptions, proof, attribution, and research status.
