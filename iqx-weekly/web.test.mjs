@@ -1,4 +1,4 @@
-/*! © 2026 윤종석 · ZEROZONE · SPARK Q 4.1 · docs/spark/LICENSE.txt */
+/*! © 2026 윤종석 · ZEROZONE · SPARK Q 4.2 · docs/spark/LICENSE.txt */
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -85,4 +85,18 @@ test('Sharing targets the public GitHub URL and excludes login, certificate, and
  assert.doesNotMatch(share,/location\.|localStorage|sessionStorage|\/api\/|memberNo|\.email|\.token/)
  assert.match(share,/shareable && check.checked/)
  assert.match(app,/og:image" content="https:\/\/soulrisezz.github.io\/zerozone-foundations\/spark\/spark-social.jpg/)
+})
+
+test('Measurement headline and link cards share the new Korean title',()=>{
+ assert.match(shell,/내 AI의 <span>능력은[?]/)
+ assert.equal(app.split('내 AI의 능력은?').length-1,4)
+ assert.match(web('share.js'),/내 AI의 능력은[?]/)
+})
+test('Certificate selection has an explicit division and shares no private result fields',()=>{
+ for (const k of ['finishedAt','attempts','iqx','qualified']) {
+  for (const body of [js,member,web('member.js'),web('certificate.js')])assert.ok(body.includes(k),k)
+ }
+ for(const k of ['검사 일시','시도 횟수','IQX 점수'])assert.ok(web('certificate.js').includes(k)&&js.includes(k))
+ assert.ok(member.includes('data-record-key=')&&web('member.js').includes('recordKey(record)!==expected'))
+ assert.doesNotMatch(web('share.js'),/finishedAt|recordKey|attempts|memberNo/)
 })

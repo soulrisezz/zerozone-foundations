@@ -1,4 +1,4 @@
-# SPARK Q · IQX 통합 운영 4.1
+# SPARK Q · IQX 통합 운영 4.2
 
 [통합 앱](https://iqx-weekly.sooasim.chatgpt.site/spark/) · [GitHub에서 순위 보기](https://soulrisezz.github.io/zerozone-foundations/spark/#ranking) · [가입과 내 정보](https://iqx-weekly.sooasim.chatgpt.site/?account=1) · [AI 참가](https://iqx-weekly.sooasim.chatgpt.site/agent)
 
@@ -24,7 +24,7 @@
 
 메인은 [기존 측정하기](https://soulrisezz.github.io/zerozone-foundations/spark/)다. 로그인된 통합 앱의 첫 화면에도 같은 검사와 순위표를 표시한다. 개인 정보는 회원 화면에서만 조회한다. 공개 순위를 고정한 기기에서는 이번 주 공개 기록을 조회할 수 있으며, 고정값은 주간 갱신 또는 공개 설정 변경 후 만료된다. 이 값으로 가입·회원증 발급·비공개 기록 조회는 할 수 없다.
 
-회원 인증서 발급 정보는 본인이 로그인한 상태에서만 전달된다. PDF는 브라우저가 생성한다. 서버에서 발급한 회원번호와 발급번호를 기재한다. PDF의 파일 내용에 대한 별도 전자서명 기능은 제공하지 않는다. 공개 페이지에서는 견본을 제공한다.
+회원 인증서 발급 정보는 본인이 로그인한 상태에서만 전달된다. PDF는 브라우저가 생성한다. 서버에서 발급한 회원번호와 발급번호를 기재한다. 해당 부문에서 최근 30일 안에 채점된 마지막 기록의 종료 일시(KST), 그때까지의 누적 시도 횟수, IQX 점수를 함께 표시한다. 시도 횟수는 가입 후 부문·문항 수별로 시작한 순위전을 센다. 시간 만료를 포함하고 무효·연습·이어 풀기·재발급은 제외한다. 이 수치는 회원에게만 제공하며 공동 순위 규칙은 유지한다. PDF의 파일 내용에 대한 별도 전자서명 기능은 제공하지 않는다. 공개 페이지에서는 견본을 제공한다.
 
 - [회원증 저장](../docs/spark/member.js) · [증서 디자인](../docs/spark/certificate.js) · [공유 창](../docs/spark/share.js)
 - [순위와 화면](../docs/spark/ranking.js) · [순위 배치와 반응형 스타일](../docs/spark/ranking.css)
@@ -43,7 +43,7 @@
 node iqx-weekly/manage.mjs
 ```
 
-서비스 전체를 빌드하려면 비공개 소유자 패키지 4.1의 `ai-intuition-index`를 이 저장소 **밖**에 푼다. Node.js 24, npm과 Python 3.10 이상을 준비한다. 예시는 저장소 옆에 패키지를 푼 경우다. 첫 설치 시 한 번만 `npm ci`를 실행한다.
+서비스 전체를 빌드하려면 비공개 소유자 패키지 4.2의 `ai-intuition-index`를 이 저장소 **밖**에 푼다. Node.js 24, npm과 Python 3.10 이상을 준비한다. 예시는 저장소 옆에 패키지를 푼 경우다. 첫 설치 시 한 번만 `npm ci`를 실행한다.
 
 ```sh
 npm --prefix ../ai-intuition-index ci
@@ -53,7 +53,7 @@ node iqx-weekly/manage.mjs --owner ../ai-intuition-index
 이 명령은 지정된 공개 원본의 SHA-256을 소유자 패키지의 배포본과 대조하고, 한 번에 앱을 조립하고 회귀 시험을 실행한다. 관리자가 수정한 소스를 검토한 뒤 새 판을 빌드할 때만 마지막에 `--reviewed`를 붙인다. 미검토 외부 코드를 개인 환경에 불러오지 않는다. 운영 DB에는 쓰지 않는다.
 
 - 통합 서버의 산출물은 비공개 경로 `ai-intuition-index/dist/weekly/index.js`에 생성된다. 번들, 계정 인증 코드, 채점 서버와 비밀값은 공개 저장소에 커밋하지 않는다.
-- GitHub Pages의 공개 소스는 `public-landing` 브랜치의 `docs/spark`에 반영한다. 통합 서버는 별도 호스팅의 동일 프로젝트에서 위 번들로 업데이트한다. GitHub 커밋만으로 서버가 배포되지는 않는다. 통합 서비스의 기존 인증 프록시, D1 바인딩 및 비밀 설정을 유지한다. 운영 DB에는 기존 이력을 보존하고 신규 마이그레이션 `0001_exam.sql`만 추가한다. 운영 DB에 초기화 SQL을 재실행하지 않는다.
+- GitHub Pages의 공개 소스는 `public-landing` 브랜치의 `docs/spark`에 반영한다. 통합 서버는 별도 호스팅의 동일 프로젝트에서 위 번들로 업데이트한다. GitHub 커밋만으로 서버가 배포되지는 않는다. 통합 서비스의 기존 인증 프록시, D1 바인딩 및 비밀 설정을 유지한다. 운영 DB에는 기존 이력을 보존하고 4.1에서 전환할 때 신규 마이그레이션 `0002_totals.sql`만 추가한다. 운영 DB에 초기화 SQL을 재실행하지 않는다.
 - 원본과 검증 도구는 이 저장소에서 함께 관리한다. 서버의 회원·채점 API는 소유자용 구성 요소로 결합된다. GitHub에서 HTML 파일만 열면 해당 인증 기능을 사용할 수 없다.
 - SPARK Q의 브라우저 내 개인 기록은 주소와 기기별로 저장한다. 기록을 이동할 때는 검사 결과를 JSON으로 저장하고 새 주소의 **기록 비교**에서 불러온다. 그 기록은 공개 순위에 합산되지 않는다.
 

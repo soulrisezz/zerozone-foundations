@@ -1,4 +1,4 @@
-/*! SPARK Q 4.0 · IQX · © 2026 윤종석 · ZEROZONE · 개인 비상업적 사용, 무단 재배포 금지. LICENSE.txt */
+/*! SPARK Q 4.2 · IQX · © 2026 윤종석 · ZEROZONE · 개인 비상업적 사용, 무단 재배포 금지. LICENSE.txt */
 @media(max-width:560px){
  .top.shell{display:grid;grid-template-columns:1fr auto;grid-template-rows:46px 44px;height:auto;gap:0;width:92%;align-items:center}
  .top .brand{justify-self:start;font-size:1.16rem;min-height:44px}
@@ -154,7 +154,7 @@
 #weekly:focus,#rank-me:focus{outline:none}
 #weekly.inline-board{padding-top:16px}
 #weekly .rk-board{overflow:hidden}
-.rank-me{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(258px,315px);align-items:center;gap:24px;padding:25px clamp(18px,3vw,38px);background:linear-gradient(120deg,#eef2ff,#f7f8ff 55%,#e4ecff);border:1px solid #dbe2ff;border-radius:20px;scroll-margin-top:24px}
+.rank-me{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) clamp(286px,35vw,364px);align-items:center;gap:24px;padding:25px clamp(18px,3vw,38px);background:linear-gradient(120deg,#eef2ff,#f7f8ff 55%,#e4ecff);border:1px solid #dbe2ff;border-radius:20px;scroll-margin-top:24px}
 .rank-me:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background-image:radial-gradient(#7383ce55 .9px,transparent 1px);background-size:13px 13px;mask-image:linear-gradient(110deg,transparent 30%,#0009)}
 .mine-caption,.mine-actions,#my-score{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .mine-caption{font-size:.97rem;font-weight:800;color:#2e44cf;gap:8px}
@@ -171,8 +171,8 @@
 #weekly #my-action:hover{background:#162ec6;text-decoration:none}
 #weekly #rk-share{background:#fff;color:#213677;gap:6px}
 #weekly #rk-share:hover{background:#f6f8ff;border-color:#a5b0da}
-.pass-area{width:100%;max-width:320px}
-#weekly .member-pass{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:8px;width:100%;min-height:166px;aspect-ratio:1.84;border:1px solid #283e71;border-radius:18px;box-shadow:inset 0 0 0 5px #132443,inset 0 0 0 6px #c2a5687d,0 10px 24px -6px #0e235056;color:#fff5da;background:radial-gradient(ellipse at 90% 24%,#365580 0,#172d52 48%,#0f1f39 85%);padding:19px 23px 17px;text-align:left;transition:transform .2s,box-shadow .2s}
+.pass-area{width:100%;max-width:364px;min-width:0}
+#weekly .member-pass{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:8px;width:100%;min-height:238px;border:1px solid #283e71;border-radius:18px;box-shadow:inset 0 0 0 5px #132443,inset 0 0 0 6px #c2a5687d,0 10px 24px -6px #0e235056;color:#fff5da;background:radial-gradient(ellipse at 90% 24%,#365580 0,#172d52 48%,#0f1f39 85%);padding:19px 23px 17px;text-align:left;transition:transform .2s,box-shadow .2s}
 #weekly .member-pass:hover:enabled{transform:translateY(-3px);box-shadow:inset 0 0 0 5px #132443,inset 0 0 0 6px #e4c581,0 14px 26px -4px #15265359}
 #weekly .member-pass:active{transform:translateY(1px)}
 .pass-weave,.pass-weave:before,.pass-weave:after{position:absolute;z-index:-1;display:block;width:110%;height:185%;left:33%;top:-17%;transform:rotate(36deg);border-radius:50%;background:repeating-radial-gradient(ellipse,transparent 0 4px,#ffeab027 4.4px 4.9px,transparent 5.4px 6.5px);mask-image:radial-gradient(ellipse,#0007 15%,#000 55%,transparent 67%)}
@@ -181,8 +181,23 @@
 .pass-brand,.pass-bottom,.pass-bottom>span{display:flex;align-items:center;gap:6px}
 .pass-brand{font:800 .95rem Arial,sans-serif;letter-spacing:.045em}
 .pass-brand small{margin-left:auto;color:#fff2cf;border:1px solid #ffe4a580;font-size:.73rem;line-height:1.7;padding:0 8px;border-radius:6px;letter-spacing:.015em}
-.pass-name{font:700 1.36rem/1.3 "Noto Serif CJK KR","AppleMyungjo",serif;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 4px #13264b}
-.pass-bottom{justify-content:space-between;gap:3px;line-height:1.4;color:#f8dea3}
+.pass-name{font:700 1.32rem/1.3 "Noto Serif CJK KR","AppleMyungjo",serif;letter-spacing:.02em;overflow-wrap:anywhere;text-wrap:balance;text-shadow:0 1px 4px #13264b}
+.member-pass[data-cert-sample] .pass-brand small{background:#ffe6ab;color:#172c50}
+.pass-record{display:grid;gap:7px;line-height:1.35;font-size:.875rem;font-weight:550;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:#f7f8ff}
+.pass-division,.pass-when{display:flex;align-items:center;gap:2px 8px;flex-wrap:wrap;justify-content:space-between}
+.pass-division{color:#ffe7af;margin-top:-4px}
+.pass-excluded{color:#fff0df;border:1px solid #ffd8ae90;border-radius:6px;padding:1px 6px;background:#3f243f}
+.pass-empty{padding:17px 0;border-block:1px solid #ffdf983d;text-wrap:pretty}
+.pass-stats{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);background:#0a19398f;border-block:1px solid #ffdf985c;padding:7px 0}
+.pass-points,.pass-tries{padding-left:10px}
+.pass-tries{border-left:1px solid #f8dea347;padding-left:18px}
+.pass-stats span>span:first-child{display:block;color:#e5ebff;margin-bottom:2px}
+.pass-stats strong{font:700 1.5rem/1.1 Arial,sans-serif;letter-spacing:-.01em;color:#ffdf98}
+.pass-tries strong{color:#fff}
+.pass-scale{font-size:.875rem;font-weight:500;letter-spacing:0}
+.pass-when{color:#e5ebff}
+.pass-when time{font-family:Arial,sans-serif;font-weight:600;color:#fff;letter-spacing:0}
+.pass-bottom{justify-content:space-between;gap:3px;line-height:1.4;color:#f8dea3;flex-wrap:wrap}
 .pass-bottom>span:first-child{font:600 .69rem Arial,sans-serif;letter-spacing:.15em}
 .pass-bottom>span:last-child{font-size:.82rem;letter-spacing:-.025em}
 .pass-area [data-cert-status]{font-size:.86rem;color:#3f5079;text-align:center}
@@ -199,20 +214,20 @@
 #weekly .rk-pages button{color:#293eb3;background:white}
 #weekly .rk-pages button:hover:enabled{background:#e6ecff}
 @media(max-width:760px){
- .rank-me{grid-template-columns:minmax(0,1fr) 245px;gap:15px;padding:19px 16px}
- #weekly .member-pass{padding:16px 18px;min-height:143px}
+ .rank-me{grid-template-columns:minmax(0,1fr) 270px;gap:15px;padding:19px 16px}
+ #weekly .member-pass{padding:16px 18px}
  .mine-actions{gap:7px}
  #weekly #my-action,#weekly #rk-share{font-size:.84rem;padding:7px 11px}
  .pass-bottom>span:first-child{font-size:.62rem}
 }
 @media(max-width:660px){
- .rank-me{grid-template-columns:1fr;gap:17px;padding:20px 16px;border-radius:16px}
+ .rank-me{grid-template-columns:minmax(0,1fr);gap:17px;padding:20px 16px;border-radius:16px}
  .pass-area{justify-self:center}
  .mine-info{display:flex;flex-direction:column;align-items:center;text-align:center}
  .mine-caption,.mine-actions,#my-score{justify-content:center}
  #my-score{font-size:1.4rem}
  #my-note{font-size:.86rem}
- #weekly .member-pass{aspect-ratio:1.94;padding:17px 20px}
+ #weekly .member-pass{padding:17px 20px}
  .pass-bottom>span:first-child{font-size:.64rem}
  .rk-browse{margin-top:17px;align-items:flex-start}
  .rk-gesture{font-size:.75rem;letter-spacing:-.04em}
@@ -222,6 +237,9 @@
 @media(max-width:364px){
  .rank-me{padding:17px 10px}
  #weekly .member-pass{padding:16px}
+ .pass-points{padding-left:4px}
+ .pass-tries{padding-left:10px}
+ .pass-stats strong{font-size:1.28rem}
  #weekly #my-action,#weekly #rk-share{font-size:.8rem;padding:7px 9px}
  #weekly .rk-pages button{font-size:.78rem;padding:5px 6px}
  .pass-bottom>span:first-child{letter-spacing:.06em}

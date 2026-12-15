@@ -1,4 +1,4 @@
-/*! SPARK Q 4.1 · IQX · © 2026 윤종석 · ZEROZONE · 개인 비상업적 사용, 무단 재배포 금지. LICENSE.txt */
+/*! SPARK Q 4.2 · IQX · © 2026 윤종석 · ZEROZONE · 개인 비상업적 사용, 무단 재배포 금지. LICENSE.txt */
 (() => {
  'use strict';
  const host = 'https://iqx-weekly.sooasim.chatgpt.site';
@@ -109,6 +109,53 @@
    pinNote.textContent='이번 주 공개 여부와 로그인 상태를 확인한 뒤 다시 시도하세요.';
   }finally{clearTimeout(timeout);pinBusy=false;pinAction.disabled=false}
  };
+ const details=text('span','','pass-record');
+ details.id='pass-record';
+ $('#pass-name').after(details);
+ pass.setAttribute('aria-describedby','pass-name pass-record');
+ function showCertificate(registered){
+  const raw=registered
+   ? (Array.isArray(me.records)?me.records.find(r=>r?.track===track&&r.n===n):null)
+   : window.SparkCertificateSample?.(track,n);
+  const valid=raw?.track===track && raw.n===n && Number.isSafeInteger(raw.attempts) && raw.attempts>0 &&
+   typeof raw.qualified==='boolean' && Number.isFinite(raw.iqx) && raw.iqx>=0 && raw.iqx<=100 &&
+   typeof raw.finishedAt==='string' && raw.finishedAt.endsWith('Z') && Number.isFinite(Date.parse(raw.finishedAt));
+  const r=valid?raw:null;
+  const recordKey=r?JSON.stringify([r.track,r.n,r.finishedAt,r.attempts,r.iqx,r.qualified]):'';
+  // The links and any pending PDF belong to exactly one visible record.
+  if(pass.dataset.track!==track || pass.dataset.n!==String(n) || pass.dataset.recordKey!==recordKey ||
+     pass.hasAttribute('data-certificate')!==registered)
+   window.dispatchEvent(new Event('spark-identity-reset'));
+  pass.dataset.track=track;
+  pass.dataset.n=String(n);
+  pass.dataset.recordKey=recordKey;
+  pass.toggleAttribute('data-certificate',registered);
+  pass.toggleAttribute('data-cert-sample',!registered);
+  pass.classList.toggle('is-member',registered);
+  pass.setAttribute('aria-label',registered?'내 회원증 · 회원 인증서 PDF 내려받기':'회원 인증서 견본 PDF 내려받기');
+  $('#pass-kind').textContent=registered?'회원증':'견본';
+  $('#pass-name').textContent=registered?me.profile.name:'회원 인증서';
+  $('#pass-cta').textContent=registered?'인증서 PDF':'견본 PDF';
+
+  const division=text('span',title(),'pass-division');
+  details.replaceChildren(division);
+  if(!r){
+   details.append(text('span',registered?'최근 30일간 채점된 기록이 없습니다.':'회원 인증서 미리보기','pass-empty'));
+   return;
+  }
+  if(!r.qualified)division.append(text('span','순위 제외','pass-excluded'));
+  const stats=text('span','','pass-stats');
+  const points=text('span','','pass-points'),tries=text('span','','pass-tries');
+  points.append(text('span','IQX 점수'),text('strong',format(r.iqx)),text('span',' / 100','pass-scale'));
+  tries.append(text('span','시도 횟수'),text('strong',String(r.attempts)),text('span','회','pass-scale'));
+  stats.append(points,tries);
+  const kst=new Date(Date.parse(r.finishedAt)+9*3600000).toISOString().slice(0,19).replace('T',' ');
+  const when=text('span','','pass-when');
+  const time=text('time',kst);
+  time.setAttribute('datetime',r.finishedAt);
+  when.append(text('span','검사 일시 (KST)'),time);
+  details.append(stats,when);
+ }
  receivePin();
  function selection() {
   profile.hidden=true;
@@ -135,13 +182,7 @@
   const score=$('#my-score'),note=$('#my-note');
   score.replaceChildren();
   $('#my-class').textContent=title();
-  pass.toggleAttribute('data-certificate',registered);
-  pass.toggleAttribute('data-cert-sample',!registered);
-  pass.classList.toggle('is-member',registered);
-  pass.setAttribute('aria-label',registered?'내 회원증 · 회원 인증서 PDF 내려받기':'회원 인증서 견본 PDF 내려받기');
-  $('#pass-kind').textContent=registered?'회원증':'견본';
-  $('#pass-name').textContent=registered?name:'회원 인증서';
-  $('#pass-cta').textContent=registered?'인증서 PDF':'견본 PDF';
+  showCertificate(registered);
   $('#rk-share').onclick=()=>window.SparkShare.open({track,n,week,...(published?{rank:attempt.rank,score:attempt.iqx}:{})});
   pinBar.hidden=local?!published:!pinned;
   pinAction.textContent=local?'GitHub 메인에 내 공개 순위 고정 ↗':'고정 해제';
@@ -317,7 +358,7 @@
     if(me?.profile?.name!==state.profile?.name)window.dispatchEvent(new Event('spark-identity-reset'));
     me=state;confirmed=true;memberFailed=false;
     if(!chosen&&Array.isArray(me.attempts)){
-     const best=me.attempts.find(item=>item.rank>0)||me.attempts.find(item=>item.status==='active')||me.attempts[0];
+     const best=me.attempts.find(item=>item.rank>0)||me.attempts.find(item=>item.status==='active')||me.attempts[0]||me.records?.[0];
      if(best&&['ai','human'].includes(best.track)&&[30,300].includes(best.n)&&(track!==best.track||n!==best.n)){
       track=best.track;n=best.n;page=1;motion=0;
       if(!weekly.hidden)readBoard();
@@ -378,6 +419,7 @@
  }
  function hide(){
   ++ticket;boardAbort?.abort();memberAbort?.abort();memberAbort=null;pinRequest?.abort();pinRequest=null;
+  window.dispatchEvent(new Event('spark-identity-reset'));
   results.replaceChildren();weekly.hidden=true;weekly.classList.remove('inline-board');
  }
  function leave(){
