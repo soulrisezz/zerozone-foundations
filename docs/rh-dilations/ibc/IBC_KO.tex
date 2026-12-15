@@ -1,0 +1,298 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=25mm,headsep=8mm]{geometry}
+\usepackage[no-math]{fontspec}
+\setmainfont[BoldFont={Noto Serif CJK KR Bold},ItalicFont={Noto Serif CJK KR},BoldItalicFont={Noto Serif CJK KR Bold},SmallCapsFont={Noto Serif CJK KR}]{Noto Serif CJK KR}
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus 1pt
+\renewcommand{\abstractname}{초록}
+\renewcommand{\proofname}{증명}
+\renewcommand{\refname}{참고문헌}
+\renewcommand{\datename}{작성일}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+\linespread{1.115}
+\newtheoremstyle{plainbody}{7pt}{6pt}{\normalfont}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{plainbody}
+\newtheorem{theorem}{정리}[section]
+\newtheorem{prop}[theorem]{명제}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ept}{e_m^{\mathrm{pt}}}
+\newcommand{\elin}{e_m^{\mathrm{lin}}}
+\newcommand{\rad}{\mathcal R}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength{\emergencystretch}{2.5em}
+\widowpenalty=10000 \clubpenalty=10000
+\title[단측 합의 최적 복원과 소수 나머지]{단측 합의 최적 복원과 소수 나머지의 희소 표본화}
+\author{윤종석}
+\date{2026년 12월 16일}
+\subjclass[2020]{Primary 65Y20, 11M26, Secondary 41A55, 11N05}
+\keywords{정보기반 복잡도, 최적 복원, 결정론적 오차, 소수 나머지, 제타 영점}
+\hypersetup{pdfauthor={윤종석},pdftitle={단측 합의 최적 복원과 소수 나머지의 희소 표본화}}
+\begin{document}
+\begin{abstract}
+유계 오차가 있는 좌표값으로 양의 부분의 가중합과 그 로그를 복원할 때 최소최대 오차를 구한다. 두 목표량에는 같은 관측 순서가 최적이며 적응적 선택도 이 오차를 줄이지 못한다. 좌표별 최대 기여량이 같을 때는 오차 없는 임의의 선형 관측에 대해서도 최적값을 구한다. 여러 표본이 같은 소수 자료를 공유하는 경우를 다루고 네제곱 표본이 누락될 때의 오차를 정량화한다. 실제 소수열에서는 임의의 고정된 거듭제곱 격자에 대한 이진 구간의 상극한 공식을 멜린 변환으로 증명한다. 유한 관측의 오차와 영점 지수로의 극한을 구분한다.
+\end{abstract}
+\maketitle
+
+\section{두 가지 복원 문제}
+소수 나머지 표에서 일부 값만 읽을 수 있다면 어느 값을 먼저 읽어야 하는가? 한편 제타 영점의 실수부에 관한 정보를 보존하려면 표를 얼마나 성기게 만들어도 되는가? 첫 질문에는 가능한 표의 범위를 정해야 한다. 두 번째 질문에는 각 항을 잇는 산술 관계가 중요하다.
+
+양의 정수 $n$에 대해 \cite{yun}의 표기를 따른다. 오일러 상수를 $\gamma_E$, $\kappa=2+\zeta(1/2)$라 두고 다음 합을 쓴다.
+\begin{align}
+ A(n)&=\sum_{p\le n}\bigl(1-\{n/p\}\bigr)\log p,\qquad
+ D(n)=\gamma_E n-A(n)-\kappa\sqrt n,\label{A}\\
+ H(n)&=A(16n)-16A(n),\qquad B(n)=15A(n)-6A(16n)+A(81n).\notag
+\end{align}
+합은 소수에 걸쳐 취하고 중괄호는 소수 부분을 뜻한다. $\pos{t}=\max(t,0)$으로 둔다. 유한 격자 $n_1<\cdots<n_N$에서 $V\in\{D,H,B\}$, $\eta\in\{-1,1\}$에 대해 $x_j=\eta V(n_j)/\sqrt{n_j}$로 쓴다. 주어진 $a_j>0$와 $L>0$에 대해 두 목표량을 정한다.
+\begin{equation}\label{targets}
+ S(x)=\sum_{j=1}^N a_j\pos{x_j},\qquad
+ T_L(x)=\tfrac12+\frac{\log(1+S(x))}{L}.
+\end{equation}
+로그는 자연로그이다. $Y>1$, $\lambda>1$일 때 $Y\le n_j\le Y^\lambda$에서는 전체 격자의 다음 점을 써서 $a_j=\log(n_{j+1}/n_j)$, $L=\lambda\log Y$로 둔다. 이는 \cite[정리 1.2]{yun}에서 $b=1/2$를 택하고 $\Theta=\sup_{\zeta(\rho)=0,\ 0<\Re\rho<1}\Re\rho$에 맞게 척도를 조정한 통계량이다. 정수 $r\ge1$과 $X>1$에 대해 $X\le k^r<2X$에서는 $a_k=1/k$, $L=\log X$를 쓴다. 특히 $r=4$이면 그 구간에서 $S=\sum k^{-3}\pos{\eta V(k^4)}$이다.
+
+고전적 유한 합 문제에서는 목표량이 선형이다 \cite{hn}. 여기서는 부호가 있는 값을 관측한 다음 양의 부분을 취한다. 결정론적 잡음을 다루는 \cite{knpu}의 틀에서 좌표마다 다른 허용 오차를 둔다. 비용은 관측 횟수로 센다. 소수 탐색, 관측값 산출, 복원 계산의 연산량은 별도 문제이다.
+
+\newpage
+\section{유계 오차 아래의 최적 관측}
+먼저 유한한 $M_j\ge0$에 대해 $F=\prod_{j=1}^N[-M_j,M_j]$의 모든 $x$를 허용한다. 좌표 $j$를 읽으면 알려진 $\delta_j\ge0$에 대해 $|y-x_j|\le\delta_j$인 임의의 실수 $y$를 얻는다. 다음 좌표와 정지 시점은 앞선 응답에 의존할 수 있다. 반복 관측도 매번 비용을 세며 확률적 가정은 두지 않는다. $U=S,T_L$에 대해
+\[
+ \ept(U)=\inf_{\mathcal A}\ \sup_{x\in F}\ \sup_{\boldsymbol y\ {\rm admissible}}
+       |U(x)-\mathcal A(\boldsymbol y)|.
+\]
+로 정의한다. 하한은 최대 $m$회 관측한 결과로 임의의 실숫값을 출력하는 모든 결정론적 절차에 걸쳐 취한다. 다음 양을 정의한다.
+\begin{equation}\label{gain}
+  g_j=a_j\pos{M_j-2\delta_j},\qquad
+  \Delta_m=\sum_j a_jM_j-\sum_{i=1}^{\min(m,N)}g_{(i)},
+  \qquad g_{(1)}\ge\cdots\ge g_{(N)}.
+\end{equation}
+\begin{theorem}[정확한 복원 반경]\label{point}
+모든 정수 $m\ge0$에 대해
+\begin{equation}\label{radius}
+ \boxed{\displaystyle \ept(S)=\frac{\Delta_m}{2},\qquad
+ \ept(T_L)=\frac{\log(1+\Delta_m)}{2L}.}
+\end{equation}
+가 성립한다. $g_j$가 큰 순서로 서로 다른 좌표를 한 번씩 관측하면 두 목표량 모두에서 최적이다.
+\end{theorem}
+\begin{proof}
+각 사전 구간과 이 좌표에 응답한 모든 $[y-\delta_j,y+\delta_j]$의 교집합을 취한다. 양 끝점을 $\ell_j,h_j$라 하면 $S$의 두 극값은 $s_-=\sum a_j\pos{\ell_j}$와 $s_+=\sum a_j\pos{h_j}$이다. 각각 해당 끝점들로 이루어진 꼭짓점에서 얻어진다. 관측한 서로 다른 좌표의 집합을 $Q$라 하면
+\[
+ s_+-s_-\le\sum_{j\notin Q}a_jM_j+
+ \sum_{j\in Q}a_j\min(M_j,2\delta_j)=\sum_j a_jM_j-\sum_{j\in Q}g_j.
+\]
+이는 양의 부분의 치역과 립시츠 상수에서 따른다. $s_-\ge0$이므로 $L$로 나누기 전 로그의 폭은 $\log(1+s_+-s_-)$ 이하이다. 원하는 척도에서 두 극값의 중점을 취한다. 특히 $T_L$의 추정값은
+\[
+ \widehat T_L=\tfrac12+\frac{\log(1+s_-)+\log(1+s_+)}{2L}.
+\]
+이다. 가장 큰 이득부터 선택하면 두 상계가 나온다.
+
+임의의 적응적 절차에서 $d_j=\min(M_j,2\delta_j)$라 놓고 $j$를 물을 때마다 $d_j/2$로 답한다. 이 응답 기록은 영벡터와 양립한다. 또한 $Q$에서 $d_j$, 나머지에서 $M_j$인 벡터와도 양립한다. 두 입력에서 관측 순서와 정지 시점은 같다. 첫 합이 0이고 두 합의 차이가 $\Delta_m$ 이상이므로 두 목표량의 차이는 각각 \eqref{radius}의 오차 반경의 두 배 이상이다. 한 출력으로 두 입력을 동시에 처리하려면 그 차이의 절반 이상을 감수해야 한다.
+\end{proof}
+
+$\varepsilon\ge0$일 때 $T_L$의 정보복잡도는 정확히
+\begin{equation}\label{complexity}
+ n(\varepsilon,T_L)=\min\{0\le m\le N:\Delta_m\le e^{2L\varepsilon}-1\},
+ \qquad \min\varnothing=\infty .
+\end{equation}
+이다. $S$의 경우 문턱값을 $2\varepsilon$으로 바꾼다. 동점은 어느 순서로 골라도 된다. $a_j=1$, $M=(8,5,3,2)$, $\delta=(3,0,1,0)$이면 이득은 $(2,5,1,2)$이다. 따라서 두 번째 좌표를 먼저 읽는다. 네 좌표를 모두 읽어도 $S$의 최소최대 오차는 4이다.
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+$m$&0&1&2&3&4\\\midrule
+$\Delta_m$&18&13&11&9&8\\
+$\ept(S)$&9&$13/2$&$11/2$&$9/2$&4\\\bottomrule
+\end{tabular}
+\end{center}
+
+
+\newpage
+\section{선형 관측으로 줄일 수 있는 오차}
+이제 부호 있는 벡터 $x$의 임의의 실수 선형 범함수를 적응적으로 선택하여 정확히 관측할 수 있다고 하자. 이때의 최소오차를 $\elin$으로 쓴다. $M_j>0$을 가정하고 $z_j=x_j/M_j$, $b_j=a_jM_j$라 놓는다. $t\ge0$에서 $\rad_S(t)=t/2$, $\rad_{T_L}(t)=\log(1+t)/(2L)$로 정의한다.
+
+\begin{theorem}[균등 기여량과 한 번의 가중 관측]\label{linear}
+$U\in\{S,T_L\}$라 하자. 모든 $j$에 대해 $b_j=b$이고 $1\le m\le N$이면
+\begin{equation}
+ \elin(U)=\rad_U\!\left(b\left\lceil\frac{N-m}{2}\right\rceil\right),
+ \qquad e_m^{\mathrm{pt}}(U)\big|_{\delta=0}=\rad_U(b(N-m)).
+\end{equation}
+이다. 일반적인 $b_j>0$에 대해 $b(I)=\sum_{j\in I} b_j$로 쓰면
+\begin{equation}
+ e_1^{\mathrm{lin}}(U)=\rad_U\!\left(\max_{I\subseteq\{1,\ldots,N\}}
+                 \min(b(I),b(I^c))\right).
+\end{equation}
+이다. 한 번도 관측하지 않으면 두 모형에서 모두 오차는 $\rad_U(\sum_j b_j)$이다.
+\end{theorem}
+\begin{proof}
+$m-1$개 좌표를 읽고 남은 $N-m+1$개 항에서 부호 있는 합 $P-Q$를 관측한다. 여기서 남은 항에 대해 $P=\sum b_j\pos{z_j}$, $Q=\sum b_j\pos{-z_j}$이다. 구하려는 기여량은 $P=\pos{P-Q}+\min(P,Q)$이다. 기여량이 균등하면 한쪽 부호의 개수가 $\lfloor(N-m+1)/2\rfloor$ 이하이므로 미지의 항 $\min(P,Q)$는 0과 $b\lceil(N-m)/2\rceil$ 사이에 있다. 목표 척도에서 구간의 중점을 택하면 상계를 얻는다.
+
+영벡터를 관측한 응답을 따른다. $z$ 좌표에서 관측들의 공통 핵은 차원이 $N-m$ 이상이다. 이 핵과 정육면체 $[-1,1]^N$의 교집합의 꼭짓점에서는 적어도 $N-m$개 좌표의 절댓값이 1이다. 그렇지 않으면 이 경계 좌표들에서 모두 0인 영이 아닌 핵의 방향이 존재하므로 양쪽으로 조금씩 움직일 수 있다. 필요하면 꼭짓점의 부호를 바꾸면 적어도 $\lceil(N-m)/2\rceil$개 좌표가 1이 된다. 이 벡터와 영벡터를 구별하지 못하므로 하계가 따른다. 좌표 관측의 값은 정리~\ref{point}에서 나온다.
+
+가중 관측 한 번이면 전체의 부호 있는 합을 읽는다. 양인 좌표의 집합과 그 여집합으로 나누면 $\min(P,Q)$가 식의 최댓값 이하이다. 역으로 $N\ge2$일 때 최댓값을 주는 두 비어 있지 않은 부분을 택한다. 각 부분에서 상수인 벡터들이 이루는 2차원 공간에 관측의 핵에 속하는 영이 아닌 벡터가 있다. 한 부분의 값을 1로, 나머지 부분의 절댓값을 1 이하로 맞춘다. 그 양의 합은 두 부분의 기여량 중 작은 값 이상이다. 영벡터와 비교하면 된다. $N=1$에서는 한 번으로 정확히 복원한다.
+\end{proof}
+예를 들어 $N=10$, $b=1$, $m=4$일 때 $S$의 오차는 좌표 관측에서 3, 선형 관측에서 $3/2$이다. 장치가 각 항의 양의 부분을 먼저 취한 뒤 더할 수 있다면 한 번으로 $S$를 읽을 수 있다. 이 장치는 원래의 부호 있는 자료에 대해 비선형이다.
+
+\section{여러 표본이 공유하는 소수 자료}
+하나의 소수는 여러 나머지에 기여한다. 이번에는 유한한 소수 집합에 대해 원자료 $u_p\in[\ell_p,h_p]$를 한 번에 한 개씩 읽고 매번 오차를 $\epsilon_p\ge0$ 이하로 허용한다. 다음과 같이 놓는다.
+\[
+ x_j=t_j+\sum_p c_{jp}u_p,\qquad
+ U_j=t_j+\sum_p\max(c_{jp}\ell_p,c_{jp}h_p).
+\]
+각 $p$에 대해 0이 아닌 $c_{jp}$들의 부호가 모두 같다고 가정한다. 관측한 소수의 집합을 $Q$라 하고 $p\notin Q$이면 $r_p(Q)=h_p-\ell_p$, $p\in Q$이면 $r_p(Q)=\min(h_p-\ell_p,2\epsilon_p)$로 둔다.
+\newpage
+\begin{theorem}[공통 열의 관측]\label{columns}
+소수별 구간의 데카르트 곱 전체에서 $S$의 최소최대 오차는
+\begin{equation}\label{primes}
+ \frac12\min_{|Q|\le m}\sum_j a_j\min\left\{\pos{U_j},
+                             \sum_p |c_{jp}|r_p(Q)\right\}.
+\end{equation}
+이며 적응적 선택으로도 더 작아지지 않는다.
+\end{theorem}
+\begin{proof}
+관측을 마치면 $\pos{x_j}$의 변동 폭은 중괄호 안의 두 값 각각을 넘지 않는다. 최솟값을 주는 집합을 관측하고 가능한 합의 양 끝값의 중점을 택한다. 하계를 위해 모든 행을 동시에 최대화하는 꼭짓점을 $u^+$라 하자. 영인 열은 어느 끝점이나 택한다. 관측한 열마다 이 끝점에서 구간 안쪽으로 $\min(h_p-\ell_p,2\epsilon_p)$만큼 이동한 점과 끝점의 중점으로 답한다. 관측 종료 후 $u^+$의 모든 성분을 안쪽으로 $r_p(Q)$만큼 옮겨 $u^-$를 만든다. 두 벡터는 모두 응답과 양립한다. 각 행은 $U_j$에서 정확히 $\sum_p|c_{jp}|r_p(Q)$만큼 감소하므로 양의 부분을 취하면 각 행의 차이는 해당 중괄호 안의 최솟값과 같다. 두 합의 차이는 실제로 관측한 $Q$에서의 우변 합이므로 모든 $Q$에 대한 최솟값 이상이다.
+\end{proof}
+
+$D$에 대해서는 $p\le\max_j n_j$인 모든 소수를 포함하고 $t_j=\eta(\gamma_E\sqrt{n_j}-\kappa)$와
+\[
+ c_{jp}=-\eta\,\mathbf1_{p\le n_j}(1-\{n_j/p\})/\sqrt{n_j}.
+\]
+를 택한다. $\log p$를 포함하는 구간을 쓰면 상계는 실제 자료에도 적용된다. 하계는 각 성분을 독립적으로 바꿀 수 있는 경우에 대한 것이며 이미 정해진 로그의 계산 비용을 뜻하지 않는다. $H$나 $B$처럼 한 열 안에서 부호가 섞일 수 있으면 상계는 남지만 공통 꼭짓점에 의한 하계는 보장되지 않는다.
+
+\section{표본 누락의 비용}
+정수 $r\ge1$을 고정하고 $X>1$로 둔다. $K_X=\{k\in\mathbb N:X\le k^r<2X\}$에서 $N_X=|K_X|$, $a_k=1/k$, $L=\log X$로 두고
+\[
+ M_X=\sqrt{2X}\bigl(\log(2X)+|\gamma_E|+|\kappa|\bigr).
+\]
+를 정한다. $0\le A(n)\le n\log n$이므로 $|x_k|\le M_X$인 상자는 실제 $x_k=\eta D(k^r)/k^{r/2}$를 포함한다. 이 상자 모형에서는 항 사이의 종속 관계를 두지 않는다.
+\begin{prop}[포함 상자의 임계값]\label{threshold}
+$0\le\delta_k\le C$가 균일하게 성립한다고 하자. $1\le q\le N_X$개가 누락되고 $q=X^{\alpha+o(1)}$이면 $X\to\infty$일 때
+\[
+ e_{N_X-q}^{\mathrm{pt}}(T_{\log X})
+ \ \longrightarrow\ \tfrac12\pos{\alpha+\tfrac12-\tfrac1r}.
+\]
+위 극한이 성립한다. 모두 읽으면 오차는 $O_{r,C}(1/\log X)$이다. 특히 $r=4$에서 한 개만 누락되어도 최소최대 오차의 극한은 $1/8$이다.
+\end{prop}
+\begin{proof}
+빠진 $q$개 항 각각이 직경에 기여하는 양은 $M_X/(2X)^{1/r}$과 $M_X/X^{1/r}$ 사이이다. 관측한 항들의 총 기여량은 적분 비교로 $2C\sum_{k\in K_X}1/k=O_{r,C}(1)$ 이하이다. 따라서
+\[
+ qM_X(2X)^{-1/r}\le\Delta_{N_X-q}
+ \le qM_XX^{-1/r}+O_{r,C}(1).
+\]
+$M_X\asymp \sqrt X\log X$를 넣고 \eqref{radius}를 적용하면 지수가 0인 경계도 포함하여 결론을 얻는다.
+\end{proof}
+$r=4$이고 $0<\varepsilon<1/8$을 고정하면 이 모형에서 충분히 큰 모든 $X$에 대해 $n(\varepsilon,T_{\log X})=N_X$이다. 이 문턱값은 사전 상계에 의존한다. 더 작은 입력 집합이 타당함을 보이면 오차 반경도 줄어들 수 있다.
+
+
+\newpage
+\section{거듭제곱 격자의 산술 수열}
+이제 \eqref{A}의 실제 수열을 고정한다. 양의 정수 $r$과 부호 $\eta$를 고정하고 $X>1$에 대해
+\[
+ S_r(X)=\sum_{X\le k^r<2X}\frac{1}{k}
+           \pos{\frac{\eta V(k^r)}{k^{r/2}}},\qquad
+ T_r^*(X)=\tfrac12+\frac{\log(1+S_r(X))}{\log X}.
+\]
+로 정의한다.
+\begin{theorem}[이진 구간에서의 복원]\label{arith}
+$V=D,H,B$와 어느 한 부호에 대해서도
+\begin{equation}\label{lim}
+    \limsup_{X\to\infty} T_r^*(X)=\Theta .
+\end{equation}
+가 성립한다. 정규화한 관측값마다 고정된 $C$ 이하의 절대오차를 허용해도 마찬가지이다. 한 구간의 관측 수는 $(2^{1/r}-1)X^{1/r}+O(1)$이다.
+\end{theorem}
+이 명제는 \cite[정리 1.2]{yun}의 거듭제곱 구간과 이진 구간들의 합을 비교해도 얻어진다. 여기서는 그 논문의 평활 명시 공식만을 가져와 직접 증명한다. 단측 산술 추정에 관한 가정은 사용하지 않는다.
+\begin{proof}
+\textbf{연속 모형.} $t\ge1$에서
+\[
+ G(t)=\sum_{n\le t}\Lambda(n)(t/n-1)-t\log t+(1+\gamma_E)t ,
+\]
+로 둔다. $\Lambda$는 폰 망골트 함수이다. 항등식 $\log(n!)=\sum_{d\le n}\Lambda(d)\lfloor n/d\rfloor$에서
+\[
+ A(n)=\gamma_E n-G(n)-\!\!\sum_{\substack{p^a\le n\\a\ge2}}\!\!
+ (1-\{n/p^a\})\log p+\log(n!)-n\log n+n .
+\]
+를 얻는다. 제곱 항은 체비쇼프 상계로 $O(\sqrt n)$이고 지수가 3 이상인 항은 개수를 세면 $O(n^{1/3}\log^2(2n))$이다. 계승의 잔차는 적분 비교로 $O(\log(2n))$이다. 따라서 $V(n)=F(n)+O(\sqrt n)$이며 각각
+\begin{align*}
+ F_D(t)&=G(t),\qquad F_H(t)=16G(t)-G(16t),\\
+ F_B(t)&=6G(16t)-15G(t)-G(81t).
+\end{align*}
+이다.
+$F=F_V$로 쓴다. 명시 공식 \cite[보조정리 2.1]{yun}과 고전적 영점 계수 추정 \cite{titch}을 쓰면
+\begin{align}
+ F(t)&=\sum_\rho c_\rho P_V(\rho)t^\rho+O(1),
+ & c_\rho&=\frac{m_\rho}{\rho(1-\rho)},\label{series}\\
+ P_D(s)&=1,\quad P_H(s)=16-16^s,
+ & P_B(s)&=6\cdot16^s-15-81^s .\notag
+\end{align}
+합은 서로 다른 비자명 영점에 걸쳐 취하며 $m_\rho$는 중복도이다. $G$에서 제외한 항은 $\log(2\pi)-\sum_{a\ge1}t^{-2a}/(2a(2a+1))$이다. $P_V$가 임계띠에서 유계이므로 $R\ge2$에서 $R\le|\Im\rho|<2R$인 항들의 계수 절댓값 합은 $O(\log(2R)/R)$이다. 특히 $F(t)=O(t^\Theta)$이다.
+
+따라서 $\mathcal M F(s)=\int_1^\infty F(t)t^{-s-1}\dd t$는 $\Re s>0$으로 유리형 연장된다. 유계 잔차의 적분은 그곳에서 정칙이다. $\Re s>1$에서 절대수렴으로 항별 적분하면 $c_\rho P_V(\rho)/(s-\rho)$의 합을 얻고 이는 영점을 피한 콤팩트 집합에서 정상수렴한다. 교대급수 표현에 의해 $\zeta$는 $(0,1)$에 실영점이 없다. 따라서 위 급수로 연장한 $\mathcal M F$는 양의 실축에서 정칙이다. $1/2<\Re\rho<1$인 영점은 모두 극을 준다. $H$에서는 절댓값 비교로 충분하다. $B$에서는 엄밀히 볼록한 함수 $15\cdot16^{-\sigma}+(81/16)^\sigma$가 양 끝 $1/2,1$에서 6이고 그 사이에서 6보다 작으므로 소거가 일어나지 않는다.
+
+\textbf{표본 오차.} $\beta=\Theta-1/2$, $\alpha=\limsup_{X\to\infty}\log(1+S_r(X))/\log X$라 쓴다. 영점의 대칭성으로 $1/2\le\Theta\le1$이고 $\sum_{k\in K_X}1/k=O_r(1)$이므로 $0\le\alpha\le\beta$이다. $u\ge0$에서 $e^{-\Theta u}F(e^u)$의 급수 부분을 $0<h\le1/2$만큼 평행이동할 때 각 지수함수의 변화량은 $\min(2,h|\rho-\Theta|)$ 이하이다. 앞의 이진 구간별 계수 추정을 높이 $1/h$ 위아래에서 합하면 급수의 변화량은 $O(h\log^2(2/h))$이다.
+
+$[X,2X)$와 $[k^r,(k+1)^r)$의 교집합을 취한다. 큰 $X$에서 해당 격자의 왼쪽 끝점은 $[X/2,2X)$에 있고 로그 길이는 각각 $r/k\ll_r X^{-1/r}$ 이하이다. $e^{\beta u}$를 곱할 때 추가되는 변화량은 그 구간에서 $O_r(X^\beta h)$이다. \eqref{series}의 유계 잔차를 복원하고 $V(k^r)-F(k^r)=O(k^{r/2})$를 쓰면 각 구간에서 균일하게
+\[
+ \left|\frac{F(t)}{\sqrt t}-\frac{V(k^r)}{k^{r/2}}\right|
+ \ll_r 1+X^{\beta-1/r}\log^2 X .
+\]
+를 얻는다. 양의 부분을 취하고 전체 길이 $\log 2$에 걸쳐 $\dd t/t$로 적분하면
+\begin{equation}\label{cell}
+ \int_X^{2X}\pos{\eta F(t)}\,t^{-3/2}\dd t
+ \ll_r S_r(X/2)+S_r(X)+1+X^{\beta-1/r}\log^2 X .
+\end{equation}
+이다.
+
+\textbf{한쪽 부호.} $\alpha<\beta$라 가정하고 $c=1/2+\max(\alpha,\beta-1/r)<\Theta$로 둔다. \eqref{cell}을 이진 구간별로 합하면 $\pos{\eta F}$의 멜린 적분은 $\Re s>c$에서 절대수렴한다. 실제로 $\sigma>c$에 대해 $0<\epsilon<\sigma-c$를 고르면 상극한의 정의에 따라 각 구간의 기여량은 $O(X^{c+\epsilon-\sigma})$이다. 여기서 $\eta\mathcal M F$를 빼면 $\pos{-\eta F}$의 변환도 그 반평면으로 유리형 연장되며 실수 $s>c$에서 정칙이다.
+
+이 상황에서 음이 아닌 피적분함수의 유한한 수렴 횡좌표가 $a>c$일 수 없음을 보인다. $a$ 중심의 정칙 원판이 있으므로 충분히 작은 $h>0$에 대해 $a+h$에서의 테일러 전개가 $a-h$까지 닿는다. $a+h/2$에서 수렴하므로 $a+h$에서 적분 안의 미분이 정당하다. $a-h$에서 각 항은 $a+h$의 피적분함수에 $\exp(2h\log t)$의 음이 아닌 급수항을 곱한 것이다. 단조수렴으로 $a-h$의 적분도 유한하여 모순이다. 따라서 양쪽 변환 모두 $\Re s>c$에서 수렴하며 국소 지배수렴으로 정칙이다. 두 변환의 차이에 극이 있을 수 없지만 $\Theta$의 정의상 실수부가 $c$보다 큰 영점이 있으므로 모순이다. 이로써 \eqref{lim}을 얻는다.
+
+마지막으로 주어진 오차가 $S_r$에 미치는 영향은 $C\sum_{k\in K_X}1/k=O_{r,C}(1)$ 이하이며 $T_r^*$에 미치는 영향은 $O_{r,C}(1/\log X)$이다. 관측 수는 $[X^{1/r},(2X)^{1/r})$의 정수 개수로 얻는다.
+\end{proof}
+
+\section{극한에서 보존되는 정보}
+임의의 $\tau>0$이 주어지면 $1/r\le\tau$인 4의 배수 $r$을 하나 고정한다. 정리~\ref{arith}에서는 네제곱수의 부분집합에서 이진 구간당 $O_r(X^\tau)$번 관측하고 새 격자의 인덱스 $k$에 맞게 $1/k$로 가중한다. 복원하는 것은 상극한이다. 이 명제로 $\Theta$로의 수렴률을 정하거나 유한한 시간에 리만 가설을 판정할 수는 없다.
+
+거듭제곱 구간의 통상적인 극한은 별도로 얻는다. $n_j=j^r$이면 $w_j=r\log(1+1/j)$이고 $\sum_{j\ge X^{1/r}}r^2/j^2$와 비교하여 $\sum_{X\le n_j<2X} w_j^2\ll_r X^{-1/r}$를 얻는다. \cite[정리 1.2]{yun}를 전제로 하면 제1절의 긴 구간에서 $T_{\lambda\log Y}\to\Theta$이다. 실제 입력이 정해진 상자에 속하고 $\log(1+\Delta_m)=o(\log Y)$이면 정리~\ref{point}의 복원값도 같은 극한을 갖는다. 예를 들어 모든 좌표를 관측하고 $\delta_j\le C$이면 망원합으로 $\sum w_j\le(\lambda-1)\log Y+O_r(1)$이다. 따라서 복원 오차는 $O_{r,\lambda,C}(\log\log Y/\log Y)$이다. 이는 유한 통계량에 대한 오차만을 제어한다.
+
+\newpage
+\begin{prop}[수열의 뒷부분에 제약이 없는 경우]
+모든 수열 $0\le x_k\le k^{r/2}$을 허용하고 $S_r$에서 정규화된 관측값을 $x_k$로 바꾼다. 목표량 $\limsup T_r^*(X)$에 대해 정확한 좌표 관측을 유한 번 허용할 때 최소최대 오차는 $1/4$이다.
+\end{prop}
+\begin{proof}
+목표량은 $[1/2,1]$에 속하므로 상수 $3/4$를 출력하면 충분하다. 모든 질의에 0으로 답한다. 관측한 유한 개의 항을 0으로 남기고 나머지는 임의의 $0\le a\le1/2$에 대해 $x_k=k^{ra}$로 둔다. 충분히 큰 구간에서 합은 $X^a$와 $(2X)^a$에 각각 $\sum_{k\in K_X}1/k\to(\log 2)/r$를 곱한 값 사이에 있다. 따라서 극한은 $1/2+a$이다. 양 끝값에서 오차 하계 $1/4$를 얻는다. 이렇게 연장한 수열에 소수 나머지라는 조건은 부과하지 않았다.
+\end{proof}
+
+
+\section{유한 산술 검산}
+$V=H$와 양의 부호를 택하여 $k=2,3,4$에서 정규화를 확인한다. 이 예에서는 이진 구간의 양 끝을 지정하지 않고 세 표본을 합한다. 바깥 방향으로 반올림하면
+\[
+  7.9184859264\ \le\ \sum_{k=2}^4 \frac{\pos{H(k^4)}}{k^3}
+      \le\ 7.9184859265 .
+\]
+이다.
+\begin{center}
+\begin{tabular}{crr}\toprule
+$k$ & $H(k^4)/k^2$의 하계 & $H(k^4)/k^2$의 상계\\
+\midrule
+2 & 3.9942651085 & 3.9942651086\\
+3 & 9.3384127611 & 9.3384127612\\
+4 & 11.2341964739 & 11.2341964740\\\bottomrule
+\end{tabular}
+\end{center}
+검산 코드 \texttt{verify\_ibc.py}는 $16\cdot4^4=4096$ 이하의 소수 564개를 체로 구한다. $2^e\le p<2^{e+1}$에서 $z=(p-2^e)/(p+2^e)$로 두고 $\log p=e\log 2+\log((1+z)/(1-z))$로 쓴다. $\log 2$에는 $z=1/3$을 쓴다. 양항급수에서 다음 유리수 구간을 얻는다.
+\[
+ 0\le\log\frac{1+z}{1-z}-2\sum_{\nu=0}^{31}\frac{z^{2\nu+1}}{2\nu+1}
+      \le \frac{2z^{65}}{65(1-z^2)} \qquad (0\le z\le1/3).
+\]
+생략한 항의 분모는 모두 65 이상이다. $10^{28}$을 척도로 삼아 양쪽으로 반올림하고 뺄셈에서는 끝점의 순서를 바꾼다. 유한한 응답 집합에서 \eqref{radius}를 확인하고, 각 좌표에 다섯 값을 허용한 격자에서 정리~\ref{linear}의 부호 있는 합 구성을 검산한다. 실수 전체에 대한 근거는 앞의 증명이다.
+
+\smallskip\noindent\textbf{작성 및 검증.} 수학적 논증 구성, 한영 원고 작성과 검산 코드에 OpenAI ChatGPT와 Codex를 활용했다. 이 보완 논문은 형식 검증을 거치지 않았다.
+\begin{thebibliography}{9}
+\bibitem{hn} S. Heinrich and E. Novak, \emph{Optimal summation and integration by deterministic, randomized, and quantum algorithms}, Monte Carlo and Quasi-Monte Carlo Methods 2000, Springer, 2002, 50--62. \href{https://doi.org/10.1007/978-3-642-56046-0_4}{doi:10.1007/978-3-642-56046-0\_4}.
+\bibitem{knpu} D. Krieg, E. Novak, L. Plaskota and M. Ullrich, \emph{Noisy nonlinear information and entropy numbers}, J. Fourier Anal. Appl. \textbf{32} (2026), article 36. \href{https://doi.org/10.1007/s00041-026-10249-z}{doi:10.1007/s00041-026-10249-z}.
+\bibitem{titch} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-function}, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986.
+\bibitem{yun} 윤종석, \emph{소수 나머지의 최적 배율 부등식과 희소 격자에서의 제타 영점 복원}, 저자 원고, 2026년 12월 16일, 정리 1.2 및 보조정리 2.1. \href{https://soulrisezz.github.io/zerozone-foundations/rh-dilations/RH_KO.pdf}{한국어 원문}.
+\end{thebibliography}
+
+\end{document}

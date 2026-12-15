@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c2132">
+<meta name="description" content="소수 나머지 연구의 정보기반 복잡도 보완 논문. 관측 횟수와 잡음에 따른 최소최대 오차를 계산합니다. Explore optimal recovery of one-sided sums in a bounded-noise model.">
+<title>어느 표본부터 관측해야 할까? · 소수 나머지와 정보기반 복잡도 · ZEROZONE</title>
+<script>if(new URLSearchParams(location.search).get('lang')==='en')document.documentElement.lang='en';</script>
+<style>
+:root{--night:#0c2132;--ink:#102c3c;--teal:#12605f;--muted:#365969;--sky:#74d7dc;--ice:#d1ffff;--paper:#f5f5ee;--gold:#ffd497;--line:#b6c9c7;--serif:Georgia,'Times New Roman','Noto Serif CJK KR',Batang,serif;--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;--rule:#497084}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.74 'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;overflow-wrap:anywhere}
+html[lang=ko] [lang=en],html[lang=en] [lang=ko]{display:none!important}
+html[lang=ko] body{word-break:keep-all}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+button{cursor:pointer;font:inherit;color:inherit;padding:0;border:0;background:none;min-height:44px;min-width:44px}
+:focus-visible{outline:3px solid #a7461b;outline-offset:4px}
+.dark :focus-visible{outline-color:var(--gold)}
+a:hover{text-decoration-thickness:2px}
+svg{display:block}h1,h2,h3,p,figure,fieldset,ol{margin:0}
+.wrap{width:min(90%,1220px);margin:auto}
+.dark{background:var(--night);color:white}
+.skip{position:absolute;background:white;padding:10px 18px;top:12px;left:12px;transform:translateY(-180%)}
+.skip:focus{transform:none}
+header{border-bottom:1px solid #345568}
+header .wrap,nav,footer .wrap,.brand,.seg,.actions,.stats,.controls,.legend,.choice,.download{display:flex;align-items:center;justify-content:space-between}
+header .wrap{min-height:76px;gap:12px}
+.brand{gap:10px;text-decoration:none;letter-spacing:.16em;font-weight:750;font-size:15px;line-height:1.38}
+.brand svg{width:38px;height:38px}
+.brand small{display:block;font-size:11px;color:var(--sky)}
+nav{gap:clamp(18px,3.3vw,44px);font-size:14px}
+nav>a,footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#d2eeef}
+nav>a:hover,footer a:hover{text-decoration:underline}
+.seg{border:1px solid #71959f;font-size:14px;line-height:1.2}
+.seg button{padding-inline:13px;position:relative}
+.seg button:focus-visible{z-index:1}
+.seg button:hover{background:#274357}
+.seg button[aria-pressed=true]{color:var(--ink);background:var(--ice);font-weight:bold}
+#langs{font-size:13px}
+.hero .wrap,.split{display:grid;grid-template-columns:1fr 1.06fr;gap:clamp(38px,6vw,90px);align-items:center;padding-block:clamp(48px,6vw,95px)}
+.hero .wrap>*,.split>*{min-width:0}
+.eyebrow{font:600 12px/1.55 var(--mono);letter-spacing:.115em;color:var(--teal);text-transform:uppercase}
+.dark .eyebrow{color:var(--sky)}
+h1{margin:20px 0;font-size:clamp(40px,4.35vw,64px);letter-spacing:-.054em;line-height:1.27;font-weight:680;text-wrap:balance}
+h1 [lang=en]{display:block;font:normal clamp(46px,4.75vw,70px)/1.035 var(--serif);letter-spacing:-.041em;text-wrap:balance}
+.by{font-size:15px;color:#b2d3d7}
+.lead{font-size:clamp(16px,1.4vw,19px);color:#deeeee;margin:26px 0 30px;line-height:1.76;max-width:47ch;text-wrap:pretty}
+.actions{justify-content:flex-start;flex-wrap:wrap;gap:12px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:11px 19px;border:1px solid #87b8bd;font-size:15px;font-weight:650;text-decoration:none;min-height:50px}
+.cta:first-child{background:var(--ice);color:var(--night);border-color:var(--ice)}
+.cta:hover{background:white;color:var(--night);border-color:white}
+.arrow{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;flex:none}
+.math{font-family:var(--serif);font-weight:400;line-height:1.35;letter-spacing:0}
+.math sub,.math sup{font-size:.66em;line-height:0}
+.stats{padding:18px 0;border-block:1px solid var(--rule);gap:12px}
+.stats h2{font-family:inherit;letter-spacing:0;font-size:14px;line-height:1.5;color:#c9e0e5;margin:0;font-weight:500}
+.value{font:normal clamp(26px,2.5vw,36px)/1.28 var(--serif);margin-top:5px}
+.value output{font-family:var(--mono);color:var(--gold)}
+.stats .seg{flex:none}
+.legend{justify-content:flex-start;flex-wrap:wrap;gap:8px 22px;padding-top:18px;font-size:14px;color:#deeeee}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend span:before{content:'';width:18px;height:11px;background:var(--sky)}
+.legend span.cut:before{border:1px solid var(--gold);background:repeating-linear-gradient(120deg,transparent,transparent 3px,var(--gold) 3px,var(--gold) 4px)}
+#chart{width:100%;height:auto;margin:7px 0 8px;overflow:visible}
+#chart text{font:17px var(--mono);fill:#d7efef}
+#chart .xlabel{font:italic 22px var(--serif)}
+#chart .tick{fill:#a9c3cf;font-size:15px}
+#chart .checked{fill:var(--gold);font-weight:bold}
+#chart .left{fill:var(--sky);transform-box:fill-box;transform-origin:left center}
+#chart .rule{stroke:#345568}
+.controls{gap:15px;padding:15px 0;border-block:1px solid var(--rule);font-size:15px;color:var(--ice)}
+#budget{flex:auto;max-width:62%;font-size:16px;font-family:var(--mono)}
+#budget button{flex:1;padding:0}
+#budget button+button{border-left:1px solid var(--rule)}
+#budget button[aria-pressed=true]{background:var(--gold)}
+figcaption{font-size:15px;line-height:1.62;color:#c9e0e5;padding-top:15px}
+#choice{color:white;font-weight:600}
+#choice,#reason{display:block}
+#reason{margin-top:4px}
+.split{align-items:start;grid-template-columns:.82fr 1.15fr;padding-block:clamp(46px,5vw,80px)}
+h2{font-size:clamp(27px,2.5vw,38px);letter-spacing:-.04em;line-height:1.34;margin:12px 0 20px;text-wrap:balance}
+.split h2 [lang=en]{display:block;font:normal clamp(32px,3.1vw,44px)/1.14 var(--serif);letter-spacing:-.028em;text-wrap:balance}
+.note{color:var(--muted);text-wrap:pretty}
+.equation{font-size:clamp(23px,2.2vw,32px);color:var(--teal);margin:6px 0 14px}
+table{border-collapse:collapse;margin-top:20px;width:100%;font-variant-numeric:tabular-nums;text-align:right;line-height:1.4}
+caption{font-size:14px;text-align:left;padding:4px 0 10px;color:var(--muted)}
+th,td{padding:8px 12px;border-block:1px solid var(--line);font:16px var(--mono)}
+th{font:italic 19px var(--serif)}
+th:first-child{text-align:left}
+tbody tr.current{background:#d7e8e2}
+tbody tr.current th:after{content:' ●';color:var(--teal);font-size:12px}
+.steps{counter-reset:item;padding:0;list-style:none}
+.steps li{counter-increment:item;position:relative;padding:24px 0 24px 52px;border-top:1px solid #9cb5b4}
+.steps li:before{content:counter(item,decimal-leading-zero);position:absolute;top:28px;left:0;font:600 14px var(--mono);color:var(--teal)}
+.steps li:last-child{padding-bottom:0}
+.steps li .equation{margin-top:0;font-size:clamp(23px,2.05vw,30px);color:var(--ink);text-wrap:balance}
+.steps li p{font-size:16px}
+.scope{background:#dbeae6}
+.scope p+p{margin-top:14px}
+.resources{display:flex;align-items:flex-start;flex-direction:column;gap:10px}
+.resources .cta{background:var(--ink);color:white;border-color:var(--ink)}
+.resources .cta:hover{background:var(--teal);border-color:var(--teal)}
+.hashes{font:14px var(--mono);color:var(--teal);display:inline-flex;align-items:center;min-height:44px}
+.download{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:7px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.download:last-child{border-bottom:1px solid var(--line)}
+.download h3{font-weight:600;font-size:16px;letter-spacing:-.015em}
+.download a{display:inline-flex;align-items:center;justify-content:space-between;min-height:44px;color:var(--teal);font-size:16px;padding-inline:8px;gap:5px;text-decoration:none}
+.download a:hover{background:#dbeae6}
+.download .arrow{width:16px}
+.download .code{font:14px var(--mono)}
+footer .wrap{min-height:90px;gap:14px;color:var(--sky);font-size:14px}
+@media(max-width:1100px){.wrap{width:92%}.hero .wrap,.split{gap:34px}.cta{padding-inline:13px;gap:9px}.steps li{padding-left:38px}}
+@media(max-width:880px){
+.wrap{width:min(89%,640px)}.hero .wrap,.split{grid-template-columns:1fr;gap:30px}
+.hero .wrap{padding-top:38px}.lead{max-width:none}.split{gap:24px}
+h1{font-size:clamp(34px,7.4vw,50px)}h1 [lang=en]{font-size:clamp(38px,8vw,54px)}
+.resources{flex-flow:row wrap;gap:6px 24px;align-items:center}
+}
+@media(max-width:600px){
+body{font-size:16px}header .wrap{min-height:66px}.brand{font-size:13px;gap:7px}.brand svg{width:32px;height:32px}.brand small{font-size:10px}
+nav a:not(.files){display:none}.hero .wrap{padding-block:32px;gap:28px}
+.eyebrow{font-size:11px}.by{font-size:14px}h1{margin:14px 0}
+.lead{margin:16px 0 22px}.actions{gap:9px}.actions .cta{flex:1 1 auto;padding:8px 10px;gap:9px;font-size:14px}
+.stats .seg button{padding-inline:10px}.legend{font-size:13px}.stats{padding-block:14px}.controls{font-size:14px;gap:9px}
+#budget{max-width:none;flex:0 0 auto}.controls .math{display:none}
+#chart text{font-size:19px}#chart .tick{font-size:17px}
+figcaption{font-size:14px}.steps li{padding-left:0}.steps li:before{position:static;display:block;margin-bottom:9px}
+.download{grid-template-columns:1fr 1fr;gap:1px 15px}
+.download h3{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.download a{padding-inline:0 10px;font-size:16px}
+}
+@media(max-width:450px){nav .files{display:none}footer .wrap{font-size:12px}}
+@media(max-width:370px){.controls{align-items:stretch;flex-direction:column}.stats{align-items:flex-start;flex-direction:column}.stats .seg,.stats button{flex:auto;width:100%}.legend{gap:5px 10px}.legend span{gap:5px}th,td{padding:8px}}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}button,a,.arrow{transition:color .16s,background .16s,transform .18s}
+a:hover .arrow{transform:translateX(3px)}
+#chart .left{transition:transform .28s cubic-bezier(.2,.75,.25,1)}
+}
+@media print{header,.actions,footer,.skip,.seg{display:none}.dark{print-color-adjust:exact;-webkit-print-color-adjust:exact}.hero .wrap,.split{display:block;padding-block:22px}.wrap{width:93%}#chart{max-height:200pt}figure,.steps li,.download{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="ko">본문으로 이동</span><span lang="en">Skip to content</span></a>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="right" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="diag" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+<symbol id="down" viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></symbol>
+</defs></svg>
+<header class="dark"><div class="wrap">
+<a class="brand" href="../../" data-site aria-label="ZEROZONE Research">
+<svg viewBox="90 14 160 160" aria-hidden="true"><g stroke="#74d7dc" fill="none" stroke-width="3"><ellipse cx="170" cy="94" rx="70" ry="24" transform="rotate(45 170 94)"/><ellipse cx="170" cy="94" rx="70" ry="24" transform="rotate(-45 170 94)"/><circle cx="170" cy="94" r="50" stroke-opacity=".5"/><circle cx="170" cy="94" r="8" fill="#d1ffff" stroke="none"/></g></svg>
+<span>ZEROZONE<small>RESEARCH</small></span></a>
+<nav>
+<a href="../" data-site><span lang="ko">원 논문</span><span lang="en">Original paper</span></a>
+<a href="#proof"><span lang="ko">복원 원리</span><span lang="en">Method</span></a>
+<a href="#files" class="files"><span lang="ko">자료실</span><span lang="en">Downloads</span></a>
+<div class="seg" id="langs"><button type="button" id="ko" aria-label="한국어" aria-pressed="true">KO</button><button type="button" id="en" aria-label="English" aria-pressed="false">EN</button></div>
+</nav></div></header>
+<main id="main">
+<section class="hero dark"><div class="wrap">
+<div>
+<div class="eyebrow"><span lang="ko">소수 나머지와 정보기반 복잡도</span><span lang="en">Prime remainders</span> &nbsp; / &nbsp; IBC</div>
+<h1><span lang="ko">어느 표본부터 관측해야 할까?</span><span lang="en">Which sample should we measure first?</span></h1>
+<p class="by"><span lang="ko">윤종석 &nbsp; · &nbsp; 2026년 12월 16일</span><span lang="en">Yun Jong Seok &nbsp; · &nbsp; 16 December 2026</span></p>
+<p class="lead"><span lang="ko">네 값 중 양수만 골라 더하려고 합니다. 잡음이 있을 때 첫 번째 값은 최대 8이지만 오차가 3까지 생깁니다. 두 번째 값은 최대 5이고 정확히 읽을 수 있습니다. 관측 횟수를 바꿔 가며 최적의 선택을 찾아보세요.</span><span lang="en">We want the sum of the positive parts of four numbers. With noise, the first can reach 8 but its reading may be off by 3. The second can reach only 5, yet we can read it exactly. Vary the budget to see which samples to choose.</span></p>
+<div class="actions">
+<a class="cta" data-pdf="RH_IBC" href="RH_IBC_KO.pdf"><span lang="ko">통합 논문 PDF</span><span lang="en">Full paper · PDF</span><svg class="arrow" aria-hidden="true"><use href="#diag"/></svg></a>
+<a class="cta" href="#files"><span lang="ko">보완 논문과 검산 자료</span><span lang="en">Supplement &amp; checks</span><svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
+</div>
+</div>
+<figure aria-labelledby="demo-title">
+<div class="stats"><div>
+<h2 id="demo-title"><span lang="ko">최소최대 오차</span><span lang="en">Minimax error</span></h2>
+<div class="value"><i>e</i><sub id="m">2</sub> = <output id="err">5.5</output></div>
+</div>
+<div class="seg" id="noise" role="group" aria-label="관측 오차"><button type="button" aria-pressed="true"><span lang="ko">잡음 있음</span><span lang="en">Noisy</span></button><button type="button" aria-pressed="false"><span lang="ko">잡음 없음</span><span lang="en">Exact</span></button></div></div>
+<div class="legend"><span lang="ko">남은 불확실성</span><span lang="en">Remaining width</span><span class="cut" lang="ko">줄어든 폭</span><span class="cut" lang="en">Width removed</span></div>
+<svg id="chart" viewBox="0 0 452 187" role="img" aria-labelledby="chartTitle chartDesc">
+<title id="chartTitle">표본별 불확실성</title>
+<desc id="chartDesc">관측 후 각 항에 남을 수 있는 최대 구간 폭을 나타냅니다.</desc>
+<defs><pattern width="7" height="7" patternUnits="userSpaceOnUse" id="hatch"><path d="M-1 2L1 -1 M0 8L6 -1 M5 11L11 2" stroke="#ffd497" stroke-width="1.4"/></pattern></defs>
+<g id="bars"></g>
+</svg>
+<div class="controls"><div id="budgetLabel"><span lang="ko">관측 횟수</span><span lang="en">Queries</span> <i class="math">m</i></div>
+<div class="seg" role="group" aria-labelledby="budgetLabel" id="budget">
+<button type="button" aria-pressed="false">0</button><button type="button" aria-pressed="false">1</button><button type="button" aria-pressed="true">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button>
+</div></div>
+<figcaption aria-live="polite" aria-atomic="true"><span id="choice"></span><span id="reason"></span></figcaption>
+<noscript><p lang="ko">예시의 최소최대 오차는 잡음이 있을 때 관측 횟수 0, 1, 2, 3, 4에 따라 9, 6.5, 5.5, 4.5, 4입니다.</p><p lang="en">With noise the minimax errors for 0 to 4 queries are 9, 6.5, 5.5, 4.5 and 4.</p></noscript>
+</figure>
+</div></section>
+<section id="proof" class="wrap split">
+<div>
+<div class="eyebrow"><span lang="ko">유한 구간에서의 최적 복원</span><span lang="en">Finite-window recovery</span></div>
+<h2><span lang="ko">오차는 남은 폭의 절반입니다</span><span lang="en">Half the remaining width</span></h2>
+<p class="note"><span lang="ko">각 값은 −<i>M</i><sub>j</sub>부터 <i>M</i><sub>j</sub>까지 독립적으로 변할 수 있습니다. 한 번에 한 좌표를 읽고, 참값과 관측값의 차이는 절댓값이 <i>δ</i><sub>j</sub> 이하입니다. 이 예시에서는 모든 가중치가 1입니다.</span><span lang="en">Each value can range independently from −<i>M</i><sub>j</sub> to <i>M</i><sub>j</sub>. A query reads one coordinate with absolute error at most <i>δ</i><sub>j</sub>. All four weights equal one in this example.</span></p>
+<table>
+<caption><span lang="ko">선택한 좌표에는 ●가 표시됩니다.</span><span lang="en">A dot marks each selected coordinate.</span></caption>
+<thead><tr><th scope="col">j</th><th scope="col">M<sub>j</sub></th><th scope="col">δ<sub>j</sub></th><th scope="col">g<sub>j</sub></th></tr></thead>
+<tbody id="data"></tbody>
+</table>
+</div>
+<ol class="steps">
+<li><div class="equation math"><i>S</i> = ∑<sub>j</sub> <i>a</i><sub>j</sub>[<i>x</i><sub>j</sub>]<sub>+</sub></div>
+<p><span lang="ko">양의 부분 [<i>x</i>]<sub>+</sub>은 <i>x</i>와 0 중 큰 값입니다. 각 가중치가 양수일 때, 관측 전에 합의 범위는 0부터 ∑<sub>j</sub> <i>a</i><sub>j</sub><i>M</i><sub>j</sub>까지입니다.</span><span lang="en">The positive part [<i>x</i>]<sub>+</sub> is the larger of <i>x</i> and zero. For positive weights, the sum can lie anywhere from zero to ∑<sub>j</sub> <i>a</i><sub>j</sub><i>M</i><sub>j</sub> before any queries.</span></p></li>
+<li><div class="equation math"><i>g</i><sub>j</sub> = <i>a</i><sub>j</sub>[<i>M</i><sub>j</sub> − 2<i>δ</i><sub>j</sub>]<sub>+</sub></div>
+<p><span lang="ko">같은 관측값에 들어맞는 두 참값의 차이는 최대 2<i>δ</i><sub>j</sub>입니다. 따라서 한 번 읽어서 확실히 줄일 수 있는 폭은 <i>g</i><sub>j</sub>입니다. 이 값이 큰 순서대로 <i>m</i>개를 고릅니다.</span><span lang="en">Two true values compatible with one reading differ by at most 2<i>δ</i><sub>j</sub>. The guaranteed reduction in width is <i>g</i><sub>j</sub>. Read the <i>m</i> coordinates with the largest gains.</span></p></li>
+<li><div class="equation math">2<i>e</i><sub>m</sub> = ∑<sub>j</sub> <i>a</i><sub>j</sub><i>M</i><sub>j</sub> − ∑<sub>i=1</sub><sup>m</sup> <i>g</i><sub>(i)</sub></div>
+<p><span lang="ko">가능한 합의 최솟값과 최댓값의 중점을 추정값으로 씁니다. 각 관측값이 0과 min(<i>M</i><sub>j</sub>, 2<i>δ</i><sub>j</sub>)의 중점이면 이 두 참값을 구별할 수 없습니다. 읽지 않은 좌표는 0과 상한을 구별할 수 없습니다. 앞선 결과에 따라 다음 좌표를 고르는 결정론적 방법에도 같은 하계가 적용됩니다.</span><span lang="en">Return the midpoint of the feasible sums. A reading halfway between 0 and min(<i>M</i><sub>j</sub>, 2<i>δ</i><sub>j</sub>) is consistent with either value. An unread coordinate can be zero or at its upper bound. Even a deterministic method that chooses its next coordinate from earlier answers faces this lower bound.</span></p></li>
+</ol></section>
+<section class="scope"><div class="wrap split">
+<div><div class="eyebrow"><span lang="ko">리만 가설과의 관계</span><span lang="en">Link to the Riemann hypothesis</span></div>
+<h2><span lang="ko">소수 표본이 알려 주는 범위</span><span lang="en">What can a prime sample tell us?</span></h2>
+<a href="../RH_KO.pdf#page=2" id="source"><span lang="ko">원 논문 정리 1.2 보기</span><span lang="en">Theorem 1.2 in the original paper</span> ↗</a></div>
+<div>
+<div class="math equation"><i>x</i><sub>j</sub> = <i>ηV</i>(<i>n</i><sub>j</sub>) / √<i>n</i><sub>j</sub><br><i>a</i><sub>j</sub> = log(<i>n</i><sub>j+1</sub> / <i>n</i><sub>j</sub>)</div>
+<p><span lang="ko">부호 <i>η</i>를 하나 고르고 소수 나머지에서 만든 값 <i>V</i>를 위와 같이 정규화하면 원 논문의 지수 <i>b</i> = 1/2인 유한 구간 표본합을 얻습니다. 이 합의 오차가 로그 성장률에 어떻게 전달되는지도 보완 논문에서 다룹니다.</span><span lang="en">Fix a sign <i>η</i> and normalize the prime-remainder statistic <i>V</i> as above. The resulting sum is the finite-window statistic of the original paper at <i>b</i> = 1/2. The supplement also tracks its error through the logarithmic transformation.</span></p>
+<p><span lang="ko">보완 논문 정리 6.1에서는 네제곱수뿐 아니라 임의의 고정된 양의 정수 거듭제곱에서도 한쪽 부호의 표본합을 다룹니다. 구간을 무한히 키울 때 로그 성장률의 상극한으로 비자명 영점 실수부의 상한을 복원합니다.</span><span lang="en">Theorem 6.1 treats every fixed positive integer power, including fourth powers. As the intervals grow, a limit superior of logarithmic growth rates recovers the supremum of the real parts of the nontrivial zeta zeros.</span></p><p class="note"><span lang="ko">네 좌표의 수치는 원리를 설명하는 예시입니다. 최소오차 하계는 각 좌표가 독립적으로 변하는 입력 집합에 적용됩니다. 실제 소수에서 얻은 값 사이에는 산술적 제약이 있으므로 이 하계로 영점 판정에 필요한 관측 수나 리만 가설의 참·거짓을 결정할 수 없습니다.</span><span lang="en">The four coordinates are illustrative. The lower bound applies to independently varying inputs. Actual prime data obey arithmetic constraints, so the bound neither fixes the number of observations needed to locate zeros nor settles the Riemann hypothesis.</span></p>
+</div>
+</div></section>
+<section class="wrap split" id="files">
+<div><div class="eyebrow"><span lang="ko">자료실</span><span lang="en">Downloads</span></div>
+<h2><span lang="ko">논문과 검산 자료</span><span lang="en">Papers and verification</span></h2>
+<p class="note" style="margin:0 0 20px"><span lang="ko">통합본 첫 7쪽은 IBC 보완 논문입니다. 8쪽부터는 기존 논문의 쪽수와 정리 번호를 그대로 유지했습니다.</span><span lang="en">The first seven pages contain the IBC paper. The original manuscript follows, retaining its page and theorem numbers.</span></p><div class="resources"><a class="cta" href="RH_IBC.zip" download><span lang="ko">전체 자료 내려받기 · ZIP</span><span lang="en">Download bundle · ZIP</span><svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
+<a class="hashes" href="SHA256SUMS.txt">SHA256SUMS.txt</a></div></div>
+<div>
+<div class="download"><h3><span lang="ko">통합 논문 PDF</span><span lang="en">Full paper · PDF</span></h3>
+<a href="RH_IBC_KO.pdf" hreflang="ko">한국어 · 26p <svg class="arrow" aria-hidden="true"><use href="#diag"/></svg></a>
+<a href="RH_IBC_EN.pdf" hreflang="en">English · 27p <svg class="arrow" aria-hidden="true"><use href="#diag"/></svg></a></div>
+<div class="download"><h3><span lang="ko">보완 논문 PDF</span><span lang="en">Supplement · PDF</span></h3>
+<a href="IBC_KO.pdf" hreflang="ko">한국어 <svg class="arrow" aria-hidden="true"><use href="#diag"/></svg></a>
+<a href="IBC_EN.pdf" hreflang="en">English <svg class="arrow" aria-hidden="true"><use href="#diag"/></svg></a></div>
+<div class="download"><h3><span lang="ko">보완 논문 LaTeX</span><span lang="en">Supplement · LaTeX</span></h3><a href="IBC_KO.tex" download>한국어 ↓</a><a href="IBC_EN.tex" download>English ↓</a></div>
+<div class="download"><h3><span lang="ko">재현 자료</span><span lang="en">Reproduction</span></h3>
+<a class="code" href="verify_ibc.py" download>verify_ibc.py <svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
+<a class="code" href="checks.json">checks.json <svg class="arrow" aria-hidden="true"><use href="#diag"/></svg></a></div>
+</div></section>
+</main>
+<footer class="dark"><div class="wrap">
+<a href="../../" data-site>ZEROZONE RESEARCH</a>
+<a href="../../papers/" data-site><span lang="ko">연구 논문 목록</span><span lang="en">All papers</span> ↗</a></div></footer>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), root=document.documentElement;
+const M=[8,5,3,2],delta=[3,0,1,0],sub=['₁','₂','₃','₄'];
+let budget=2,noisy=true;
+const titleKO=document.title,titleEN='Which sample should we measure first? · Prime remainders and information-based complexity · ZEROZONE';
+const bars=$('bars');
+for(let t=0;t<=8;t+=2){
+ const x=41+t*41;
+ bars.insertAdjacentHTML('beforeend','<path class="rule" d="M'+x+' 7v151"/><text class="tick" x="'+x+'" y="181" text-anchor="middle">'+t+'</text>');
+}
+M.forEach((m,i)=>{
+ const x=41,w=m*41,y=i*39+12;
+ bars.insertAdjacentHTML('beforeend','<g><text class="xlabel" x="1" y="'+(y+18)+'">x'+sub[i]+'</text><rect x="'+x+'" y="'+y+'" width="'+w+'" height="23" fill="url(#hatch)"/><rect class="left" x="'+x+'" y="'+y+'" width="'+w+'" height="23"/><text class="ratio" x="451" y="'+(y+18)+'" text-anchor="end"></text></g>');
+});
+function render(){
+ const en=root.lang==='en',d=noisy?delta:M.map(()=>0);
+ const gains=M.map((v,i)=>Math.max(0,v-2*d[i]));
+ const order=M.map((v,i)=>i).sort((i,j)=>gains[j]-gains[i]||i-j);
+ const chosen=order.slice(0,budget);
+ const widths=M.map((v,i)=>v-(chosen.includes(i)?gains[i]:0));
+ const total=widths.reduce((a,b)=>a+b,0);
+ $('m').textContent=budget;$('err').value=total/2;
+ $('chartTitle').textContent=en?'Maximum remaining widths per term':'각 항에 남을 수 있는 최대 구간 폭';
+ $('chartDesc').textContent=widths.map((v,i)=>'x'+sub[i]+' '+(en?v+' of '+M[i]:M[i]+' 중 '+v)).join(', ');
+ $('noise').setAttribute('aria-label',en?'Observation noise':'관측 오차');
+ document.querySelectorAll('#budget button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===budget)));
+ document.querySelectorAll('#noise button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===Number(!noisy))));
+ $('data').replaceChildren();
+ bars.querySelectorAll('g').forEach((row,i)=>{
+  const picked=chosen.includes(i),v=widths[i];
+  row.querySelector('.left').style.transform='scaleX('+(v/M[i])+')';
+  row.querySelector('.xlabel').classList.toggle('checked',picked);
+  row.querySelector('.ratio').textContent=v+' / '+M[i];
+  const tr=document.createElement('tr');
+  tr.classList.toggle('current',picked);
+  tr.innerHTML='<th scope="row">'+(i+1)+'</th><td>'+M[i]+'</td><td>'+d[i]+'</td><td>'+gains[i]+'</td>';
+  $('data').append(tr);
+ });
+ const labels=chosen.map(i=>'x'+sub[i]).join(', ');
+ $('choice').textContent=(en?(budget?'Measure '+labels+'.':'No measurements.')+' Remaining width '+total+'.':(budget?labels+' 관측':'관측 전')+' · 남은 폭 '+total);
+ const whyKO=noisy?[
+ '합은 0부터 18까지 가능합니다. 중점인 9를 택하면 오차는 최대 9입니다.',
+ '두 번째 값을 읽으면 불확실성의 폭이 5만큼 줄어듭니다. 첫 번째 값을 읽으면 2만큼만 줄어듭니다.',
+ '첫 번째와 네 번째의 이득은 각각 2입니다. 두 번째와 네 번째를 관측해도 최소최대 오차는 같습니다.',
+ '세 번째 값을 더 읽으면 남은 폭이 1만큼 줄어듭니다.',
+ '네 값을 모두 읽어도 첫 번째와 세 번째 값에 잡음이 있어 오차 4가 남습니다.'
+ ]:[
+ '합의 범위는 0부터 18까지입니다. 아직 어떤 값도 읽지 않았습니다.',
+ '잡음이 없으면 첫 번째 값을 읽어서 폭을 8만큼 줄일 수 있습니다.',
+ '세 번째와 네 번째 값이 남습니다. 두 값의 양의 부분을 더하면 0부터 5까지 가능합니다.',
+ '네 번째 값의 양의 부분만 모릅니다. 그 범위는 0부터 2까지입니다.',
+ '모든 값을 정확히 읽었으므로 합이 하나로 정해집니다.'
+ ];
+ const whyEN=noisy?[
+ 'The sum ranges from 0 to 18. Its midpoint, 9, guarantees an error of at most 9.',
+ 'The second reading removes 5 units of width. The first removes only 2.',
+ 'The first and fourth readings each remove 2 units. Measuring the second and fourth works equally well.',
+ 'One more query, on the third coordinate, removes 1 more unit of width.',
+ 'Even with all four readings, noise in the first and third leaves a worst-case error of 4.'
+ ]:[
+ 'The sum ranges from 0 to 18. No value has been read yet.',
+ 'Without noise, the first reading cuts the width by 8.',
+ 'Only the third and fourth values remain unknown. Their positive parts can sum to anything from 0 to 5.',
+ 'Only the fourth positive part remains unknown. It ranges from 0 to 2.',
+ 'All four values are known exactly. The sum is fully determined.'
+ ];
+ $('reason').textContent=(en?whyEN:whyKO)[budget];
+}
+function language(lang){
+ root.lang=lang;
+ document.title=lang==='en'?titleEN:titleKO;
+ $('source').href='../RH_'+lang.toUpperCase()+'.pdf#page=2';
+ for(const key of ['ko','en'])$(key).setAttribute('aria-pressed',String(lang===key));
+ document.querySelectorAll('[data-site]').forEach(a=>a.search='?lang='+lang);
+ document.querySelectorAll('[data-pdf]').forEach(a=>a.href=a.dataset.pdf+'_'+lang.toUpperCase()+'.pdf');
+ document.querySelectorAll('.download a').forEach(a=>a.setAttribute('aria-label',a.parentElement.querySelector('h3 [lang='+lang+']').textContent+' · '+a.textContent.trim()));
+ render();
+}
+for(const key of ['ko','en'])$(key).onclick=()=>{
+ language(key);
+ const u=new URL(location.href);u.searchParams.set('lang',key);
+ try{history.replaceState(null,'',u.href)}catch(_){}
+};
+document.querySelectorAll('#budget button').forEach((el,i)=>el.onclick=()=>{budget=i;render()});
+document.querySelectorAll('#noise button').forEach((el,i)=>el.onclick=()=>{noisy=i===0;render()});
+language(root.lang);
+})();
+</script>
+</body>
+</html>
