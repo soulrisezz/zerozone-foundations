@@ -5,6 +5,7 @@
 제로존의 기초 수학 연구와 시각 해설을 제공하는 공개 연구 저장소입니다.
 
 - [공식 홈페이지 / Research website](https://soulrisezz.github.io/zerozone-foundations/)
+- [SPARK Q · AI 문제해결 직감 검사 300 / Try the AI intuition test](https://soulrisezz.github.io/zerozone-foundations/spark/)
 - [제1호 없음은 없다 / Paper 001](https://soulrisezz.github.io/zerozone-foundations/#research)
 - [기여 및 수학적 검토 정책 / Contribution and review policy](CONTRIBUTING.md)
 - [Research feedback](https://github.com/soulrisezz/zerozone-foundations/issues)
