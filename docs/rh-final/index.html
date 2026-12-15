@@ -8,139 +8,698 @@
 <meta property="og:title" content="ZEROZONE · Riemann Hypothesis Research">
 <meta property="og:description" content="Signed Prime Remainders and Nonresonant Möbius Energies: Fourth-Power Criteria and Explicit Bounds. Final author manuscript, 15 December 2026.">
 <title>리만 가설 연구 · ZEROZONE Research</title>
+<script>
+  (() => {
+    const root = document.documentElement;
+    const languages = ['ko', 'en', 'ja', 'zh-Hans', 'zh-Hant', 'es', 'fr', 'de', 'pt', 'id'];
+    const storageKey = 'zerozone-rh-display-language';
+
+    function matchLanguage(value) {
+      if (typeof value !== 'string') return null;
+      const tag = value.toLowerCase().replace(/_/g, '-');
+      const [language, ...parts] = tag.split('-');
+      if (language === 'zh') {
+        if (parts.includes('hant')) return 'zh-Hant';
+        if (parts.includes('hans')) return 'zh-Hans';
+        return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-Hant' : 'zh-Hans';
+      }
+      return languages.includes(language) ? language : null;
+    }
+
+    function readPreference() {
+      const parameter = new URL(window.location.href).searchParams.get('lang');
+      if (parameter === 'auto') return 'auto';
+      const explicit = matchLanguage(parameter);
+      if (explicit) return explicit;
+      try {
+        return matchLanguage(window.localStorage.getItem(storageKey)) || 'auto';
+      } catch {
+        return 'auto';
+      }
+    }
+
+    function browserLanguage() {
+      const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+      for (const preference of preferences) {
+        const supported = matchLanguage(preference);
+        if (supported) return supported;
+      }
+      return 'en';
+    }
+
+    function resolve(preference) {
+      return preference === 'auto' ? browserLanguage() : preference;
+    }
+
+    const preference = readPreference();
+    root.lang = resolve(preference);
+    root.dataset.lang = root.lang;
+    if (root.lang !== 'ko' && root.lang !== 'en') root.dataset.localePending = '';
+    window.zerozonePageLanguage = { preference, resolve, storageKey };
+  })();
+</script>
 <style>
 :root{--night:#0C2132;--midnight:#090F1C;--ice:#D1FFFF;--sky:#74D7DC;--light:#A6DDE2;--paper:#F1F1EA;--ink:#102C3C;--teal:#15495C;--tint:#71AEB5;--line:#BEC7CA;--muted:#406472;--white:#fff;--soft:#E1EAE4}
-*{box-sizing:border-box}html{color-scheme:light;scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;overflow-wrap:break-word}html[data-lang=ko] [lang=en],html[data-lang=en] [lang=ko]{display:none!important}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:4px}.wrap{max-width:1160px;width:calc(100% - 112px);margin:0 auto}.skip{position:absolute;left:8px;top:8px;z-index:20;transform:translateY(-180%);background:var(--paper);color:var(--ink);padding:8px 14px}.skip:focus{transform:none}.top{background:var(--night);color:#fff;border-bottom:1px solid #8eccd33a}.top-row{display:flex;align-items:center;gap:32px;justify-content:space-between;min-height:76px}.brand{display:flex;align-items:center;letter-spacing:.19em;font-size:14px;font-weight:750;flex:none}.brand svg{width:38px;height:38px;margin-right:10px}.brand small{font-size:11px;color:var(--sky);display:block;letter-spacing:.1em}.nav{display:flex;gap:24px;margin-left:auto;color:var(--light);font-size:14px;flex-wrap:wrap}.nav a:hover{text-decoration:underline}.nav a{min-height:44px;display:inline-flex;align-items:center}.languages{border:1px solid #5e7f92;display:flex;flex:none}.languages button{background:transparent;color:var(--light);border:0;min-width:44px;min-height:44px;font-size:12px}.languages button[aria-pressed=true]{background:var(--ice);color:var(--night);font-weight:700}
-.hero{background:var(--night);color:var(--white);padding:70px 0 58px}.hero-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:44px;align-items:center}.kicker{font-size:12px;font-weight:700;color:var(--sky);letter-spacing:.14em;margin:0 0 17px}.hero h1{font-size:clamp(32px,4.8vw,58px);line-height:1.17;letter-spacing:-.035em;margin:0 0 18px;word-break:keep-all}.hero h1[lang=en]{font-size:clamp(32px,4vw,54px);line-height:1.12;letter-spacing:-.02em}.subtitle{color:var(--light);font-size:clamp(18px,2.1vw,24px);font-weight:650;margin:0 0 22px;line-height:1.4}.hero .lead{color:var(--light);font-size:17px;max-width:52ch;margin-bottom:28px}.actions{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 17px;gap:14px;min-height:46px;background:var(--teal);border:1px solid var(--teal);color:var(--white);font-weight:700;font-size:14px;transition:background .16s,color .16s}.btn:hover{background:var(--ink)}.btn.primary{background:var(--ice);color:var(--night);border-color:var(--ice)}.btn.primary:hover{background:#fff;border-color:#fff}.hero .btn.outline{background:transparent;border-color:var(--tint);color:var(--light)}.hero .btn.outline:hover{background:var(--ice);color:var(--night)}.art{max-width:330px;width:100%;justify-self:end;align-self:center}.art svg{display:block;width:100%;height:auto}.art-meta{border-top:1px solid #8eccd33a;padding-top:12px;display:flex;justify-content:flex-end}.art button{border:1px solid var(--tint);background:none;color:var(--light);padding:7px 13px;font-size:13px;min-height:44px}.wheel{transform-origin:170px 94px;animation:turn 100s linear infinite}.rings{transform-origin:170px 94px;animation:reverse-turn 160s linear infinite}.core{animation:pulse 6s ease-in-out infinite}.paused .wheel,.paused .rings,.paused .core{animation-play-state:paused!important}html:not(.motion-ready) .wheel,html:not(.motion-ready) .rings,html:not(.motion-ready) .core{animation-play-state:paused}@keyframes turn{to{transform:rotate(360deg)}}@keyframes reverse-turn{to{transform:rotate(-360deg)}}@keyframes pulse{50%{opacity:.55}}
+*{box-sizing:border-box}html{color-scheme:light;scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;overflow-wrap:break-word}html[data-lang=ko] [data-copy-key],html:not([data-lang=ko]) [lang=ko]:not(option){display:none!important}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:4px}.wrap{max-width:1160px;width:calc(100% - 112px);margin:0 auto}.skip{position:absolute;left:8px;top:8px;z-index:20;transform:translateY(-180%);background:var(--paper);color:var(--ink);padding:8px 14px}.skip:focus{transform:none}.top{background:var(--night);color:#fff;border-bottom:1px solid #8eccd33a}.top-row{display:flex;align-items:center;gap:32px;justify-content:space-between;min-height:76px}.brand{display:flex;align-items:center;letter-spacing:.19em;font-size:14px;font-weight:750;flex:none}.brand svg{width:38px;height:38px;margin-right:10px}.brand small{font-size:11px;color:var(--sky);display:block;letter-spacing:.1em}.nav{display:flex;gap:24px;margin-left:auto;color:var(--light);font-size:14px;flex-wrap:wrap}.nav a:hover{text-decoration:underline}.nav a{min-height:44px;display:inline-flex;align-items:center}.languages{flex:none}.languages select{background:var(--night);color:var(--ice);border:1px solid #5e7f92;border-radius:4px;min-height:44px;max-width:11rem;padding:0 8px;font:inherit;font-size:13px}.languages select:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.hero{background:var(--night);color:var(--white);padding:70px 0 58px}.hero-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:44px;align-items:center}.kicker{font-size:12px;font-weight:700;color:var(--sky);letter-spacing:.14em;margin:0 0 17px}.hero h1{font-size:clamp(32px,4.8vw,58px);line-height:1.17;letter-spacing:-.035em;margin:0 0 18px;word-break:keep-all}.hero h1[data-copy-key]{font-size:clamp(32px,4vw,54px);line-height:1.12;letter-spacing:-.02em}.subtitle{color:var(--light);font-size:clamp(18px,2.1vw,24px);font-weight:650;margin:0 0 22px;line-height:1.4}.hero .lead{color:var(--light);font-size:17px;max-width:52ch;margin-bottom:28px}.actions{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 17px;gap:14px;min-height:46px;background:var(--teal);border:1px solid var(--teal);color:var(--white);font-weight:700;font-size:14px;transition:background .16s,color .16s}.btn:hover{background:var(--ink)}.btn.primary{background:var(--ice);color:var(--night);border-color:var(--ice)}.btn.primary:hover{background:#fff;border-color:#fff}.hero .btn.outline{background:transparent;border-color:var(--tint);color:var(--light)}.hero .btn.outline:hover{background:var(--ice);color:var(--night)}.art{max-width:330px;width:100%;justify-self:end;align-self:center}.art svg{display:block;width:100%;height:auto}.art-meta{border-top:1px solid #8eccd33a;padding-top:12px;display:flex;justify-content:flex-end}.art button{border:1px solid var(--tint);background:none;color:var(--light);padding:7px 13px;font-size:13px;min-height:44px}.wheel{transform-origin:170px 94px;animation:turn 100s linear infinite}.rings{transform-origin:170px 94px;animation:reverse-turn 160s linear infinite}.core{animation:pulse 6s ease-in-out infinite}.paused .wheel,.paused .rings,.paused .core{animation-play-state:paused!important}html:not(.motion-ready) .wheel,html:not(.motion-ready) .rings,html:not(.motion-ready) .core{animation-play-state:paused}@keyframes turn{to{transform:rotate(360deg)}}@keyframes reverse-turn{to{transform:rotate(-360deg)}}@keyframes pulse{50%{opacity:.55}}
 .strip{background:var(--midnight);color:var(--light);padding:15px 0;font-size:14px}.strip-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.strip strong{color:var(--ice)}.section{padding:64px 0}.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--teal);padding-bottom:13px;margin-bottom:24px}.sec-title h2{font-size:clamp(25px,3.2vw,38px);letter-spacing:-.035em;line-height:1.3;margin:0}.sec-title span{font-size:13px;color:var(--muted)}.proof-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}.proof-main{border-left:4px solid var(--teal);padding:5px 0 0 22px}.proof-main h3,.proof-side h3{font-size:19px;line-height:1.4;margin:0 0 12px;letter-spacing:-.02em}.proof-main p,.proof-side p{margin:12px 0}.formula{font:500 clamp(21px,2.75vw,35px)/1.5 Georgia,'Times New Roman',serif;color:var(--teal);background:var(--soft);padding:16px 14px;margin:14px 0;overflow-x:auto;white-space:normal;overflow-wrap:normal}.formula sub,.formula sup{font-size:.66em}.proof-side{padding:18px 22px;border:1px solid var(--line);background:#fff}.proof-side strong{color:var(--teal)}.note{margin:25px 0 0;border-left:4px solid var(--tint);padding:5px 0 5px 15px;color:var(--muted);font-size:14px}.docs-area{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#E9EDE7}.file-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.file-col{background:var(--paper);border-top:3px solid var(--teal);padding:20px 22px}.file-col h3{font-size:20px;margin:0 0 13px}.file-row{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}.file-row:last-child{padding-bottom:0}.file-name{font-weight:650}.file-name small{display:block;font-size:13px;color:var(--muted);font-weight:400}.links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.link-btn{border:1px solid var(--tint);color:var(--teal);font-size:13px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:53px;padding:6px 10px}.link-btn:hover{background:var(--teal);color:white}.bundle{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:24px;padding:21px 22px;background:var(--teal);color:var(--white)}.bundle h3{font-size:19px;margin:0 0 3px}.bundle p{margin:0;color:var(--ice);font-size:14px}.bundle .btn{flex:none}.verification{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:35px}.verification h3{font-size:19px;margin:0 0 9px}.verification p{margin:0 0 15px}.textlink{font-size:14px;font-weight:700;display:inline-flex;min-height:44px;align-items:center;text-decoration:underline;text-underline-offset:3px;color:var(--teal);margin-right:16px}.footer{background:var(--night);color:var(--light);padding:26px 0}.footer .wrap{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;font-size:13px}.footer a{min-height:44px;display:inline-flex;align-items:center}.footer a:hover{text-decoration:underline}
 @media(max-width:800px){.wrap{width:calc(100% - 48px)}.hero-row{grid-template-columns:minmax(0,1fr) 200px;gap:20px}.hero{padding:46px 0}.top-row{gap:14px}.nav{gap:12px}.file-col{padding:15px}.file-row{display:block}.links{justify-content:flex-start;margin-top:8px}.formula{font-size:26px}}
 @media(max-width:560px){.wrap{width:calc(100% - 32px)}.top-row{flex-wrap:wrap;gap:6px 14px;padding:8px 0;min-height:0}.nav{order:3;width:100%;gap:22px;margin:0}.languages{margin-left:auto}.hero-row{display:block}.hero h1{font-size:clamp(31px,8.4vw,44px);word-break:normal}.hero{padding:36px 0 30px}.hero .lead{font-size:16px}.art{max-width:180px;margin:20px auto 0}.art-meta{justify-content:center}.actions .btn{flex:1 1 140px}.section{padding:39px 0}.sec-title{display:block}.sec-title h2{margin-bottom:4px}.proof-grid,.file-grid,.verification{grid-template-columns:1fr;gap:20px}.proof-main{padding-left:14px}.proof-side{padding:17px}.bundle{display:block;padding:17px}.bundle .btn{margin-top:15px;width:100%}.file-row{display:grid}.links{justify-content:flex-end;margin:0}.strip-row{display:block}.strip-row span{display:block;margin-top:4px}.formula{font-size:24px}.footer .wrap{align-items:flex-start}}
 @media(max-width:360px){.file-row{display:block}.links{justify-content:flex-start;margin-top:8px}.brand{font-size:12px}.brand svg{width:32px;height:32px;margin-right:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wheel,.rings,.core{animation:none!important}*{transition:none!important}}
+[data-locale-pending] [data-copy-key]{visibility:hidden}html[lang=ja] .hero h1,html[lang^=zh] .hero h1{word-break:normal}@media(max-width:380px){.languages select{max-width:9rem}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main"><span lang="ko">본문 바로가기</span><span lang="en">Skip to content</span></a>
+<a class="skip" href="#main"><span lang="ko">본문 바로가기</span><span lang="en" data-copy-key="skip">Skip to content</span></a>
 <header class="top"><div class="wrap top-row">
   <a class="brand lang-link" href="../" aria-label="ZEROZONE Research">
     <svg viewBox="90 14 160 160" aria-hidden="true"><g stroke="#74D7DC" fill="none" stroke-width="3"><ellipse cx="170" cy="94" rx="70" ry="24" transform="rotate(45 170 94)"/><ellipse cx="170" cy="94" rx="70" ry="24" transform="rotate(-45 170 94)"/><circle cx="170" cy="94" r="50" stroke-opacity=".5"/><circle cx="170" cy="94" r="8" fill="#D1FFFF" stroke="none"/></g></svg>
     <span>ZEROZONE<small>RESEARCH</small></span>
   </a>
-  <nav class="nav" aria-label="Research navigation"><a class="lang-link" href="../"><span lang="ko">홈페이지</span><span lang="en">Home</span></a><a class="lang-link" href="../papers/"><span lang="ko">선행 연구</span><span lang="en">Earlier papers</span></a></nav>
-  <div class="languages" role="group" aria-label="Language"><button type="button" id="ko" aria-pressed="true">KO</button><button type="button" id="en" aria-pressed="false">EN</button></div>
+  <nav class="nav" aria-label="Research navigation"><a class="lang-link" href="../"><span lang="ko">홈페이지</span><span lang="en" data-copy-key="home">Home</span></a><a class="lang-link" href="../papers/"><span lang="ko">선행 연구</span><span lang="en" data-copy-key="earlier">Earlier papers</span></a></nav>
+  <div class="languages"><select id="display-language" aria-label="표시 언어" translate="no" hidden><option value="auto">자동 (브라우저 설정)</option><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="pt" lang="pt">Português</option><option value="id" lang="id">Bahasa Indonesia</option></select></div>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-row">
   <div>
-    <p class="kicker"><span lang="ko">리만 가설 연구 · 최종 투고 원고</span><span lang="en">RIEMANN HYPOTHESIS · FINAL AUTHOR MANUSCRIPT</span></p>
+    <p class="kicker"><span lang="ko">리만 가설 연구 · 최종 투고 원고</span><span lang="en" data-copy-key="eyebrow">RIEMANN HYPOTHESIS · FINAL AUTHOR MANUSCRIPT</span></p>
     <h1 lang="ko">부호 있는 소수 잔여와 비공명 뫼비우스 에너지</h1>
-    <h1 lang="en">Signed Prime Remainders and Nonresonant Möbius Energies</h1>
+    <h1 lang="en" data-copy-key="heading">Signed Prime Remainders and Nonresonant Möbius Energies</h1>
     <p class="subtitle" lang="ko">네제곱 판정과 명시적 상계</p>
-    <p class="subtitle" lang="en">Fourth-Power Criteria and Explicit Bounds</p>
+    <p class="subtitle" lang="en" data-copy-key="subtitle">Fourth-Power Criteria and Explicit Bounds</p>
     <p class="lead" lang="ko">네제곱 소수 잔여, 삼각 가중 합, 뫼비우스 에너지를 연결하여 리만 가설과 동치인 단측 산술 조건을 제시하는 연구입니다.</p>
-    <p class="lead" lang="en">A study connecting fourth-power prime remainders, triangular weighted sums, and Möbius energies to one-sided arithmetic criteria equivalent to the Riemann hypothesis.</p>
+    <p class="lead" lang="en" data-copy-key="lead">A study connecting fourth-power prime remainders, triangular weighted sums, and Möbius energies to one-sided arithmetic criteria equivalent to the Riemann hypothesis.</p>
     <div class="actions">
-      <a class="btn primary" href="Manuscript/Manuscript_KO.pdf"><span lang="ko">국문 논문 PDF</span><span lang="en">Korean paper PDF</span><span aria-hidden="true">↗</span></a>
-      <a class="btn outline" href="Manuscript/Manuscript_EN.pdf"><span lang="ko">영문 논문 PDF</span><span lang="en">English paper PDF</span><span aria-hidden="true">↗</span></a>
-      <a class="btn outline" href="#materials"><span lang="ko">전체 자료</span><span lang="en">All materials</span><span aria-hidden="true">↓</span></a>
+      <a class="btn primary" href="Manuscript/Manuscript_KO.pdf"><span lang="ko">국문 논문 PDF</span><span lang="en" data-copy-key="paperKo">Korean paper PDF</span><span aria-hidden="true">↗</span></a>
+      <a class="btn outline" href="Manuscript/Manuscript_EN.pdf"><span lang="ko">영문 논문 PDF</span><span lang="en" data-copy-key="paperEn">English paper PDF</span><span aria-hidden="true">↗</span></a>
+      <a class="btn outline" href="#materials"><span lang="ko">전체 자료</span><span lang="en" data-copy-key="materials">All materials</span><span aria-hidden="true">↓</span></a>
     </div>
   </div>
   <div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="35 -41 270 270" role="img" aria-label="Twelve rotated ellipses surrounding five concentric circles and a central point">
 <g class="rings"><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" r="18" fill="none" stroke="#B5E9F3" stroke-opacity=".24" stroke-width=".7" /><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" r="35" fill="none" stroke="#B5E9F3" stroke-opacity=".24" stroke-width=".7" /><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" r="53" fill="none" stroke="#B5E9F3" stroke-opacity=".24" stroke-width=".7" /><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" r="75" fill="none" stroke="#B5E9F3" stroke-opacity=".24" stroke-width=".7" /><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" r="113" fill="none" stroke="#B5E9F3" stroke-opacity=".24" stroke-width=".7" /></g>
 <g class="wheel"><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(0 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(15 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(30 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(45 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(60 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(75 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(90 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(105 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(120 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(135 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(150 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /><ellipse xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" rx="113" ry="38" transform="rotate(165 170 94)" stroke="#57C2CE" stroke-width=".7" stroke-opacity=".48" fill="none" /></g>
 <g class="core"><circle xmlns="http://www.w3.org/2000/svg" cx="170" cy="94" r="5" fill="#E3FEFF" /></g>
-</svg><div class="art-meta"><button type="button" id="motion" aria-pressed="false" hidden><span id="motion-ko" lang="ko">애니메이션 정지</span><span id="motion-en" lang="en">Pause motion</span></button></div></div>
+</svg><div class="art-meta"><button type="button" id="motion" aria-pressed="false" hidden><span id="motion-ko" lang="ko">애니메이션 정지</span><span id="motion-en" lang="en" data-copy-key="pause">Pause motion</span></button></div></div>
 </div></section>
-<div class="strip"><div class="wrap strip-row"><strong>윤종석 · Yun Jong Seok</strong><span lang="ko">2026년 12월 15일 · 동료심사 전 연구자 원고</span><span lang="en">15 December 2026 · Pre-peer-review author manuscript</span></div></div>
+<div class="strip"><div class="wrap strip-row"><strong>윤종석 · Yun Jong Seok</strong><span lang="ko">2026년 12월 15일 · 동료심사 전 연구자 원고</span><span lang="en" data-copy-key="date">15 December 2026 · Pre-peer-review author manuscript</span></div></div>
 <section class="section wrap" id="results">
-  <div class="sec-title"><h2 lang="ko">핵심 정리와 검증 범위</h2><h2 lang="en">Main results and scope</h2><span><span lang="ko">주논문 정리 1.1–1.2 및 3–4절</span><span lang="en">Theorems 1.1–1.2 and Sections 3–4</span></span></div>
+  <div class="sec-title"><h2 lang="ko">핵심 정리와 검증 범위</h2><h2 lang="en" data-copy-key="results">Main results and scope</h2><span><span lang="ko">주논문 정리 1.1–1.2 및 3–4절</span><span lang="en" data-copy-key="sections">Theorems 1.1–1.2 and Sections 3–4</span></span></div>
   <div class="proof-grid">
     <div class="proof-main">
-      <h3 lang="ko">리만 가설을 산술 부호 판정으로</h3><h3 lang="en">An arithmetic sign criterion for RH</h3>
-      <div class="formula" aria-label="RH if and only if C of k to the fourth is at most zero for all sufficiently large integers k">RH ⇔ C(k<sup>4</sup>) ≤ 0</div>
+      <h3 lang="ko">리만 가설을 산술 부호 판정으로</h3><h3 lang="en" data-copy-key="sign">An arithmetic sign criterion for RH</h3>
+      <div class="formula" translate="no" aria-label="RH if and only if C of k to the fourth is at most zero for all sufficiently large integers k">RH ⇔ C(k<sup>4</sup>) ≤ 0</div>
       <p lang="ko">모든 충분히 큰 정수 <i>k</i>에 대한 조건입니다. 여기서 <i>C</i>는 논문이 정의한 삼각 가중 교차항입니다. 정리 1.1은 이 조건과 RH를 포함한 여섯 명제의 동치를 제시합니다.</p>
-      <p lang="en">The condition must hold for every sufficiently large integer <i>k</i>. Here <i>C</i> is the triangular weighted cross term defined in the paper. Theorem 1.1 gives six equivalent statements including RH.</p>
-      <h3 lang="ko">비공명 에너지의 정량 보정</h3><h3 lang="en">Quantitative nonresonant energy correction</h3>
-      <div class="formula">E(Y) − C<sub>nr</sub>(Y,1) = κY<sup>2</sup> + O(Y<sup>3/2</sup>)</div>
+      <p lang="en" data-copy-key="signInfo">The condition must hold for every sufficiently large integer <i>k</i>. Here <i>C</i> is the triangular weighted cross term defined in the paper. Theorem 1.1 gives six equivalent statements including RH.</p>
+      <h3 lang="ko">비공명 에너지의 정량 보정</h3><h3 lang="en" data-copy-key="correction">Quantitative nonresonant energy correction</h3>
+      <div class="formula" translate="no">E(Y) − C<sub>nr</sub>(Y,1) = κY<sup>2</sup> + O(Y<sup>3/2</sup>)</div>
       <p lang="ko">저자는 RH를 가정하지 않고 0.0464364 &lt; κ &lt; 0.0464571, 오차 절댓값 상계 260Y<sup>3/2</sup>를 도출합니다.</p>
-      <p lang="en">The paper derives 0.0464364 &lt; κ &lt; 0.0464571 and the absolute error bound 260Y<sup>3/2</sup>, without assuming RH.</p>
+      <p lang="en" data-copy-key="correctionInfo">The paper derives 0.0464364 &lt; κ &lt; 0.0464571 and the absolute error bound 260Y<sup>3/2</sup>, without assuming RH.</p>
     </div>
     <aside class="proof-side">
-      <h3 lang="ko">유한 구간 인증</h3><h3 lang="en">Finite-range certification</h3>
-      <div class="formula">2 ≤ k ≤ 653,000</div>
+      <h3 lang="ko">유한 구간 인증</h3><h3 lang="en" data-copy-key="finite">Finite-range certification</h3>
+      <div class="formula" translate="no">2 ≤ k ≤ 653,000</div>
       <p lang="ko">공개된 유한 높이 영점 검증과 영점 개수 추정에 근거하여 <i>C</i>(<i>k</i><sup>4</sup>) &lt; 0을 인증합니다. 또한 2<sup>12</sup> ≤ Y ≤ 2<sup>83</sup>에서 관련 에너지 상계를 제시합니다.</p>
-      <p lang="en">Using published finite-height zero verification and a zero-count estimate, the manuscript certifies <i>C</i>(<i>k</i><sup>4</sup>) &lt; 0. It also establishes related energy bounds for 2<sup>12</sup> ≤ Y ≤ 2<sup>83</sup>.</p>
-      <h3 lang="ko">무한 척도의 조건</h3><h3 lang="en">Unbounded scales</h3>
+      <p lang="en" data-copy-key="finiteInfo">Using published finite-height zero verification and a zero-count estimate, the manuscript certifies <i>C</i>(<i>k</i><sup>4</sup>) &lt; 0. It also establishes related energy bounds for 2<sup>12</sup> ≤ Y ≤ 2<sup>83</sup>.</p>
+      <h3 lang="ko">무한 척도의 조건</h3><h3 lang="en" data-copy-key="unbounded">Unbounded scales</h3>
       <p lang="ko">명시적 무한 척도 상계는 RH 아래의 결과입니다. 유한 구간 인증은 무한 척도의 일반 상계 증명과 구별됩니다.</p>
-      <p lang="en">The explicit unbounded-scale inequalities are consequences under RH. Finite-range certification is distinct from a general bound at arbitrary scales.</p>
+      <p lang="en" data-copy-key="unboundedInfo">The explicit unbounded-scale inequalities are consequences under RH. Finite-range certification is distinct from a general bound at arbitrary scales.</p>
     </aside>
   </div>
   <p class="note" lang="ko">공개 원고는 동치 판정 및 명시적 추정 연구로, 전체 척도의 독립적인 산술 상계가 확립되었다고 주장하지 않습니다. 이 웹페이지는 외부 심사나 학술지 채택을 의미하지 않습니다.</p>
-  <p class="note" lang="en">This manuscript presents arithmetic equivalences and explicit estimates; it does not claim an independently established arithmetic upper bound on all scales. Public access does not imply external peer review or journal acceptance.</p>
+  <p class="note" lang="en" data-copy-key="scope">This manuscript presents arithmetic equivalences and explicit estimates; it does not claim an independently established arithmetic upper bound on all scales. Public access does not imply external peer review or journal acceptance.</p>
 </section>
 <section class="section docs-area" id="materials"><div class="wrap">
-  <div class="sec-title"><h2 lang="ko">논문·보충자료·시각 해설</h2><h2 lang="en">Manuscripts, supplement &amp; guides</h2><span><span lang="ko">국문 · 영문</span><span lang="en">Korean · English</span></span></div>
+  <div class="sec-title"><h2 lang="ko">논문·보충자료·시각 해설</h2><h2 lang="en" data-copy-key="library">Manuscripts, supplement &amp; guides</h2><span><span lang="ko">국문 · 영문</span><span lang="en" data-copy-key="langPair">Korean · English</span></span></div>
   <div class="file-grid">
     <article class="file-col"><h3>한국어</h3>
-<div class="file-row"><div class="file-name"><span lang="ko">주논문</span><span lang="en">Main manuscript</span><small lang="ko">17쪽</small><small lang="en">17 pp.</small></div><div class="links">
+<div class="file-row"><div class="file-name"><span lang="ko">주논문</span><span lang="en" data-copy-key="mainPaper">Main manuscript</span><small lang="ko">17쪽</small><small lang="en" data-copy-key="pages17">17 pp.</small></div><div class="links">
 <a class="link-btn" href="Manuscript/Manuscript_KO.pdf" aria-label="한국어 Main manuscript PDF">PDF</a>
 <a class="link-btn" href="Manuscript/Manuscript_KO.tex" aria-label="한국어 Main manuscript TEX">TEX</a>
 </div></div>
-<div class="file-row"><div class="file-name"><span lang="ko">전문 보충 논문</span><span lang="en">Technical supplement</span><small lang="ko">4쪽</small><small lang="en">4 pp.</small></div><div class="links">
+<div class="file-row"><div class="file-name"><span lang="ko">전문 보충 논문</span><span lang="en" data-copy-key="supplement">Technical supplement</span><small lang="ko">4쪽</small><small lang="en" data-copy-key="pages4">4 pp.</small></div><div class="links">
 <a class="link-btn" href="Technical_Supplement/Technical_Supplement_KO.pdf" aria-label="한국어 Technical supplement PDF">PDF</a>
 <a class="link-btn" href="Technical_Supplement/Technical_Supplement_KO.tex" aria-label="한국어 Technical supplement TEX">TEX</a>
 </div></div>
-<div class="file-row"><div class="file-name"><span lang="ko">시각 해설</span><span lang="en">Visual guide</span><small lang="ko">7쪽</small><small lang="en">7 pp.</small></div><div class="links">
+<div class="file-row"><div class="file-name"><span lang="ko">시각 해설</span><span lang="en" data-copy-key="visual">Visual guide</span><small lang="ko">7쪽</small><small lang="en" data-copy-key="pages7">7 pp.</small></div><div class="links">
 <a class="link-btn" href="Guide/Visual_Guide_KO.pdf" aria-label="한국어 Visual guide PDF">PDF</a>
 <a class="link-btn" href="Guide/Visual_Guide_KO.html" aria-label="한국어 Visual guide HTML">HTML</a>
 </div></div>
 </article>
 <article class="file-col"><h3>English</h3>
-<div class="file-row"><div class="file-name"><span lang="ko">주논문 (영문)</span><span lang="en">Main manuscript</span><small lang="ko">18쪽</small><small lang="en">18 pp.</small></div><div class="links">
+<div class="file-row"><div class="file-name"><span lang="ko">주논문 (영문)</span><span lang="en" data-copy-key="mainPaper">Main manuscript</span><small lang="ko">18쪽</small><small lang="en" data-copy-key="pages18">18 pp.</small></div><div class="links">
 <a class="link-btn" href="Manuscript/Manuscript_EN.pdf" aria-label="English Main manuscript PDF">PDF</a>
 <a class="link-btn" href="Manuscript/Manuscript_EN.tex" aria-label="English Main manuscript TEX">TEX</a>
 </div></div>
-<div class="file-row"><div class="file-name"><span lang="ko">전문 보충 논문 (영문)</span><span lang="en">Technical supplement</span><small lang="ko">4쪽</small><small lang="en">4 pp.</small></div><div class="links">
+<div class="file-row"><div class="file-name"><span lang="ko">전문 보충 논문 (영문)</span><span lang="en" data-copy-key="supplement">Technical supplement</span><small lang="ko">4쪽</small><small lang="en" data-copy-key="pages4">4 pp.</small></div><div class="links">
 <a class="link-btn" href="Technical_Supplement/Technical_Supplement_EN.pdf" aria-label="English Technical supplement PDF">PDF</a>
 <a class="link-btn" href="Technical_Supplement/Technical_Supplement_EN.tex" aria-label="English Technical supplement TEX">TEX</a>
 </div></div>
-<div class="file-row"><div class="file-name"><span lang="ko">시각 해설 (영문)</span><span lang="en">Visual guide</span><small lang="ko">7쪽</small><small lang="en">7 pp.</small></div><div class="links">
+<div class="file-row"><div class="file-name"><span lang="ko">시각 해설 (영문)</span><span lang="en" data-copy-key="visual">Visual guide</span><small lang="ko">7쪽</small><small lang="en" data-copy-key="pages7">7 pp.</small></div><div class="links">
 <a class="link-btn" href="Guide/Visual_Guide_EN.pdf" aria-label="English Visual guide PDF">PDF</a>
 <a class="link-btn" href="Guide/Visual_Guide_EN.html" aria-label="English Visual guide HTML">HTML</a>
 </div></div>
 </article>
   </div>
   <div class="bundle">
-    <div><h3 lang="ko">공개용 통합 다운로드</h3><h3 lang="en">Download the public package</h3><p lang="ko">논문과 LaTeX 원본, 보충 논문, 시각 해설, 공개 계산 재현자료.</p><p lang="en">Manuscripts, LaTeX sources, technical supplement, visual guides, and reproducible computations.</p></div>
-    <a class="btn primary" href="ZEROZONE_RH_Final_Public_20261215.zip" download><span lang="ko">전체 ZIP 다운로드</span><span lang="en">Download ZIP</span><span aria-hidden="true">↓</span></a>
+    <div><h3 lang="ko">공개용 통합 다운로드</h3><h3 lang="en" data-copy-key="packageHeading">Download the public package</h3><p lang="ko">논문과 LaTeX 원본, 보충 논문, 시각 해설, 공개 계산 재현자료.</p><p lang="en" data-copy-key="packageInfoLegacy">Manuscripts, LaTeX sources, technical supplement, visual guides, and reproducible computations.</p></div>
+    <a class="btn primary" href="ZEROZONE_RH_Final_Public_20261215.zip" download><span lang="ko">전체 ZIP 다운로드</span><span lang="en" data-copy-key="download">Download ZIP</span><span aria-hidden="true">↓</span></a>
   </div>
 </div></section>
 <section class="section wrap" id="verification">
-  <div class="sec-title"><h2 lang="ko">재현 및 검토</h2><h2 lang="en">Reproducibility and review</h2></div>
+  <div class="sec-title"><h2 lang="ko">재현 및 검토</h2><h2 lang="en" data-copy-key="repro">Reproducibility and review</h2></div>
   <div class="verification">
-    <div><h3 lang="ko">계산 검산 자료</h3><h3 lang="en">Computational checks</h3><p lang="ko">제공된 Python 프로그램 5개를 공개 전에 재실행하여 16,832건의 유한 검산이 기존 결과와 일치함을 확인했습니다. 이는 무한 범위 정리의 형식 증명 또는 새로운 영점 인증이 아닙니다.</p><p lang="en">All five supplied Python scripts were rerun before publication, reproducing the recorded 16,832 finite checks. This is not a formal proof of an unbounded theorem or a new zero verification.</p><a class="textlink" href="https://github.com/soulrisezz/zerozone-foundations/tree/main/docs/rh-final/Verification/Computations"><span lang="ko">계산 재현자료</span><span lang="en">Reproducible computations</span> ↗</a><a class="textlink" href="SHA256SUMS.txt"><span lang="ko">SHA-256 무결성</span><span lang="en">SHA-256 checksums</span> ↗</a></div>
-    <div><h3 lang="ko">학술 검토</h3><h3 lang="en">Research feedback</h3><p lang="ko">정리·가정·오차항의 검산과 수학적 검토를 환영합니다. GitHub에서 수학적 쟁점이나 재현 결과를 남겨 주십시오.</p><p lang="en">Mathematical scrutiny of the theorems, assumptions, and error terms is welcome. Share specific mathematical questions or reproduction results on GitHub.</p><a class="textlink" href="https://github.com/soulrisezz/zerozone-foundations/issues"><span lang="ko">검토 의견 남기기</span><span lang="en">Research feedback</span> ↗</a><a class="textlink" href="Share_KO_EN.txt"><span lang="ko">한·영 배포용 소개문</span><span lang="en">Korean/English share text</span> ↗</a><a class="textlink lang-link" href="../papers/"><span lang="ko">선행 연구 원고</span><span lang="en">Earlier manuscripts</span> ↗</a></div>
+    <div><h3 lang="ko">계산 검산 자료</h3><h3 lang="en" data-copy-key="checks">Computational checks</h3><p lang="ko">제공된 Python 프로그램 5개를 공개 전에 재실행하여 16,832건의 유한 검산이 기존 결과와 일치함을 확인했습니다. 이는 무한 범위 정리의 형식 증명 또는 새로운 영점 인증이 아닙니다.</p><p lang="en" data-copy-key="checksInfo">All five supplied Python scripts were rerun before publication, reproducing the recorded 16,832 finite checks. This is not a formal proof of an unbounded theorem or a new zero verification.</p><a class="textlink" href="https://github.com/soulrisezz/zerozone-foundations/tree/main/docs/rh-final/Verification/Computations"><span lang="ko">계산 재현자료</span><span lang="en" data-copy-key="code">Reproducible computations</span> ↗</a><a class="textlink" href="SHA256SUMS.txt"><span lang="ko">SHA-256 무결성</span><span lang="en" data-copy-key="hash">SHA-256 checksums</span> ↗</a></div>
+    <div><h3 lang="ko">학술 검토</h3><h3 lang="en" data-copy-key="feedback">Research feedback</h3><p lang="ko">정리·가정·오차항의 검산과 수학적 검토를 환영합니다. GitHub에서 수학적 쟁점이나 재현 결과를 남겨 주십시오.</p><p lang="en" data-copy-key="feedbackInfo">Mathematical scrutiny of the theorems, assumptions, and error terms is welcome. Share specific mathematical questions or reproduction results on GitHub.</p><a class="textlink" href="https://github.com/soulrisezz/zerozone-foundations/issues"><span lang="ko">검토 의견 남기기</span><span lang="en" data-copy-key="feedback">Research feedback</span> ↗</a><a class="textlink" href="Share_KO_EN.txt"><span lang="ko">한·영 배포용 소개문</span><span lang="en" data-copy-key="share">Korean/English share text</span> ↗</a><a class="textlink lang-link" href="../papers/"><span lang="ko">선행 연구 원고</span><span lang="en" data-copy-key="earlierManuscripts">Earlier manuscripts</span> ↗</a></div>
   </div>
 </section>
 </main>
 <footer class="footer"><div class="wrap"><a class="lang-link" href="../">ZEROZONE RESEARCH</a><span>Yun Jong Seok · 2026</span></div></footer>
-<script>
-(function(){
-  'use strict';
-  var root=document.documentElement;
-  var ko=document.getElementById('ko'),en=document.getElementById('en'),motion=document.getElementById('motion'),paused=false;
-  function setLanguage(lang){
-    var isEn=lang==='en'; root.lang=isEn?'en':'ko'; root.dataset.lang=root.lang;
-    ko.setAttribute('aria-pressed',String(!isEn));en.setAttribute('aria-pressed',String(isEn));
-    document.title=isEn?'Riemann Hypothesis Research · ZEROZONE':'리만 가설 연구 · ZEROZONE Research';
-    document.querySelectorAll('.lang-link').forEach(function(a){var h=a.getAttribute('href').split('?')[0];a.setAttribute('href',h+(isEn?'?lang=en':''));});
-    var current=new URL(window.location.href);if(isEn)current.searchParams.set('lang','en');else current.searchParams.delete('lang');try{history.replaceState(null,'',current);}catch(e){}
+<script type="application/json" id="page-translations">
+{
+  "ko": {
+    "title": "리만 가설 연구",
+    "resume": "애니메이션 재생",
+    "pause": "애니메이션 정지",
+    "language": "표시 언어",
+    "auto": "자동 (브라우저 설정)",
+    "nav": "연구 탐색"
+  },
+  "en": {
+    "title": "Riemann Hypothesis Research",
+    "resume": "Resume motion",
+    "language": "Display language",
+    "auto": "Automatic (browser)",
+    "nav": "Research navigation",
+    "korean": "Korean",
+    "english": "English",
+    "pause": "Pause motion"
+  },
+  "ja": {
+    "skip": "本文へ移動",
+    "home": "ホーム",
+    "earlier": "過去の論文",
+    "eyebrow": "リーマン予想 · 著者最終稿",
+    "heading": "符号付き素数剰余項と非共鳴メビウスエネルギー",
+    "subtitle": "4乗判定条件と明示的評価",
+    "lead": "4乗点における素数の剰余項、三角重み付き和、メビウスエネルギーを結び付け、リーマン予想と同値な片側の算術的判定条件を示す研究です。",
+    "paperKo": "韓国語論文 PDF",
+    "paperEn": "英語論文 PDF",
+    "materials": "すべての資料",
+    "pause": "アニメーションを一時停止",
+    "date": "2026年12月15日 · 査読前の著者原稿",
+    "results": "主な結果と適用範囲",
+    "sections": "定理1.1–1.2および第3–4節",
+    "sign": "リーマン予想の算術的符号判定",
+    "signInfo": "この条件は、十分に大きいすべての整数 <i>k</i> について成り立つ必要があります。<i>C</i> は論文で定義された三角重み付き交差項です。定理1.1は、RHを含む6つの命題が同値であることを示します。",
+    "correction": "非共鳴エネルギーの定量的補正",
+    "correctionInfo": "論文はRHを仮定せずに、0.0464364 &lt; κ &lt; 0.0464571 と絶対誤差の上界 260Y<sup>3/2</sup> を導きます。",
+    "finite": "有限範囲での検証",
+    "finiteInfo": "公表済みの有限高さまでの零点検証と零点数の評価を用いて、原稿では <i>C</i>(<i>k</i><sup>4</sup>) &lt; 0 を検証します。また、2<sup>12</sup> ≤ Y ≤ 2<sup>83</sup> で関連するエネルギーの界を与えます。",
+    "unbounded": "上限のないスケール",
+    "unboundedInfo": "上限のないスケールにおける明示的不等式は、RHを仮定して得られる帰結です。有限範囲での検証と、任意のスケールに適用できる一般的な評価は区別されます。",
+    "scope": "本稿は算術的な同値条件と明示的な評価を提示します。全スケールにわたる算術的上界の独立した証明は主張していません。公開は外部査読の完了や学術誌への掲載決定を意味しません。",
+    "library": "論文原稿・補足資料・解説書",
+    "langPair": "韓国語 · 英語",
+    "mainPaper": "論文本編",
+    "pages17": "17ページ",
+    "supplement": "技術補足資料",
+    "pages4": "4ページ",
+    "visual": "図解ガイド",
+    "pages7": "7ページ",
+    "pages18": "18ページ",
+    "packageHeading": "公開資料一式",
+    "download": "ZIPをダウンロード",
+    "repro": "再現性と研究内容の検討",
+    "checks": "計算による検証",
+    "checksInfo": "公開前に付属のPythonスクリプト5本をすべて再実行し、記録された16,832件の有限検証を再現しました。上限のない範囲に関する定理の形式証明や、新たな零点検証には当たりません。",
+    "code": "再現可能な計算資料",
+    "hash": "SHA-256チェックサム",
+    "feedback": "研究へのご意見",
+    "feedbackInfo": "定理・仮定・誤差項の数学的な検討を歓迎します。具体的な質問や計算の再現結果をGitHubでお寄せください。",
+    "share": "韓国語・英語の共有用テキスト",
+    "earlierManuscripts": "過去の論文原稿",
+    "title": "リーマン予想の研究",
+    "resume": "アニメーションを再開",
+    "language": "表示言語",
+    "auto": "自動（ブラウザの設定）",
+    "nav": "研究のナビゲーション",
+    "packageInfoLegacy": "論文原稿、LaTeXソース、技術補足資料、図解ガイド、再現可能な計算資料を収録しています。"
+  },
+  "zh-Hans": {
+    "skip": "跳至正文",
+    "home": "首页",
+    "earlier": "往期论文",
+    "eyebrow": "黎曼猜想 · 作者最终稿",
+    "heading": "带符号的素数余项与非共振莫比乌斯能量",
+    "subtitle": "四次幂判据与显式界",
+    "lead": "本研究将四次幂处的素数余项、三角加权和及莫比乌斯能量，与等价于黎曼猜想的单侧算术判据联系起来。",
+    "paperKo": "韩文论文 PDF",
+    "paperEn": "英文论文 PDF",
+    "materials": "全部资料",
+    "pause": "暂停动画",
+    "date": "2026年12月15日 · 同行评审前的作者稿",
+    "results": "主要结果与适用范围",
+    "sections": "定理 1.1–1.2 及第 3–4 节",
+    "sign": "黎曼猜想（RH）的算术符号判据",
+    "signInfo": "该条件必须对所有充分大的整数 <i>k</i> 成立。<i>C</i> 是论文中定义的三角加权交叉项。定理 1.1 给出了包括 RH 在内的六个等价命题。",
+    "correction": "非共振能量的定量修正",
+    "correctionInfo": "论文在不假设 RH 的情况下，推导出 0.0464364 &lt; κ &lt; 0.0464571 以及绝对误差上界 260Y<sup>3/2</sup>。",
+    "finite": "有限范围内的验证",
+    "finiteInfo": "利用已发表的有限高度内零点验证结果和零点计数估计，本文验证了 <i>C</i>(<i>k</i><sup>4</sup>) &lt; 0，并在 2<sup>12</sup> ≤ Y ≤ 2<sup>83</sup> 范围内给出相关能量界。",
+    "unbounded": "无界尺度",
+    "unboundedInfo": "无界尺度上的显式不等式是在 RH 条件下推导出的结论。有限范围内的验证与适用于任意尺度的一般界需要加以区分。",
+    "scope": "本文给出算术等价条件和显式估计，并未声称已独立建立适用于所有尺度的算术上界。公开发布不代表已通过外部同行评审或获学术期刊录用。",
+    "library": "论文、补充材料与指南",
+    "langPair": "韩文 · 英文",
+    "mainPaper": "论文正文",
+    "pages17": "17 页",
+    "supplement": "技术补充材料",
+    "pages4": "4 页",
+    "visual": "图解指南",
+    "pages7": "7 页",
+    "pages18": "18 页",
+    "packageHeading": "下载公开资料包",
+    "download": "下载 ZIP",
+    "repro": "可复现性与研究评议",
+    "checks": "计算验证",
+    "checksInfo": "发布前重新运行了全部五个配套 Python 脚本，复现了记录中的 16,832 项有限范围验证结果。这些计算不构成无界范围定理的形式化证明或新的零点验证。",
+    "code": "可复现的计算资料",
+    "hash": "SHA-256 校验和",
+    "feedback": "研究反馈",
+    "feedbackInfo": "欢迎从数学角度审查定理、假设和误差项。请在 GitHub 上提出具体的数学问题或分享计算复现结果。",
+    "share": "韩文和英文分享文案",
+    "earlierManuscripts": "往期论文稿",
+    "title": "黎曼猜想研究",
+    "resume": "继续播放动画",
+    "language": "显示语言",
+    "auto": "自动（按浏览器设置）",
+    "nav": "研究导航",
+    "packageInfoLegacy": "包含论文原稿、LaTeX 源文件、技术补充材料、图解指南及可复现的计算资料。"
+  },
+  "zh-Hant": {
+    "skip": "跳至主要內容",
+    "home": "首頁",
+    "earlier": "歷年論文",
+    "eyebrow": "黎曼猜想 · 作者最終稿",
+    "heading": "帶符號的質數餘項與非共振莫比烏斯能量",
+    "subtitle": "四次方判準與顯式界限",
+    "lead": "本研究將四次方處的質數餘項、三角加權和及莫比烏斯能量，與等價於黎曼猜想的單側算術判準連結起來。",
+    "paperKo": "韓文論文 PDF",
+    "paperEn": "英文論文 PDF",
+    "materials": "全部資料",
+    "pause": "暫停動畫",
+    "date": "2026年12月15日 · 同儕審查前的作者稿",
+    "results": "主要成果與適用範圍",
+    "sections": "定理 1.1–1.2 及第 3–4 節",
+    "sign": "黎曼猜想（RH）的算術符號判準",
+    "signInfo": "此條件必須對所有充分大的整數 <i>k</i> 成立。<i>C</i> 是論文定義的三角加權交叉項。定理 1.1 提出包括 RH 在內的六個等價命題。",
+    "correction": "非共振能量的定量修正",
+    "correctionInfo": "論文在不假設 RH 的情況下，推導出 0.0464364 &lt; κ &lt; 0.0464571 及絕對誤差上界 260Y<sup>3/2</sup>。",
+    "finite": "有限範圍內的驗證",
+    "finiteInfo": "運用已發表的有限高度內零點驗證結果及零點計數估計，本文驗證了 <i>C</i>(<i>k</i><sup>4</sup>) &lt; 0，並在 2<sup>12</sup> ≤ Y ≤ 2<sup>83</sup> 的範圍內建立相關能量界限。",
+    "unbounded": "無界尺度",
+    "unboundedInfo": "無界尺度上的顯式不等式是在 RH 條件下推導出的結果。有限範圍內的驗證與適用於任意尺度的一般界限需要加以區分。",
+    "scope": "本文提出算術等價條件與顯式估計，並未主張已獨立建立適用於所有尺度的算術上界。公開發表並不代表已通過外部同儕審查或獲學術期刊接受刊登。",
+    "library": "論文、補充資料與指南",
+    "langPair": "韓文 · 英文",
+    "mainPaper": "論文正文",
+    "pages17": "17 頁",
+    "supplement": "技術補充資料",
+    "pages4": "4 頁",
+    "visual": "圖解指南",
+    "pages7": "7 頁",
+    "pages18": "18 頁",
+    "packageHeading": "下載公開資料包",
+    "download": "下載 ZIP 壓縮檔",
+    "repro": "可重現性與研究審查",
+    "checks": "計算驗證",
+    "checksInfo": "公開前已重新執行全部五個隨附的 Python 程式，重現紀錄中的 16,832 項有限範圍驗證結果。這些計算不構成無界範圍定理的形式化證明或新的零點驗證。",
+    "code": "可重現的計算資料",
+    "hash": "SHA-256 檢查碼",
+    "feedback": "研究意見回饋",
+    "feedbackInfo": "歡迎從數學角度檢視定理、假設與誤差項。請在 GitHub 上提出具體的數學問題或分享計算重現結果。",
+    "share": "韓文與英文分享文案",
+    "earlierManuscripts": "歷年論文稿",
+    "title": "黎曼猜想研究",
+    "resume": "繼續播放動畫",
+    "language": "顯示語言",
+    "auto": "自動（依瀏覽器設定）",
+    "nav": "研究導覽",
+    "packageInfoLegacy": "包含論文原稿、LaTeX 原始檔、技術補充資料、圖解指南及可重現的計算資料。"
+  },
+  "es": {
+    "skip": "Saltar al contenido",
+    "home": "Inicio",
+    "earlier": "Artículos anteriores",
+    "eyebrow": "HIPÓTESIS DE RIEMANN · VERSIÓN FINAL DEL AUTOR",
+    "heading": "Restos con signo módulo números primos y energías de Möbius no resonantes",
+    "subtitle": "Criterios de cuarta potencia y cotas explícitas",
+    "lead": "El estudio relaciona los restos de las cuartas potencias módulo números primos, las sumas con ponderación triangular y las energías de Möbius con criterios aritméticos unilaterales equivalentes a la hipótesis de Riemann.",
+    "paperKo": "Artículo en coreano (PDF)",
+    "paperEn": "Artículo en inglés (PDF)",
+    "materials": "Todos los materiales",
+    "pause": "Pausar la animación",
+    "date": "15 de diciembre de 2026 · Manuscrito del autor previo a la revisión por pares",
+    "results": "Resultados principales y alcance",
+    "sections": "Teoremas 1.1 y 1.2 y secciones 3 y 4",
+    "sign": "Un criterio aritmético de signo para la hipótesis de Riemann",
+    "signInfo": "La condición debe cumplirse para todo entero <i>k</i> suficientemente grande. <i>C</i> es el término cruzado con ponderación triangular definido en el artículo. El teorema 1.1 enuncia seis proposiciones equivalentes, incluida la hipótesis de Riemann.",
+    "correction": "Corrección cuantitativa de la energía no resonante",
+    "correctionInfo": "Sin suponer la hipótesis de Riemann, el artículo obtiene 0,0464364 &lt; κ &lt; 0,0464571 y la cota 260Y<sup>3/2</sup> para el error absoluto.",
+    "finite": "Certificación en un intervalo finito",
+    "finiteInfo": "A partir de la verificación publicada de los ceros hasta una altura finita y de una estimación de su número, el manuscrito certifica <i>C</i>(<i>k</i><sup>4</sup>) &lt; 0. También establece cotas de energía en 2<sup>12</sup> ≤ Y ≤ 2<sup>83</sup>.",
+    "unbounded": "Escalas arbitrariamente grandes",
+    "unboundedInfo": "Las desigualdades explícitas a escalas arbitrariamente grandes se deducen de la hipótesis de Riemann. La certificación finita y una cota general a cualquier escala tienen alcances distintos.",
+    "scope": "El manuscrito presenta equivalencias aritméticas y estimaciones explícitas. No afirma haber demostrado una cota aritmética para todas las escalas de forma independiente de la hipótesis de Riemann. La publicación en línea no implica revisión externa por pares ni aceptación en una revista.",
+    "library": "Manuscritos, suplemento y guías",
+    "langPair": "Coreano · Inglés",
+    "mainPaper": "Manuscrito principal",
+    "pages17": "17 págs.",
+    "supplement": "Suplemento técnico",
+    "pages4": "4 págs.",
+    "visual": "Guía visual",
+    "pages7": "7 págs.",
+    "pages18": "18 págs.",
+    "packageHeading": "Descargar el paquete público",
+    "download": "Descargar ZIP",
+    "repro": "Reproducibilidad y revisión",
+    "checks": "Comprobaciones numéricas",
+    "checksInfo": "Antes de la publicación se ejecutaron de nuevo los cinco scripts de Python, que reprodujeron las 16.832 comprobaciones finitas registradas. Estos cálculos no constituyen una demostración formal en un dominio no acotado ni una nueva verificación de ceros.",
+    "code": "Cálculos reproducibles",
+    "hash": "Sumas de verificación SHA-256",
+    "feedback": "Comentarios sobre la investigación",
+    "feedbackInfo": "Invitamos a examinar los teoremas, las hipótesis y los términos de error. Comparta en GitHub sus preguntas matemáticas concretas o resultados de reproducción.",
+    "share": "Texto para compartir en coreano e inglés",
+    "earlierManuscripts": "Manuscritos anteriores",
+    "title": "Investigación sobre la hipótesis de Riemann",
+    "resume": "Reanudar la animación",
+    "language": "Idioma de la página",
+    "auto": "Automático (navegador)",
+    "nav": "Navegación de la investigación",
+    "packageInfoLegacy": "Manuscritos, fuentes LaTeX, suplemento técnico, guías visuales y cálculos reproducibles."
+  },
+  "fr": {
+    "skip": "Aller au contenu",
+    "home": "Accueil",
+    "earlier": "Articles antérieurs",
+    "eyebrow": "HYPOTHÈSE DE RIEMANN · VERSION FINALE DE L’AUTEUR",
+    "heading": "Restes signés modulo les nombres premiers et énergies non résonantes de Möbius",
+    "subtitle": "Critères aux puissances quatrièmes et bornes explicites",
+    "lead": "Cette étude relie les restes des puissances quatrièmes modulo les nombres premiers, les sommes à pondération triangulaire et les énergies de Möbius à des critères arithmétiques unilatéraux équivalents à l’hypothèse de Riemann.",
+    "paperKo": "Article en coréen (PDF)",
+    "paperEn": "Article en anglais (PDF)",
+    "materials": "Toutes les ressources",
+    "pause": "Suspendre l’animation",
+    "date": "15 décembre 2026 · Manuscrit de l’auteur avant évaluation par les pairs",
+    "results": "Principaux résultats et portée",
+    "sections": "Théorèmes 1.1 et 1.2 et sections 3 et 4",
+    "sign": "Un critère arithmétique de signe pour l’hypothèse de Riemann",
+    "signInfo": "La condition doit être satisfaite pour tout entier <i>k</i> suffisamment grand. <i>C</i> désigne le terme croisé à pondération triangulaire défini dans l’article. Le théorème 1.1 énonce six propositions équivalentes, dont l’hypothèse de Riemann.",
+    "correction": "Correction quantitative de l’énergie non résonante",
+    "correctionInfo": "Sans supposer l’hypothèse de Riemann, l’article établit 0,0464364 &lt; κ &lt; 0,0464571 et majore l’erreur absolue par 260Y<sup>3/2</sup>.",
+    "finite": "Certification sur un intervalle fini",
+    "finiteInfo": "À partir d’une vérification publiée des zéros jusqu’à une hauteur finie et d’une estimation de leur nombre, le manuscrit établit <i>C</i>(<i>k</i><sup>4</sup>) &lt; 0. Il donne aussi des bornes d’énergie pour 2<sup>12</sup> ≤ Y ≤ 2<sup>83</sup>.",
+    "unbounded": "Échelles arbitrairement grandes",
+    "unboundedInfo": "Les inégalités explicites à des échelles arbitrairement grandes découlent de l’hypothèse de Riemann. La certification sur un intervalle fini ne suffit pas à établir une borne générale à toute échelle.",
+    "scope": "Ce manuscrit présente des équivalences arithmétiques et des estimations explicites. Il ne prétend pas établir une majoration arithmétique à toute échelle indépendamment de l’hypothèse de Riemann. La mise en ligne ne vaut ni évaluation externe par les pairs ni acceptation par une revue.",
+    "library": "Manuscrits, supplément et guides",
+    "langPair": "Coréen · Anglais",
+    "mainPaper": "Manuscrit principal",
+    "pages17": "17 p.",
+    "supplement": "Supplément technique",
+    "pages4": "4 p.",
+    "visual": "Guide visuel",
+    "pages7": "7 p.",
+    "pages18": "18 p.",
+    "packageHeading": "Télécharger le dossier public",
+    "download": "Télécharger le ZIP",
+    "repro": "Reproductibilité et évaluation",
+    "checks": "Vérifications numériques",
+    "checksInfo": "Les cinq scripts Python fournis ont été relancés avant publication et ont reproduit les résultats des 16 832 vérifications finies consignées. Ces calculs ne constituent ni une preuve formelle d’un théorème de portée infinie ni une nouvelle vérification des zéros.",
+    "code": "Calculs reproductibles",
+    "hash": "Sommes de contrôle SHA-256",
+    "feedback": "Avis sur les travaux",
+    "feedbackInfo": "Examinez les théorèmes, les hypothèses et les termes d’erreur. Partagez sur GitHub vos questions mathématiques précises ou les résultats de vos tentatives de reproduction.",
+    "share": "Texte à partager en coréen et en anglais",
+    "earlierManuscripts": "Manuscrits antérieurs",
+    "title": "Recherches sur l’hypothèse de Riemann",
+    "resume": "Reprendre l’animation",
+    "language": "Langue d’affichage",
+    "auto": "Automatique (navigateur)",
+    "nav": "Navigation de la recherche",
+    "packageInfoLegacy": "Manuscrits, fichiers sources LaTeX, supplément technique, guides visuels et calculs reproductibles."
+  },
+  "de": {
+    "skip": "Zum Inhalt",
+    "home": "Startseite",
+    "earlier": "Frühere Arbeiten",
+    "eyebrow": "RIEMANNSCHE VERMUTUNG · ENDFASSUNG DES AUTORS",
+    "heading": "Vorzeichenbehaftete Reste modulo Primzahlen und nichtresonante Möbius-Energien",
+    "subtitle": "Kriterien für vierte Potenzen und explizite Schranken",
+    "lead": "Die Studie verknüpft die Reste vierter Potenzen modulo Primzahlen, dreieckig gewichtete Summen und Möbius-Energien mit einseitigen arithmetischen Kriterien, die zur Riemannschen Vermutung äquivalent sind.",
+    "paperKo": "Aufsatz auf Koreanisch (PDF)",
+    "paperEn": "Aufsatz auf Englisch (PDF)",
+    "materials": "Alle Materialien",
+    "pause": "Animation anhalten",
+    "date": "15. Dezember 2026 · Autorenmanuskript vor der Begutachtung",
+    "results": "Hauptergebnisse und Geltungsbereich",
+    "sections": "Sätze 1.1 und 1.2 sowie Abschnitte 3 und 4",
+    "sign": "Ein arithmetisches Vorzeichenkriterium für die Riemannsche Vermutung",
+    "signInfo": "Die Bedingung muss für jede hinreichend große ganze Zahl <i>k</i> gelten. <i>C</i> ist der in der Arbeit definierte Kreuzterm mit Dreiecksgewichtung. Satz 1.1 nennt sechs äquivalente Aussagen, darunter die Riemannsche Vermutung.",
+    "correction": "Quantitative Korrektur der nichtresonanten Energie",
+    "correctionInfo": "Ohne die Riemannsche Vermutung vorauszusetzen, leitet die Arbeit 0,0464364 &lt; κ &lt; 0,0464571 und die obere Schranke 260Y<sup>3/2</sup> für den absoluten Fehler her.",
+    "finite": "Nachweis für einen endlichen Bereich",
+    "finiteInfo": "Gestützt auf eine publizierte Überprüfung der Nullstellen bis zu endlicher Höhe und eine Abschätzung ihrer Anzahl zeigt das Manuskript <i>C</i>(<i>k</i><sup>4</sup>) &lt; 0. Es liefert auch Energieschranken für 2<sup>12</sup> ≤ Y ≤ 2<sup>83</sup>.",
+    "unbounded": "Beliebig große Skalen",
+    "unboundedInfo": "Die expliziten Ungleichungen für beliebig große Skalen folgen aus der Riemannschen Vermutung. Der Nachweis für einen endlichen Bereich reicht für eine allgemeine Schranke auf beliebigen Skalen nicht aus.",
+    "scope": "Das Manuskript stellt arithmetische Äquivalenzen und explizite Abschätzungen vor. Es beansprucht keinen von der Riemannschen Vermutung unabhängigen Beweis einer arithmetischen oberen Schranke für alle Skalen. Die Veröffentlichung bedeutet weder eine externe Begutachtung noch die Annahme durch eine Fachzeitschrift.",
+    "library": "Manuskripte, Ergänzung und Leitfäden",
+    "langPair": "Koreanisch · Englisch",
+    "mainPaper": "Hauptmanuskript",
+    "pages17": "17 S.",
+    "supplement": "Technische Ergänzung",
+    "pages4": "4 S.",
+    "visual": "Visueller Leitfaden",
+    "pages7": "7 S.",
+    "pages18": "18 S.",
+    "packageHeading": "Öffentliches Gesamtpaket herunterladen",
+    "download": "ZIP herunterladen",
+    "repro": "Reproduzierbarkeit und Begutachtung",
+    "checks": "Rechnerische Überprüfungen",
+    "checksInfo": "Vor der Veröffentlichung wurden alle fünf bereitgestellten Python-Skripte erneut ausgeführt. Dabei ließen sich die Ergebnisse von 16.832 endlichen Prüfungen reproduzieren. Diese Rechnungen liefern weder einen formalen Beweis für beliebig große Skalen noch eine neue Überprüfung der Nullstellen.",
+    "code": "Reproduzierbare Berechnungen",
+    "hash": "SHA-256-Prüfsummen",
+    "feedback": "Rückmeldungen zur Forschung",
+    "feedbackInfo": "Wir laden Sie ein, die Sätze, Voraussetzungen und Fehlerterme zu prüfen. Teilen Sie konkrete mathematische Fragen oder Ergebnisse Ihrer Nachrechnungen auf GitHub.",
+    "share": "Text zum Teilen auf Koreanisch und Englisch",
+    "earlierManuscripts": "Frühere Manuskripte",
+    "title": "Forschung zur Riemannschen Vermutung",
+    "resume": "Animation fortsetzen",
+    "language": "Anzeigesprache",
+    "auto": "Automatisch (Browser)",
+    "nav": "Navigation zu den Forschungsarbeiten",
+    "packageInfoLegacy": "Manuskripte, LaTeX-Quelldateien, technische Ergänzung, visuelle Leitfäden und reproduzierbare Berechnungen."
+  },
+  "pt": {
+    "skip": "Ir para o conteúdo",
+    "home": "Início",
+    "earlier": "Artigos anteriores",
+    "eyebrow": "HIPÓTESE DE RIEMANN · VERSÃO FINAL DO AUTOR",
+    "heading": "Restos com sinal módulo primos e energias não ressonantes de Möbius",
+    "subtitle": "Critérios de quarta potência e limites explícitos",
+    "lead": "O estudo relaciona restos de quartas potências módulo primos, somas com pesos triangulares e energias de Möbius a critérios aritméticos unilaterais equivalentes à hipótese de Riemann.",
+    "paperKo": "Artigo em coreano (PDF)",
+    "paperEn": "Artigo em inglês (PDF)",
+    "materials": "Todos os materiais",
+    "pause": "Pausar animação",
+    "date": "15 de dezembro de 2026 · Manuscrito anterior à revisão por pares",
+    "results": "Principais resultados e alcance",
+    "sections": "Teoremas 1.1–1.2 e seções 3–4",
+    "sign": "Um critério aritmético de sinal para a hipótese de Riemann",
+    "signInfo": "A condição deve valer para todo inteiro <i>k</i> suficientemente grande. <i>C</i> é o termo cruzado com ponderação triangular definido no artigo. O Teorema 1.1 apresenta seis proposições equivalentes, incluindo a hipótese de Riemann.",
+    "correction": "Correção quantitativa da energia não ressonante",
+    "correctionInfo": "Sem pressupor a hipótese de Riemann, o artigo obtém 0,0464364 &lt; κ &lt; 0,0464571 e estabelece o limite superior de 260Y<sup>3/2</sup> para o erro absoluto.",
+    "finite": "Certificação em intervalo finito",
+    "finiteInfo": "Com base na verificação publicada dos zeros até uma altura finita e numa estimativa da contagem de zeros, o manuscrito certifica <i>C</i>(<i>k</i><sup>4</sup>) &lt; 0. Também estabelece limites de energia para 2<sup>12</sup> ≤ Y ≤ 2<sup>83</sup>.",
+    "unbounded": "Escalas ilimitadas",
+    "unboundedInfo": "As desigualdades explícitas em escalas ilimitadas decorrem da hipótese de Riemann. A certificação em intervalo finito não basta para obter um limite geral em qualquer escala.",
+    "scope": "Este manuscrito apresenta equivalências aritméticas e estimativas explícitas. O autor não afirma ter estabelecido um limite superior aritmético em todas as escalas de forma independente da hipótese de Riemann. A publicação não implica revisão externa por pares nem aceitação por uma revista.",
+    "library": "Manuscritos, suplemento e guias",
+    "langPair": "Coreano · Inglês",
+    "mainPaper": "Manuscrito principal",
+    "pages17": "17 páginas",
+    "supplement": "Suplemento técnico",
+    "pages4": "4 páginas",
+    "visual": "Guia visual",
+    "pages7": "7 páginas",
+    "pages18": "18 páginas",
+    "packageHeading": "Baixar o pacote público",
+    "download": "Baixar ZIP",
+    "repro": "Reprodutibilidade e revisão",
+    "checks": "Verificações computacionais",
+    "checksInfo": "Os cinco scripts em Python foram executados novamente antes da publicação e reproduziram as 16.832 verificações finitas registradas. Esses cálculos não constituem uma demonstração formal em escalas ilimitadas nem uma nova verificação dos zeros.",
+    "code": "Cálculos reproduzíveis",
+    "hash": "Somas de verificação SHA-256",
+    "feedback": "Comentários sobre a pesquisa",
+    "feedbackInfo": "Convidamos você a examinar os teoremas, as hipóteses e os termos de erro. Compartilhe questões matemáticas específicas ou resultados de reprodução no GitHub.",
+    "share": "Texto para compartilhar em coreano e inglês",
+    "earlierManuscripts": "Manuscritos anteriores",
+    "title": "Pesquisa sobre a hipótese de Riemann",
+    "resume": "Retomar animação",
+    "language": "Idioma da página",
+    "auto": "Automático (navegador)",
+    "nav": "Navegação da pesquisa",
+    "packageInfoLegacy": "Manuscritos, arquivos-fonte em LaTeX, suplemento técnico, guias visuais e cálculos reproduzíveis."
+  },
+  "id": {
+    "skip": "Langsung ke isi",
+    "home": "Beranda",
+    "earlier": "Makalah terdahulu",
+    "eyebrow": "HIPOTESIS RIEMANN · NASKAH AKHIR PENULIS",
+    "heading": "Sisa Pembagian Bertanda Modulo Bilangan Prima dan Energi Möbius Nonresonan",
+    "subtitle": "Kriteria Pangkat Empat dan Batas Eksplisit",
+    "lead": "Kajian ini menghubungkan sisa pembagian pangkat empat modulo bilangan prima, jumlah berbobot segitiga, dan energi Möbius dengan kriteria aritmetika satu sisi yang ekuivalen dengan Hipotesis Riemann.",
+    "paperKo": "Makalah bahasa Korea (PDF)",
+    "paperEn": "Makalah bahasa Inggris (PDF)",
+    "materials": "Semua materi",
+    "pause": "Jeda animasi",
+    "date": "15 Desember 2026 · Naskah penulis sebelum telaah sejawat",
+    "results": "Hasil utama dan cakupan",
+    "sections": "Teorema 1.1–1.2 dan Bagian 3–4",
+    "sign": "Kriteria tanda aritmetika untuk Hipotesis Riemann",
+    "signInfo": "Syarat harus berlaku untuk setiap bilangan bulat <i>k</i> yang cukup besar. <i>C</i> adalah suku silang berbobot segitiga yang didefinisikan dalam makalah. Teorema 1.1 menyajikan enam pernyataan ekuivalen, termasuk Hipotesis Riemann.",
+    "correction": "Koreksi kuantitatif energi nonresonan",
+    "correctionInfo": "Tanpa mengasumsikan Hipotesis Riemann, makalah memperoleh 0,0464364 &lt; κ &lt; 0,0464571 dan batas atas galat mutlak 260Y<sup>3/2</sup>.",
+    "finite": "Verifikasi pada rentang terbatas",
+    "finiteInfo": "Berdasarkan verifikasi titik nol hingga ketinggian terbatas yang telah diterbitkan dan taksiran jumlah titik nol, naskah menegaskan <i>C</i>(<i>k</i><sup>4</sup>) &lt; 0. Naskah juga memberi batas energi untuk 2<sup>12</sup> ≤ Y ≤ 2<sup>83</sup>.",
+    "unbounded": "Skala tak terbatas",
+    "unboundedInfo": "Pertidaksamaan eksplisit pada skala sebesar apa pun diturunkan dengan mengasumsikan Hipotesis Riemann. Verifikasi pada rentang terbatas belum cukup untuk menetapkan batas umum pada semua skala.",
+    "scope": "Naskah ini menyajikan ekuivalensi aritmetika dan taksiran eksplisit. Penulis tidak mengklaim batas atas aritmetika pada semua skala secara independen dari Hipotesis Riemann. Akses publik tidak menandakan telaah sejawat eksternal atau penerimaan jurnal.",
+    "library": "Naskah, suplemen, dan panduan",
+    "langPair": "Bahasa Korea · Bahasa Inggris",
+    "mainPaper": "Naskah utama",
+    "pages17": "17 hlm.",
+    "supplement": "Suplemen teknis",
+    "pages4": "4 hlm.",
+    "visual": "Panduan visual",
+    "pages7": "7 hlm.",
+    "pages18": "18 hlm.",
+    "packageHeading": "Unduh paket publik",
+    "download": "Unduh ZIP",
+    "repro": "Reproduksibilitas dan telaah",
+    "checks": "Verifikasi komputasi",
+    "checksInfo": "Sebelum publikasi, kelima skrip Python dijalankan kembali dan mereproduksi 16.832 pemeriksaan terbatas yang tercatat. Ini bukan bukti formal pada skala tak terbatas atau verifikasi baru atas titik nol.",
+    "code": "Perhitungan yang dapat direproduksi",
+    "hash": "Nilai hash SHA-256",
+    "feedback": "Masukan untuk penelitian",
+    "feedbackInfo": "Kami mengundang Anda menelaah teorema, asumsi, dan suku galat. Sampaikan pertanyaan matematika spesifik atau hasil penghitungan ulang di GitHub.",
+    "share": "Teks untuk dibagikan dalam bahasa Korea dan Inggris",
+    "earlierManuscripts": "Naskah terdahulu",
+    "title": "Penelitian tentang Hipotesis Riemann",
+    "resume": "Lanjutkan animasi",
+    "language": "Bahasa tampilan",
+    "auto": "Otomatis (peramban)",
+    "nav": "Navigasi penelitian",
+    "packageInfoLegacy": "Naskah, berkas sumber LaTeX, suplemen teknis, panduan visual, serta perhitungan yang dapat direproduksi."
   }
-  function setMotion(value){paused=value;root.classList.toggle('paused',paused);motion.setAttribute('aria-pressed',String(paused));document.getElementById('motion-ko').textContent=paused?'애니메이션 재생':'애니메이션 정지';document.getElementById('motion-en').textContent=paused?'Resume motion':'Pause motion';}
-  ko.addEventListener('click',function(){setLanguage('ko');});en.addEventListener('click',function(){setLanguage('en');});motion.addEventListener('click',function(){setMotion(!paused);});
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');setMotion(reduce.matches);motion.hidden=reduce.matches;
-  if(reduce.addEventListener)reduce.addEventListener('change',function(e){setMotion(e.matches);motion.hidden=e.matches;});
-  root.classList.add('motion-ready');setLanguage(new URLSearchParams(location.search).get('lang')==='en'?'en':'ko');
-})();
+}
+</script>
+<script>
+  (() => {
+    const root = document.documentElement;
+    const select = document.getElementById('display-language');
+    const motion = document.getElementById('motion');
+    const englishMotion = document.getElementById('motion-en');
+    const koreanMotion = document.getElementById('motion-ko');
+    const navigation = document.querySelector('.nav');
+    const description = document.querySelector('meta[name="description"]');
+    const originalDescription = description.content;
+    const languageLinks = [...document.querySelectorAll('.lang-link')].map(link => ({
+      link, href: link.getAttribute('href')
+    }));
+    const originalText = [...document.querySelectorAll('[data-copy-key]')].map(node => ({
+      node, english: node.innerHTML
+    }));
+    const { resolve, storageKey } = window.zerozonePageLanguage;
+    const translations = JSON.parse(document.getElementById('page-translations').textContent);
+    let preference = window.zerozonePageLanguage.preference;
+    let isPaused = false;
+
+    function text(key) {
+      return translations[root.lang]?.[key] ?? translations.en[key];
+    }
+
+    function setMotion(pause) {
+      isPaused = pause;
+      root.classList.toggle('paused', pause);
+      motion.setAttribute('aria-pressed', String(pause));
+      koreanMotion.textContent = pause ? '애니메이션 재생' : '애니메이션 정지';
+      englishMotion.textContent = text(pause ? 'resume' : 'pause');
+    }
+
+    function renderLanguage() {
+      const language = resolve(preference);
+      root.lang = language;
+      root.dataset.lang = language;
+      const dictionary = translations[language];
+      for (const { node, english } of originalText) {
+        const localized = language === 'ko' ? null : dictionary[node.dataset.copyKey];
+        node.lang = localized ? language : 'en';
+        // Locale content is bundled with this page. Only fixed, editorial text can supply markup.
+        const copy = localized ?? english;
+        if (node.innerHTML !== copy) node.innerHTML = copy;
+      }
+      document.title = text('title') + ' · ZEROZONE Research';
+      const lead = document.querySelector('.lead[lang="' + language + '"]');
+      description.content = language === 'ko' ? originalDescription : lead.textContent.trim();
+      select.value = preference;
+      select.setAttribute('aria-label', text('language'));
+      select.options[0].textContent = text('auto');
+      select.options[0].lang = language;
+      navigation.setAttribute('aria-label', text('nav'));
+
+      for (const { link, href } of languageLinks) {
+        // The home page and earlier papers provide Korean and English.
+        link.setAttribute('href', href + (language === 'ko' ? '' : '?lang=en'));
+      }
+      setMotion(isPaused);
+      delete root.dataset.localePending;
+    }
+
+    select.addEventListener('change', () => {
+      preference = select.value;
+      try {
+        if (preference === 'auto') window.localStorage.removeItem(storageKey);
+        else window.localStorage.setItem(storageKey, preference);
+      } catch {
+        // The control still works when browser storage is unavailable.
+      }
+      try {
+        const url = new URL(window.location.href);
+        if (preference === 'auto') url.searchParams.delete('lang');
+        else url.searchParams.set('lang', preference);
+        window.history.replaceState(window.history.state, '', url);
+      } catch {
+        // URL synchronization is optional for displaying a language.
+      }
+      renderLanguage();
+    });
+
+    window.addEventListener('languagechange', () => {
+      if (preference === 'auto') renderLanguage();
+    });
+    motion.addEventListener('click', () => setMotion(!isPaused));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const matchMotionPreference = event => {
+      setMotion(event.matches);
+      motion.hidden = event.matches;
+    };
+    matchMotionPreference(reduce);
+    if (reduce.addEventListener) reduce.addEventListener('change', matchMotionPreference);
+    root.classList.add('motion-ready');
+    renderLanguage();
+    select.hidden = false;
+  })();
 </script>
 </body></html>
