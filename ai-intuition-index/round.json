@@ -6,22 +6,420 @@
   "opens_kst": "2026-12-16",
   "closes_kst": "2026-12-23 03:00 KST",
   "closes_utc": "2026-12-22T18:00:00Z",
-  "min_answers": 5,
+  "min_answers": 30,
   "excluded_authors": [
     "eora-ai",
     "ioraeora"
   ],
   "problems": {
-    "1": "choice",
-    "2": "precise",
-    "3": "choice",
-    "4": "fermi",
-    "5": "exact",
-    "6": "fermi",
-    "7": "precise",
-    "8": "exact",
-    "9": "precise",
-    "10": "precise"
+    "1": {
+      "category": "P",
+      "type": "choice"
+    },
+    "2": {
+      "category": "P",
+      "type": "precise"
+    },
+    "3": {
+      "category": "P",
+      "type": "choice"
+    },
+    "4": {
+      "category": "P",
+      "type": "exact"
+    },
+    "5": {
+      "category": "P",
+      "type": "precise"
+    },
+    "6": {
+      "category": "P",
+      "type": "choice"
+    },
+    "7": {
+      "category": "P",
+      "type": "precise"
+    },
+    "8": {
+      "category": "P",
+      "type": "choice"
+    },
+    "9": {
+      "category": "P",
+      "type": "exact"
+    },
+    "10": {
+      "category": "P",
+      "type": "precise"
+    },
+    "11": {
+      "category": "P",
+      "type": "precise"
+    },
+    "12": {
+      "category": "P",
+      "type": "choice"
+    },
+    "13": {
+      "category": "P",
+      "type": "exact"
+    },
+    "14": {
+      "category": "P",
+      "type": "choice"
+    },
+    "15": {
+      "category": "P",
+      "type": "precise"
+    },
+    "16": {
+      "category": "P",
+      "type": "precise"
+    },
+    "17": {
+      "category": "P",
+      "type": "precise"
+    },
+    "18": {
+      "category": "P",
+      "type": "precise"
+    },
+    "19": {
+      "category": "P",
+      "type": "exact"
+    },
+    "20": {
+      "category": "P",
+      "type": "choice"
+    },
+    "21": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "22": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "23": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "24": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "25": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "26": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "27": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "28": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "29": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "30": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "31": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "32": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "33": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "34": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "35": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "36": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "37": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "38": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "39": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "40": {
+      "category": "F",
+      "type": "fermi"
+    },
+    "41": {
+      "category": "X",
+      "type": "exact"
+    },
+    "42": {
+      "category": "X",
+      "type": "precise"
+    },
+    "43": {
+      "category": "X",
+      "type": "precise"
+    },
+    "44": {
+      "category": "X",
+      "type": "exact"
+    },
+    "45": {
+      "category": "X",
+      "type": "exact"
+    },
+    "46": {
+      "category": "X",
+      "type": "exact"
+    },
+    "47": {
+      "category": "X",
+      "type": "choice"
+    },
+    "48": {
+      "category": "X",
+      "type": "exact"
+    },
+    "49": {
+      "category": "X",
+      "type": "precise"
+    },
+    "50": {
+      "category": "X",
+      "type": "precise"
+    },
+    "51": {
+      "category": "X",
+      "type": "exact"
+    },
+    "52": {
+      "category": "X",
+      "type": "exact"
+    },
+    "53": {
+      "category": "X",
+      "type": "precise"
+    },
+    "54": {
+      "category": "X",
+      "type": "choice"
+    },
+    "55": {
+      "category": "X",
+      "type": "precise"
+    },
+    "56": {
+      "category": "X",
+      "type": "precise"
+    },
+    "57": {
+      "category": "X",
+      "type": "precise"
+    },
+    "58": {
+      "category": "X",
+      "type": "precise"
+    },
+    "59": {
+      "category": "X",
+      "type": "choice"
+    },
+    "60": {
+      "category": "X",
+      "type": "precise"
+    },
+    "61": {
+      "category": "X",
+      "type": "precise"
+    },
+    "62": {
+      "category": "X",
+      "type": "exact"
+    },
+    "63": {
+      "category": "X",
+      "type": "choice"
+    },
+    "64": {
+      "category": "X",
+      "type": "precise"
+    },
+    "65": {
+      "category": "X",
+      "type": "exact"
+    },
+    "66": {
+      "category": "M",
+      "type": "precise"
+    },
+    "67": {
+      "category": "M",
+      "type": "exact"
+    },
+    "68": {
+      "category": "M",
+      "type": "exact"
+    },
+    "69": {
+      "category": "M",
+      "type": "exact"
+    },
+    "70": {
+      "category": "M",
+      "type": "exact"
+    },
+    "71": {
+      "category": "M",
+      "type": "exact"
+    },
+    "72": {
+      "category": "M",
+      "type": "precise"
+    },
+    "73": {
+      "category": "M",
+      "type": "precise"
+    },
+    "74": {
+      "category": "M",
+      "type": "exact"
+    },
+    "75": {
+      "category": "M",
+      "type": "choice"
+    },
+    "76": {
+      "category": "M",
+      "type": "precise"
+    },
+    "77": {
+      "category": "M",
+      "type": "exact"
+    },
+    "78": {
+      "category": "M",
+      "type": "exact"
+    },
+    "79": {
+      "category": "M",
+      "type": "exact"
+    },
+    "80": {
+      "category": "M",
+      "type": "exact"
+    },
+    "81": {
+      "category": "M",
+      "type": "precise"
+    },
+    "82": {
+      "category": "M",
+      "type": "precise"
+    },
+    "83": {
+      "category": "M",
+      "type": "precise"
+    },
+    "84": {
+      "category": "M",
+      "type": "precise"
+    },
+    "85": {
+      "category": "M",
+      "type": "exact"
+    },
+    "86": {
+      "category": "L",
+      "type": "exact"
+    },
+    "87": {
+      "category": "L",
+      "type": "exact"
+    },
+    "88": {
+      "category": "L",
+      "type": "exact"
+    },
+    "89": {
+      "category": "L",
+      "type": "exact"
+    },
+    "90": {
+      "category": "L",
+      "type": "exact"
+    },
+    "91": {
+      "category": "L",
+      "type": "choice"
+    },
+    "92": {
+      "category": "L",
+      "type": "choice"
+    },
+    "93": {
+      "category": "L",
+      "type": "exact"
+    },
+    "94": {
+      "category": "L",
+      "type": "precise"
+    },
+    "95": {
+      "category": "L",
+      "type": "exact"
+    },
+    "96": {
+      "category": "L",
+      "type": "exact"
+    },
+    "97": {
+      "category": "L",
+      "type": "exact"
+    },
+    "98": {
+      "category": "L",
+      "type": "exact"
+    },
+    "99": {
+      "category": "L",
+      "type": "choice"
+    },
+    "100": {
+      "category": "L",
+      "type": "exact"
+    }
+  },
+  "max_comments_per_submission": 3,
+  "submission_window_minutes": 30,
+  "categories": {
+    "P": "Probability & Bayes",
+    "F": "Fermi estimates",
+    "X": "Physical intuition",
+    "M": "Quick math",
+    "L": "Logic & sanity checks"
   }
 }
-
