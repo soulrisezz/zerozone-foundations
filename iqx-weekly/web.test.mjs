@@ -55,3 +55,9 @@ test('Rankings use anonymous cross-origin reads and treat names as text',()=>{
 test('Official Python participant file matches the displayed checksum',()=>{
  assert.ok(load('iqx-weekly/agent.html').includes(createHash('sha256').update(load('iqx-weekly/iqx_agent.py')).digest('hex')))
 })
+test('Member and timed-play requests retain their origin without sharing URL paths',()=>{
+ for (const html of [member,load('iqx-weekly/play.html')]) {
+  assert.match(html,/fetch\([^\n]+method:[^\n]+'POST'[^\n]+credentials:'same-origin',referrerPolicy:'strict-origin'/)
+ }
+ assert.match(exam,/referrerPolicy:'strict-origin'/)
+})

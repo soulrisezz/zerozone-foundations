@@ -164,7 +164,7 @@ async function api(path,data){
  try{
   const headers={'X-IQX':'1','Accept':'application/json'};
   if(data)headers['Content-Type']='application/json';
-  const r=await fetch('/api/'+path,{method:data?'POST':'GET',cache:'no-store',credentials:'same-origin',redirect:'error',headers,body:data?JSON.stringify(data):undefined,signal:controller.signal});
+  const r=await fetch('/api/'+path,{method:data?'POST':'GET',cache:'no-store',credentials:'same-origin',referrerPolicy:'strict-origin',redirect:'error',headers,body:data?JSON.stringify(data):undefined,signal:controller.signal});
   const res=await r.json();
   if(!r.ok)throw Object.assign(new Error(res.error?.message||'요청을 완료하지 못했습니다.'),{known:true,status:r.status});
   return res;
