@@ -1,4 +1,4 @@
-/*! IQX Weekly 3.2 · © 2026 윤종석 · ZEROZONE · No unauthorized redistribution. */
+/*! SPARK Q 4.1 · IQX Weekly · © 2026 윤종석 · ZEROZONE · No unauthorized redistribution. */
 // Run with Node.js 24. Synthetic in-memory data only. No network, accounts or external packages.
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -39,7 +39,8 @@ test('KST Monday 09:00 and the ISO year boundary', () => {
 test('read filters accept only human/AI, 30/300, and positive page numbers', () => {
   assert.deepEqual(query(''), {track:'human', n:30, page:1})
   assert.deepEqual(query('track=ai&n=300&page=2'), {track:'ai', n:300, page:2})
-  for (const text of ['n=60','n=30&n=300','track=other','page=-1','page=1.5','week=2024-W01'])
+  for (const text of ['n=60','n=30&n=300','track=other','page=-1','page=1.5','week=2024-W01',
+    'page=0','page=1&page=2','page_size=20','name=participant1'])
     assert.equal(query(text), null)
 })
 test('exclude private, ineligible, inactive, previous-week and nonmatching entries before ranking', async t => {
@@ -66,11 +67,36 @@ test('exclude private, ineligible, inactive, previous-week and nonmatching entri
 test('pagination keeps global positions and owner labels only on identified reads', async t => {
   const {db, record, close} = fixture()
   t.after(close)
+  assert.equal(PAGE_SIZE, 10)
   for (let i = 1; i <= PAGE_SIZE + 1; i++) record(i, 100 - i)
-  const last = await readBoard(db, now, query('page=2'), 'owner21')
-  assert.equal(last.total, 21)
+  const first = await readBoard(db, now, query(''))
+  assert.equal(first.page_size, 10)
+  assert.equal(first.entries.length, 10)
+  const last = await readBoard(db, now, query('page=2'), 'owner11')
+  assert.equal(last.total, 11)
+  assert.equal(last.page_size, 10)
   assert.equal(last.entries.length, 1)
-  assert.equal(last.entries[0].rank, 21)
+  assert.equal(last.entries[0].rank, 11)
   assert.equal(last.entries[0].mine, true)
   assert.equal((await readBoard(db, now, query('page=2'))).entries[0].mine, false)
+  assert.deepEqual((await readBoard(db, now, query('page=3'))).entries, [])
+})
+test('a rounded-score tie across a ten-person boundary stays tied without duplicating a row', async t => {
+  const {db, record, close} = fixture()
+  t.after(close)
+  const options = {round: '2026-W51-ai-300'}
+  for (let i = 1; i <= 20; i++) record(i, i === 10 ? 90.04 : i === 11 ? 90.01 : 100 - i, options)
+  const read = page => readBoard(db, now, query('track=ai&n=300&page=' + page))
+  const first = await read(1), second = await read(2)
+  assert.equal(first.total, 20)
+  assert.equal(second.total, 20)
+  assert.equal(first.entries.length, 10)
+  assert.equal(second.entries.length, 10)
+  assert.equal(first.entries.at(-1).rank, 10)
+  assert.equal(second.entries[0].rank, 10)
+  assert.equal(second.entries[1].rank, 12)
+  assert.deepEqual([...first.entries,...second.entries].map(row => row.name),
+    Array.from({length:20}, (_,i) => 'participant' + (i+1)))
+  assert.deepEqual((await read(2)).entries, second.entries)
+  assert.deepEqual((await read(3)).entries, [])
 })

@@ -1,4 +1,4 @@
-/*! SPARK Q 4.0 · IQX · © 2026 윤종석 · ZEROZONE · 개인 비상업적 사용, 무단 재배포 금지. LICENSE.txt */
+/*! SPARK Q 4.1 · IQX · © 2026 윤종석 · ZEROZONE · 개인 비상업적 사용, 무단 재배포 금지. LICENSE.txt */
 (() => {
  'use strict';
  const host = 'https://iqx-weekly.sooasim.chatgpt.site';
@@ -16,6 +16,11 @@
   if (cls) node.className = cls;
   return node;
  };
+ let lastPage=1,week='',motion=0,memberFailed=false,confirmed=false,chosen=false;
+ const menu=document.getElementById('join-menu'),shareBtn=document.getElementById('share-menu');
+ const mine=$('#rank-me'),pass=$('#member-pass'),action=$('#my-action');
+ const homepage=()=>!!app.querySelector('.front');
+ const personal=()=>/^#my-rank(?:\?|$)/.test(location.hash);
  const route = () => /^#ranking(?:\?|$)/.test(location.hash);
  const format = (n, scale = 1, suffix = '') => Number.isFinite(n) ? (n * scale).toFixed(1) + suffix : '—';
  const seconds = n => Number.isFinite(n) ? (n / 1000).toFixed(2) + '초' : '—';
@@ -31,10 +36,83 @@
  const title = () => (track === 'ai' ? 'AI' : '직접 풀기') + ' · ' + n + '문항';
  const params = () => '?track=' + track + '&n=' + n;
  function address() {
-  const hash = '#ranking' + params() + (page > 1 ? '&page=' + page : '');
+  if(!route()&&!personal())return;
+  const hash = (personal()?'#my-rank':'#ranking') + params() + (page > 1 ? '&page=' + page : '');
   try { window.history.replaceState(window.history.state, '', hash) } catch {}
  }
+ const ghHome='https://soulrisezz.github.io/zerozone-foundations/spark/';
+ const pinKey='spark.weekly.public.41';
+ const pinBar=$('#pin-bar'),pinAction=$('#pin-action'),pinNote=$('#pin-explain');
+ let pinned=null,pinRecord=null,pinRequest,pinBusy=false,pinFailure=false;
+ function forget(){
+  pinRequest?.abort();pinRequest=null;
+  pinned=null;pinRecord=null;pinFailure=false;
+  try{localStorage.removeItem(pinKey)}catch{}
+ }
+ function inWeek(){
+  const now=new Date();
+  const weekStart=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()-((now.getUTCDay()+6)%7)));
+  const year=new Date(+weekStart+259200000).getUTCFullYear();
+  return year+'-W'+String(1+Math.floor((+weekStart+259200000-Date.UTC(year,0,1))/604800000)).padStart(2,'0');
+ }
+ function receivePin(){
+  if(local)return;
+  const params=new URLSearchParams(location.hash.split('?')[1]);
+  const seen=personal()&&params.has('link');
+  let x;
+  if(seen){
+   x={pin:params.get('link'),week:params.get('week'),track:params.get('track'),n:Number(params.get('n'))};
+   params.delete('link');params.delete('week');
+   history.replaceState(null,'','#my-rank?'+params.toString());
+  }else try{x=JSON.parse(localStorage.getItem(pinKey))}catch{}
+  if(x&&typeof x.pin==='string'&&/^[A-Za-z0-9_-]{32,216}$/.test(x.pin)&&x.week===inWeek()&&[30,300].includes(x.n)&&['human','ai'].includes(x.track)){
+   pinned=x;
+   if(!route()&&!personal()){track=x.track;n=x.n}
+   if(seen)try{localStorage.setItem(pinKey,JSON.stringify(x))}catch{}
+  }else if(x)forget();
+ }
+ async function lookup(){
+  if(local||!pinned)return;
+  if(inWeek()!==pinned.week){forget();selection();return}
+  pinRequest?.abort();
+  const request=pinRequest=new AbortController(),timer=setTimeout(()=>request.abort(),12000);
+  const key=params();
+  pinFailure=false;
+  try{
+   const r=await fetch(host+'/public-position',{method:'POST',mode:'cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',
+    cache:'no-store',redirect:'error',referrerPolicy:'strict-origin',signal:request.signal,body:JSON.stringify({pin:pinned.pin,track,n})});
+   if(!r.ok)throw Error();
+   const {entry,week:period}=await r.json();
+   if(request!==pinRequest||key!==params())return;
+   if(period!==pinned.week){forget();selection();return}
+   pinRecord={key,entry:entry&&Number.isSafeInteger(entry.rank)&&entry.rank>0&&typeof entry.name==='string'&&Number.isFinite(entry.iqx)?entry:null};
+  }catch{
+   if(request===pinRequest){pinFailure=true;pinRecord=null}
+  }finally{
+   clearTimeout(timer);
+   if(request===pinRequest&&!weekly.hidden)selection();
+  }
+ }
+ pinAction.onclick=async()=>{
+  if(!local){forget();selection();return}
+  if(pinBusy)return;
+  pinBusy=true;pinAction.disabled=true;
+  const request=new AbortController(),timeout=setTimeout(()=>request.abort(),12000);
+  try{
+   const r=await fetch('/api/pin',{method:'POST',mode:'same-origin',credentials:'same-origin',referrerPolicy:'strict-origin',
+    headers:{'X-IQX':'1','Content-Type':'application/json'},body:'{}',signal:request.signal,redirect:'error',cache:'no-store'});
+   if(!r.ok)throw Error();
+   const data=await r.json();
+   if(!/^[A-Za-z0-9_-]{32,216}$/.test(data.pin)||!/^\d{4}-W\d{2}$/.test(data.week))throw Error();
+   location.assign(ghHome+'#my-rank'+params()+'&week='+data.week+'&link='+data.pin);
+  }catch{
+   pinNote.textContent='이번 주 공개 여부와 로그인 상태를 확인한 뒤 다시 시도하세요.';
+  }finally{clearTimeout(timeout);pinBusy=false;pinAction.disabled=false}
+ };
+ receivePin();
  function selection() {
+  profile.hidden=true;
+  profile.textContent='';
   controls.forEach(button => {
    const pressed = button.dataset.rkTrack === track || Number(button.dataset.rkN) === n;
    button.setAttribute('aria-pressed', String(pressed));
@@ -42,42 +120,85 @@
   $('#rk-min').textContent = '정시 응답 ' + (n === 30 ? 20 : 200) + '개 이상';
   $('#rk-pitch').textContent = track === 'ai' ? 'AI 참가 키로 모델을 연결하고 실력을 겨뤄 보세요.' : '한 문제에 3~10초, 여섯 가지 유형에 도전하세요.';
   const account = host + '/?n=' + n + '&track=' + track + '&account=1';
-  info.href = account + '#member';
-  info.textContent = me?.profile ? '내 정보' : '가입 · 내 정보';
-  join.href = account;
-  join.textContent = track === 'ai' ? 'AI 순위전 참가하기' : '순위전 참가하기';
-  profile.hidden = true;
-  profile.textContent = '';
-  if (!me?.profile || !Array.isArray(me.attempts)) return;
-  const active = me.attempts.find(a => a.status === 'active');
-  const attempt = me.attempts.find(a => a.track === track && a.n === n);
-  const prefix = me.profile.name + ' 님 · ';
-  profile.hidden = false;
-  if (active) {
-   const size = active.n === 300 ? 300 : 30;
-   profile.textContent = prefix + (active.track === 'ai' ? 'AI' : '직접 풀기') + ' ' + size + '문항을 진행 중입니다. 응시 시간이 계속 흐릅니다.';
-   if (active.track === 'human') {
-    join.href = host + '/play?n=' + size;
-    join.textContent = size + '문항 이어 풀기';
-   } else {
-    join.href = host + '/?n=' + size + '&track=ai&account=1';
-    join.textContent = 'AI 응시 정보 보기';
+  info.href=account+'#member';
+  info.textContent=me?.profile?'내 정보':'가입 · 내 정보';
+  menu.href=info.href;
+  menu.textContent=me?.profile?'내 정보':'회원가입';
+  join.href=account+'#member';
+  join.textContent=track==='ai'?'AI 순위전 참가하기':'순위전 참가하기';
+  const registered=!!me?.profile;
+  const attempts=registered&&Array.isArray(me.attempts)?me.attempts:[];
+  const attempt=attempts.find(a=>a.track===track&&a.n===n);
+  const active=attempts.find(a=>a.status==='active');
+  const name=registered?me.profile.name:'';
+  const published=registered && me.profile.visible && attempt?.qualified && Number.isSafeInteger(attempt.rank)&&attempt.rank>0;
+  const score=$('#my-score'),note=$('#my-note');
+  score.replaceChildren();
+  $('#my-class').textContent=title();
+  pass.toggleAttribute('data-certificate',registered);
+  pass.toggleAttribute('data-cert-sample',!registered);
+  pass.classList.toggle('is-member',registered);
+  pass.setAttribute('aria-label',registered?'내 회원증 · 회원 인증서 PDF 내려받기':'회원 인증서 견본 PDF 내려받기');
+  $('#pass-kind').textContent=registered?'회원증':'견본';
+  $('#pass-name').textContent=registered?name:'회원 인증서';
+  $('#pass-cta').textContent=registered?'인증서 PDF':'견본 PDF';
+  $('#rk-share').onclick=()=>window.SparkShare.open({track,n,week,...(published?{rank:attempt.rank,score:attempt.iqx}:{})});
+  pinBar.hidden=local?!published:!pinned;
+  pinAction.textContent=local?'GitHub 메인에 내 공개 순위 고정 ↗':'고정 해제';
+  pinNote.textContent=local?'이번 주에 한해 이 기기에 연결합니다. 공용 기기에서는 사용하지 마세요.':'이 기기에 고정된 공개 기록입니다.';
+  if(!local&&pinned){
+   const found=pinRecord?.key===params()?pinRecord:undefined;
+   const row=found?.entry;
+   action.href=host+'/spark/#my-rank'+params();
+   action.textContent='내 정보 · 회원증';
+   if(row){
+    score.append(text('strong',row.rank.toLocaleString('ko-KR')+'위','rank-focus'),text('span',format(row.iqx)+' IQX','mine-points'));
+    note.textContent=row.name+' 님 · 정답 '+row.n_hit+' / '+n+' · 이번 주 공개 기록';
+    $('#rk-share').onclick=()=>window.SparkShare.open({track,n,week:pinned.week,rank:row.rank,score:row.iqx});
+   }else{
+    score.append(text('strong',pinFailure?'연결을 확인해 주세요':found?'공개 기록 없음':'내 순위 확인 중'));
+    note.textContent=pinFailure?'잠시 후 새로고침해 주세요.':'공개된 이번 주 기록만 표시됩니다.';
    }
-  } else if (attempt) {
-   const result = !attempt.qualified ? '정시 응답 부족으로 순위 제외' : !me.profile.visible ? '나만 보기' :
-    attempt.rank ? attempt.rank + '위' : '집계 중';
-   profile.textContent = prefix + title() + ' · ' + format(attempt.iqx) + '점 · ' + result;
-   join.textContent = '내 기록 보기';
-  } else {
-   profile.textContent = prefix + '이번 주 ' + title() + '에 참가할 수 있습니다.';
-   if (track === 'human') {
-    join.href = host + '/play?n=' + n;
-    join.textContent = n + '문항 도전하기';
-   } else join.textContent = 'AI 참가 키 관리';
+   return;
   }
+  if(!registered){
+    score.append(text('strong',memberFailed?'다시 연결해 주세요':!local?'이번 주 내 기록은?':confirmed?'내 순위를 확인하세요':'회원 정보 확인 중'));
+    note.textContent=memberFailed?'회원 정보를 불러오지 못했습니다. 새로고침을 눌러 주세요.':
+      !local?'회원 화면에서 내 순위와 회원증을 확인할 수 있어요.':
+      me?.signed_in?'표시 이름을 등록하고 순위전에 참여하세요.':'로그인 후 순위전 기록과 나만의 회원 인증서를 확인하세요.';
+    action.textContent=local?(me?.signed_in?'회원가입':'가입 · 로그인'):'내 순위 및 회원증';
+    action.href=local?info.href:host+'/spark/#my-rank'+params();
+    return;
+  }
+  if(active){
+   const size=active.n===300?300:30;
+   join.href=active.track==='ai'?host+'/?account=1&track=ai&n='+size+'#member':host+'/play?n='+size;
+   join.textContent=active.track==='ai'?'AI 응시 정보':size+'문항 이어 풀기';
+  }else if(attempt){
+   join.textContent='내 기록 보기';
+  }else if(track==='human'){
+   join.textContent=n+'문항 도전하기';
+   join.href=host+'/play?n='+n;
+  }else join.textContent='AI 참가 키 관리';
+  action.href=join.href;
+  action.textContent=join.textContent;
+  if(active&&active!==attempt) {
+   profile.textContent=(active.track==='ai'?'AI':'직접 풀기')+' '+active.n+'문항 순위전이 진행 중입니다. 응시 시간이 계속 흐릅니다.';
+   profile.hidden=false;
+  }else profile.hidden=true;
+  if(!attempt||attempt.status==='active'){
+   score.append(text('strong',attempt?'순위전 진행 중':'첫 기록을 남겨 보세요'));
+   note.textContent=attempt?'응시 시간이 계속 흐르고 있습니다.':name+' 님, 이 부문의 주간 기록이 아직 없어요.';
+   return;
+  }
+  const label=published?attempt.rank.toLocaleString('ko-KR')+'위':!attempt.qualified?'순위 제외':!me.profile.visible?'나만 보기':'집계 중';
+  score.append(text('strong',label,published?'rank-focus':''),text('span',format(attempt.iqx)+' IQX','mine-points'));
+  note.textContent=name+' 님 · 정답 '+attempt.n_hit+' / '+n+(published?' · 이번 주 공개 기록':!attempt.qualified?' · 정시 응답 부족':!me.profile.visible?' · 공개 동의 후 순위 표시':'');
  }
  function draw(data) {
-  const pages = Math.max(1, Math.ceil(data.total / 20));
+  const size=data.page_size===20?20:10;
+  const pages=lastPage=Math.max(1,Math.ceil(data.total/size));
+  week=data.week;
   if (!data.entries.length && page > 1) {
    page = 1;
    address();
@@ -116,7 +237,14 @@
    tr.insertCell().textContent = format(record.accuracy,100,'%');
    tr.insertCell().textContent = seconds(record.median_rt_ms);
   }
+  const start=(page-1)*size+1,endPos=start+data.entries.length-1;
+  $('#rk-range').textContent=data.entries.length?start+'–'+endPos+'번째 참가자':'공개 순위';
+  $('.rk-gesture').hidden=pages===1;
   results.replaceChildren(table);
+  if(motion&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&table.animate){
+   table.animate([{opacity:0,transform:'translateX('+(motion*12)+'%)'},{opacity:1,transform:'translateX(0)'}],{duration:310,easing:'cubic-bezier(.18,.73,.28,1)'});
+  }
+  motion=0;
   if (!data.entries.length) {
    const empty = text('div','','rk-empty');
    empty.innerHTML = podium;
@@ -135,10 +263,15 @@
   const request = boardAbort = new AbortController();
   const timeout = setTimeout(() => request.abort(), 12000);
   refresh.disabled = true;
-  pager.hidden = true;
+  if(!motion) pager.hidden=true;
+  previous.disabled=next.disabled=true;
   total.textContent = '순위 확인 중';
   results.setAttribute('aria-busy','true');
-  results.replaceChildren(text('div','공개 기록을 불러오고 있습니다.','rk-empty'));
+  if(!motion){
+   results.replaceChildren(text('div','공개 기록을 불러오고 있습니다.','rk-empty'));
+   $('#rk-range').textContent='공개 순위';
+   $('.rk-gesture').hidden=true;
+  }
   try {
    const response = await fetch(host + '/api/board' + params() + '&page=' + page, {
     credentials: local ? 'same-origin' : 'omit', cache:'no-store', redirect:'error',
@@ -151,6 +284,9 @@
    draw(data);
   } catch {
    if (id !== ticket) return;
+   motion=0;
+   pager.hidden=true;$('.rk-gesture').hidden=true;
+   $('#rk-range').textContent='공개 순위';
    total.textContent = '순위 조회 실패';
    const empty = text('div','','rk-empty');
    const retry = text('button','다시 불러오기');
@@ -169,36 +305,67 @@
   }
  }
  async function readMember() {
-  if (!local) return;
+  if (!local) return lookup();
   memberAbort?.abort();
   const request = memberAbort = new AbortController();
   const timeout = setTimeout(() => request.abort(), 12000);
   try {
    const response = await fetch('/api/me', {headers:{'X-IQX':'1'}, credentials:'same-origin', cache:'no-store', redirect:'error', signal:request.signal});
    const state = response.ok ? await response.json() : null;
-   if (request === memberAbort) me = state;
+   if(request===memberAbort){
+    if(!state)throw Error('profile');
+    if(me?.profile?.name!==state.profile?.name)window.dispatchEvent(new Event('spark-identity-reset'));
+    me=state;confirmed=true;memberFailed=false;
+    if(!chosen&&Array.isArray(me.attempts)){
+     const best=me.attempts.find(item=>item.rank>0)||me.attempts.find(item=>item.status==='active')||me.attempts[0];
+     if(best&&['ai','human'].includes(best.track)&&[30,300].includes(best.n)&&(track!==best.track||n!==best.n)){
+      track=best.track;n=best.n;page=1;motion=0;
+      if(!weekly.hidden)readBoard();
+     }
+    }
+   }
   } catch {
-   if (request === memberAbort) me = null;
+   if (request === memberAbort) {me=null;memberFailed=true;confirmed=true;window.dispatchEvent(new Event('spark-identity-reset'))}
   } finally {
    clearTimeout(timeout);
    if (request === memberAbort && !weekly.hidden) selection();
   }
  }
- function reload(){ readBoard(); readMember() }
+ function reload(){ motion=0;readBoard();readMember() }
  function manualPage(step) {
-  page += step;
+  if(refresh.disabled||page+step<1||page+step>lastPage||pager.hidden)return;
+  const jump=results.getBoundingClientRect().top<-50;
+  chosen=true;
+  page+=step;motion=step;
   address();
   readBoard();
-  $('.rk-board').focus();
+  results.focus({preventScroll:true});
+  if(jump)results.scrollIntoView({block:'start'});
  }
+ let touch;
+ results.addEventListener('touchstart',e=>{
+  touch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;
+ },{passive:true});
+ results.addEventListener('touchcancel',()=>{touch=null},{passive:true});
+ results.addEventListener('touchend',e=>{
+  if(!touch||!e.changedTouches.length)return;
+  const [p]=e.changedTouches,dx=p.clientX-touch.x,dy=p.clientY-touch.y;
+  touch=null;
+  if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.7)manualPage(dx<0?1:-1);
+ },{passive:true});
+ results.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
+  e.preventDefault();manualPage(e.key==='ArrowRight'?1:-1);
+ });
  controls.forEach(b => b.onclick = () => {
   if (b.getAttribute('aria-pressed') === 'true') return;
+  chosen=true;motion=0;
   track = b.dataset.rkTrack || track;
   n = Number(b.dataset.rkN) || n;
   page = 1;
   address();
   selection();
-  readBoard();
+  readBoard();lookup();
  });
  refresh.onclick = reload;
  previous.onclick = () => manualPage(-1);
@@ -209,66 +376,89 @@
   if (yes) node.setAttribute('aria-current','page');
   else node.removeAttribute('aria-current');
  }
- function leave() {
-  if (weekly.hidden) return;
-  ++ticket;
-  boardAbort?.abort();
-  memberAbort?.abort();
-  memberAbort = null;
-  me = null;
-  weekly.hidden = true;
-  app.hidden = false;
-  current(tab,false);
-  current(before.tab,true);
-  document.title = originalTitle;
-  profile.replaceChildren();
-  results.replaceChildren();
-  app.focus({preventScroll:true});
-  window.scrollTo(0,before.scroll);
+ function hide(){
+  ++ticket;boardAbort?.abort();memberAbort?.abort();memberAbort=null;pinRequest?.abort();pinRequest=null;
+  results.replaceChildren();weekly.hidden=true;weekly.classList.remove('inline-board');
+ }
+ function leave(){
+  if(!before)return;
+  const restore=before;
+  before=null;
+  app.hidden=false;
+  current(tab,false);current(restore.tab,true);
+  document.title=originalTitle;
+  app.focus({preventScroll:true});window.scrollTo(0,restore.scroll);
+ }
+ function options(){
+  const query=new URLSearchParams(location.hash.split('?')[1]);
+  chosen=query.has('track')||query.has('n')||query.has('page');
+  if(chosen){
+   track=query.get('track')==='ai'?'ai':'human';
+   n=query.get('n')==='300'?300:30;
+  }
+  page=/^[1-9]\d{0,5}$/.test(query.get('page'))?Number(query.get('page')):1;
+ }
+ function homePanel(){
+  if(!homepage())return hide();
+  weekly.classList.add('inline-board');
+  weekly.hidden=false;
+  $('#rk-return').hidden=true;
+  all('a').forEach(a=>a.removeAttribute('target'));
+  selection();reload();
  }
  function enter() {
-  if (!route()) return leave();
-  if (weekly.hidden) {
-   const hold = !!app.querySelector('.exam,#raw,#conf,#seed,#paperRows');
-   before = {tab:document.querySelector('.top nav .active'),scroll:window.scrollY,hold};
-   current(before.tab,false);
-   current(tab,true);
-   $('#rk-return').hidden = !hold;
-   all('a').forEach(a => {
-    if (hold) {a.target = '_blank';a.rel = 'noopener'}
-    else a.removeAttribute('target');
+  if(!route()){
+   leave();
+   if(personal())options();
+   homePanel();
+   if(personal()&&homepage())requestAnimationFrame(()=>{
+    mine.focus({preventScroll:true});mine.scrollIntoView({block:'center'});
    });
-   weekly.hidden = false;
-   app.hidden = true;
-   document.title = '주간 랭킹 · SPARK Q';
-   window.scrollTo(0,0);
-   weekly.focus({preventScroll:true});
+   return;
   }
-  const options = new URLSearchParams(location.hash.split('?')[1]);
-  track = options.get('track') === 'ai' ? 'ai' : 'human';
-  n = options.get('n') === '300' ? 300 : 30;
-  page = /^[1-9]\d{0,5}$/.test(options.get('page')) ? Number(options.get('page')) : 1;
-  selection();
-  reload();
+  if(!before){
+   const hold=!!app.querySelector('.exam,#raw,#conf,#seed,#paperRows');
+   before={tab:document.querySelector('.top nav .active'),scroll:window.scrollY,hold};
+   current(before.tab,false);current(tab,true);
+   $('#rk-return').hidden=!hold;
+   all('a').forEach(a=>{
+    if(hold){a.target='_blank';a.rel='noopener'}else a.removeAttribute('target');
+   });
+   app.hidden=true;weekly.hidden=false;
+   weekly.classList.remove('inline-board');
+   document.title='주간 랭킹 · SPARK Q';
+   window.scrollTo(0,0);weekly.focus({preventScroll:true});
+  }
+  options();selection();reload();
  }
- function close() {
-  window.history.replaceState(null, '', location.pathname + location.search);
-  leave();
+ function close(){
+  window.history.replaceState(null,'',location.pathname+location.search);
+  leave();homePanel();
  }
- tab.onclick = () => {
-  if (!weekly.hidden) return weekly.focus();
-  location.hash = 'ranking';
+ tab.onclick=()=>{
+  if(route())return weekly.focus();
+  location.hash='ranking'+params();
  };
- $('#rk-return').onclick = close;
- document.addEventListener('click', e => {
-  if (weekly.hidden) return;
-  const b = e.target.closest('.top [data-act]');
-  if (!b || !['method','history','home'].includes(b.dataset.act)) return;
+ $('#rk-return').onclick=close;
+ shareBtn.onclick=()=>route()?$('#rk-share').click():window.SparkShare.open();
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('.top [data-act]');
+  if(!b||!['method','history','home'].includes(b.dataset.act)||!route()&&!personal())return;
+  const held=before?.hold;
   close();
-  if (before.hold && b.dataset.act === 'home') e.stopPropagation();
+  if(held&&b.dataset.act==='home')e.stopPropagation();
  },true);
- window.addEventListener('hashchange', enter);
- window.addEventListener('pageshow', e => { if (e.persisted && !weekly.hidden) enter() });
- if (route()) enter();
+ window.addEventListener('spark-screen',e=>{
+  if(route())return;
+  if(!e.detail.home&&personal())window.history.replaceState(null,'',location.pathname+location.search);
+  if(e.detail.home)homePanel();else hide();
+ });
+ window.addEventListener('hashchange',enter);
+ window.addEventListener('pagehide',()=>{
+  me=null;memberAbort?.abort();memberAbort=null;boardAbort?.abort();
+  pinRecord=null;pinRequest?.abort();pinRequest=null;selection();results.replaceChildren()
+ });
+ window.addEventListener('pageshow',e=>{if(e.persisted)enter()});
+ enter();
 })();
 

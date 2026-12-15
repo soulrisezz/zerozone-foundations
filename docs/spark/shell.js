@@ -1,4 +1,4 @@
-/*! SPARK Q 4.0 · © 2026 윤종석 · ZEROZONE · LICENSE.txt */
+/*! SPARK Q 4.1 · © 2026 윤종석 · ZEROZONE · LICENSE.txt */
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),el=$('#app');
@@ -127,6 +127,7 @@ let page='home';
 function show(html,key){
  document.onpointermove=null;
  el.innerHTML=html;
+ window.dispatchEvent(new CustomEvent('spark-screen',{detail:{home:!!el.querySelector('.front')}}));
  page=key || (el.querySelector('.rep')?'history':'home');
  if(el.hidden)return;
  $$('.top nav button').forEach(b=>{

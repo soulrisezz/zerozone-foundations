@@ -1,4 +1,4 @@
-/*! © 2026 윤종석 · ZEROZONE · SPARK Q 4.0 · docs/spark/LICENSE.txt */
+/*! © 2026 윤종석 · ZEROZONE · SPARK Q 4.1 · docs/spark/LICENSE.txt */
 // Run from a trusted checkout. Keeps the owner's source, tests and bundle outside GitHub.
 import {spawnSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
@@ -20,7 +20,7 @@ assert.ok(op==='--owner'&&path&&['','--reviewed'].includes(rest.join(' ')),
 const owner=await realpath(resolve(path)),rel=relative(root,owner)
 assert.ok(rel==='..'||rel.startsWith('..'+sep)||isAbsolute(rel),'Choose an owner directory outside the GitHub project')
 const metadata=JSON.parse(await readFile(resolve(owner,'package.json'),'utf8'))
-assert.ok(metadata.name==='iqx-private'&&metadata.private===true&&metadata.version.startsWith('4.0.'))
+assert.ok(metadata.name==='iqx-private'&&metadata.private===true&&metadata.version.startsWith('4.1.'))
 node(owner,'scripts/sync-web.mjs',root,...rest)
 for(const task of ['build','build:weekly','test','test:weekly','test:cloud']){
  if(process.platform==='win32')run(owner,'cmd.exe','/d','/c','npm','run',task)

@@ -1,0 +1,44 @@
+/*! SPARK Q 4.1 · © 2026 윤종석 · ZEROZONE · LICENSE.txt */
+body:has(#sq-share[open]){overflow:hidden}
+#sq-share{position:fixed;inset:0;z-index:100;margin:auto;padding:0;width:min(465px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - max(30px,env(safe-area-inset-top)) - env(safe-area-inset-bottom));color:#10152b;background:white;border:0;border-radius:26px;overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 85px #0c143b50;font-family:inherit;line-height:1.5;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+#sq-share::backdrop{background:#10173494;backdrop-filter:blur(5px)}
+#sq-share:not([open]),#sq-share [hidden]{display:none!important}
+#sq-share[open]{animation:sq-share-in .21s ease-out}
+@keyframes sq-share-in{from{opacity:0;transform:translateY(12px) scale(.98)}}
+#sq-share .ss-content{padding:20px 24px 22px}
+#sq-share .ss-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:12px}
+#sq-share h2{font-size:1.32rem;letter-spacing:-.05em;margin:0}
+#sq-share :where(a,button){font:inherit;font-weight:700;letter-spacing:inherit;line-height:1.35;color:inherit;min-height:46px;display:flex;align-items:center;justify-content:center;gap:7px;border:0;text-decoration:none;cursor:pointer;background:transparent;transition:background .16s,transform .16s}
+#sq-share :where(a,button,input,textarea):focus-visible{outline:3px solid #536aff;outline-offset:2px}
+#sq-share .ss-close{width:46px;border-radius:50%;margin-right:-9px;flex:none}
+#sq-share .ss-close:hover,#sq-share .ss-tools button:hover{background:#edf0ff}
+#sq-share .ss-preview{position:relative;isolation:isolate;overflow:hidden;border-radius:17px;background:linear-gradient(114deg,#172260,#2035ac 63%,#405afd);padding:19px;color:#fff}
+#sq-share .ss-preview:after{position:absolute;content:"";right:-35px;top:-95px;width:175px;height:165px;background:repeating-radial-gradient(ellipse,#fff3 0 1px,transparent 1.5px 11px);z-index:-1;transform:rotate(-24deg);mask-image:linear-gradient(to right,transparent,#000)}
+#sq-share .ss-logo{display:flex;align-items:center;gap:6px;font:bold 1rem Arial,sans-serif;letter-spacing:-.05em}
+#sq-share .ss-logo span{margin-left:auto;color:#f0f2ff;font:500 .77rem/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.015em}
+#sq-share .ss-text{font-size:1rem;font-weight:650;line-height:1.58;color:white;margin:15px 0 10px}
+#sq-share .ss-url{font:500 .76rem/1.45 ui-monospace,Consolas,monospace;color:#e4e9ff;letter-spacing:-.01em;word-break:break-all}
+#sq-share .ss-consent{display:flex;align-items:center;gap:9px;min-height:46px;font-size:.9rem;color:#283053;cursor:pointer;margin:4px 0 -6px}
+#sq-share .ss-consent input{width:19px;height:19px;accent-color:#354fff;flex:none;margin:0}
+#sq-share .ss-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:15px 0}
+#sq-share .ss-methods :is(a,button){flex-direction:column;border-radius:15px;padding:8px 0;font-size:.84rem;text-align:center}
+#sq-share .ss-methods span{width:45px;height:45px;border-radius:50%;display:grid;place-items:center;background:#101425;color:white;transition:transform .2s}
+#sq-share .ss-methods .ss-fb span{background:#1762e6}
+#sq-share .ss-methods .ss-molt span{background:#c23828}
+#sq-share .ss-methods :is(a,button):hover{background:#f5f6fc}
+#sq-share .ss-methods :is(a,button):hover span{transform:translateY(-3px)}
+#sq-share .ss-tools{display:grid;grid-template-columns:1fr 1.24fr;gap:9px}
+#sq-share .ss-tools button,#sq-share .ss-native{border-radius:13px;padding:10px 6px;font-size:.9rem;min-height:48px;border:1px solid #d5daef;background:#fff}
+#sq-share .ss-tools svg{width:20px}
+#sq-share .ss-tools .ss-copy{color:#263ad6;border-color:#d8dffd;background:#eff1ff}
+#sq-share .ss-tools .ss-copy:hover{background:#e0e6ff}
+#sq-share .ss-native{width:100%;margin-top:9px;background:#354fff;border-color:transparent;color:white;font-size:.95rem}
+#sq-share .ss-native:hover{background:#223be4}
+#sq-share .ss-feedback:not(:empty){font-size:.88rem;color:#06735a;margin-top:12px;font-weight:650}
+#sq-share .ss-manual{display:block;width:100%;border-radius:11px;border:1px solid #ced4ee;padding:10px;resize:vertical;margin-top:10px;font-size:1rem}
+#sq-share .ss-info,#sq-share .ss-next p{font-size:.8rem;line-height:1.58;margin:13px 0 0;color:#555f77}
+#sq-share .ss-next a{margin-top:7px;padding:8px;border-radius:11px;color:#a72d20;background:#fff0ea;font-size:.9rem}
+@media(max-width:410px){#sq-share .ss-content{padding:13px 16px 17px}#sq-share .ss-preview{padding:16px}#sq-share .ss-methods{margin:12px 0}#sq-share .ss-tools button{gap:4px;font-size:.84rem}#sq-share .ss-head{margin-bottom:9px}}
+@media(max-width:325px){#sq-share .ss-tools{grid-template-columns:1fr}#sq-share .ss-methods :is(a,button){font-size:.76rem}}
+@media(prefers-reduced-motion:reduce){#sq-share[open]{animation:none}#sq-share *{transition:none!important}}
+

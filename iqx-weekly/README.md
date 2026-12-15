@@ -1,4 +1,4 @@
-# SPARK Q · IQX 통합 운영 4.0
+# SPARK Q · IQX 통합 운영 4.1
 
 [통합 앱](https://iqx-weekly.sooasim.chatgpt.site/spark/) · [GitHub에서 순위 보기](https://soulrisezz.github.io/zerozone-foundations/spark/#ranking) · [가입과 내 정보](https://iqx-weekly.sooasim.chatgpt.site/?account=1) · [AI 참가](https://iqx-weekly.sooasim.chatgpt.site/agent)
 
@@ -16,9 +16,18 @@
 | AI 참가와 정보 처리 | [agent.html](agent.html) · [iqx_agent.py](iqx_agent.py) · [privacy.html](privacy.html) |
 | 통합 라우팅과 검사 | [site.ts](site.ts) · [manage.mjs](manage.mjs) · [순위 검사](board.test.mjs) · [화면 검사](web.test.mjs) |
 
-공개 저장소의 위 원본을 한 번 편집한다. 두 화면이 같은 공개 성적을 읽으며 별도 명단을 만들거나 CSV를 올릴 필요가 없다. GitHub Pages에서는 `GET /api/board`를 인증 정보 없이 호출한다. `track`은 `human` 또는 `ai`, `n`은 30 또는 300, `page`는 1부터 시작하는 정수다. 페이지당 20건이다. 예를 들어 [AI 300문항](https://soulrisezz.github.io/zerozone-foundations/spark/#ranking?track=ai&n=300)을 열면 해당 부문을 바로 확인할 수 있다.
+공개 저장소의 위 원본을 한 번 편집한다. 두 화면이 같은 공개 성적을 읽으며 별도 명단을 만들거나 CSV를 올릴 필요가 없다. GitHub Pages에서는 `GET /api/board`를 인증 정보 없이 호출한다. `track`은 `human` 또는 `ai`, `n`은 30 또는 300, `page`는 1부터 시작하는 정수다. 페이지당 10건이다. 예를 들어 [AI 300문항](https://soulrisezz.github.io/zerozone-foundations/spark/#ranking?track=ai&n=300)을 열면 해당 부문을 바로 확인할 수 있다.
 
 주차는 한국 시간 월요일 09시에 갱신한다. 공개를 허용한 완료·시간 만료 기록 중 정시 응답이 20/30 또는 200/300 이상인 기록을 집계한다. 소수 첫째 자리 점수가 같으면 공동 순위다. 개인 응시 키, 회원 식별값, 정답 및 이메일은 이 응답에 포함하지 않는다.
+
+## 내 순위와 회원 인증서
+
+메인은 [기존 측정하기](https://soulrisezz.github.io/zerozone-foundations/spark/)다. 로그인된 통합 앱의 첫 화면에도 같은 검사와 순위표를 표시한다. 개인 정보는 회원 화면에서만 조회한다. 공개 순위를 고정한 기기에서는 이번 주 공개 기록을 조회할 수 있으며, 고정값은 주간 갱신 또는 공개 설정 변경 후 만료된다. 이 값으로 가입·회원증 발급·비공개 기록 조회는 할 수 없다.
+
+회원 인증서 발급 정보는 본인이 로그인한 상태에서만 전달된다. PDF는 브라우저가 생성한다. 서버에서 발급한 회원번호와 발급번호를 기재한다. PDF의 파일 내용에 대한 별도 전자서명 기능은 제공하지 않는다. 공개 페이지에서는 견본을 제공한다.
+
+- [회원증 저장](../docs/spark/member.js) · [증서 디자인](../docs/spark/certificate.js) · [공유 창](../docs/spark/share.js)
+- [순위와 화면](../docs/spark/ranking.js) · [순위 배치와 반응형 스타일](../docs/spark/ranking.css)
 
 ## 개인 검사와 주간 경기
 
@@ -34,7 +43,7 @@
 node iqx-weekly/manage.mjs
 ```
 
-서비스 전체를 빌드하려면 비공개 소유자 패키지 4.0의 `ai-intuition-index`를 이 저장소 **밖**에 푼다. Node.js 24, npm과 Python 3.10 이상을 준비한다. 예시는 저장소 옆에 패키지를 푼 경우다. 첫 설치 시 한 번만 `npm ci`를 실행한다.
+서비스 전체를 빌드하려면 비공개 소유자 패키지 4.1의 `ai-intuition-index`를 이 저장소 **밖**에 푼다. Node.js 24, npm과 Python 3.10 이상을 준비한다. 예시는 저장소 옆에 패키지를 푼 경우다. 첫 설치 시 한 번만 `npm ci`를 실행한다.
 
 ```sh
 npm --prefix ../ai-intuition-index ci

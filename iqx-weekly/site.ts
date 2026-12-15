@@ -1,4 +1,5 @@
-/*! SPARK Q 4.0 · © 2026 윤종석 · ZEROZONE · Personal non-commercial use only · No unauthorized redistribution. */
+/*! SPARK Q 4.1 · © 2026 윤종석 · ZEROZONE · Personal non-commercial use only · No unauthorized redistribution. */
+import {pinApp} from './pin'
 import {exam,purgeExams} from './exam'
 import {api,housekeeping} from './api'
 import type {Bindings} from '../apps/worker/src/env'
@@ -12,6 +13,7 @@ const mime: Record<string,string> = {js:'text/javascript',css:'text/css',txt:'te
 export default {
  async fetch(req:Request,env:Bindings,ctx:ExecutionContext){
   const url=new URL(req.url), path=url.pathname
+  if(path==='/public-position')return pinApp.fetch(req,env)
   if(path.startsWith('/exam/')){
    const r=await exam.fetch(req,env)
    if(path==='/exam/start'&&r.ok)ctx.waitUntil(purgeExams(env).catch(()=>console.warn('Exam maintenance pending')))
@@ -23,6 +25,7 @@ export default {
    return response
   }
   if(req.method!=='GET'&&req.method!=='HEAD')return new Response(null,{status:405,headers:{...common,Allow:'GET, HEAD'}})
+  if(path==='/'&&!url.search)return Response.redirect(url.origin+'/spark/',302)
   if(path==='/spark/guide/SPARK300_Guide_KO.pdf')return Response.redirect(url.origin+'/spark/guide.html',302)
   if(path==='/spark'){
    url.pathname='/spark/'
