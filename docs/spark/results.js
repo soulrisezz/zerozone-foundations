@@ -23,9 +23,10 @@
   return v;
  }
  function config(x){
-  const r={mode:one(x.mode,['human','ai']),n:one(x.n,[6,12,18,30,60,150,300]),
+  const r={mode:one(x.mode,['human','ai']),n:one(x.n,[6,10,12,18,30,50,60,150,300]),
    field:x.field===null?null:int(x.field,5),level:x.level===null?null:int(x.level,5,1),
    lang:one(x.lang,['ko','en']),tools:one(x.tools,[true,false]),limit:one(x.limit,[0,15,30,60,120]),batch:one(x.batch,[1,10])};
+  if(x.edition===43)r.edition=43;
   if(r.mode==='ai'){
    check(r.limit===0);
    for(const k of ['model','version','temperature','effort'])r[k]=descriptor(x[k]);
@@ -87,8 +88,8 @@
  }
  const label=s=>s.mode==='ai'?'AI · '+esc(s.model)+' '+esc(s.version):'직접 풀기';
  function conditions(s){
-  return [s.n+'문항',s.field===null?'전체 분야':names[s.field],s.level===null?'단계 혼합':s.level+'단계',
-   s.lang==='ko'?'한국어':'영어',s.tools?'도구 허용':'도구 없이',s.limit?'문항당 '+s.limit+'초':'시간 제한 없음',
+  return [s.edition===43?'4.3 통합 검사':'이전 검사',s.n+'문항',s.field===null?'전체 분야':names[s.field],s.level===null?'단계 혼합':s.level+'단계',
+   s.lang==='ko'?'한국어':'영어',s.tools?'도구 허용':'도구 없이',s.limit?'판단당 '+s.limit+'초':'시간 제한 없음',
    ...(s.mode==='ai'?['요청당 '+s.batch+'문항','온도 '+esc(s.temperature),'추론 강도 '+esc(s.effort)]:[])].join(' · ');
  }
  const button=(act,title,cls='')=>`<button type="button" data-rep="${act}" class="${cls}">${title}</button>`;
@@ -144,7 +145,7 @@
    </section>`;
  }
  function repeats(rec,list){
-  if(rec.settings.mode==='ai'&&Object.values(rec.settings).includes('숨김'))return '<section class="rp-section"><h2>반복 측정</h2><p>일부 설정 값이 숨겨져 동일한 조건인지 확인할 수 없습니다. 모델 식별 정보만 입력하고 개인정보와 비밀키는 제외해 주세요.</p></section>';
+  if(rec.settings.mode==='ai'&&Object.values(rec.settings).some(v=>v==='숨김'||v==='미상'))return '<section class="rp-section"><h2>반복 측정</h2><p>일부 설정을 확인할 수 없어 동일한 조건인지 확인할 수 없습니다. 모델 식별 정보만 입력하고 개인정보와 비밀키는 제외해 주세요.</p></section>';
   const same=list.filter(x=>!x.imported&&toKey(x)===toKey(rec));
   const n=same.length;
   function stat(key,title){
@@ -155,7 +156,7 @@
   }
   return `<section class="rp-section"><h2>같은 조건의 측정 ${n}회</h2>
    ${n>=5?`<table><thead><tr><th scope="col">판단</th><th scope="col">평균</th><th scope="col">표본 표준편차</th></tr></thead><tbody>${stat('first','첫 판단')}${stat('second','단서 후')}</tbody></table>`:`<p>이 브라우저에서 같은 설정으로 5회 이상 완료하면 평균과 표본 표준편차가 표시됩니다.</p>`}
-   <p>문항 수, 분야, 단계, 언어, 도구와 시간 설정이 같은 기록만 집계합니다. AI는 모델·버전·온도·추론 강도·묶음 크기도 일치해야 합니다. 불러온 파일은 제외합니다.</p>
+   <p>검사 버전, 문항 수, 분야, 단계, 언어, 도구와 시간 설정이 같은 기록만 집계합니다. AI는 모델·버전·온도·추론 강도·묶음 크기도 일치해야 합니다. 불러온 파일은 제외합니다.</p>
    <p>응시자와 도구 사용은 검증하지 않습니다. 문항 차이나 연습 효과가 섞일 수 있습니다.</p></section>`;
  }
 
@@ -183,19 +184,19 @@
     <div class="rp-eyebrow">SPARK Q &nbsp; / &nbsp; 04 &nbsp; · &nbsp; ${imported?'불러온 기록 · 원본 미검증':'추론·계산 결과'}</div>
     <h1>${label(s)}</h1><p>${when(at)} &nbsp; · &nbsp; ${conditions(s)}</p>
    </div>
-   <section class="rp-lead"><h2>이번 검사의 정답률입니다.<br>IQ로 해석할 규준은 없습니다.</h2>
+   <section class="rp-lead"><h2>최종 정답률 ${percent(r.second.rate)}<br>${r.n}문항 중 ${r.second.hit}개를 맞혔어요.</h2>
     <div class="rp-pair">${interval(r.first,r.n,1)}${interval(r.second,r.n,2)}</div>
     <p>${msg}</p></section>
    ${warning?`<p role="alert" class="rp-warning">${warning} 이 결과를 보관하려면 지금 요약 JSON을 저장해 주세요.</p>`:''}
-   <p class="rp-fine">첫 판단과 단서 후 판단은 같은 문항에서 나왔습니다. 두 번의 정답률을 합산하지 않습니다. 시간 초과와 미응답은 오답에 포함됩니다.</p>
+   <p class="rp-fine">연령별 IQ 규준은 없습니다. 첫 판단과 단서 후 판단은 같은 문항에서 나왔습니다. 두 번의 정답률을 합산하지 않습니다. 시간 초과와 미응답은 오답에 포함됩니다.</p>
    <details class="rp-reason"><summary>우연 기준과 95% 구간의 의미</summary>
     <p>보기가 네 개일 때 무작위로 한 답을 고르면 예상 정답률은 25%입니다. 정답률에서 25%를 뺀 차이를 퍼센트포인트(%p)로 표시했습니다. 응답하지 않은 문항에도 같은 기준을 적용합니다.</p>
     <p>95% 윌슨 구간은 성공 확률이 같은 독립적인 시행을 가정한 참고 범위입니다. 반복 유형과 묶음 요청의 의존성, 난이도 차이와 모델 변경, 도구 사용의 영향은 담지 못합니다. 개인 지능이나 모델 순위를 추정할 수 없습니다.</p>
    </details>
    ${tools()}
-   ${evidence(r.evidence)}
+   <details class="rp-reason"><summary>분야별 결과와 판단 과정 자세히 보기</summary>${evidence(r.evidence)}
    <div class="rp-pair">${breakdown(r.fields,'field')}${breakdown(r.levels,'level')}</div>
-   <div class="rp-pair">${calibration(r,s)}${repeats(rec,list)}</div>
+   <div class="rp-pair">${calibration(r,s)}${repeats(rec,list)}</div></details>
    <p class="rp-fine">기록은 이 주소의 브라우저에만 보관됩니다. 요약 파일에는 문항과 답안이 들어 있지 않습니다. AI 설정에 입력한 값이 포함되므로 공유 전에 확인하세요.</p>
    ${tools(false)}`,(act,note)=>{
     if(act==='repeat')return window.Assessment.start(s.mode,s);

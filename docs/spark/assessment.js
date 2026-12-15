@@ -3,14 +3,14 @@
  'use strict';
  const endpoint='https://iqx-weekly.sooasim.chatgpt.site/exam/',key='spark.exam.v4';
  const fields=['수리 추론','규칙 발견','공간 지각','논리 추론','확률 판단','전략 계획'];
- const levels=['입문','기초','응용','심화','도전'], lengths=[6,12,18,30,60,150,300],limits=[0,15,30,60,120];
+ const levels=['입문','기초','응용','심화','도전'], lengths=[6,10,12,18,30,50,60,150,300],limits=[0,15,30,60,120];
  const conf=[25,40,55,70,85,100],letters=['A','B','C','D'];
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const $=sel=>document.querySelector('#app .exam '+sel), shell=()=>window.SparkShell;
  const btn=(id,txt,cls='',other='')=>`<button type="button" class="${cls}" data-ex="${id}" ${other}>${txt}</button>`;
  const error='<div id="ex-error" class="ex-error" role="alert" tabindex="-1"></div>';
  const pick=(name,caption,choices,value)=>`<label><span>${caption}</span><select id="ex-${name}">${choices.map(([k,txt])=>`<option value="${k}"${k===value?' selected':''}>${txt}</option>`).join('')}</select></label>`;
- const input=(name,label,val,placeholder)=>`<label><span>${label}</span><input id="ex-${name}" type="text" autocomplete="off" spellcheck="false" value="${esc(val)}" placeholder="${esc(placeholder)}" maxlength="64" required></label>`;
+ const input=(name,label,val,placeholder)=>`<label><span>${label}</span><input id="ex-${name}" type="text" autocomplete="off" spellcheck="false" value="${esc(val)}" placeholder="${esc(placeholder)}" maxlength="64"></label>`;
  let current=null,busy=false,serial=0,clock=null,lastTimer=null,storage=true;
  try{
   const item=JSON.parse(sessionStorage.getItem(key));
@@ -59,51 +59,72 @@
   try{await api('discard',{token:current.token})}catch(e){if(!terminal(e))throw e}
   save(null);return true;
  }
+ const historyKey=mode=>'spark.seen.43.'+mode;
+ const tags=v=>Array.isArray(v)?v.filter(t=>typeof t==='string'&&/^[a-f0-9]{12}$/.test(t)).slice(-300):[];
+ function historyOf(mode){
+  try{return tags(JSON.parse(localStorage.getItem(historyKey(mode))))}catch{return []}
+ }
+ function markSeen(mode,exposure){
+  const add=tags(exposure);
+  if(!add.length)return;
+  try{
+   const next=new Set(historyOf(mode));
+   for(const t of add){next.delete(t);next.add(t)}
+   localStorage.setItem(historyKey(mode),JSON.stringify([...next].slice(-300)));
+  }catch{/* Storage is optional. A single form never repeats a question. */}
+ }
  function start(mode='human',preset={}){
   if(busy)return;
-  const ai=mode==='ai',n=lengths.includes(preset.n)?preset.n:ai?30:12;
+  const ai=mode==='ai',n=lengths.includes(preset.n)?preset.n:12;
   const humanLimit=!ai&&limits.includes(preset.limit)?preset.limit:0;
   const field=Number.isInteger(preset.field)&&fields[preset.field]?preset.field:null;
   const level=Number.isInteger(preset.level)&&preset.level>0&&preset.level<=5?preset.level:null;
   const batch=ai&&preset.batch!==1?10:1;
-  page(`<div class="ex-head"><div><h1>${ai?'AI 측정하기':'직접 풀기'}</h1><p>${ai?'AI에 문제를 전달하고 받은 답을 붙여 넣으세요.':'같은 문제를 두 번 판단합니다. 새 단서가 들어오면 첫 답을 유지할지 바꿀지 결정하세요.'}</p></div>${btn('home','‹ 처음으로','ex-quiet')}</div>
-  <form class="ex-layout" id="seed" autocomplete="off">
-   <div class="ex-box ex-stack">
+  page(`<div class="ex-sheet ex-setup">
+  <div class="ex-head"><div><span class="ex-kicker">SPARK Q　/　${ai?'AI 측정':'직접 풀기'}</span><h1>통합 검사</h1></div>${btn('home','‹ 처음으로','ex-quiet')}</div>
+  <form class="ex-box ex-stack" id="seed" autocomplete="off">
    ${current?`<div class="ex-tip" id="ex-old"><b>이 탭에 진행 중인 검사가 있습니다.</b>${btn('resume','이어서 풀기')} ${btn('discard','진행 기록 지우기','ex-quiet')}</div>`:''}
-   ${ai?`<h2>모델 설정</h2><div class="ex-double">${input('model','모델명',preset.model,'모델 이름')+input('version','버전',preset.version,'버전 또는 미상')}</div>
-    <div class="ex-double">${input('temperature','온도',preset.temperature,'예시 0.7 또는 미상')+input('effort','추론 강도',preset.effort,'예시 높음 또는 미상')}</div>
-    <small>네 칸을 모두 채워 주세요. 모르는 설정은 ‘미상’으로 입력하세요. 모델 정보는 이 브라우저에만 기록합니다. 실명이나 API 키를 입력하지 마세요.</small>
-    <div class="ex-rule"></div>`:''}
-   <h2>검사 구성</h2>
-   <div class="ex-double">
-    ${pick('n','문항 수',lengths.map(x=>[x,x+'문항'+(x===12?' · 단축':'')]),n)}
-    ${pick('lang','문제 언어',[['ko','한국어'],['en','English']],preset.lang==='en'?'en':'ko')}
-    ${pick('field','분야',[[null,'전체 분야'],...fields.map((x,i)=>[i,x])],field)}
-    ${pick('level','설계 난이도',[[null,'단계 혼합'],...levels.map((x,i)=>[i+1,(i+1)+'단계 · '+x])],level)}
-   </div>
-   ${ai?'':'<small>처음이라면 입문부터 시작하세요. 난이도는 풀이 단계에 따라 나뉘며 나이와 관계없이 선택할 수 있습니다.</small>'}
-   <div class="ex-rule"></div>
-   <div class="ex-double">
-    ${pick('tools','도구 사용',[[false,'도구 없이'],[true,'도구 허용']],preset.tools===true)}
-    ${ai?pick('batch','한 번에 보낼 문항',[[1,'1문항씩'],[10,'10문항씩']],batch):pick('limit','판단별 제한 시간',limits.map(x=>[x,x?x+'초':'제한 없음']),humanLimit)}
-   </div>
-   <small>${ai?'묶음 크기나 대화 맥락에 따라 답이 바뀔 수 있습니다. 도구 사용은 모델 설정과 일치시켜 주세요.':'도구는 계산기, 검색, AI 등입니다. 사용 여부는 본인이 정하며, 시간제한에는 통신 지연도 포함됩니다.'}</small>
-   </div>
-   <div class="ex-box ex-stack">
-    <div class="ex-sum" id="ex-summary" aria-live="polite"></div>
-    <p class="ex-note">모든 첫 답을 제출한 뒤 새 단서를 봅니다. 제출한 답은 바꿀 수 없습니다. 마지막 답까지 보내면 서버가 자동으로 채점합니다.</p>
-    ${ai?'<small>새 대화에서 시작하세요. AI에 전달한 문제는 이용 중인 모델의 데이터 처리 정책을 따릅니다.</small>':''}
-    <small>검사 설정, 선택한 답, 확신도 및 응답 시간이 서버에서 처리됩니다. 시작 후 24시간 안에 끝내세요. 이 결과는 주간 순위에 반영되지 않습니다. <a href="https://iqx-weekly.sooasim.chatgpt.site/privacy" target="_blank" rel="noopener">개인정보 처리방침</a></small>
-    ${storage?'':'<p class="ex-tip">현재 브라우저에서는 새로고침 후 이어 풀기가 어려울 수 있습니다.</p>'}
-    ${error}<button type="submit" class="ex-main" id="ex-begin">검사 시작하기 →</button>
-   </div></form>`);
+   <div class="ex-sum" id="ex-summary" aria-live="polite"></div>
+   <p>${ai?'새 대화에 문제를 복사한 뒤 AI의 답을 붙여 넣으세요. 모든 첫 답을 받으면 추가 단서가 열립니다.':'보기에서 답을 고르고 얼마나 확신하는지 표시하세요. 바로 이어서 단서를 읽고, 처음 답을 유지하거나 바꾸면 한 문제가 끝나요.'}</p>
+   ${error}<button type="submit" class="ex-main" id="ex-begin">검사 시작하기 →</button>
+   <details id="ex-options"><summary>설정 변경 <span>선택 사항</span></summary>
+    <div class="ex-stack">
+    <div class="ex-double">
+     ${pick('n','문항 수',lengths.map(x=>[x,x+'문항'+(x===12?' · 기본':'')]),n)}
+     ${pick('lang','문제 언어',[['ko','한국어'],['en','English']],preset.lang==='en'?'en':'ko')}
+     ${pick('field','분야',[[null,'전체 분야'],...fields.map((x,i)=>[i,x])],field)}
+     ${pick('level','난이도',[[null,'자동 · 단계 혼합'],...levels.map((x,i)=>[i+1,(i+1)+'단계 · '+x])],level)}
+     ${pick('tools','도구 사용',[[false,'도구 없이'],[true,'도구 허용']],preset.tools===true)}
+     ${ai?pick('batch','한 번에 보낼 문항',[[1,'1문항씩'],[10,'최대 10문항씩']],batch):pick('limit','답을 고를 때마다',limits.map(x=>[x,x?x+'초':'시간 제한 없음']),humanLimit)}
+    </div>
+    <small id="ex-cap" role="status"></small>
+    ${ai?`<div class="ex-double">${input('model','모델명',preset.model,'예시 GPT')+input('version','버전',preset.version,'선택')+input('temperature','온도',preset.temperature,'예시 0.7')+input('effort','추론 강도',preset.effort,'예시 높음')}</div>
+    <small>모델 정보는 비워도 됩니다. 기록 비교에 필요한 값만 적으세요. 이름·이메일·API 키를 입력하지 마세요. AI에 보낸 문제는 해당 서비스의 데이터 처리 정책을 따릅니다.</small>`:'<small>시간을 정하면 통신 시간도 포함됩니다. 도구는 계산기·검색·AI 등을 말합니다.</small>'}
+    <div class="ex-rule"></div>
+    <small>이 주소의 같은 브라우저에서 ${ai?'AI 측정':'직접 풀기'}로 본 문제의 식별 코드만 기억해 새 문제부터 보여 줍니다. 범위 안의 문제를 다 보면 먼저 본 문제부터 다시 나올 수 있습니다.</small>
+    <div>${btn('clear','본 문제 목록 지우기','ex-quiet')} <small id="ex-seen" role="status"></small></div>
+    </div>
+   </details>
+  </form>
+  <small class="ex-policy">24시간 안에 마치면 서버가 자동 채점합니다. 개인 검사 결과는 주간 순위에 반영되지 않습니다. 설정·문항 코드·답·확신도·시간을 처리합니다. <a href="https://iqx-weekly.sooasim.chatgpt.site/privacy" target="_blank" rel="noopener">개인정보 처리방침</a></small>
+  ${storage?'':'<p class="ex-tip">현재 브라우저에서는 새로고침 후 이어 풀기가 어려울 수 있습니다.</p>'}
+  </div>`);
   const value=name=>$('#ex-'+name).value;
   const read=()=>({mode:ai?'ai':'human',n:+value('n'),field:value('field')==='null'?null:+value('field'),level:value('level')==='null'?null:+value('level'),tools:value('tools')==='true',lang:value('lang'),batch:ai?+value('batch'):1,limit:ai?0:+value('limit')});
-  const update=()=>{
-   const c=read();
-   $('#ex-summary').innerHTML=`<strong>${c.field==null?'6개 분야':fields[c.field]} · ${c.level==null?'단계 혼합':levels[c.level-1]}</strong><b>${c.n}문항 · 총 ${c.n*2}회 판단</b><small>${ai?'AI에 총 '+Math.ceil(c.n/c.batch)*2+'회 요청':c.limit?'판단당 '+c.limit+'초 · 시간 초과 시 미응답':'제한 없음 · 문항별 시간 기록'}</small>`;
+  let wanted=n;
+  const update=e=>{
+   const c=read(),cap=(c.field===null?6:1)*(c.level===null?5:1)*10;
+   if(e?.target?.id==='ex-n')wanted=c.n;
+   c.n=Math.min(wanted,cap);
+   for(const o of $('#ex-n').querySelectorAll('option')){o.disabled=+o.value>cap;o.selected=+o.value===c.n}
+   $('#ex-cap').textContent=`이 범위에서는 서로 다른 문제를 최대 ${cap}개까지 풀 수 있습니다.${c.n<wanted?' 문항 수를 '+c.n+'개로 조정했습니다.':''}`;
+   $('#ex-summary').innerHTML=`<strong>${c.field===null?'6개 분야':fields[c.field]} · ${c.level===null?(ai?'난이도 혼합':'쉬운 문제부터'):levels[c.level-1]} · ${c.lang==='ko'?'한국어':'English'}</strong><b>${c.n}문항</b><small>${c.limit?'한 번에 '+c.limit+'초':'시간 제한 없음'} · ${c.tools?'도구 허용':'도구 없이'}${ai?' · AI에 총 '+Math.ceil(c.n/c.batch)*2+'회 요청':''}</small>`;
+   $('#ex-begin').textContent=c.n+'문항 시작하기 →';
   };
   $('#seed').onchange=update;update();
+  $('#ex-seen').textContent=historyOf(mode).length+'문항 기록됨';
+  on('clear',()=>{try{localStorage.removeItem(historyKey(mode));$('#ex-seen').textContent='본 문제 목록을 지웠습니다.'}catch{$('#ex-seen').textContent='이 브라우저에서 저장소를 사용할 수 없습니다.'}});
+
   on('home',()=>shell().home());on('resume',resume);
   on('discard',async()=>{lock(true);try{if(await discard())$('#ex-old')?.remove()}catch(e){warn(e.message)}finally{lock(false)}});
   $('#seed').onsubmit=async event=>{
@@ -112,21 +133,21 @@
    const c=read(),settings={...c};
    if(ai)for(const name of ['model','version','temperature','effort']){
     const v=value(name).trim();
-    if(!v||/^(?:sk-|iqx_live_|ghp_|Bearer\s)/i.test(v)||/@/.test(v)){
-     warn('모델 설정은 모두 채우고 이메일이나 비밀키는 제외하세요.');$('#ex-'+name).focus();return;
+    if(/^(?:sk-|iqx_live_|ghp_|Bearer\s)/i.test(v)||/@/.test(v)){
+     $('#ex-options').open=true;warn('이메일이나 비밀키는 제외하세요.');$('#ex-'+name).focus();return;
     }
-    settings[name]=v;
+    settings[name]=v||'미상';
    }
    const trigger=$('#ex-begin');
-   warn('');lock(true);trigger.textContent='새 문제를 만들고 있습니다…';
+   warn('');lock(true);trigger.textContent='문제를 준비하고 있습니다…';
    try{
     if(!await discard())return;
     $('#ex-old')?.remove();
-    const data=await api('start',c);
+    const data=await api('start',{...c,recent:historyOf(mode)});
     save({token:data.token,settings});
     display(data);
    }catch(e){warn(e.message)}
-   finally{lock(false);trigger.textContent='검사 시작하기 →'}
+   finally{lock(false);if($('#seed'))update()}
   };
  }
  function pause(){stopClock();serial++;busy=false}
@@ -186,12 +207,14 @@
    shell().results(result,settings);save(null);return;
   }
   if(!Array.isArray(s.items)||!s.items.length||!s.items.every(q=>q.choices?.length===4))throw Error('문항을 불러올 수 없습니다. 진행 기록을 다시 확인하세요.');
+  if(s.edition===43)settings.edition=43;
+  markSeen(settings.mode,s.exposure);
   save({token:s.token,settings});
-  const ai=settings.mode==='ai',second=s.phase===2,count=s.items.length,done=(s.phase-1)*s.n+s.offset,stop=s.offset+count;
-  const next=stop===s.n?(second?'제출하고 결과 보기':'첫 판단 확정하고 새 단서 보기'):'제출하고 다음으로 →';
+  const ai=settings.mode==='ai',second=s.phase===2,count=s.items.length,done=s.paired?2*s.offset+s.phase-1:(s.phase-1)*s.n+s.offset,stop=s.offset+count;
+  const next=s.paired&&!second?'첫 답을 정하고 단서 보기 →':stop===s.n?(second?'제출하고 결과 보기':'첫 판단 확정하고 새 단서 보기'):'제출하고 다음으로 →';
   const range=count===1?String(stop):[s.offset+1,stop].join('–');
   page(`<div id="ex-live" class="ex-stack ${ai?'':'ex-sheet'}">
-   <div class="ex-row"><span class="ex-stage"><i class="ex-dot"></i>${second?'2단계 · 단서 확인 후 판단':'1단계 · 첫 판단'}</span>
+   <div class="ex-row"><span class="ex-stage"><i class="ex-dot"></i>${s.paired?(second?'같은 문제 · 새 단서':'처음 답하기'):second?'2단계 · 단서 확인 후 판단':'1단계 · 첫 판단'}</span>
     <span>${range} / ${s.n}문항</span>
     ${ai?'':'<span id="ex-time" class="ex-clock" role="timer"></span>'}
    </div>
@@ -207,18 +230,18 @@
   if(ai)bindAI(s);else bindHuman(s);
  }
  function humanMarkup(q,second,lang){
-  return `<div class="ex-box ex-stack">
+  return `<div class="ex-box ex-stack ex-human">
    <div class="ex-row"><small>${esc(fields[q.field])} · ${q.level}단계</small>
-    <small>${second?'첫 선택 '+(letters.includes(q.previous)?q.previous:'미응답'):'보기 한 개를 고르세요'}</small></div>
+    <small>${second?(letters.includes(q.previous)?'같은 답을 다시 골라도 돼요':'첫 답 미응답'):'보기 한 개를 고르세요'}</small></div>
    <div lang="${lang==='en'?'en':'ko'}"><h1 class="ex-qtitle">${esc(q.title)}</h1><p class="ex-stem">${esc(q.stem)}</p></div>
    ${second?`<div class="ex-clue"><b>추가 단서</b><span lang="${lang==='en'?'en':'ko'}">${esc(q.clue)}</span></div>`:''}
-   <div class="ex-answers" role="group" aria-label="답 선택" lang="${lang==='en'?'en':'ko'}">
-    ${q.choices.map((v,i)=>btn('choice'+i,`<i>${letters[i]}</i><span>${esc(v)}</span>`,'','aria-pressed="false"')).join('')}
+   <div class="ex-answers${q.choices.every(x=>x.length<=6)?' ex-compact':''}" role="group" aria-label="답 선택" lang="${lang==='en'?'en':'ko'}">
+    ${q.choices.map((v,i)=>btn('choice'+i,`<i>${letters[i]}</i><span>${esc(v)}${second&&letters[i]===q.previous?'<small class="ex-prior">첫 답</small>':''}</span>`,'','aria-pressed="false"')).join('')}
    </div>
    <div class="ex-rule"></div>
-   <fieldset id="conf"><legend>선택한 답이 맞을 확률은 얼마인가요?</legend>
+   <fieldset id="conf"><legend>이 답을 얼마나 확신하나요?</legend>
     <div class="ex-chips ex-confidence">${conf.map(c=>btn('cf'+c,c+'%','','aria-pressed="false"')).join('')}</div>
-    <small>25%는 무작위 선택, 100%는 완전한 확신입니다.</small>
+    <small>찍었다면 25%, 확실하다면 100%를 고르세요.</small>
    </fieldset>
    <small id="ex-help" role="status">답과 확신도를 모두 선택해 주세요.</small>
   </div>`
@@ -256,6 +279,7 @@
     }
    }else clockView.textContent='경과 '+Math.floor(ms/1000)+'초';
   }
+  if(!s.deadline){clockView.hidden=true;return}
   lastTimer=tick;clock=setInterval(tick,200);
   queueMicrotask(()=>{if(id===serial)tick()});
  }

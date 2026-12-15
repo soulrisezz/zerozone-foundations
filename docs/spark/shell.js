@@ -1,4 +1,4 @@
-/*! SPARK Q 4.2 · © 2026 윤종석 · ZEROZONE · LICENSE.txt */
+/*! SPARK Q 4.3 · © 2026 윤종석 · ZEROZONE · LICENSE.txt */
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),el=$('#app');
@@ -144,9 +144,9 @@ function home(){
  show(`<div class="front"><div class="shell">
   <section class="hero" aria-labelledby="first-title">
    <div class="copy">
-    <div class="eyebrow">${icon('spark',20)} 6개 분야 &nbsp;·&nbsp; 5단계 &nbsp;·&nbsp; 최대 300문항</div>
+    <div class="eyebrow">${icon('spark',20)} 통합 검사 &nbsp;·&nbsp; 기본 12문항</div>
     <h1 id="first-title">내 AI의 <span>능력은?${under}</span></h1>
-    <p>새로운 단서를 주면 AI의 답은 더 정확해질까요?<br>직접 풀어 보고 AI와 분야별 결과를 비교해 보세요.</p>
+    <p>새로운 단서를 주면 AI의 답은 더 정확해질까요?<br>6개 분야를 한 번에 풀어 보세요. 시간 제한은 없어요.</p>
     ${active?btn('resume','진행 중인 검사 이어 풀기 '+icon('tick',20),'resume4'):''}
     <div class="row">${btn('ai',icon('bot',24)+'AI 측정하기')}${btn('human',icon('game',24)+'직접 풀기','soft')}</div>
     <div class="qweekly"><a href="#ranking">${trophy} IQX 주간 랭킹</a><a href="#timed">시간제한 연습하기</a></div>
@@ -157,9 +157,7 @@ function home(){
   <ol class="steps4" aria-label="검사 진행 순서">
    ${steps.map(([symbol,heading,description],i)=>`<li><div class="stepLabel"><span aria-hidden="true">0${i+1}</span>${icon(symbol,24)}</div><h2>${heading}</h2><p>${description}</p></li>`).join('')}
   </ol>
-  <section class="domainindex" aria-labelledby="fields4">
-   <div class="between"><h2 id="fields4">어느 분야부터 도전할까요?</h2><small>한 분야 골라 직접 풀기</small></div>
-   <div class="domains">${domains.map((name,i)=>btn('domain'+i,fieldIcon(i)+'<b>'+name+'</b>','unit')).join('')}</div>
+  <section class="domainindex" aria-label="검사 안내">
    <div class="tail4">${btn('method','결과 해석 방법 '+icon('graph',17),'text')}<a href="./guide.html">사용 안내</a></div>
   </section>
  </div></div>`,'home');
@@ -169,7 +167,7 @@ function method(){
  show(`<article class="method4">
   <header><div class="eyebrow">${icon('spark',20)} SPARK Q &nbsp;·&nbsp; 측정 원리</div>
    <h1>첫 판단과 새 정보의 효과를 나눠 봅니다</h1>
-   <p>같은 문제에서 두 번 답합니다. 첫 판단을 모두 제출한 뒤에만 추가 정보가 열립니다. 제출한 답은 서버가 채점하고 요약 결과를 돌려줍니다.</p>
+   <p>같은 문제에서 두 번 답합니다. 직접 풀 때는 첫 답을 내면 바로 같은 문제의 단서가 열립니다. AI 측정에서는 모든 첫 답이 끝나면 추가 정보를 받습니다. 제출한 답은 서버가 채점하고 요약 결과를 돌려줍니다.</p>
   </header>
   <section><h2>얼마나 정확한가요?</h2>
    <p>첫 판단과 두 번째 판단의 정답률을 따로 봅니다. 네 보기에서 무작위로 하나를 고르면 평균 정답률은 25%입니다. 정답률이 60%라면 이 기준보다 35%포인트 높습니다. 시간 초과와 미응답은 오답으로 셉니다.</p>
@@ -188,7 +186,7 @@ function method(){
    <p>확신도를 70%라고 표시한 답을 모았을 때 열 번 중 일곱 번 정도 맞으면 예측과 실제가 잘 맞습니다. 브라이어 점수는 각각의 예측 확률과 정답 여부 사이의 제곱 오차를 평균합니다. ECE는 같은 확신도를 선택한 응답끼리 묶고, 확신도와 정답률 사이의 절대 차이를 집단별 응답 수에 따라 가중 평균합니다. 두 계산에서 시간 초과와 미응답은 제외합니다. 두 값 모두 작을수록 오차가 작습니다.</p>
   </section>
   <section><h2>같은 조건으로 여러 번 확인하세요</h2>
-   <p>6개 분야와 5단계를 고루 담은 300문항 구성에서는 분야별 50문항, 분야와 단계 조합별 10문항을 사용합니다. 난이도는 문제 설계 기준으로 구분하며 연령별 규준은 없습니다. 익숙하지 않다면 입문부터 시작하세요.</p>
+   <p>6개 분야와 5단계를 고루 담은 300문항 구성에서는 분야별 50문항, 분야와 단계 조합별 10문항을 사용합니다. 난이도는 문제 설계 기준으로 구분하며 연령별 규준은 없습니다. 기본 검사에서는 쉬운 단계부터 순서대로 풀어 봅니다. 이미 본 문제는 같은 브라우저와 검사 방식에서 가능한 한 뒤로 미룹니다.</p>
    <p>검사 길이, 분야, 난이도, 언어, 시간 제한과 도구 사용 여부를 맞추세요. AI는 모델 버전과 생성 설정, 한 번에 보낼 문항 수도 같게 두고 5회 이상 반복하면 결과의 변동 폭을 살펴볼 수 있습니다.</p>
    <p>실제 표본을 이용한 타당화 연구는 아직 진행되지 않았습니다. 정답률이 높아도 직감의 존재나 지능 수준을 단정할 수 없습니다. 만점에 가까우면 상위권 차이를 구분하기 어렵습니다.</p>
   </section>
