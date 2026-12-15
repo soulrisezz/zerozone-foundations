@@ -1,11 +1,11 @@
-/*! IQX Weekly 3.2 · © 2026 윤종석 · ZEROZONE.
+/*! SPARK Q 4.1 · IQX Weekly · © 2026 윤종석 · ZEROZONE.
  * Personal noncommercial use on the official service. No unauthorized redistribution.
  * https://soulrisezz.github.io/zerozone-foundations/spark/LICENSE.txt
  */
 
 // Public read model for the server. No account, grading or answer operations.
 export const PAGES_ORIGIN = 'https://soulrisezz.github.io'
-export const PAGE_SIZE = 20
+export const PAGE_SIZE = 10
 const dayMs = 86_400_000
 
 // ISO week. Monday 00:00 UTC is Monday 09:00 in Korea.
@@ -73,6 +73,6 @@ export async function readBoard(db, now, {track, n, page}, owner = null) {
   }))
   return {
     week, opens_at: new Date(start).toISOString(), closes_at: new Date(end).toISOString(),
-    total: counter.results[0].n, page, entries,
+    total: counter.results[0].n, page, page_size: PAGE_SIZE, entries,
   }
 }
