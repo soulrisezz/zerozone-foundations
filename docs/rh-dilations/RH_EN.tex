@@ -1,0 +1,951 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[margin=25.4mm,top=26mm,bottom=26mm,headsep=8mm]{geometry}
+\usepackage[no-math]{fontspec}
+\setmainfont{DejaVu Serif}[SmallCapsFont={DejaVu Serif}]
+\linespread{1.035}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheoremstyle{body}{7pt}{7pt}{\normalfont}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{body}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\RH}{\mathrm{RH}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\av}{\mathsf M}
+\newcommand{\bbR}{\mathbb R}
+\newcommand{\sig}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\pp}[1]{[#1]_+}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\raggedbottom
+\widowpenalty=10000\clubpenalty=10000
+\hypersetup{bookmarksnumbered=true,pdfauthor={Yun Jong Seok},pdftitle={Sharp dilation inequalities for prime remainders and the recovery of zeta zeros on sparse grids}}
+\title[Prime remainders on sparse grids]{Sharp dilation inequalities for prime remainders\\and the recovery of zeta zeros on sparse grids}
+\author{Yun Jong Seok}
+\date{16 December 2026}
+\subjclass[2020]{Primary 11M26, Secondary 11N05, 11M06, 42A75}
+\keywords{Riemann hypothesis, prime remainders, sparse sampling, zero multiplicities, quadratic twists}
+\begin{document}
+\begin{abstract}
+We study the sum of $\log p$ over primes $p\le n$ with weights $1-\{n/p\}$, where braces denote fractional parts. We show that the Riemann hypothesis is equivalent to a sharp inequality comparing the sum at $k^4$ and $(2k)^4$ for every positive integer $k$. Equality occurs only at $k=2$. On nonuniform grids we recover the supremum of the real parts of the zeta zeros from either sign of a three-scale difference. Successive Mellin transforms recover the individual zeros and their multiplicities. A logarithmic second moment equals an explicit constant precisely when the Riemann hypothesis holds and all nontrivial zeros are simple. The constant uses von Mangoldt data only through 81 and requires no zero ordinates. We also give a quantitative obstruction for families of quadratic twists, with a signed sampling theorem governed by the sum of cubed gaps. Under joint moment and covolume hypotheses on the same arithmetic data, we reduce a fifth power of a logarithm in a remainder estimate to a fourth power. We derive the one-sided bound and zero criterion under these hypotheses and give a separate application of the known one-sided theorem.
+\end{abstract}
+\maketitle
+\section{Two prime sums and the main results}
+For a positive integer $n$, let $\{x\}=x-\lfloor x\rfloor$, $r(x)=1-\{x\}$ and set
+\begin{equation}\label{A}
+ A(n)=\sum_{p\le n}r(n/p)\log p
+     =\sum_{p\le n}\frac{p-(n\bmod p)}p\log p .
+\end{equation}
+The sum is over primes. A prime dividing $n$ has weight one. We compare this quantity at two or three scales,
+\begin{align}
+ H(n)&=A(16n)-16A(n),\label{H}\\
+ B(n)&=15A(n)-6A(16n)+A(81n).\label{B}
+\end{align}
+The factors $16$ and $81$ preserve the fourth powers. Both combinations cancel the linear term. Only $B$ cancels the contribution of order $\sqrt n$ from prime squares. Indeed $15,-6,1$ are forced up to scaling by these two cancellations.
+
+Denote the Riemann hypothesis by $\RH$ and put
+\begin{equation}\label{star}
+ c_*=\frac{A(256)-16A(16)}4,\qquad
+ 3.99426510851<c_*<3.99426510852.
+\end{equation}
+\begin{theorem}[Sharp fourth-power comparison]\label{main}
+For each fixed $\lambda>1$ the following conditions are equivalent.
+\begin{enumerate}
+\item $\RH$ holds.
+\item $H(k^4)\ge c_* k^2$ for every positive integer $k$, with equality only at $k=2$.
+\item $A((2k)^4)/(2k)^4>A(k^4)/k^4$ for every positive integer $k$.
+\item For arbitrarily large $Y$, $H(k^4)\ge0$ for all integers $k$ with $Y\le k^4\le Y^\lambda$.
+\end{enumerate}
+\end{theorem}
+Condition (4) requires a sequence of entire windows. Section~\ref{signed} proves that one zero to the right of the line forces violations in every sufficiently large window. Section~\ref{margin} proves the sharp lower bound under $\RH$. In particular the minimum is a small-integer effect.
+
+Write $\rho$ for a distinct nontrivial zero of $\zeta$, $m_\rho$ for its multiplicity and $\Theta=\sup_\rho\Re\rho$. The functional equation gives $1/2\le\Theta\le1$. For the centered comparison we also use
+\[
+ D(n)=\gamma_E n-A(n)-\kappa\sqrt n,\qquad
+ \kappa=2+\zeta(1/2),
+\]
+where $\gamma_E$ is Euler's constant. Let $n_1<n_2<\cdots$ be positive integers, $u_j=\log n_j$, $w_j=u_{j+1}-u_j$. We assume, for some $0<\delta\le1$,
+\begin{equation}\label{grid}
+ \sum_{X\le n_j<2X}w_j^2\ll X^{-\delta}\qquad (X\to\infty).
+\end{equation}
+This allows isolated large gaps. It holds for $n_j=\lfloor j^\alpha\rfloor$, $\alpha\ge1$, with $\delta=1/\alpha$. Also $\sum_{X\le n_j<2X}(n_{j+1}-n_j)^3\ll X^{3-2\delta}$ implies \eqref{grid} by Cauchy--Schwarz, since the total gap length in the block is $O(X)$. Put $[x]_+=\max(x,0)$ and define
+\begin{equation}\label{window}
+ S_{\eta,b}(Y;V)=\sum_{Y\le n_j\le Y^\lambda}
+ w_j\,n_j^{-b}[\eta V(n_j)]_+ .
+\end{equation}
+\begin{theorem}[One sign on every large window]\label{growth}
+Under \eqref{grid}, for either fixed sign $\eta=\pm1$, $\lambda>1$, and $V=B,D$ with $b\in\mathbb R$, or $V=H$ with $b\ge1/2$,
+\begin{equation}\label{expo}
+ \lim_{Y\to\infty}\frac{\log(1+S_{\eta,b}(Y;V))}{\log Y}
+ =\lambda(\Theta-b)_+ .
+\end{equation}
+For $b\ge1/2$ this holds even after arbitrary $O(\sqrt{n_j})$ perturbations of the observed values. For unperturbed $B,D$ the two limits of $S_{\eta,\Theta}(Y;V)/\log Y$ agree and are positive precisely when some zero has real part $\Theta$.
+\end{theorem}
+
+Theorem~\ref{simple} identifies a second moment of $B$ that distinguishes simple from multiple zeros. Its reference value is computed using only elementary constants, Euler's constant and prime powers up to 81. Theorem~\ref{thm:successive} recovers individual poles from successive transforms. In the other direction, Sections~\ref{tw:section} and \ref{sec:cubic} give a route from one-sided arithmetic estimates on quadratic twists to bounds for $\Theta$. Section~\ref{quant} distinguishes the main inequality for the arithmetic remainder from the one-sided estimate for a prime sum. Passing from Theorem~\ref{fourlog} to Corollary~\ref{realbound} requires joint realization at every sufficiently large integral scale. Neither these hypotheses nor the prior one-sided theorem enter the equivalences or reconstruction results.
+
+\subsection{Relation to earlier work}
+The continuous one-sided power-window argument in the Alpöge--Claude work is discussed in \cite{rub,bramble}. The fourth-power test in \cite{quartic} samples a centered integrated Mangoldt sum. We work directly with prime remainders, remove two main terms by dilation, and measure one-sided mass on nonuniform grids. The Gaussian separation below is related to the frequency localization in \cite{oa}. Holtz \cite[Theorem 1.1]{holtz} treats a signed fourth-power sum of a different, twisted remainder and permits varying sets of auxiliary primes of full counting exponent. We quantify the exceptional set at a prescribed zero and transfer a signed upper bound on general grids by reciprocal interpolation. We use classical zeta and character theory as in \cite{titch,mv,davenport}.
+\section{From integer remainders to a continuous sum}\label{ramp}
+Write $\gamma_E$ for Euler's constant and $\Lambda$ for the von Mangoldt function. Put
+\begin{align}
+ G(x)&=\sum_{n\le x}\Lambda(n)(x/n-1)-x\log x+(1+\gamma_E)x,\qquad x\ge1,\label{G}\\
+ Q(N)&=\sum_{\substack{p^a\le N\\a\ge2}} r(N/p^a)\log p,\qquad
+ R_0(N)=\log(N!)-N\log N+N .\label{Q}
+\end{align}
+Since $\log(N!)=\sum_{n\le N}\Lambda(n)\lfloor N/n\rfloor$, we have exactly
+\begin{equation}\label{factor}
+ A(N)=\gamma_E N-G(N)-Q(N)+R_0(N),\qquad 1\le R_0(N)\le 1+\log N .
+\end{equation}
+The last bounds follow by comparing $\log t$ with its integral on successive unit intervals.
+\begin{lemma}\label{explicit}
+For $x\ge1$, summing over distinct zeros of multiplicities $m_\rho$,
+\begin{align}
+ G(x)&=\log(2\pi)+\sum_\rho c_\rho x^\rho-T(x),\qquad
+ c_\rho=\frac{m_\rho}{\rho(1-\rho)},\label{EF}\\
+ T(x)&=\sum_{a\ge1}\frac{x^{-2a}}{2a(2a+1)}
+ \le(1-\log2)x^{-2},\qquad \sum_\rho |c_\rho|<\infty .\notag
+\end{align}
+
+\end{lemma}
+\begin{proof}
+Use the classical functional equation, the Hadamard product for $\xi$, and the zero count $N(T)\ll T\log(2T)$ for $T\ge2$ \cite{titch,dlmf}. For $\Re s>1$ absolute convergence and integration of the ramp starting at $n$ give
+\begin{equation}\label{mellin}
+ \int_1^\infty G(x)x^{-s-1}\dd x=
+ \frac{L(s)}{s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma_E}{s-1},
+ \qquad L(s)=-\frac{\zeta'(s)}{\zeta(s)} .
+\end{equation}
+Put $U(s)=L(s)-1/(s-1)$. The logarithmic derivatives of the Hadamard product and the gamma product give
+\[
+ U(s)=U(0)-\sum_\rho m_\rho\left(\frac1{s-\rho}+\frac1\rho\right)
+       +\sum_{a\ge1}\left(\frac1{2a}-\frac1{s+2a}\right).
+\]
+Here $U(0)=1-\log(2\pi)$ and $U(1)=-\gamma_E$. Both compensated sums converge normally off their poles. Subtract the affine interpolant at $0,1$ and divide by $s(s-1)$. On $-1/(s-z)$ this operation gives $1/[z(1-z)(s-z)]$. Restoring the affine part in \eqref{mellin} leaves
+\[
+ \frac{\log(2\pi)}s+\sum_\rho\frac{c_\rho}{s-\rho}
+ -\sum_{a\ge1}\frac{1}{2a(2a+1)(s+2a)}.
+\]
+The zero count implies $\sum |c_\rho|<\infty$. This last expression is thus the termwise Mellin transform of the right side of \eqref{EF}. Fourier uniqueness after $x=e^u$ and continuity on both sides give equality everywhere. The bound for $T$ follows by summing $\sum_{a\ge1}(1/(2a)-1/(2a+1))=1-\log2$.
+\end{proof}
+\begin{lemma}\label{squareasym}
+With $\kappa=2+\zeta(1/2)$ one has $Q(N)=\kappa\sqrt N+o(\sqrt N)$.
+\end{lemma}
+\begin{proof}
+The powers of exponent at least three contribute $O(N^{1/3}\log^2(2N))$ by counting integers. The prime number theorem applied on $[\epsilon,1]$ to the variable $p/\sqrt N$ gives the integral of $r(t^{-2})$ there, since only finitely many jumps occur. After division by $\sqrt N$, the omitted part is $O(\epsilon)$ by the Chebyshev bound. For each integer $l\ge1$,
+\begin{equation}\label{cellint}
+ I_l=\int_{1/\sqrt{l+1}}^1r(t^{-2})\dd t
+ =2+\sum_{m=1}^l m^{-1/2}-2\sqrt{l+1}\ \longrightarrow\ 2+\zeta(1/2).
+\end{equation}
+Integrate on each cell and use the usual limit formula for $\zeta$ in $0<s<1$.
+\end{proof}
+
+The Hadamard product also gives the unconditional identity
+\begin{equation}\label{Cun}
+ \sum_\rho c_\rho=\frac{\xi'(1)}{\xi(1)}-\frac{\xi'(0)}{\xi(0)}
+ =2+\gamma_E-\log(4\pi)=:C_0.
+\end{equation}
+Here $\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2$. Take the difference of logarithmic derivatives and use $\xi(1-s)=\xi(s)$ and the Laurent expansion at one.
+\section{One frequency and both signs}\label{signed}
+For every positive integer $N$ we use the multipliers
+\[
+ P_H(s)=16-16^s,\qquad P_B(s)=6\cdot16^s-15-81^s,\qquad P_D(s)=1.
+\]
+The first multiplier has no zero in the open critical strip. The second vanishes at $1/2$ and $1$ and has no other zeros in $1/2\le\Re s\le1$. Indeed the strictly convex function $15\cdot 2^{-4\sigma}+(3/2)^{4\sigma}$ equals $6$ at the two endpoints and is smaller inside. Equality in the triangle inequality at either endpoint requires both $4t\log 2$ and $4t\log 3$ to be in $2\pi\mathbb Z$, where $t=\Im s$. Unique factorization forces $t=0$. In particular the cancellations in $B$ preserve every zero on the critical line.
+By \eqref{factor}--\eqref{cellint}, for $V=H,B,D$,
+\begin{equation}\label{model}
+ V(N)=\sum_{\rho} c_\rho P_V(\rho)N^\rho + d_V\sqrt N+o(\sqrt N),
+ \qquad d_H=12\kappa,\quad d_B=d_D=0.
+\end{equation}
+
+\begin{lemma}\label{gauss}
+Let $a_\rho$ be absolutely summable, $a_{\bar\rho}=\overline{a_\rho}$, and suppose $\sup_{a_\rho\ne0}\Re\rho=\Theta$. Put $f(u)=\sum_\rho a_\rho e^{(\rho-\Theta)u}$. For fixed $0<c<1$ and every sufficiently small $\epsilon>0$, both signs satisfy
+\begin{equation}\label{mass}
+ \int_{(1-c)T}^{(1+c)T}\pp{\eta f(u)}\dd u
+ \gg_{c,\epsilon,f}\sqrt T\, e^{-\epsilon T}\qquad(T\to\infty).
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+Fix $0<v<1/2$. Let $w_T$ be the normal density of mean $T$ and variance $vT$. The bound $|f(u)|\le\sum |a_\rho|\max(1,e^{-u})$ justifies termwise integration. With $z_\rho=\rho-\Theta-i\omega$,
+\[
+ Q_\omega=\int_{\bbR} f(u)e^{-i\omega u}w_T(u)\dd u
+ =\sum_{\rho}a_\rho\exp\{T(z_\rho+vz_\rho^2/2)\}.
+\]
+Put $d=\Re\rho-\Theta\in[-1,0]$. The real rate is
+\[
+ r_\rho(\omega)=d+vd^2/2-v(\Im\rho-\omega)^2/2 .
+\]
+The ordinates are bounded away from zero. Indeed the alternating eta series excludes real zeros in $(0,1)$, and the completed function is nonzero at $0,1$ and has isolated zeros. Thus $Q_0=O(e^{-c_0T})$ for some $c_0>0$. Outside the interval in \eqref{mass}, the integral of $|f|w_T$ is $O(e^{-c^2T/(2v)}+e^{-(1-v/2)T})$ by the Gaussian tail and the moment of $e^{-u}$.
+
+Choose $\epsilon$ below these three decay rates and choose an active zero with $d>-\epsilon/2$. Near its ordinate one can arrange $r_\rho(\omega)>-\epsilon$ and avoid ties among all active terms. Indeed differences of rates for unequal ordinates are nonconstant affine functions of $\omega$, and $d+vd^2/2$ is strictly increasing on $[-1,0]$. A countable set of forbidden shifts cannot exhaust an interval. Since the rates tend to $-\infty$ with height and bounded height contains only finitely many zeros, there is a unique maximal rate separated by a positive gap. Its coefficient is nonzero. Absolute summability bounds the rest by an exponentially smaller quantity, so $|Q_\omega|\gg e^{-\epsilon T}$ for all large $T$. Now use
+\[
+ 2\int_{\bbR}\pp{\eta f} w_T\dd u
+   =\int_{\bbR}|f|w_T\dd u+\eta Q_0\ge |Q_\omega|-|Q_0|.
+\]
+Discard the two tails and use $\|w_T\|_\infty=(2\pi vT)^{-1/2}$.
+\end{proof}
+
+\subsection{Passage to nonuniform samples}
+Put $a_\rho=c_\rho P_V(\rho)$ and use $f$ of Lemma~\ref{gauss}. The zero count gives, for $u\ge0$ and $0<h\le1/2$,
+\begin{equation}\label{modulus}
+ |f(u+h)-f(u)|\ll\sum_\rho |c_\rho|\min(2,h|\rho-\Theta|)
+ \ll h\log^2(2/h).
+\end{equation}
+Indeed $P_V$ is bounded on the strip, and the zeros with $R\le|\Im\rho|<2R$ contribute $O(\log(2R)/R)$ to $\sum|c_\rho|$. Sum over dyadic $R$ on either side of $1/h$. By \eqref{grid}, $1/(2n_j)\le w_j\ll n_j^{-\delta/2}$. Consequently
+\begin{equation}\label{cellerror}
+ \sum_{u_j\ge U} w_j^2\log^2(2/w_j)\ll (1+U)^2 e^{-\delta U}.
+\end{equation}
+This follows by summation over the blocks starting at $2^l e^U$.
+
+\begin{proof}[Proof of Theorem~\ref{growth}]
+The upper estimate follows from $V(n_j)=O(n_j^\Theta)$ and $\sum_{Y\le n_j\le Y^\lambda} w_j=(\lambda-1)\log Y+o(1)$. This also settles $b\ge\Theta$. Suppose $b<\Theta$ and $\Theta>1/2$. Let $g$ be constant on $[u_j,u_{j+1})$ with value $n_j^{-\Theta}(V(n_j)+e_j)$, where $e_j=O(\sqrt{n_j})$. By \eqref{model}, \eqref{modulus} and \eqref{cellerror}, starting at $U-1$ to cover the first partial cell,
+\[
+ \int_U^\infty |f-g|\,\dd u\ll
+ (1+U)^2 e^{-\delta U}+e^{-(\Theta-1/2)U}.
+\]
+Fix $1<a<d<\lambda$. Apply Lemma~\ref{gauss} on $[a\log Y,d\log Y]$ with midpoint $T=(a+d)\log Y/2$. Choose $\epsilon>0$ small enough that the last error at $U=a\log Y$ is $o(\sqrt T e^{-\epsilon T})$. Taking a positive part is 1-Lipschitz. Every cell meeting this interval has its left endpoint in the prescribed window with $n_j\ge Y^a/2$ for large $Y$. Thus, writing $S^e$ for the perturbed sum, we obtain
+\[
+ S^e_{\eta,b}(Y;V)\gg Y^{a(\Theta-b)}\sqrt T\,e^{-\epsilon T}.
+\]
+Let $\epsilon\downarrow0$ and then $a\uparrow\lambda$, choosing $d$ between $a$ and $\lambda$. This gives the lower exponent.
+
+For $V=B,D$ and exact data, dominated convergence in the absolutely summable series gives
+\begin{equation}\label{profile}
+ n_j^{-\Theta}V(n_j)=Z_V(u_j)+o(1),\qquad
+ Z_V(u)=\sum_{\Re\rho=\Theta}a_\rho e^{iu\Im\rho}.
+\end{equation}
+For a continuous function $\Phi$ on a compact interval containing the range, $\Phi(Z_V)$ has a long-interval average $\av\Phi(Z_V)$ uniform in the starting point. Approximate the series by finite sums, approximate $\Phi$ uniformly by polynomials and integrate the exponentials. Uniform continuity and $w_j\to0$ give the same average on the cells, with weights $w_j$. In particular
+\begin{align}
+ \av Z_V&=0,\qquad \av Z_V^2=\sum_{\Re\rho=\Theta}|a_\rho|^2,\nonumber\\
+ \lim_{Y\to\infty}\frac{S_{\eta,\Theta}(Y;V)}{\log Y}
+ &=\tfrac12(\lambda-1)\av|Z_V| .\label{mean}
+\end{align}
+Since $Z_V^2\le\|Z_V\|_\infty |Z_V|$ and the multipliers are nonzero at every boundary zero, the last mean is positive exactly when the boundary is attained. This includes $\Theta=1/2$, when the functional equation puts all zeros on that line. For $b<\Theta=1/2$ use this positive mean on $[a\log Y,d\log Y]$ to obtain a lower bound $\gg Y^{a(\Theta-b)}\log Y$. This settles the remaining case.
+\end{proof}
+
+\begin{corollary}[Power grids and unweighted sums]\label{powers}
+For $V=B,D$, either sign, and $\alpha\ge1$,
+\[
+ \lim_{K\to\infty}
+ \frac{\log(1+\sum_{j\le K}[\eta V(\lfloor j^\alpha\rfloor)]_+)}{\log K}
+ =1+\alpha\Theta .
+\]
+On the fourth powers condition (4) of Theorem~\ref{main} implies $\RH$.
+\end{corollary}
+\begin{proof}
+The upper bound follows from \eqref{model}. Take $b=-1/\alpha$ and $Y=K^{\alpha/\lambda}$. Then $w_j n_j^{1/\alpha}\to\alpha$ (for $\alpha=1$ the mesh is integral without rounding). To exclude any index greater than $K$, take $K$ integral and note that $\lfloor(K+1)^\alpha\rfloor>K^\alpha$ for large $K$. Apply \eqref{expo}. For the final assertion take $V=H$, $\eta=-1$, $b=1/2$ and $n_j=j^4$. Any $\Theta>1/2$ would give positive growth on every sufficiently large window.
+\end{proof}
+\section{The sharp comparison at fourth powers}\label{margin}
+We assume $\RH$ in this section except for the finite computations. Put $\psi(t)=\sum_{n\le t}\Lambda(n)$. Now $\rho(1-\rho)=1/4+(\Im\rho)^2>0$, so \eqref{Cun} and \eqref{EF} give
+\begin{equation}\label{c0}
+ \sum_\rho |c_\rho|=C_0<0.047,\qquad
+ |G(t)-\log(2\pi)|\le C_0\sqrt t+t^{-2}.
+\end{equation}
+The numerical bound follows from $\pi>3.14159$ and $\gamma_E<0.57722$.
+\begin{lemma}\label{psi}
+For $t\ge10^4$, $|\psi(t)-t|\le t^{3/4}/2$.
+\end{lemma}
+\begin{proof}
+The right derivative satisfies $\psi(t)-t=tG'_+(t)-G(t)$. Take $h=t^{3/4}/2\le t/20$. The function $G(x)+x^2/(2(t-h))$ is convex on $[t-h,t+h]$ because the ramp sum is convex and $-x\log x$ has second derivative $-1/x$. Bound the right derivative by the two secants. It follows that
+\[
+ |\psi(t)-t|\le
+ \frac{t}{h}\left(0.047(\sqrt t+\sqrt{t+h})+2(t-h)^{-2}\right)
+ +\frac{th}{2(t-h)}+2+0.047\sqrt t .
+\]
+After division by $t^{3/4}$ the right side is at most $0.094(1+\sqrt{1.05})+0.25/0.95+0.0067+10^{-6}<1/2$.
+\end{proof}
+
+\subsection{The contribution from 150 intervals}
+Let $N$ be an integer, $y=\sqrt N\ge16\cdot10^6$ and $z=a y$ for $a=1,4$. The even exponents of $Q(z^2)$ contribute exactly $\sum_{n\le z}\Lambda(n)r(z^2/n^2)$. On the cell $z/\sqrt{m+1}<n\le z/\sqrt m$ their contribution is
+\[
+ \int_0^1\bigl(\psi(z/\sqrt m)-\psi(z/\sqrt{m+1-v})\bigr)\dd v .
+\]
+This integrates the indicator of $v<r(z^2/n^2)$ and includes the right endpoint at full weight. For $1\le m\le150$, either argument $t$ exceeds 11 and satisfies
+\begin{equation}\label{localpsi}
+ |\psi(t)-t|\le \frac{\sqrt a\, y}{4000}m^{-1/4}.
+\end{equation}
+For $t\le10^{19}$ this follows from Büthe's bound $0.94\sqrt t$ \cite[Theorem 2, (1.5)]{buthe}, since $\sqrt y\ge4000$. For $t>10^{19}$ use Lemma~\ref{psi} and $t\le ay/\sqrt m$. Indeed $y>10^{19}/4$ implies $2000a^{1/4}\le y^{1/4}$. The bound also holds at $t=4y/\sqrt{151}$ with $m=150$.
+
+Write $I=I_{150}$ as in \eqref{cellint} and $S=\sum_{m\le150}m^{-1/4}$. The 150 main terms sum to $zI$. Dropping all other terms for a lower bound and using $\psi(4y/\sqrt{151})$ for the remaining even powers for an upper bound gives
+\begin{align*}
+ Q(N)/y&\ge I-2S/4000,\\
+ Q(16N)/y&\le 4I+4/\sqrt{151}+(4S+2)/4000+0.07 .
+\end{align*}
+To justify the last term, the odd exponents at least three contribute at most $4X^{1/3}+4(\log_2 X)X^{1/5}$ for $X=16y^2$. Here $\psi(t)\le4t$ follows by summing $\psi(2n)-\psi(n)\le\log\binom{2n}n\le2n\log 2$ at successive powers of two and rounding up. Dividing the bound by $y$ gives a decreasing function below $0.058$ at the left endpoint. Rational root enclosures give $I>0.4989$, $S<56.5$ and $1/\sqrt{151}<0.082$.
+
+For all positive integers $N$, with $y=\sqrt N$, \eqref{EF} and \eqref{c0} give $16G(N)-G(16N)\ge15\log(2\pi)-20C_0 y-16(1-\log2)N^{-2}>-y$. It follows from \eqref{factor} that
+\begin{equation}\label{lower}
+ H(N)>J(N):=16Q(N)-Q(16N)-16(\log N+2)-y.
+\end{equation}
+For $N\ge4000^4$, $16(\log N+2)/y<0.001$. Consequently
+\[
+ \frac{H(N)}y>12(0.4989)-4(0.082)
+ -\frac{36(56.5)+2}{4000}-0.07-1-0.001>4.07.
+\]
+\subsection{Finite comparison and equality}
+The following table uses only integer operations. The last column is the minimum of the certified lower bounds rounded down to six decimals.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Quantity & Range of $k$ & Minimizer & Lower bound\\\midrule
+$H(k^4)/k^2$ & $1$--$10$, $k\ne2$ & $6$ & $6.495591$\\
+$J(k^4)/k^2$ & $11$--$4000$ & $19$ & $5.276246$\\\bottomrule
+\end{tabular}
+\end{center}
+The separate enclosure \eqref{star} is obtained by evaluating \eqref{A} at 16 and 256, using the first 32 terms of $2\operatorname{arctanh} z$ after reducing each logarithm to $[1,2]$. The tail is bounded by $2z^{65}/(65(1-z^2))$, $0\le z\le1/3$.
+
+Here is a reproducible integer algorithm for the table. Sieve to $4\cdot4000^2=64\,000\,000$, enough for every prime base in $Q$ and for the direct evaluations of $A$. Take $D_0=2^{32}$. For $0\le a/b\le1/3$ initialize $z=\lfloor D_0a/b\rfloor$, $l=0$. For $j=1,3,\dots,27$ successively add $2\lfloor z/j\rfloor$ to $l$ and replace $z$ by $\lfloor za^2/b^2\rfloor$. This is a lower approximation to $2D_0\operatorname{arctanh}(a/b)$. Each odd power loses less than $9/8$ units by a geometric sum, and the omitted tail is below $2D_0\,3^{-29}/(29(1-1/9))<1$. Thus the loss is below $28(9/8+1)+1$.
+
+For $2^e\le n<2^{e+1}$ add $e$ copies of the value at $1/3$ to the value at $(n-2^e)/(n+2^e)$. The result $l_n$ satisfies $l_n\le D_0\log n\le l_n+4096$, since $e+1\le48$ for the logarithms used. For each $d=p^a$ in a sum at $M$, take
+\[
+ v=\left\lfloor\frac{l_p(d-(M\bmod d))}{d}\right\rfloor,\qquad
+ v\le D_0 r(M/d)\log p\le v+4097 .
+\]
+Sum the endpoints, taking the upper endpoint for subtracted quantities. Use $a=1$ for $A$ and iterate $a\ge2$ while $p^a\le M$ for $Q$. The accompanying program uses signed 128-bit products and 64-bit nonnegative partial sums. Indeed $za^2<2^{126}$ in the logarithm routine and fewer than $72\cdot10^6$ terms of size below $18D_0+4097$ occur in any $Q$. This proves the table. For $k\ne2$ the direct row, \eqref{lower} with the second row, and the large-$N$ estimate give $H(k^4)>4k^2$. At $k=2$ equality in Theorem~\ref{main}(2) holds by definition. The remaining implications (2) to (3) to (4) are immediate, and Corollary~\ref{powers} completes the equivalence.
+\section{A reference value for simple zeros}\label{sec:kernel}
+We now remove the zero ordinates from the reference side of a mean-square test. Define, for $X\ge1$,
+\begin{align}
+ F(X)&=\int_1^X \frac{X-x}{x^2}
+ \bigl(G(x)-\log(2\pi)+T(x)\bigr)\dd x,\label{F}\\
+ C_B&=180F(16)-30F(81)+192F(81/16).\label{CB}
+\end{align}
+The symbol $T$ is the trivial-zero tail in \eqref{EF}. For a fixed $\lambda>1$ put
+\begin{equation}\label{energy}
+ \mathcal E_B(Y)=\frac{1}{(\lambda-1)\log Y}
+ \sum_{Y\le n_j\le Y^\lambda} w_j\frac{B(n_j)^2}{n_j}.
+\end{equation}
+\begin{theorem}[Multiplicity from three dilations]\label{simple}
+Under \eqref{grid} the limit of $\mathcal E_B(Y)$ exists in $[0,\infty]$. If $\Theta>1/2$ the limit is $+\infty$. If $\RH$ holds, it is
+\begin{equation}\label{excess}
+ C_B+\sum_{\rho=1/2+i\gamma}
+ \frac{m_\rho(m_\rho-1)|P_B(\rho)|^2}{(1/4+\gamma^2)^2}.
+\end{equation}
+Thus equality to $C_B$ is equivalent to $\RH$ together with simplicity of every nontrivial zero. In particular
+\[
+ 0.08999971157187902518<C_B<0.08999971157187902519.
+\]
+\end{theorem}
+\begin{proof}
+If $\Theta>1/2$, Cauchy--Schwarz bounds $S_{\eta,1/2}(Y;B)^2$ by $\mathcal E_B(Y)((\lambda-1)\log Y)^2(1+o(1))$. Apply \eqref{expo}. Under $\RH$, \eqref{profile} gives the limit $\sum_\rho m_\rho^2|P_B(\rho)|^2/(1/4+\gamma^2)^2$. To identify the part linear in $m_\rho$, define for real $t$
+\[
+ K(t)=\sum_\rho\frac{m_\rho e^{(\rho-1/2)t}}{\rho^2(1-\rho)^2}.
+\]
+This series and its first two derivatives converge uniformly on compact intervals by the zero count. Reflection makes $K$ even. For $t\ge0$, \eqref{EF} yields
+\[
+ K''(t)-K(t)/4=-e^{-t/2}\bigl(G(e^t)-\log(2\pi)+T(e^t)\bigr).
+\]
+Solve with $K'(0)=0$ by integrating against $2\sinh((t-u)/2)$ and substitute $x=e^u$. This gives
+\[
+ K(\log X)=K(0)\cosh\bigl((\log X)/2\bigr)-F(X)/\sqrt X .
+\]
+Take $L=(1,16,81)$ and $v=(-15,24,-9)$. Under $\RH$, expansion of the modulus gives
+\[
+ \sum_\rho\frac{m_\rho|P_B(\rho)|^2}{(1/4+\gamma^2)^2}
+ =\sum_{i,j=1}^3 v_i v_j K(\log(L_i/L_j)).
+\]
+The coefficient of $K(0)$ is $(\sum v_i\sqrt{L_i})(\sum v_i/\sqrt{L_i})=0$. Pair the three off-diagonal terms with their reversals to obtain \eqref{CB}. Since no multiplier vanishes at a critical zero, each repeated zero contributes strictly to \eqref{excess}.
+
+For the numerical enclosure, let $f_0(t)=(t+1)\log t-2(t-1)$. Direct integration of \eqref{F} gives
+\begin{align}
+ F(X)={}&\sum_{n\le X}\Lambda(n)f_0(X/n)-\tfrac12 X\log^2 X
+       +(2+\gamma_E)(X\log X-X+1)\nonumber\\
+ &-\log(2\pi)(X-1-\log X)
+       +X(2-\log2-\pi^2/8) \nonumber\\
+ &-(\pi^2/24-1+\log2)
+       +\sum_{h\ge1}\frac{X^{-2h}}{(2h)^2(2h+1)^2}.\label{closedF}
+\end{align}
+In fact the ramp at $n$ contributes $f_0(X/n)$. For $q=2h$ the integrated term of $T$ is $X/[q(q+1)^2]-1/[q^2(q+1)]+X^{-q}/[q(q+1)]^2$. Partial fractions and the sums of the even and odd inverse squares give the last line and the coefficient of $X$. The remaining tail after 52 terms is at most $X^{-106}/((106\cdot107)^2(1-X^{-2}))$. The supplied rational calculation uses Machin's identity with alternating bounds, logarithms reduced to $[1,2]$ with 72 terms of the inverse hyperbolic tangent series, and Euler--Maclaurin for the harmonic sum through 256 with terms through $B_{36}$. The periodic Bernoulli remainder is bounded by $|B_{36}|/(36\cdot256^{36})$ by its Fourier series. All arguments in \eqref{CB} exceed five. Outward rounding gives the stated interval.
+\end{proof}
+\begin{corollary}[Separation at a prescribed height]\label{cb:sep}
+Put $a=\log16$, $c=\log(81/16)$ and, for $T\ge2$, set
+\[
+ \Delta(T)=\min_{1\le p\le\lfloor aT/(2\pi)+1/2\rfloor}
+    \operatorname{dist}(pc,a\mathbb Z),\qquad
+ E(T)=4\left(\frac{8\Delta(T)^2}{(c^2/15+a^2/9)(T^2+1/4)}\right)^2.
+\]
+If the limiting mean square is strictly below $C_B+E(T)$, then RH holds and every nontrivial zero of ordinate at most $T$ in absolute value is simple.
+\end{corollary}
+\begin{proof}
+Finiteness implies RH. Suppose that $1/2+i\gamma$ is a multiple zero with $0<\gamma\le T$. Since
+$2/(1/4+\gamma^2)\le 2+\gamma_E-\log(4\pi)<0.05$,
+we have $\gamma>6$. Choose nearest integers $p,q$ to $\gamma a/(2\pi),\gamma c/(2\pi)$, respectively, and put $u=\gamma a-2\pi p$, $v=\gamma c-2\pi q$. Then $p\ge1$ and $|cu-av|\ge2\pi\Delta(T)>0$ by unique factorization. Multiplication of the dilation factor by $e^{-i\gamma a}$ gives
+\[
+\begin{aligned}
+ |-15+24e^{i\gamma a}-9e^{i\gamma(a+c)}|
+ &\ge 15(1-\cos u)+9(1-\cos v)\\
+ &\ge\frac{2}{\pi^2}(15u^2+9v^2)
+ \ge \frac{8\Delta(T)^2}{c^2/15+a^2/9}.
+\end{aligned}
+\]
+The second inequality uses $|u|,|v|\le\pi$ and the last is weighted Cauchy--Schwarz. Each zero in the conjugate pair contributes a multiplicity factor $m(m-1)\ge2$ to the excess, giving at least $E(T)$ in total.
+\end{proof}
+For instance $E(100)>1.06\cdot10^{-11}$ and $E(10^6)>1.07\cdot10^{-48}$. The accompanying rational calculation checks both integer neighbors of $pc/a$ for every admissible $p$. These are bounds on an asymptotic test threshold. An upper estimate on a finite sample alone does not meet the hypothesis.
+
+\section{Recovering zeros by successive Mellin transforms}\label{sec:successive}
+The supremum of the real parts need not be attained. To recover the individual
+zeros, we subtract the contributions in each open strip before forming the next
+transform. Throughout this section assume
+$\sum_{X\le n_j<2X}w_j^2\ll X^{-\delta}$ with $0<\delta\le1$.
+Write $u_j=\log n_j$, $V\in\{D,H,B\}$, $a_\rho=c_\rho P_V(\rho)$,
+and let $y_j=V(n_j)+e_j$ be the observations. For $b\in[1/2,1]$ put
+\begin{equation}\label{eq:recsub}
+ y_j(b)=y_j-d_V\sqrt{n_j}-\sum_{\Re\rho>b}a_\rho n_j^\rho,\qquad
+ T_b(s)=\sum_j w_j y_j(b)n_j^{-s}.
+\end{equation}
+For real $t$ let $m(t)$ be the multiplicity at $1/2+it$, with $m(t)=0$ if $\zeta(1/2+it)\ne0$, and put
+$a(t)=m(t)P_V(1/2+it)/(1/4+t^2)$.
+
+\begin{theorem}\label{thm:successive}
+Suppose $\sum_{u_j\le U}w_j|e_j|/\sqrt{n_j}=O(U)$.
+Starting at $b_0=1$, take $b_{\ell+1}=\max(1/2,b_\ell-\delta)$.
+For each $\ell<L=\lceil1/(2\delta)\rceil$, $T_{b_\ell}$ continues
+meromorphically from $\Re s>b_\ell$ to $\Re s>b_{\ell+1}$.
+Its poles there are exactly the zeros with $b_{\ell+1}<\Re\rho\le b_\ell$,
+each a simple pole of residue $a_\rho$. If the error bound is $o(U)$, then
+\begin{equation}\label{eq:reccoef}
+ F_U(t):=\frac1U\sum_{u_j\le U}w_j y_j(1/2)n_j^{-1/2-it}
+ \longrightarrow a(t)\qquad(t\in\mathbb R).
+\end{equation}
+Thus each of the three observables alone determines all zeros with multiplicity
+under the smaller error bound.
+\end{theorem}
+
+\begin{proof}
+By \eqref{model} the error remaining after the zero sum and the explicit
+square-root term is $o(\sqrt{n_j})$. Since $w_j\ll n_j^{-\delta/2}$ and
+$\sum_{u_j\le U}w_j=U+O(1)$, this contributes $o(U)$ to the weighted
+absolute error above. Both errors give normally convergent transforms on
+$\Re s>1/2$ by partial summation. Fix $b=b_\ell$ and write
+$Q_b(x)=\sum_{\Re\rho\le b}a_\rho x^\rho$. For $\Re s>b$, absolute convergence gives
+\[
+ \int_{n_1}^\infty Q_b(x)x^{-s}\frac{\dd x}{x}
+ =\sum_{\Re\rho\le b}\frac{a_\rho n_1^{\rho-s}}{s-\rho}.
+\]
+The right side converges normally on compact sets avoiding its poles, since
+$\sum_\rho |a_\rho|<\infty$ and the zeros are locally finite.
+
+We compare the integral with the left endpoint rule. For $s$ in a compact
+set $K$, $\sigma=\Re s$ and $0\le h\le w_j\le1/2$,
+\begin{align*}
+ &\left|Q_b(n_je^h)(n_je^h)^{-s}-Q_b(n_j)n_j^{-s}\right|\\
+ &\qquad\ll_K n_j^{b-\sigma}\sum_\rho |a_\rho|
+            \min\{1,w_j(1+|\Im\rho|)\}
+ \ll_K n_j^{b-\sigma} w_j\log^2(2/w_j).
+\end{align*}
+Indeed the zeros with $R\le|\Im\rho|<2R$ contribute
+$O(\log(2R)/R)$ to the absolute coefficient sum for $R\ge1$.
+Sum over dyadic $R$ on either side of $1/w_j$. Integrating in $h$
+adds a factor $w_j$. Integrality gives $w_j\ge1/(2n_j)$, so the cell
+errors with $X\le n_j<2X$ sum absolutely to
+$O_K(X^{b-\sigma-\delta}\log^2(2X))$. Thus the discrepancy is holomorphic
+on $\Re s>b-\delta$. The nonvanishing of $P_V$ at zeros in the indicated
+strip proves the pole statement.
+
+At each pole recover $m_\rho$ by multiplying the residue by
+$\rho(1-\rho)/P_V(\rho)$. This supplies the subtraction in \eqref{eq:recsub}
+for the next strip, with absolute convergence at each $n_j$.
+After $L$ transforms, dominated convergence removes the terms with
+$\Re\rho<1/2$ from $n_j^{-1/2}y_j(1/2)$ up to $o(1)$, apart from the
+observation error. For every fixed $\xi\in\mathbb R$,
+\[
+ \frac1U\sum_{u_j\le U} w_j e^{i\xi u_j}
+ \longrightarrow \begin{cases}1,&\xi=0,\\0,&\xi\ne0.\end{cases}
+\]
+Comparison with the integral costs at most
+$|\xi|\sum_jw_j^2/(2U)+O(1/U)$. Absolute summability now gives
+\eqref{eq:reccoef}. Reflection supplies the zeros on the left.
+\end{proof}
+
+The number of transforms is finite. Each uses the entire infinite sequence
+and may require the subtraction of infinitely many frequencies. This argument
+does not continue a single unmodified transform through all the strips.
+
+\begin{proposition}[Real errors at the square-root scale]\label{prop:recnoise}
+If $e_j$ is real and $|e_j|\le C\sqrt{n_j}$, then for each fixed $t\ne0$
+\[
+ \limsup_{U\to\infty}|F_U(t)-a(t)|\le 2C/\pi .
+\]
+The constant is sharp. For $V=H$, rounding the real part of
+$(1/4+t^2)F_U(t)/P_H(1/2+it)$ to the nearest integer gives $m(t)$ for
+all sufficiently large $U$ whenever
+\[
+ 4C(1/4+t^2)<\pi|16-16^{1/2+it}|.
+\]
+In particular $C<3\pi/(1/4+T^2)$ suffices pointwise for $0<|t|\le T$.
+\end{proposition}
+\begin{proof}
+The off-line terms are recovered exactly by Theorem~\ref{thm:successive}.
+The contribution from exact observations tends to $a(t)$. Projecting the observation error onto its own direction gives, for some $\phi$,
+\[
+ \left|\frac1U\sum_{u_j\le U}w_j e_j n_j^{-1/2-it}\right|
+ \le\frac{C}{U}\sum_{u_j\le U} w_j|\cos(tu_j+\phi)|.
+\]
+The last mean tends to $2/\pi$ uniformly in $\phi$ by periodicity and the
+same cell estimate with Lipschitz constant $|t|$. Choosing
+$e_j=C\sqrt{n_j}\operatorname{sgn}(\cos(tu_j))$ attains the bound in real
+part. The rounding condition makes the limiting upper error strictly less
+than $1/2$ and $|P_H(1/2+it)|\ge12$. The threshold in $U$ may depend on $t$.
+\end{proof}
+
+\subsection{Two nonnegative defects}
+Under the $o(U)$ error hypothesis let $\mathcal T=\{t:a(t)\ne0\}$.
+Removing the multiplier gives the critical-line profile of $D$,
+\[
+ d_t=\frac{a(t)}{P_V(1/2+it)}=\frac{m(t)}{1/4+t^2},\qquad
+ Z_c(u)=\sum_{t\in\mathcal T} d_t e^{itu}.
+\]
+In particular one may use $B$ alone, without either centering constant.
+
+\begin{corollary}\label{cor:recdefects}
+Writing $\rho=\beta+i\gamma$ and $q_\rho=\beta(1-\beta)+\gamma^2$, one has
+\begin{align}
+ C_0-\limsup_{j\to\infty} Z_c(u_j)
+ &=\sum_{\beta\ne1/2}
+ \frac{m_\rho q_\rho}{q_\rho^2+(1-2\beta)^2\gamma^2},\label{eq:recmass}\\
+ \lim_{U\to\infty}\frac1U\int_0^U Z_c(u)^2\dd u
+   -\sum_{t\in\mathcal T}\frac{d_t}{1/4+t^2}
+ &=\sum_{t\in\mathcal T}\frac{m(t)(m(t)-1)}{(1/4+t^2)^2}.\label{eq:recvar}
+\end{align}
+The first defect vanishes exactly under $\RH$. Both vanish exactly when
+$\RH$ holds and every nontrivial zero is simple.
+\end{corollary}
+\begin{proof}
+Positivity gives $Z_c(u)\le\sum_t d_t$. For any finite set of frequencies,
+there are arbitrarily large times when all phases approach one. Indeed, take
+a convergent subsequence of the phase vectors at integer times and subtract
+widely separated indices. Since $w_j\to0$, moving these times to the nearest
+$u_j$ preserves the approximation. The absolute tail is arbitrarily small,
+giving equality in the upper limit. Now take real parts in
+$\sum_\rho c_\rho=C_0$ and separate $\beta=1/2$ to obtain
+\eqref{eq:recmass}. In the absolutely convergent double series for the square
+only opposite frequencies survive averaging, giving $\sum_t d_t^2$.
+This proves \eqref{eq:recvar}. Every term displayed on the right is
+nonnegative, with the claimed equality conditions.
+\end{proof}
+
+\subsection{The original remainder}
+Under $\RH$, put $b(n)=\gamma_E n-A(n)$ and $V_D=\sum_\rho|c_\rho|^2$. On every grid \eqref{grid},
+\begin{align*}
+ \limsup_j b(n_j)/\sqrt{n_j}&=\kappa+C_0,\\
+ \kappa-C_0\le\liminf_j b(n_j)/\sqrt{n_j}
+ &\le \kappa-V_D/C_0.
+\end{align*}
+Indeed, \eqref{profile} identifies the oscillation with $Z_c$ above. Its absolute value is at most $C_0$ and \eqref{eq:recmass} gives the upper extremum. If $l=\liminf_j Z_c(u_j)$ then $(C_0-Z_c)(Z_c-l+\epsilon)$ is eventually nonnegative on the samples. The weighted mean in \eqref{mean} gives $V_D\le C_0(-l+\epsilon)$. Let $\epsilon$ tend to zero.
+
+For $n_j=\lfloor j^\alpha\rfloor$, $\alpha\ge1$, the ordinary cumulative sum satisfies
+\[
+ \frac{\sum_{j\le K} b(n_j)}{K^{1+\alpha/2}}=
+ \frac{\kappa}{1+\alpha/2}
+ +\sum_{\rho=1/2+i\gamma}\frac{c_\rho K^{i\alpha\gamma}}{1+\alpha\rho}
+ +o(1).
+\]
+For each fixed frequency divide by $K^{1+\alpha\rho}$ and take the Riemann sum for $x^{\alpha\rho}$ on $[0,1]$. The floor changes the normalized sum by $o(1)$ by uniform continuity of $x^\rho$ there. The tail is uniformly bounded by its absolute coefficient sum. This recovers the fourth-power cumulative law with no assumption on linear relations among the ordinates.
+\section{A quantitative transfer through quadratic twists}\label{tw:section}
+Fix $8\mid Q$, $Q>0$, and a reduced class $a\equiv7\pmod8$ modulo $Q$. In this section $d$ runs through primes in this class. Write $\chi_d(n)=(n/d)$ for the Legendre symbol and put
+\begin{align}
+ \lambda_{Q,d}(n)&=\Lambda(n)(1-\chi_d(n))\mathbf 1_{n\equiv1\pmod Q},\nonumber\\
+ T_{Q,d}(y)&=\sum_{n\le y}\lambda_{Q,d}(n)(1/n-1/y)
+                  -\frac{\log y}{\varphi(Q)}-c_{Q,d},\qquad y\ge1.\label{tw:remainder}
+\end{align}
+We choose $c_{Q,d}$ so that $T_{Q,d}(y)\to0$. Indeed, the prime number theorem in fixed progressions modulo $Qd$ gives
+\[
+ W(u):=\sum_{n\le u}\lambda_{Q,d}(n)
+ =u/\varphi(Q)+O_{Q,d,B}(u(\log u)^{-B})\qquad(u\ge2)
+\]
+for every $B>0$, since $\chi_d$ averages to zero over the reduced lifts of $1\bmod Q$. Thus $c_{Q,d}=\int_1^\infty(W(u)-u/\varphi(Q))u^{-2}\dd u$ and $T_{Q,d}(y)\ll_{Q,d,B}(\log y)^{-B}$ for $y\ge2$, by integration with a larger exponent. We use the classical facts about Dirichlet characters and their $L$-functions in \cite{davenport,mv}.
+
+We first derive a second-moment version of the Gaussian argument in \cite{sernau}.
+
+\begin{lemma}[Simultaneous selection]\label{tw:select}
+Fix $1/2<b<1$, $H\ge0$. For every $\epsilon>0$, the number of $d\le X$ for which some $L(s,\chi\chi_d)$ with $\chi\bmod Q$ has a zero in $\Re s\ge b$, $|\Im s|\le H$, is
+\begin{equation}\label{tw:count}
+ O_{Q,b,H,\epsilon}\bigl(X^{1-(b-1/2)/2+\epsilon}\bigr).
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+For $j=0,1$ set $g_j(u)=u^j e^{-\pi u^2}$. With $V=\sqrt{QX}$, $|c(n)|\le1$ and $J_v(n)=\prod_{p^e\parallel n,\ p>2}(-v/p)^e$, define
+\[
+ \vartheta_c(t)=\sum_{n\ge1}c(n)g_j(nt),\qquad
+ I_c=\int_{1/V}^\infty |\vartheta_c(t)|t^{-1/2}\dd t.
+\]
+Quadratic reciprocity gives $J_d=\chi_d$. For $t\ge1/V$ and $\eta>0$ we claim
+\begin{equation}\label{tw:cost}
+ \sum_{v\le X}|\vartheta_{cJ_v}(t)|^2\ll_\eta V^2t^{-1-2\eta},\qquad
+ \sum_{v\le X}I_{cJ_v}^2\ll_\eta V^{2+2\eta}.
+\end{equation}
+Expand the square over positive integers $v$. If the odd part of $nm$ is a square, then up to interchange $(n,m)=(u h^2,u l^2)$ or $(2u h^2,u l^2)$. Using $g_j(x)\ll_w x^{-w}$ for $w=1/2+\eta$, these pairs cost $O_\eta(Xt^{-2w})$, since $\sum_{u,h,l\ge1}(uhl)^{-2w}<\infty$. Otherwise $J_v(nm)$ is a constant times a nonprincipal character of the odd part of $nm$. The P\'olya--Vinogradov inequality bounds its sum by $O(\sqrt{nm}\log(2nm))$. Using $g_j(x)\ll_w x^{-w-1}$ twice, the remaining cost is
+\[
+ \ll_\eta t^{-2w-2}\sum_{n,m\ge1}(nm)^{-1-\eta}\log(2nm)
+ \ll_\eta V^2t^{-2w}.
+\]
+This proves the first estimate. Minkowski's integral inequality gives the second by integrating $O_\eta(Vt^{-1-\eta})$ from $1/V$.
+
+Let $\psi$ be the primitive character inducing $\chi$, of conductor $f\mid Q$. Then $\xi=\psi\chi_d$ is primitive of conductor $q=fd\le V^2$. The omitted Euler factors do not vanish in $\Re s>0$. Choose $j$ by $\xi(-1)=(-1)^j$, independently of $d$. Poisson summation gives
+\[
+ \vartheta_\xi(t)=\frac{\omega_\xi}{\sqrt q\,t}
+       \vartheta_{\overline\xi}(1/(qt)),\qquad |\omega_\xi|=1.
+\]
+Indeed, sum over classes modulo $q$ using $\widehat g_j=(-i)^j g_j$ and the primitive Gauss sum. Both full sums are twice their positive halves by parity. Substituting $u=1/(qt)$ bounds the cost below $1/V$ by $I_\xi$, since $V/q\ge1/V$. Put
+\begin{align*}
+ D_j(s)&=\tfrac12\pi^{-(s+j)/2}\Gamma((s+j)/2),\quad
+ M(s)=\int_0^\infty\vartheta_\xi(t)t^{s-1}\dd t=D_j(s)L(s,\xi),\\
+ U(s)&=\int_{1/V}^\infty\vartheta_{\mu\xi}(t)t^{s-1}\dd t,\qquad
+ F(s)=D_j(s)^2-M(s)U(s).
+\end{align*}
+The identity for $M$ follows by absolute summation for $\Re s>1$ and continuation by rapid decay at both ends. For fixed $A>1$ the function $F$ is bounded and holomorphic on the strip $1/2\le\Re s\le A$. On the left $|F|\ll 1+I_\xi I_{\mu\xi}$. On the right, the full integral for $U$ equals $D_j/L(s,\xi)$, and $|\vartheta_{\mu\xi}(t)|\ll t^{-1}$ by Gaussian decay. Hence $|F|\ll_A V^{1-A}$. At a zero with $b\le\sigma=\Re s\le1$, $|\Im s|\le H$, one has $|F(s)|=|D_j(s)|^2\gg_H1$. Interpolating between these boundary bounds by the three-lines theorem gives
+\[
+ 1+I_\xi I_{\mu\xi}\gg_{A,H}
+ V^{(A-1)(\sigma-1/2)/(A-\sigma)}
+ \ge V^{(A-1)(b-1/2)/(A-b)}.
+\]
+By Cauchy--Schwarz and \eqref{tw:cost} with $c=\psi,\mu\psi$, the sum of the left side over all admissible $d\le X$ is $O_\eta(V^{2+2\eta})$. The Euler product excludes zeros to the right of one. Summing over the finitely many $\chi$ gives a count $O_{Q,A,H,\eta}(X^{1+\eta-(A-1)(b-1/2)/(2(A-b))})$. Take $A$ sufficiently large and then $\eta$ sufficiently small to obtain \eqref{tw:count}.
+\end{proof}
+
+For real $r>0$ let
+\[
+ \mathcal J_{d,r}(y)=\frac1{\Gamma(r)}\int_1^y (y-u)^{r-1}T_{Q,d}(u)\dd u,
+ \qquad \mathcal J_{d,0}(y)=T_{Q,d}(y).
+\]
+For $r\ge0$ set $\mathcal P_{d,r}(\sigma)=\int_1^\infty[\mathcal J_{d,r}(y)]_+ y^{-\sigma-r}\dd y$, allowing $+\infty$. In particular $r=1$ tests the positive part of the signed integral.
+
+\begin{theorem}[A pole at the boundary]\label{tw:endpoint}
+Suppose $\rho=b+i\gamma$ is a zero of $\zeta$ of multiplicity $m_\rho$ with $1/2<b<1$. Apart from a set of primes counted by \eqref{tw:count} with $H=|\gamma|$, for every $r\ge0$ simultaneously,
+\begin{align}
+ \limsup_{y\to\infty} y^{1-b-r}\mathcal J_{d,r}(y)
+ &\ge \liminf_{\sigma\downarrow b}(\sigma-b)\mathcal P_{d,r}(\sigma)\nonumber\\
+ &\ge \frac{m_\rho}{2\varphi(Q)|\rho(1-\rho)|}
+       \left|\frac{\Gamma(\rho)}{\Gamma(\rho+r)}\right|>0.\label{tw:obstruction}
+\end{align}
+In particular, finiteness of $\mathcal P_{d,r}(b)$ for even one such $r$ forces $d$ into the exceptional set.
+\end{theorem}
+\begin{proof}
+Fix a nonexceptional $d$. For $\Re s>1$, Mellin integration of the weight at $n$ gives $n^{-s}/(s(s-1))$. Hence character orthogonality gives
+\begin{align*}
+ \mathcal T(s)&=\int_1^\infty T_{Q,d}(y)y^{-s}\dd y\\
+ &=\frac{1}{\varphi(Q)s(s-1)}
+ \sum_{\chi\bmod Q}\left(\frac{L'}L(s,\chi\chi_d)-\frac{L'}L(s,\chi)\right)
+ -\frac1{\varphi(Q)(s-1)^2}-\frac{c_{Q,d}}{s-1}.
+\end{align*}
+This extends meromorphically to $\Re s>0$ and is regular at one by the decay of $T_{Q,d}$. For $b\le\Re z<1$, $|\Im z|\le |\gamma|$, all poles are at most simple, with residue
+\[
+ \frac{\sum_{\chi\bmod Q}\operatorname{ord}_z L(s,\chi)}
+      {\varphi(Q)z(1-z)}.
+\]
+The twists contribute no zeros there. The numerator is nonnegative and at $\rho$ is at least $m_\rho$ by the principal character. For $\Re s>1$, absolute integration and the beta integral with $v=u/y$ give
+\[
+ M_r(s):=\int_1^\infty\mathcal J_{d,r}(y)y^{-s-r}\dd y
+       =\frac{\Gamma(s)}{\Gamma(s+r)}\mathcal T(s).
+\]
+For $r=0$ this is the definition. Thus all real residues on $[b,\infty)$ are nonnegative.
+
+If $\mathcal P_{d,r}(\sigma)$ is infinite for some $\sigma>b$, the lower bound for its scaled limit is immediate by monotonicity. Otherwise the transform of the negative part, initially $\mathcal P_{d,r}(s)-M_r(s)$ for $\Re s>1$, converges throughout $\Re s>b$. Indeed, the positive-part integral defines a holomorphic function there. A real abscissa of convergence $v>b$ for the negative part must be singular. If it were regular, the Taylor series at a real point just to the right of $v$ would reach a point to its left. Expanding $y^h$ in nonnegative powers of $h\log y$ for a leftward step $h>0$, monotone convergence would give convergence there. But at $v$ the only possible singularity is a simple pole with negative residue, incompatible with nonnegative values immediately to its right.
+
+Consequently the signed integral is absolutely convergent for $\sigma>b$. The triangle inequality yields
+\[
+ 2\mathcal P_{d,r}(\sigma)
+ = M_r(\sigma)+\int_1^\infty |\mathcal J_{d,r}(y)|y^{-\sigma-r}\dd y
+ \ge M_r(\sigma)+|M_r(\sigma+i\gamma)|.
+\]
+Multiply by $\sigma-b$ and pass to the boundary to obtain the second inequality in \eqref{tw:obstruction}. Finally, any eventual upper bound $\mathcal J_{d,r}(y)\le C y^{b+r-1}$ with $C>0$ gives $\limsup_{\sigma\downarrow b}(\sigma-b)\mathcal P_{d,r}(\sigma)\le C$. The positive lower bound thus proves the first inequality as well.
+\end{proof}
+
+\begin{corollary}[Transfer from a family of primes]\label{tw:transfer}
+Let $\mathcal D$ be a fixed set of primes in the chosen class, with
+\[
+ \delta=\limsup_{X\to\infty}
+ \frac{\log(1+\#\{d\in\mathcal D:d\le X\})}{\log X}.
+\]
+Fix $1/2\le\alpha<1$. Suppose for each $d\in\mathcal D$ there is $r_d\ge0$ with $\mathcal P_{d,r_d}(\sigma)<\infty$ for all $\sigma>\alpha$. Then
+\begin{equation}\label{tw:density}
+ \Theta\le\max\{\alpha,5/2-2\delta\}.
+\end{equation}
+In particular $\delta=1$, $\alpha=1/2$ imply $\RH$.
+\end{corollary}
+\begin{proof}
+For a zero of real part $b>\alpha$, Theorem~\ref{tw:endpoint} puts all of $\mathcal D$ in the exceptional set. Thus $\delta\le1-(b-1/2)/2$ by \eqref{tw:count}. Taking the supremum gives \eqref{tw:density}. The final assertion follows by the functional equation.
+\end{proof}
+
+\section{Signed sampling on nonuniform grids}\label{sec:cubic}
+We next connect the twisted estimate to the one-sided growth of \eqref{B}. The two prime sums have different coefficients. The connection is through $\Theta$.
+
+Let $1=y_1<y_2<\cdots\to\infty$ be real nodes, $h_j=y_{j+1}-y_j$. On $[a,b]=[y_j,y_{j+1}]$ put $\theta=(a^{-1}-y^{-1})/(a^{-1}-b^{-1})$ and
+\[
+ L_j(y)=(1-\theta)T_{Q,d}(a)+\theta T_{Q,d}(b),\qquad
+ U_d(J)=\sum_{j<J}\int_{y_j}^{y_{j+1}}L_j(y)\dd y .
+\]
+The weight of $T_{Q,d}(b)$ in one cell is $b-ab\log(b/a)/(b-a)$, and the two positive weights add to $b-a$.
+
+\begin{theorem}[A cubic gap bound]\label{cub}
+Fix $1/2\le\alpha<1$. Suppose that for each $d$ in a family of upper counting exponent $\delta_{\mathcal D}$ as in Corollary~\ref{tw:transfer}, there is a grid such that, for every $\epsilon>0$,
+\begin{equation}\label{twoass}
+ \sum_{X\le y_j<2X} h_j^3\ll_{d,\epsilon} X^{2+\alpha+\epsilon},
+ \qquad U_d(J)\le C_{d,\epsilon} y_J^{\alpha+\epsilon}.
+\end{equation}
+Set $\tau=\max(\alpha,5/2-2\delta_{\mathcal D})$. Then $\Theta\le\tau$. In particular, for any integer grid satisfying \eqref{grid} and either sign,
+\[
+ \lim_{Y\to\infty}\frac{\log(1+S_{\eta,1/2}(Y;B))}{\log Y}
+ \le\lambda(\tau-1/2).
+\]
+If $\alpha=1/2$ and $\delta_{\mathcal D}=1$, the sharp inequality in Theorem~\ref{main} follows.
+\end{theorem}
+\begin{proof}
+Fix $d$ and write $T=T_{Q,d}$, $J(y)=\int_1^y T(v)\dd v$. In reciprocal coordinates,
+\[
+ T(1/x)=\sum_n\lambda_{Q,d}(n)(1/n-x)_+
+          +(\log x)/\varphi(Q)-c_{Q,d}.
+\]
+The sum is convex and the second derivative of the logarithmic term is at least $-b^2/\varphi(Q)$ on $[1/b,1/a]$. Comparison with the chord gives
+\[
+ T(y)\le L_j(y)+\frac{(b-a)^2}{8\varphi(Q)a^2}.
+\]
+Indeed, a function with second derivative at least $-M$ in distributions becomes convex on adding $Mx^2/2$, with maximum chord error $M$ times the squared interval length divided by eight. Integration and dyadic summation in \eqref{twoass} now give $J(y_j)\le C'_{d,\epsilon} y_j^{\alpha+\epsilon}$. The first hypothesis implies $h_j=o(y_j)$ by choosing $\epsilon<1-\alpha$.
+
+Endpoint control alone does not bound the interior of a long cell. Here $J''(y)=W(y)/y^2-1/(\varphi(Q)y)\ge-1/(\varphi(Q)a)$ almost everywhere and $J'$ is locally absolutely continuous. A second chord comparison, now in $y$, gives
+\[
+ [J(y)]_+\le C''_{d,\epsilon} y^{\alpha+\epsilon}
+                   +h_j^2/(8\varphi(Q)a).
+\]
+After multiplication by $y^{-\sigma-1}$ and integration, the second term contributes at most a constant times 
+\[ \sum_{X\le y_j<2X} h_j^3 X^{-\sigma-2}\ll X^{\alpha+\epsilon-\sigma} \]
+ per dyadic block. This is summable for $\sigma>\alpha$ by choosing $\epsilon<\sigma-\alpha$. Hence $\mathcal P_{d,1}(\sigma)<\infty$. Apply Corollary~\ref{tw:transfer} with order one and Theorems~\ref{growth} and \ref{main}.
+\end{proof}
+
+For $y_j=j^\nu$, $\nu\ge1$, the cubic sum is $O_\nu(X^{3-2/\nu})$. At $\alpha=1/2$ every $\nu\le4$ is allowed. The same budget allows one gap of length $\lfloor X^{5/6}\rfloor$ per dyadic block with unit gaps elsewhere. For a cell containing no interior breakpoints of the positive summands, the ratio of the maximum logarithmic chord error to $(h_j/y_j)^2$ tends to $1/(8\varphi(Q))$ as $h_j/y_j\to0$, by evaluation at the reciprocal midpoint. This is sharp for the local curvature estimate. No converse on the distribution of actual prime gaps is needed.
+
+\begin{proposition}[Sharpness for interpolation data]\label{opt}
+Fix $1/2\le\alpha<1$ and a grid with $h_j=o(y_j)$. Consider locally absolutely continuous functions $f$ on $[1,\infty)$ with $f(y_j)=0$ and
+\[
+ f'(y)\ge-C/y\quad\text{a.e.},\qquad
+ \frac{\dd^2}{\dd x^2}f(1/x)\ge-C/x^2\quad(0<x<1)
+\]
+for some $C>0$, the second inequality in distributions. The cubic gap condition of \eqref{twoass} for every $\epsilon>0$ is equivalent to
+\[
+ \int_1^\infty\left[\int_1^y f(v)\dd v\right]_+ y^{-\sigma-1}\dd y<\infty
+\]
+for every such $f$ and every $\sigma>\alpha$.
+\end{proposition}
+\begin{proof}
+Sufficiency follows from the two chord comparisons in Theorem~\ref{cub}, with zero sample values. For necessity, on each $[a,b]=[y_j,y_{j+1}]$ define
+\[
+ f(y)=a^2(1/a-1/y)(1/y-1/b)
+     =\frac{a(y-a)(b-y)}{b y^2}\ge0 .
+\]
+In reciprocal coordinates the second derivative inside the cell is $-2a^2\ge-2/x^2$ and all derivative jumps at nodes are upwards. Also $|f'(y)|\le a^2(1/a-1/b)/y^2\le1/y$. The area is comparable to $h_j^3/a^2$ since $b/a\to1$. Tonelli's theorem identifies the tested integral with $\sigma^{-1}\int_1^\infty f(y)y^{-\sigma}\dd y$. Thus $\sum_j h_j^3y_j^{-2-\sigma}<\infty$. Restrict to one dyadic block and take $\sigma=\alpha+\epsilon$.
+\end{proof}
+This necessity concerns all functions with the stated shape bounds. Special arithmetic information on $T_{Q,d}$ could permit a sparser grid.
+
+\section{A quantitative comparison for the arithmetic remainder}\label{quant}
+
+The main inequality in \cite{sernau} is $mr_D\le fa(\log b)^5$. We keep the errors in two volume estimates for the same data separate. Only one term of order $\ell^4$, with coefficient one, then survives the height comparison, where $\ell=\log b$. We specify the arithmetic hypotheses of this calculation and give a separate application of the known one-sided theorem at the end.
+
+\subsection{Selection from two moments}
+Let a finite group $\mathcal G$ act by a unitary representation $\pi$ on a finite-dimensional complex Hilbert space $\mathcal H$. Let $e$ be a commuting orthogonal projection of rank $u>0$. Write $S\subset X$ for complex Hilbert spaces of dimensions $s,D_X$, respectively, with $s>0$. Write $P_U$ for orthogonal projection onto $U$ and $\|\cdot\|_2$ for the unnormalized Hilbert--Schmidt norm.
+
+\begin{lemma}[Selection in the original images]\label{select}
+Suppose $b\ge128$, $s/D_X\ge1-b^{-8}$, and a linear map $M:X\to\mathcal H$ satisfies, for all subspaces $U\subseteq S$,
+\begin{equation}\label{moments}
+ \|eMP_U\|_2^2\ge\dim U-5b^{-4}D_X,\qquad
+ \frac1{|\mathcal G|}\sum_g\|M^*\pi(g)M\|_2^2
+     \le(1+9b^{-4})D_X^2/u .
+\end{equation}
+Then there is a subset $J\subset\mathcal G$ such that
+\begin{equation}\label{span}
+ |J|s\le 2\ell u,\qquad n:=\dim\sum_{g\in J}e\pi(g)M(S)\ge(1-4/b^2)u .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $Y=eM|_S$ and $A=Y\max(I,Y^*Y)^{-1/2}$ by spectral calculus. This contraction has the same image as $Y$. On the spectral subspace of $Y^*Y$ below one the first inequality gives $\operatorname{tr}(I-Y^*Y)_+\le5b^{-4}D_X$. Put
+\[
+ R_Z=|\mathcal G|^{-1}\sum_g\pi(g)ZZ^*\pi(g)^*,\qquad R=R_A|_{e\mathcal H}.
+\]
+We have $0\le R_A\le R_Y\le eR_Me$, and compression decreases the Hilbert--Schmidt norm. For positive matrices $C\le D$, $\operatorname{tr}(D^2-C^2)=\operatorname{tr}((D-C)(D+C))\ge0$. Grouping the double sum by $g^{-1}h$ identifies $\operatorname{tr} R_M^2$ with the second average in \eqref{moments}. With $r=1-b^{-8}$ we obtain
+\[
+ 0\le R\le I,\qquad \operatorname{tr}R\ge (1-5b^{-4}/r)s,\qquad
+ \|R-(s/u)I\|_2^2
+ \le \left(\frac{1+9b^{-4}}{r^2}-1+\frac{10b^{-4}}r\right)\frac{s^2}u
+ \le \frac{20s^2}{b^4u}.
+\]
+Let $P$ project onto the orthogonal complement in $e\mathcal H$ of the span already obtained, with rank $tu$. Write $z=\sqrt{20}/b^2$, $q=s/u$. The trace bound gives $0<q<2$. Averaging and Cauchy--Schwarz give a $g$ for which
+\[
+ \operatorname{rank}(P\pi(g)A)\ge\|P\pi(g)A\|_2^2
+ \ge\operatorname{tr}(PR)\ge s(t-z\sqrt t).
+\]
+The left side is the dimension gained, positive while $t>4/b^2$. The next deficit satisfies $t'\le t-q(t-z\sqrt t)$. Adding $q^2(\sqrt t-z)^2/4$ to the right yields
+\[
+ \sqrt{t'}-z\le(1-q/2)(\sqrt t-z).
+\]
+Starting at $t=1$, after at most $k=\lceil\ell/[-\log(1-q/2)]\rceil$ steps we have $\sqrt t\le z+1/b\le2/b$. Differentiation gives $-\log(1-v)\ge 2v/(2-v)$ for $0<v<1$. Hence $qk\le2\ell(1-q/4)+q\le2\ell$. Finally $\pi(g)A(S)=e\pi(g)M(S)$. A basis can be taken from the original generating images, so the truncation need not preserve an integral lattice.
+\end{proof}
+
+\subsection{Summing the local losses}
+Here $a=xb$ is an arithmetic parameter. We write the residue class as $9239$ below. Take $x\ge2$, $f\ge1$, $x_1\ge2$, $b\ge128$, an integer $m\ge2$ and a prime $N$ with
+\begin{equation}\label{sizes}
+ m^2\le4x,\qquad L=\log x_1,\qquad L^6\le\ell,\qquad
+ \log N\le30m\ell,\qquad x^{99}\le b .
+\end{equation}
+Put $E_0=fa\ell^3$, $E_*=fa\ell^4$. Set $c_p=m$ for $p\equiv\pm1\pmod m$ and $c_p=1$ otherwise. Take local losses $e_p$ with
+\begin{equation}\label{loss-local}
+ 0\le e_p\le 2fa\ell^2(c_p/p)\mathbf1_{p<x_1}+2mfb\mathbf1_{p=N}.
+\end{equation}
+\begin{lemma}[Local losses]\label{loss}
+\begin{equation}\label{eq:loss}
+ S_e:=\sum_p e_p\log p\le E_0\omega(\ell),\qquad
+ \omega(\ell)=10\ell^{-5/6}+10\ell^{-2/3}+240\ell^{-2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Outside the exceptional classes use $\sum_{p<x_1}1/p\le1+L$. In either exceptional class write $p=mj\pm1$, where $1\le j\le x_1$ and $m/p\le2/j$. Thus $\sum_{p<x_1}c_p/p\le5(1+L)$. The small primes contribute at most $10fa\ell^2 L(1+L)$ and the level prime at most $2mfb\log N\le60m^2fb\ell\le240fa\ell$. Use $L\le\ell^{1/6}$.
+\end{proof}
+
+\subsection{Hypotheses on a common arithmetic realization}\label{joint}
+For a single datum $D$ impose \eqref{sizes}, \eqref{loss-local} and the hypotheses of Lemma~\ref{select}. The following are the precise additional requirements on the arithmetic construction. Let $H_D\ge0$ be the common main term, $r_D$ a signed remainder, and choose $J$ as in \eqref{span}.
+\begin{enumerate}
+\item Local gains $g_p$ and losses $e_p$ vanish outside a finite set $\mathcal F$ with $\sum_{p\in\mathcal F}\log p\le b$. Put $G_0=\sum_p g_p\log p$. The sum of the chosen images has a basis $v_1,\ldots,v_n$ drawn from the original integral generators. At every required complex embedding the lift $\mathcal L$ before normalization satisfies
+\begin{equation}\label{before}
+ \|\mathcal L v_i\|^2\le
+ \exp\{H_D-mr_D+2G_0+2E_0+x^{99}\}\qquad(1\le i\le n).
+\end{equation}
+The lifted family is independent.
+\item Put $c=\prod_{p\in\mathcal F}p^{-\lfloor g_p-e_p\rfloor}$. For each $p$, each $p$-adic embedding above $p$ and each translate, suppose there is a local correction block common to all admissible twists of level prime to $p$. For the normalized map it supplies the required integrality at determinant valuation cost at most $D_Xe_p$, with $v_p(p)=1$. Assume that applying the direct sum of the blocks to the selected family does not increase this index cost. Let $\Delta$ sum the costs bounded uniformly in the embeddings, weighted by $\log p$ and counted once per prime.
+\item For any common upper bound $V$ on the logarithm of the Gram determinant of the $c\mathcal L v_i$ at the required embeddings, assume the following covolume comparison for that family and that same $\Delta$:
+\begin{equation}\label{vol}
+ 0\le V+2\Delta+(u-n)(2x_1^2b^2+b)+u(b+E_*-H_D).
+\end{equation}
+\end{enumerate}
+These conditions isolate the roles of the Poincaré moments, complex multiplication and Hecke lifts, the seesaw identity and local integrality, and compatible local twists and a joint height comparison in \cite{sernau}. Existence of some local losses does not permit a prescribed choice of $e_p$. We require simultaneous estimates for the very losses in \eqref{loss-local} and the indicated normalization. Arithmetic realization of these hypotheses at each scale is an assumption of this section.
+
+\begin{theorem}[A fourth power of the logarithm]\label{fourlog}
+Under the hypotheses of Subsection~\ref{joint}, for $\ell\ge4096$,
+\begin{equation}\label{coef}
+ \frac{mr_D}{E_*}\le \frac4\ell+\frac3{fx\ell^4}
+ +\frac{1+2/(fx\ell^4)+4\omega(\ell)/(1-b^{-8})}{1-4/b^2}
+ <\frac54 .
+\end{equation}
+In particular $mr_D\le(1+O(\ell^{-2/3}))fa\ell^4$ with an absolute implied constant.
+\end{theorem}
+\begin{proof}
+The positive rational $c$ is fixed by the embeddings and $\log c\le-G_0+S_e+b$. Adding $2\log c$ to the exponent in \eqref{before} cancels $2G_0$. Since $\omega$ decreases and $\omega(4096)<1/20$, we have $S_e\le E_0$. Hadamard's inequality permits the choice
+\[
+ V=n(H_D-mr_D+U),\qquad U=4E_0+x^{99}+2b.
+\]
+The determinant of a block sum is the product of the determinants, giving $\Delta\le |J|D_X S_e$. Also $2\ell^{1/6}+\log16\le\ell$ gives $x_1^2\le b/16$. Hence
+\[
+ \frac{\Delta}{u}\le\frac{2\ell S_e}{1-b^{-8}},\qquad
+ \frac{u-n}{u}(2x_1^2b^2+b)\le 8x_1^2+4/b.
+\]
+The last expression is at most $b$. Inserting these estimates into \eqref{vol} yields
+\begin{equation}\label{unabs}
+ nmr_D\le(n-u)H_D+nU+u(E_*+2b)+2\Delta .
+\end{equation}
+The first term is nonpositive since $n\le u$. Divide by $nE_*>0$ and use $U\le4E_0+3b$, $u/n\le(1-4/b^2)^{-1}$ and \eqref{eq:loss}. Both $1-4/b^2$ and $1-b^{-8}$ exceed $99/100$. An upper bound for the resulting expression is
+\[
+ \frac4{4096}+\frac3{4096^4}
+ +\frac{1+2/4096^4+20/99}{99/100}<\frac54 .
+\]
+The asymptotic assertion follows from \eqref{coef} with $b=e^\ell$.
+\end{proof}
+
+\paragraph{Dependence on the selection constant.}
+If the same lower bound on $n$ is retained and only $\Delta/u\le K\ell S_e$ is available, replace $4\omega(\ell)/(1-b^{-8})$ in \eqref{coef} by $2K\omega(\ell)$. For instance, $|J|s\le5u\log(1+2b^2)$ and $D_X\le2s$ give $K=30$ since $1+2b^2\le b^3$. Now $\omega(2^{18})<1/360$ gives the same bound $5/4$ for $\ell\ge2^{18}$. The leading coefficient is one in either case.
+
+\subsection{From integral scales to real arguments}
+Fix $Q=18480$ and let $\mathcal D$ consist of the primes $d\equiv9239\pmod Q$. Define $T_{1,d}$ by changing the modulus to one in \eqref{tw:remainder}. Since $\chi_d$ is nonprincipal, the same centering and fixed-modulus prime number theorem estimate apply.
+
+\begin{corollary}[One-sided bound under joint realization]\label{realbound}
+Suppose that for every fixed $d\in\mathcal D$ and $0<\eta<1/100$, data as in Subsection~\ref{joint} exist for every sufficiently large integer $x$, with positive $A_0,B_0$ satisfying on the same data
+\begin{align}
+ m&\ge\sqrt x,\qquad x^\eta\le\ell\le x^\eta+1,\qquad
+ \log x_1\ge x^{\eta/12},\qquad f=\varphi(Q) A_0,\qquad A_0/B_0\le\ell,\label{scales}\\
+ r_D&=a\{B_0[T_{Q,d}(x)-T_{Q,d}(x_1)]+A_0 T_{1,d}(x_1)\}.\label{identityD}
+\end{align}
+Then for each such $d,\eta$, with $y$ real,
+\begin{equation}\label{limitD}
+ \limsup_{y\to\infty} y^{1/2-5\eta} T_{Q,d}(y)\le3840 .
+\end{equation}
+In particular, for each $d\in\mathcal D$,
+\begin{equation}\label{eventual}
+ \forall\epsilon>0\ \exists Y_0(d,\epsilon)\ \forall y\ge Y_0(d,\epsilon),
+ \qquad T_{Q,d}(y)\le y^{-1/2+\epsilon}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Divide \eqref{identityD} by $aB_0$ and apply Theorem~\ref{fourlog} to get
+\begin{align*}
+ T_{Q,d}(x)&=\frac{mr_D}{maB_0}+T_{Q,d}(x_1)-\frac{A_0}{B_0}T_{1,d}(x_1)\\
+ &\le(1+O(\ell^{-2/3}))\,\frac{\varphi(Q)\ell^5}{\sqrt x}
+       +O_{d,Q,M}\big((1+\ell)(\log x_1)^{-M}\big).
+\end{align*}
+The fifth factor of $\ell$ comes from $A_0/B_0$. Choose $M>6/\eta$. After multiplication by $x^{1/2-5\eta}$ the last error is $O(x^{1/2-4\eta-M\eta/12})=o(1)$. Since $\ell/x^\eta\to1$ and $Q=2^4\cdot3\cdot5\cdot7\cdot11$ has $\varphi(Q)=3840$, this proves \eqref{limitD} at integers.
+
+For $y\ge2$ let $k=\lfloor y\rfloor$. Then
+\[
+ T_{Q,d}(y)-T_{Q,d}(k)=W(k)(1/k-1/y)-\frac{\log(y/k)}{\varphi(Q)}.
+\]
+We have $W(k)\le2\psi(k)\le4k\log2$. Indeed, for $h=\lceil k/2\rceil$, each $h<p^j\le k$ contributes one to the valuation of $\binom{k}{h}$ at $p$. Thus $\psi(k)-\psi(h)\le\log\binom{k}{h}\le 2(k-h)\log2$, using the two equal central terms for odd $k$. Induction proves the claim. The two nonnegative terms in the difference are at most $4\log2/y$ and $2/y$, respectively. The absolute difference is at most $4\log2/y$, so $k/y\to1$ gives the assertion for all real arguments.
+
+Now take $\eta=\min\{\epsilon/10,1/200\}$, so $5\eta<\epsilon$. Since $4800>3840$, \eqref{limitD} gives, for sufficiently large $y$,
+\[
+ T_{Q,d}(y)\le4800y^{-1/2+5\eta}\le y^{-1/2+\epsilon}.
+\]
+The second inequality holds for $y\ge4800^{1/(\epsilon-5\eta)}$. This threshold does not determine when the first inequality starts.
+\end{proof}
+
+\subsection{Zero location and the dilation inequality}
+\begin{corollary}[Application of the arithmetic estimate]\label{tw:external}
+The hypotheses of Corollary~\ref{realbound} imply $\RH$ and the sharp inequality of Theorem~\ref{main}. A separate application of the one-sided theorem of \cite{sernau} also gives both conclusions.
+\end{corollary}
+\begin{proof}
+First use Corollary~\ref{realbound} to obtain \eqref{eventual}. Since $(9239,Q)=1$ and $9239\equiv7\pmod8$, the prime number theorem in progressions gives counting exponent $\delta=1$ for $\mathcal D$. Fix $\sigma>1/2$ and take $0<\epsilon<\sigma-1/2$. Then
+\[
+ \int_{Y_0}^\infty [T_{Q,d}(y)]_+y^{-\sigma}\dd y
+ \le\int_{Y_0}^\infty y^{-\sigma-1/2+\epsilon}\dd y<\infty .
+\]
+Thus $\mathcal P_{d,0}(\sigma)<\infty$ for each $d$. Corollary~\ref{tw:transfer} with $\alpha=1/2$ gives $\RH$, and Theorem~\ref{main} yields
+\[
+ A((2k)^4)\ge16A(k^4)+\tfrac14\bigl(A(256)-16A(16)\bigr)k^2
+ \qquad(k\ge1),
+\]
+with equality only at $k=2$. Uniformity of $Y_0$ in $d$ is unnecessary.
+
+For the second route specialize \nolinkurl{New.eventually_primeRemainder_le_rpow} in \cite{sernau} to $Q=18480$ and primes $d\equiv Q/2-1\pmod Q$. The centering is unique by the zero limit and agrees with \eqref{tw:remainder}. This prior theorem supplies \eqref{eventual} directly. The same integral comparison and zero criterion now apply.
+\end{proof}
+
+The grid theorem gives the same conclusion. On $y_j=j^4$ adjacent ratios are bounded, so \eqref{eventual} implies $L_j(y)\le C_{d,\epsilon}y^{-1/2+\epsilon}$ for $0<\epsilon<1/2$. Integrating the chords and using the cubed-gap estimate gives \eqref{twoass} at $\alpha=1/2$. Theorem~\ref{cub} applies. Neither route requires simplicity. Büthe's estimate in Section~\ref{margin} uses a prior computation with zeros. Equality of the limit in \eqref{energy} with \eqref{CB} would require simplicity as well.
+
+\section*{Computations and disclosure}
+The supplementary programs reproduce the integer comparisons, the interval for $C_B$, and finite checks of the separation and twist identities. They also check the polynomial identities and coefficient thresholds of Section 9 by exact arithmetic. The external Lean declaration is cited at a fixed revision. The present analytic arguments have not been formalized. OpenAI ChatGPT and Codex assisted with mathematical development, bilingual writing, literature searches, numerical checks and preparation of the figures in the accompanying guide.
+\begin{thebibliography}{99}
+\bibitem{bramble} bramble\_trace,
+\emph{One-sided prime estimates on power intervals and the zeros of zeta},
+rStation, paper 190, version 1, 21 November 2026.
+\href{https://rstation.ai/problems/riemann_hypothesis/papers/190}{Online manuscript}.
+\bibitem{holtz} O. Holtz, \emph{The Riemann Hypothesis for humans},
+preprint, 2 December 2026. \href{https://arxiv.org/abs/2612.03144}{arXiv:2612.03144}.
+\bibitem{dlmf} F. W. J. Olver et al., eds., \emph{NIST Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/25}{Chapter 25}, especially \S\S25.2, 25.4 and 25.10.
+\bibitem{oa} OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions},
+preprint, 11 December 2026, especially \S\S3--5 and 12--14.
+\href{https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf}{Manuscript in the author's repository}.
+\bibitem{rub} M. O. Rubinstein, curator,
+\emph{Alp\"oge/Claude proof of the Generalized Riemann Hypothesis},
+University of Waterloo, 2026. \href{https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/}{Expository collection and version history}.
+\bibitem{titch} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-function}, 2nd ed.,
+revised by D. R. Heath-Brown, Oxford University Press, Oxford, 1986.
+\bibitem{quartic} Trureturing project, \emph{A sparse test for the integrated Mangoldt remainder}, Theorem 1.1, \href{https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Weil/Mertens/IntegratedExplicit/QuarticSampling.html}{online exposition}, accessed 15 December 2026.
+\bibitem{mv} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I: Classical Theory}, Cambridge University Press, 2007.
+\bibitem{davenport} H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Springer, 2000.
+\bibitem{buthe} J. B\"uthe, \emph{An analytic method for bounding $\psi(x)$}, \href{https://arxiv.org/abs/1511.02032}{arXiv:1511.02032}, Theorem 2.
+\bibitem{sernau} L. Sernau and contributors, \emph{Shorter Lean proof of RH and GRH for Dirichlet $L$-functions}, based on the Alp\"oge--Claude proof. \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New}{Source, revision 72fead10}, November 2026.
+See \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean}{main inequality},
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean}{short forms},
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Twist/LongForms.lean}{covolume comparison},
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/LocalDivisibility.lean}{local divisibility} and
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean}{one-sided theorem}.
+See also A. V. Sutherland, \href{https://math.mit.edu/~drew/shortgrh/}{verification files for the formal development}.
+\end{thebibliography}
+\end{document}

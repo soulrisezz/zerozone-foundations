@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c2132">
+<meta name="description" content="윤종석의 소수 나머지 연구. 최적 배율 부등식의 열 가지 표본과 산술 상계의 유도를 살펴보세요. Explore the sharp dilation inequality, its arithmetic hypotheses and the recovery of zeta zeros.">
+<title>소수 나머지의 최적 배율 부등식과 희소 격자에서의 제타 영점 복원 · ZEROZONE</title>
+<script>
+if(new URLSearchParams(location.search).get("lang")==="en"){
+  document.documentElement.lang=document.documentElement.dataset.lang="en"
+}
+</script>
+<style>
+:root{color-scheme:light;--night:#0c2132;--ink:#102c3c;--teal:#12605f;--muted:#365969;--sky:#74d7dc;--ice:#d1ffff;--paper:#f5f5ee;--gold:#ffd497;--line:#b6c9c7;--serif:Georgia,'Times New Roman','Noto Serif CJK KR','Batang',serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.73 'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',Arial,sans-serif;color:var(--ink);background:var(--paper);overflow-wrap:anywhere}
+html[data-lang=ko] [lang=en],html[data-lang=en] [lang=ko]{display:none!important}
+html[data-lang=ko] body{word-break:keep-all}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+a,summary,input,button{-webkit-tap-highlight-color:transparent}
+button,summary{cursor:pointer}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #b75124;outline-offset:4px}
+.dark :focus-visible{outline-color:var(--gold)}
+svg{display:block}h1,h2,h3,p,figure{margin:0}
+.wrap{width:min(90%,1220px);margin:auto}
+.dark{background:var(--night);color:white}
+.eyebrow{font:600 12px/1.5 var(--mono);letter-spacing:.115em;color:var(--teal);text-transform:uppercase}
+.dark .eyebrow{color:var(--sky)}
+.skip{position:absolute;left:15px;top:15px;background:white;padding:8px 16px;transform:translateY(-170%);z-index:2}
+.skip:focus{transform:none}
+header{border-bottom:1px solid #345568}
+header .wrap,nav,footer .wrap,.brand,.languages,.buttons,.readout,.row,.footline{display:flex;align-items:center;justify-content:space-between}
+header .wrap{min-height:76px;gap:12px}
+.brand{gap:10px;text-decoration:none;letter-spacing:.16em;font-weight:750;font-size:15px;line-height:1.38}
+.brand svg{width:38px;height:38px}
+.brand small{display:block;font-size:11px;color:var(--sky)}
+nav{gap:clamp(18px,3.3vw,44px);font-size:14px}
+nav>a,footer a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#d2eeef}
+nav>a:hover,footer a:hover{text-decoration:underline}
+.languages{border:1px solid #71959f}
+.languages button{min-width:46px;min-height:44px;background:transparent;border:none;font-size:13px}
+.languages button[aria-pressed=true]{color:var(--ink);background:var(--ice);font-weight:bold}
+.hero .wrap{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(32px,5vw,78px);align-items:center;padding-block:clamp(48px,6vw,96px)}
+.hero .wrap>*{min-width:0}
+.hero h1{font-size:clamp(36px,3.92vw,56px);line-height:1.3;letter-spacing:-.052em;margin:20px 0;text-wrap:balance;font-weight:670}
+.hero h1 [lang=en]{font:normal clamp(39px,4.12vw,62px)/1.055 var(--serif);letter-spacing:-.033em;display:block;text-wrap:balance}
+.by{color:#b2d3d7;font-size:15px}
+.intro{color:#deeeee;font-size:clamp(16px,1.4vw,19px);max-width:49ch;margin:24px 0 30px;line-height:1.72;text-wrap:pretty}
+.buttons{justify-content:flex-start;flex-wrap:wrap;gap:12px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:17px;padding:11px 20px;border:1px solid #87b8bd;font-size:15px;font-weight:650;text-decoration:none;min-height:50px}
+.cta:first-child{background:var(--ice);color:var(--night);border-color:var(--ice)}
+.cta:hover{background:white;color:var(--night);border-color:white}
+.arrow{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}
+.readout{border-top:1px solid #598499;border-bottom:1px solid #38586a;gap:14px;padding-block:14px 16px;font-variant-numeric:tabular-nums}
+.readout .math{font-size:1.38rem;color:#e7f8fb;white-space:nowrap}
+.math{font-family:var(--serif);letter-spacing:0;line-height:1.45}
+.math sup,.math sub{font-size:.64em;line-height:0}
+.readout strong{display:block;color:var(--gold);font-weight:500;font-size:clamp(25px,2.45vw,35px);line-height:1.3;font-family:var(--mono);letter-spacing:-.045em}
+.readout p{text-align:right;line-height:1.5;font-size:14px;color:#c2dde2}
+#pickedK{font:italic 22px var(--serif);display:block;color:white}
+#chart{font-family:var(--mono);aspect-ratio:570/282;width:100%;height:auto;cursor:pointer;margin-top:12px;touch-action:pan-y}
+#chart text{font-size:19px;fill:#b6ced7}
+#chart .grid{stroke:#395467}
+.sample path{stroke:#588c95;stroke-width:2}
+.sample circle{fill:var(--sky);stroke:var(--night);stroke-width:2}
+#chart .picked text,.picked circle{fill:var(--gold);font-weight:bold}
+.picked path{stroke:var(--gold);stroke-width:3}
+#chart .star{font-family:var(--serif);font-weight:600;font-style:italic;font-size:25px;fill:var(--ice)}
+#chart .reference{stroke:#a1e9df;stroke-dasharray:6 6;stroke-width:1.5}
+.row{gap:14px;color:var(--ice)}
+.step{display:grid;place-items:center;border:1px solid #759fac;background:none;width:44px;height:44px;flex:none}
+.step:hover:enabled{background:#32596a}
+.step:disabled{opacity:.44;cursor:default}
+input[type=range]{flex:1;accent-color:var(--gold);min-width:0;width:100%;height:44px;margin:0;cursor:pointer}
+figcaption{color:#b4cdd5;font-size:14px;line-height:1.6;margin-top:13px}
+figcaption b{font-weight:600;color:var(--ice)}
+section{scroll-margin-block-start:20px}
+.split{display:grid;grid-template-columns:.74fr 1fr;gap:clamp(24px,5.4vw,92px);padding-block:clamp(44px,5.4vw,84px)}
+.split>*{min-width:0}
+h2{font-size:clamp(27px,2.5vw,38px);letter-spacing:-.04em;line-height:1.34;margin:12px 0 20px;text-wrap:balance}
+h2 [lang=en]{display:block;font:normal clamp(32px,3.1vw,44px)/1.14 var(--serif);letter-spacing:-.028em;text-wrap:balance}
+.note{color:var(--muted);max-width:50ch;line-height:1.7}
+.difference .math{font-size:clamp(25px,2.6vw,37px);color:var(--teal);margin-bottom:12px}
+.difference .math + .math{font-size:clamp(21px,2vw,27px);color:var(--ink);margin-bottom:22px}
+details{margin-top:20px;border-block:1px solid var(--line)}
+summary{padding:12px 0;color:var(--teal);font-size:15px;font-weight:650}
+summary:hover{text-decoration:underline}
+.table{overflow-x:auto}
+table{margin-block:2px 14px;border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font:14px/1.6 var(--mono);font-variant-numeric:tabular-nums}
+th,td{padding:6px 7px}
+thead th{color:var(--muted);font-family:var(--serif);font-size:17px}
+tbody tr{border-top:1px solid #c3d5d0}
+tbody tr:nth-child(2){background:#d1e6df}
+.arithmetic{background:#dbeae6}
+.arithmetic .note + p{margin-top:20px}
+.steps{counter-reset:steps;margin:0;padding:0;list-style:none}
+.steps li{position:relative;border-top:1px solid #9cb5b4;padding:23px 0 25px 52px;counter-increment:steps}
+.steps li:last-child{padding-bottom:0}
+.steps li:before{position:absolute;left:0;top:27px;content:counter(steps,decimal-leading-zero);color:var(--teal);font:600 14px var(--mono)}
+.steps li .math{font-size:clamp(24px,2.1vw,31px);line-height:1.32;margin-bottom:11px;color:var(--ink)}
+.steps li p{font-size:16px;line-height:1.7}
+.scope{padding-top:18px;margin-top:24px;border-top:1px solid #9cb5b4;font-size:15px;line-height:1.75}
+.scope h3{font-size:16px;margin:0 0 6px}
+.resources{display:flex;align-items:flex-start;flex-direction:column}
+.resources a,.resources a:hover{display:inline-flex;min-height:44px;align-items:center}
+.bundle{background:var(--ink);color:white;padding:12px 20px;gap:15px;text-decoration:none;font-weight:650;font-size:16px;margin-block:5px}
+.bundle:hover{background:var(--teal)}
+.hashes{font:14px var(--mono);color:var(--teal)}
+.download-row{border-top:1px solid var(--line);display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;align-items:center;padding:13px 0}
+.download-row:last-child{border-bottom:1px solid var(--line)}
+.download-row h3{font-weight:600;font-size:16px;letter-spacing:-.015em}
+.download-row a{display:inline-flex;align-items:center;justify-content:space-between;min-height:44px;color:var(--teal);font-size:16px;padding-inline:8px;gap:5px;text-decoration:none}
+.download-row a:hover{background:#dbeae6}
+.download-row .arrow{width:16px}
+footer .wrap{min-height:90px;gap:14px;color:var(--sky);font-size:14px}
+@media (max-width:1024px){
+ .wrap{width:92%}.hero .wrap{gap:32px;grid-template-columns:1fr 1fr}
+ .cta{padding-inline:14px;gap:10px}.readout .math{font-size:20px}.steps li{padding-left:38px}
+}
+@media (max-width:850px){
+ .wrap{width:min(89%,640px)}.hero .wrap,.split{grid-template-columns:1fr;gap:30px}
+ .hero h1{font-size:clamp(33px,6.5vw,47px)}.hero h1 [lang=en]{font-size:clamp(37px,7vw,51px)}
+ .readout strong{font-size:32px}.note,.intro{max-width:none}
+ .resources{flex-flow:row wrap;gap:12px 24px;align-items:center}
+ .arithmetic .note + p{margin-top:14px}.hero .wrap{padding-top:36px}
+ .scope{margin-top:16px}.split{gap:20px}.hero .wrap{gap:34px}
+ .steps li{padding-left:48px}.difference .math{font-size:30px}
+}
+@media (max-width:600px){
+ header .wrap{min-height:66px}.brand{font-size:13px;gap:7px}.brand svg{width:32px;height:32px}.brand small{font-size:10px}
+ nav a:not(.files){display:none}
+ body{font-size:16px}.readout .math{font-size:19px}.readout strong{font-size:25px}
+ .intro{margin:18px 0 24px}.buttons{gap:9px}.cta{font-size:14px;gap:8px;flex:1 1 auto;padding:8px 11px}
+ .eyebrow{font-size:11px}.hero h1{margin:15px 0}.difference .math{font-size:clamp(22px,5.8vw,27px)}
+ .difference .math + .math{font-size:clamp(17px,4.6vw,22px)}
+ .steps li{padding-left:0}.steps li:before{position:static;display:block;margin-bottom:10px}
+ .steps li .math{font-size:clamp(22px,5vw,25px)}.download-row{grid-template-columns:1fr 1fr;gap:1px 15px}
+ .download-row h3{grid-column:1/-1;font-size:14px;color:var(--muted)}
+ .download-row a{padding-inline:0 10px;font-size:16px}.resources{gap:7px 18px}
+ .row{gap:10px}#chart text{font-size:21px}
+ .footline{display:block}.by{font-size:14px}
+}
+@media (max-width:440px){nav .files{display:none}.readout strong{font-size:clamp(21px,6vw,25px)}.readout p{font-size:13px}footer .wrap{font-size:12px}}
+@media (prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ a,.step,.sample path,.sample circle{transition:color .18s,background .18s,stroke .18s,fill .18s}
+ .cta .arrow,.bundle .arrow,.download-row .arrow{transition:transform .16s}
+ a:hover .arrow{transform:translateX(3px)}
+}
+@media print{
+ header,.buttons,.row,footer,.skip{display:none}
+ .wrap{width:100%}.hero .wrap,.split{display:block;padding-block:20px}
+ .hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .hero .wrap{padding-inline:25px}
+ .hero h1,.hero h1 [lang=en]{font-size:25pt}#chart{max-height:190pt}
+ .subject,figure,.steps li,.download-row{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip"><span lang="ko">본문으로 이동</span><span lang="en">Skip to content</span></a>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="right" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="diag" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+<symbol id="down" viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></symbol>
+</defs></svg>
+<header class="dark">
+<div class="wrap">
+<a class="brand" href="../" data-site aria-label="ZEROZONE Research">
+<svg viewBox="90 14 160 160" aria-hidden="true"><g stroke="#74D7DC" fill="none" stroke-width="3"><ellipse cx="170" cy="94" rx="70" ry="24" transform="rotate(45 170 94)"/><ellipse cx="170" cy="94" rx="70" ry="24" transform="rotate(-45 170 94)"/><circle cx="170" cy="94" r="50" stroke-opacity=".5"/><circle cx="170" cy="94" r="8" fill="#D1FFFF" stroke="none"/></g></svg>
+<span>ZEROZONE<small>RESEARCH</small></span>
+</a>
+<nav>
+<a href="../papers/" data-site><span lang="ko">논문 목록</span><span lang="en">Papers</span></a>
+<a href="#arithmetic"><span lang="ko">산술 상계</span><span lang="en">Arithmetic bound</span></a>
+<a href="#files" class="files"><span lang="ko">내려받기</span><span lang="en">Downloads</span></a>
+<div class="languages"><button type="button" id="ko" aria-label="한국어" aria-pressed="true">KO</button><button type="button" id="en" aria-label="English" aria-pressed="false">EN</button></div>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="dark hero">
+<div class="wrap">
+<div class="subject">
+<p class="eyebrow"><span lang="ko">해석적 정수론</span><span lang="en">Analytic number theory</span> &nbsp; / &nbsp; 2026.12.16</p>
+<h1><span lang="ko">소수 나머지의 최적 배율 부등식과 희소 격자에서의 제타 영점 복원</span><span lang="en">Sharp Dilation Inequalities for Prime Remainders and the Recovery of Zeta Zeros on Sparse Grids</span></h1>
+<p class="by"><span lang="ko">윤종석 &nbsp; · &nbsp; 저자 원고</span><span lang="en">Yun Jong Seok &nbsp; · &nbsp; Author manuscript</span></p>
+<p class="intro"><span lang="ko">네제곱수 두 개에서 소수의 나머지를 비교합니다. 처음 열 개의 표본에서 가장 작은 값은 <i>k</i> = 2일 때 나옵니다. 이 값이 모든 양의 정수에서 최솟값이라는 명제는 리만 가설과 동치입니다.</span><span lang="en">Compare two prime sums at fourth powers. Of the first ten values, the smallest occurs at <i>k</i> = 2. The assertion that this is the global minimum over all positive integers is equivalent to the Riemann hypothesis.</span></p>
+<div class="buttons">
+<a class="cta" data-doc="RH_*.pdf" href="RH_KO.pdf"><span lang="ko">논문 읽기 · PDF</span><span lang="en">Paper · PDF</span><svg class="arrow" aria-hidden="true"><use href="#diag"/></svg></a>
+<a class="cta" data-doc="RH_Guide_*.html" href="RH_Guide_KO.html"><span lang="ko">시각 해설 보기</span><span lang="en">Visual guide</span><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></a>
+</div>
+</div>
+<figure aria-labelledby="plot-caption">
+<div class="readout">
+<div><div class="math"><i>H</i>(<i>k</i><sup>4</sup>) / <i>k</i><sup>2</sup></div><strong id="value">3.9942651085</strong></div>
+<p><span id="pickedK">k = 2</span><span id="status"><span lang="ko">표본의 최솟값</span><span lang="en">Sample minimum</span></span></p>
+</div>
+<svg xmlns="http://www.w3.org/2000/svg" id="chart" viewBox="-9 0 570 282" role="img" aria-labelledby="chart-title"><title id="chart-title">네제곱수에서 얻은 처음 열 개의 배율 비율</title>
+<path d="M25 239 H514" class="grid"/><text x="19" y="245" text-anchor="end">0</text>
+<path d="M25 185 H514" class="grid"/><text x="19" y="191" text-anchor="end">3</text>
+<path d="M25 131 H514" class="grid"/><text x="19" y="137" text-anchor="end">6</text>
+<path d="M25 77 H514" class="grid"/><text x="19" y="83" text-anchor="end">9</text>
+<path d="M25 23 H514" class="grid"/><text x="19" y="29" text-anchor="end">12</text>
+<g class="sample" data-k="1"><path d="M49 239 V106.0876"/><circle cx="49" cy="106.0876" r="5"/><text x="49" y="265" text-anchor="middle">1</text></g>
+<g class="sample picked" data-k="2"><path d="M98 239 V167.1032"/><circle cx="98" cy="167.1032" r="5"/><text x="98" y="265" text-anchor="middle">2</text></g>
+<g class="sample" data-k="3"><path d="M147 239 V70.9086"/><circle cx="147" cy="70.9086" r="5"/><text x="147" y="265" text-anchor="middle">3</text></g>
+<g class="sample" data-k="4"><path d="M196 239 V36.7845"/><circle cx="196" cy="36.7845" r="5"/><text x="196" y="265" text-anchor="middle">4</text></g>
+<g class="sample" data-k="5"><path d="M245 239 V83.6837"/><circle cx="245" cy="83.6837" r="5"/><text x="245" y="265" text-anchor="middle">5</text></g>
+<g class="sample" data-k="6"><path d="M294 239 V122.0778"/><circle cx="294" cy="122.0778" r="5"/><text x="294" y="265" text-anchor="middle">6</text></g>
+<g class="sample" data-k="7"><path d="M343 239 V87.8636"/><circle cx="343" cy="87.8636" r="5"/><text x="343" y="265" text-anchor="middle">7</text></g>
+<g class="sample" data-k="8"><path d="M392 239 V109.7749"/><circle cx="392" cy="109.7749" r="5"/><text x="392" y="265" text-anchor="middle">8</text></g>
+<g class="sample" data-k="9"><path d="M441 239 V121.8545"/><circle cx="441" cy="121.8545" r="5"/><text x="441" y="265" text-anchor="middle">9</text></g>
+<g class="sample" data-k="10"><path d="M490 239 V120.9092"/><circle cx="490" cy="120.9092" r="5"/><text x="490" y="265" text-anchor="middle">10</text></g>
+<path d="M25 167.1032 H518" class="reference"/><text x="524" y="173.1032" class="star">c<tspan dy="3" font-size="17">∗</tspan></text><circle id="halo" cx="98" cy="167.1032" r="12" fill="none" stroke-width="2" stroke="#ffd497"/><text x="526" y="265" class="star">k</text>
+</svg>
+<div class="row">
+<button type="button" class="step" id="prev" aria-label="이전 표본"><svg class="arrow" aria-hidden="true" style="transform:rotate(180deg)"><use href="#right"/></svg></button>
+<input type="range" id="sample" min="1" max="10" step="1" value="2" aria-label="표본 번호 k">
+<button type="button" class="step" id="next" aria-label="다음 표본"><svg class="arrow" aria-hidden="true"><use href="#right"/></svg></button>
+</div>
+<figcaption id="plot-caption"><span lang="ko">조절 막대를 움직여 각 값을 확인하세요. 점선은 <b>c<sub>∗</sub> = H(16)/4</b>입니다. 열 개의 표본은 유한한 계산 범위만 보여 줍니다.</span><span lang="en">Move the slider to read each value. The dashed line marks <b>c<sub>∗</sub> = H(16)/4</b>. These ten samples illustrate the finite calculation.</span></figcaption>
+</figure>
+</div>
+</section>
+<section class="wrap split" id="comparison">
+<div>
+<p class="eyebrow"><span lang="ko">정리 1.1</span><span lang="en">Theorem 1.1</span></p>
+<h2><span lang="ko">어떤 값을 비교하나요?</span><span lang="en">What does the graph measure?</span></h2>
+<p class="note"><span lang="ko">양의 정수 <i>n</i>을 각 소수 <i>p</i>로 나눕니다. 몫의 소수부분을 1에서 뺀 뒤 log <i>p</i>를 곱합니다. <i>n</i> 이하인 모든 소수에 대해 더한 값이 <i>A</i>(<i>n</i>)입니다.</span><span lang="en">For each prime <i>p</i> up to <i>n</i>, subtract the fractional part of <i>n/p</i> from one and multiply by log <i>p</i>. Sum these contributions to obtain <i>A</i>(<i>n</i>).</span></p>
+</div>
+<div class="difference">
+<p class="math"><i>H</i>(<i>n</i>) = <i>A</i>(16<i>n</i>) − 16<i>A</i>(<i>n</i>)</p>
+<p class="math"><i>H</i>(<i>k</i><sup>4</sup>) ≥ <i>c</i><sub>∗</sub><i>k</i><sup>2</sup>, &nbsp; <i>c</i><sub>∗</sub> = <span style="white-space:nowrap">[<i>A</i>(256) − 16<i>A</i>(16)] / 4</span></p>
+<p><span lang="ko">16배를 택하면 <i>k</i>의 네제곱이 2<i>k</i>의 네제곱으로 바뀝니다. 두 합을 빼면 선형 주항이 사라집니다. 논문은 모든 양의 정수에서 이 부등식이 성립하고 등호가 <i>k</i> = 2에서만 성립할 필요충분조건을 리만 가설로 제시합니다.</span><span lang="en">Multiplication by 16 takes <i>k</i><sup>4</sup> to (2<i>k</i>)<sup>4</sup>. The difference cancels the linear main term. The paper proves that the inequality holds for every positive integer, with equality only at <i>k</i> = 2, if and only if the Riemann hypothesis holds.</span></p>
+<details><summary><span lang="ko">열 개의 계산값 보기</span><span lang="en">Inspect the ten samples</span></summary>
+<div class="table" tabindex="0" role="region" aria-labelledby="data-caption">
+<table><caption id="data-caption"><span lang="ko">소수점 아래 열 자리로 반올림</span><span lang="en">Rounded to ten decimal places</span></caption>
+<thead><tr><th scope="col">k</th><th scope="col">A(k⁴)</th><th scope="col">A(16k⁴)</th><th scope="col">H(k⁴)/k²</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>0.0000000000</td><td>7.3840223671</td><td>7.3840223671</td></tr><tr><th scope="row">2</th><td>7.3840223671</td><td>134.1214183070</td><td>3.9942651085</td></tr><tr><th scope="row">3</th><td>40.2085039435</td><td>727.3817779471</td><td>9.3384127612</td></tr><tr><th scope="row">4</th><td>134.1214183070</td><td>2325.6898364942</td><td>11.2341964739</td></tr><tr><th scope="row">5</th><td>343.6623292108</td><td>5714.3143284246</td><td>8.6286824420</td></tr><tr><th scope="row">6</th><td>727.3817779471</td><td>11871.9529401856</td><td>6.4956803620</td></tr><tr><th scope="row">7</th><td>1352.0612525282</td><td>22044.4068334211</td><td>8.3964651627</td></tr><tr><th scope="row">8</th><td>2325.6898364942</td><td>37670.5043304892</td><td>7.1791710404</td></tr><tr><th scope="row">9</th><td>3740.9794488061</td><td>60382.8260212279</td><td>6.5080844485</td></tr><tr><th scope="row">10</th><td>5714.3143284246</td><td>92085.0892737115</td><td>6.5606001892</td></tr></tbody></table>
+</div></details>
+</div>
+</section>
+<section id="arithmetic" class="arithmetic">
+<div class="wrap split">
+<div>
+<p class="eyebrow"><span lang="ko">제9절 &nbsp; / &nbsp; 개정 내용</span><span lang="en">Section 9 &nbsp; / &nbsp; Revision</span></p>
+<h2><span lang="ko">로그의 지수를 5에서 4로 낮추는 조건</span><span lang="en">When the fifth power of the logarithm drops to four</span></h2>
+<p class="note"><span lang="ko">윤종석의 산술 비교에서는 서로 다른 비용을 마지막 단계까지 분리합니다. 같은 산술 자료에서 필요한 높이와 격자의 부피에 관한 부등식이 동시에 성립하고, 모든 충분히 큰 척도에서 그 자료를 구성할 수 있다고 가정합니다.</span><span lang="en">Yun’s comparison keeps the error terms separate until the last estimate. It assumes that the height and lattice covolume bounds hold for the same arithmetic data and that these data can be constructed at every sufficiently large scale.</span></p>
+<div class="scope">
+<h3><span lang="ko">선행 연구를 적용하는 별도 경로</span><span lang="en">A separate application of earlier work</span></h3>
+<p><span lang="ko">Sernau 등의 단측 상계를 직접 인용해도 따름정리 7.3을 적용할 수 있습니다. 이 인용은 위의 산술 자료를 구성하는 가정을 증명하지 않습니다. 개정 원고의 새 논증에 대한 Lean 검증은 수행하지 않았습니다.</span><span lang="en">The one-sided estimate cited from Sernau and collaborators also gives the input for Corollary 7.3. Citing it does not establish the data construction assumed above. The new arguments in this manuscript have not been checked in Lean.</span></p>
+</div>
+</div>
+<ol class="steps">
+<li>
+<p class="math"><i>mr</i><sub>D</sub> ≤ (1 + O(ℓ<sup>−2/3</sup>)) <i>fa</i>ℓ<sup>4</sup></p>
+<p><span lang="ko">ℓ = log <i>b</i>로 둡니다. 주어진 조건 아래 산술 잔차의 상계에서 <i>fa</i>ℓ<sup>5</sup> 대신 네제곱과 그보다 작은 오차항을 얻습니다.</span><span lang="en">Write ℓ = log <i>b</i>. Under the stated conditions, the bound <i>fa</i>ℓ<sup>5</sup> for the arithmetic residual improves to a fourth power with a lower-order error.</span></p>
+</li>
+<li>
+<p class="math"><span style="white-space:nowrap">lim sup<sub>y → ∞</sub> <i>y</i><sup>1/2 − 5η</sup></span> <span style="white-space:nowrap"><i>T</i><sub>18480,d</sub>(<i>y</i>) ≤ 3840</span></p>
+<p><span lang="ko">소수 <i>d</i> ≡ 9239 (mod 18480)와 0 &lt; η &lt; 1/100을 고정합니다. 이차 지표로 가중한 소수 거듭제곱 합의 잔여 <i>T</i>에 대해 상극한을 구하면 φ(18480) = 3840이 남습니다.</span><span lang="en">Fix a prime <i>d</i> ≡ 9239 (mod 18480) and 0 &lt; η &lt; 1/100. The remainder <i>T</i> comes from a sum over prime powers weighted by a quadratic character. Its normalized upper limit is bounded by φ(18480) = 3840.</span></p>
+</li>
+<li>
+<p class="math"><i>T</i><sub>18480,d</sub>(<i>y</i>) ≤ <i>y</i><sup>−1/2 + ε</sup></p>
+<p><span lang="ko">ε &gt; 0을 주고 5η &lt; ε가 되게 고릅니다. 충분히 큰 <i>y</i>에서 3840보다 큰 상수 4800을 써도 4800 ≤ <i>y</i><sup>ε−5η</sup>입니다. 이 단측 상계가 해당 소수마다 성립하면 따름정리 7.3에서 리만 가설이 따릅니다.</span><span lang="en">Given ε &gt; 0, choose η with 5η &lt; ε. For large enough <i>y</i>, the normalized quantity is below 4800 and 4800 ≤ <i>y</i><sup>ε−5η</sup>. With the resulting one-sided estimate for each such prime, Corollary 7.3 gives the Riemann hypothesis.</span></p>
+</li>
+</ol>
+</div>
+</section>
+<section id="files" class="wrap split">
+<div>
+<p class="eyebrow"><span lang="ko">자료실</span><span lang="en">Downloads</span></p>
+<h2><span lang="ko">논문과 시각 해설</span><span lang="en">Paper and visual guide</span></h2>
+<div class="resources">
+<a href="RH_Public_20261216.zip" class="bundle" download><span lang="ko">전체 자료 내려받기 · ZIP</span><span lang="en">Download all files · ZIP</span><svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
+<a href="SHA256SUMS.txt" class="hashes">SHA256SUMS.txt</a>
+</div>
+</div>
+<div>
+<div class="download-row">
+<h3><span lang="ko">논문 PDF</span><span lang="en">Paper · PDF</span></h3>
+<a href="RH_KO.pdf" hreflang="ko">한국어 <svg class="arrow" aria-hidden="true"><use href="#diag"/></svg></a>
+<a href="RH_EN.pdf" hreflang="en">English <svg class="arrow" aria-hidden="true"><use href="#diag"/></svg></a>
+</div>
+<div class="download-row">
+<h3><span lang="ko">인터랙티브 해설</span><span lang="en">Interactive guide</span></h3>
+<a href="RH_Guide_KO.html" hreflang="ko">한국어 <svg class="arrow" aria-hidden="true"><use href="#right"/></svg></a>
+<a href="RH_Guide_EN.html" hreflang="en">English <svg class="arrow" aria-hidden="true"><use href="#right"/></svg></a>
+</div>
+<div class="download-row">
+<h3><span lang="ko">해설서 PDF</span><span lang="en">Guide · PDF</span></h3>
+<a href="RH_Guide_KO.pdf" hreflang="ko">한국어 <svg class="arrow" aria-hidden="true"><use href="#diag"/></svg></a>
+<a href="RH_Guide_EN.pdf" hreflang="en">English <svg class="arrow" aria-hidden="true"><use href="#diag"/></svg></a>
+</div>
+<div class="download-row">
+<h3><span lang="ko">논문 LaTeX 원본</span><span lang="en">LaTeX source</span></h3>
+<a href="RH_KO.tex" hreflang="ko" download>한국어 <svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
+<a href="RH_EN.tex" hreflang="en" download>English <svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
+</div>
+</div>
+</section>
+</main>
+<footer class="dark"><div class="wrap">
+<a href="../" data-site>ZEROZONE RESEARCH</a>
+<a href="../papers/" data-site><span lang="ko">연구 논문 목록</span><span lang="en">All papers</span></a>
+</div></footer>
+<script>
+(function(){
+'use strict';
+const root=document.documentElement, byId=id=>document.getElementById(id);
+const titles={ko:document.title,en:'Sharp Dilation Inequalities for Prime Remainders and the Recovery of Zeta Zeros on Sparse Grids · ZEROZONE'};
+const h=["7.3840223671", "3.9942651085", "9.3384127612", "11.2341964739", "8.6286824420", "6.4956803620", "8.3964651627", "7.1791710404", "6.5080844485", "6.5606001892"];
+const slider=byId('sample'),samples=[...document.querySelectorAll('.sample')];
+const draw=()=>{
+ const k=Number(slider.value),en=root.lang==='en',opt=k===2;
+ const dot=samples[k-1].querySelector('circle');
+ byId('pickedK').textContent='k = '+k;
+ byId('value').textContent=h[k-1];
+ byId('status').textContent=opt?(en?'Sample minimum':'표본의 최솟값'):(en?'Above the minimum':'최솟값보다 큼');
+ slider.setAttribute('aria-valuetext','k = '+k+', H(k⁴)/k² ≈ '+h[k-1]);
+ byId('prev').disabled=k===1;byId('next').disabled=k===10;
+ samples.forEach((el,i)=>el.classList.toggle('picked',i+1===k));
+ for (const name of ['cx','cy']) byId('halo').setAttribute(name,dot.getAttribute(name));
+};
+const step=k=>{slider.value=Math.max(1,Math.min(10,k));draw()};
+byId('chart').addEventListener('click',e=>{
+ const plot=byId('chart').getBoundingClientRect();
+ step(Math.round(((e.clientX-plot.left)*570/plot.width-9)/49));
+});
+byId('prev').addEventListener('click',()=>step(Number(slider.value)-1));
+byId('next').addEventListener('click',()=>step(Number(slider.value)+1));
+slider.addEventListener('input',draw);
+const setLanguage=lang=>{
+ const en=lang==='en';
+ root.lang=root.dataset.lang=lang;
+ document.title=titles[lang];
+ byId('chart-title').textContent=en?'The first ten values of H(k⁴)/k² with a minimum at k = 2':'H(k⁴)/k²의 처음 열 개의 값. 최솟값은 k = 2에서 얻습니다.';
+ byId('prev').setAttribute('aria-label',en?'Previous sample':'이전 표본');
+ byId('next').setAttribute('aria-label',en?'Next sample':'다음 표본');
+ slider.setAttribute('aria-label',en?'Sample index k':'표본 번호 k');
+ document.querySelectorAll('[data-site]').forEach(a=>{a.setAttribute('href',a.getAttribute('href').split('?')[0]+'?lang='+lang)});
+ document.querySelectorAll('[data-doc]').forEach(a=>{a.setAttribute('href',a.dataset.doc.replace('*',lang.toUpperCase()))});
+ for (const key of ['ko','en']) byId(key).setAttribute('aria-pressed',String(lang===key));
+ for (const a of document.querySelectorAll('.download-row a'))a.setAttribute('aria-label',a.parentElement.querySelector('h3 [lang='+lang+']').textContent+' · '+a.textContent.trim());
+ draw();
+};
+for (const key of ['ko','en']) byId(key).addEventListener('click',()=>{
+ setLanguage(key);
+ const url=new URL(location.href);
+ url.searchParams.set('lang',key);
+ try{history.replaceState(null,'',url.href)}catch(_){}
+});
+setLanguage(root.lang);
+})();
+</script>
+</body>
+</html>
