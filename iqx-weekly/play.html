@@ -89,10 +89,10 @@ const $=s=>app.querySelector(s);
 const data={
  SEQ:['숫자 규칙','다음에 올 수를 고르세요.'],
  MAJ:['수량 어림','더 많이 보이는 기호를 고르세요.'],
- RULE:['숨은 분류','예시에 따라 YES 또는 NO를 고르세요.'],
+ RULE:['숨은 분류','예시를 보고 물음표의 수가 같은 조건에 맞는지 고르세요.'],
  ODD:['다른 하나','공통 규칙에서 벗어난 하나를 고르세요.'],
  MARKOV:['다음 기호','기호의 흐름을 보고 다음 기호를 예측하세요.'],
- XFORM:['문자 변환','같은 변환을 적용한 결과를 고르세요.']
+ XFORM:['숫자 변환','예시와 같은 방법으로 마지막 숫자들을 바꿔 보세요.']
 };
 const levels=['','기초','응용','도전'];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -143,10 +143,11 @@ function intro(){
   <div class="labels"><b>여섯 유형</b><b>문항당 3~10초</b></div>${clockArt}</section>
   <section class="panel stack">
   <h2>시작 전에 확인하세요</h2>
-  ${hint(bolt,'답을 고르면 바로 제출됩니다','영어 문제에 한국어 안내가 나옵니다. 직접 푸는 부문에서는 AI나 도구의 도움 없이 답해 주세요. 확신도는 보기를 고르기 전에 선택할 수 있습니다.')}
+  ${hint(bolt,'답을 고르면 바로 제출됩니다','문제와 보기를 한국어로 읽을 수 있습니다. 직접 푸는 부문에서는 AI나 도구의 도움 없이 답해 주세요. 확신도는 보기를 고르기 전에 선택할 수 있습니다.')}
   ${hint(timerIcon,'탭을 닫아도 시간은 흐릅니다','서버가 문제를 보낸 순간부터 시간을 잽니다. 전송 유예는 0.7초이며, 늦거나 답하지 않은 문제는 오답으로 처리합니다. 안정적인 연결에서 한 탭만 사용하세요.')}
   ${hint(trophy,'시간 안에 '+minimum+'문항 이상 답해야 순위에 들어갑니다',profile.visible?'순위 조건을 충족하면 공개 이름과 성적이 랭킹 보드에 표시됩니다. 공개 여부는 프로필에서 변경할 수 있습니다.':'현재 기록은 비공개입니다. 순위 조건을 충족해도 프로필에서 공개를 선택하기 전까지 랭킹 보드에 이름이 나오지 않습니다.')}
   <p class="small">한 주는 한국 시간 월요일 오전 9시에 시작합니다. 응시 시간은 최대 60분이며, 주간 마감이 먼저 오면 그때 종료됩니다.</p>
+  <details><summary>시작 전에 연습 예시 보기</summary><p class="small">숫자 규칙에서 2, 5, 8, 11, ?가 나오면 3씩 커지므로 14를 고르세요. 다른 하나에서는 보기 다섯 개 중 네 개만 만족하는 성질을 찾아 나머지 하나를 고릅니다. 다음 기호는 확률 예측이라 가장 자주 이어지는 기호를 골라도 틀릴 수 있어요.</p></details>
   <label class="terms"><input id="ready" type="checkbox"><span>시작하면 이번 주 직접 응시 ${n}문항 부문의 기회 1회를 사용하며 다시 시작할 수 없다는 점을 확인했습니다.</span></label>
   <div class="actions">${back('돌아가기')}${btn('start','순위전 시작하기','primary','id="start" disabled')}</div></section>
   <p class="small">먼저 익혀 보고 싶다면 <a href="/spark/timed.html" rel="noopener" target="_blank">시간제한 연습판</a>을 이용하세요. 연습은 순위에 반영되지 않습니다.</p></div>`,'intro');
@@ -230,11 +231,16 @@ async function begin(){
 
 function formatPrompt(q){
  const lines=q.prompt.split('\n');
- if(q.type==='SEQ'&&lines.length===2)return `<div class="nums">${esc(lines[0])}</div><div class="instruction">${esc(lines[1])}</div>`;
- if(q.type==='RULE'&&lines.length===10)return `<div class="instruction">${esc(lines[0])}</div><div class="classify">${lines.slice(1).map(x=>'<span>'+esc(x)+'</span>').join('')}</div>`;
- if(q.type==='MAJ'&&lines.length===2)return `<div class="instruction">${esc(lines[0])}</div><div class="symbols">${esc(lines[1])}</div>`;
- if(['MARKOV','XFORM'].includes(q.type)&&lines.length>1)return `<div class="instruction">${esc(lines[0])}</div><div class="symbols">${esc(lines.slice(1).join('\n'))}</div>`;
+ const hint=s=>`<div class="instruction">${s}</div>`;
+ if(q.type==='SEQ')return `<div class="nums">${esc(lines[0].replace(/^Sequence:\s*/,''))}</div>`+(q.difficulty>1?hint('숫자 하나가 잘못 적혔을 수 있어요.'):'');
+ if(q.type==='RULE')return (q.difficulty>1?hint('예시 중 일부는 잘못 표시됐을 수 있어요.'):'')+`<div class="classify">${lines.slice(1).map(x=>'<span>'+esc(x.replace(' -> ',' → ').replace('YES','예').replace('NO','아니요'))+'</span>').join('')}</div>`;
+ if(q.type==='MAJ')return `<div class="symbols">${esc(lines[1])}</div>`;
+ if(q.type==='ODD')return hint('네 수는 다음 중 한 성질을 공유해요. 3의 배수, 제곱수, 거꾸로 읽어도 같은 수, 각 자릿수의 합이 홀수인 수, 소수.');
+ if(q.type==='MARKOV'||q.type==='XFORM')return hint(q.type==='MARKOV'?'다음 기호는 확률에 따라 정해져요.':'맨 앞의 0도 한 자리로 세세요.')+`<div class="symbols">${esc(lines.slice(1).join('\n').replaceAll(' -> ',' → '))}</div>`;
  return esc(q.prompt);
+}
+function translated(v){
+ return ({'YES':'예','NO':'아니요','more #':'#이 더 많음','more .':'점(.)이 더 많음'})[v]||v;
 }
 
 function draw(q){
@@ -257,11 +263,11 @@ function draw(q){
  <div class="problem"><div class="line"><h2><span class="tag">${q.type}</span>${name} <small>· ${levels[q.difficulty]||''}</small></h2>
  <div class="clock" role="timer"><span id="sec">${fixed(Math.max(0,remaining())/1000)}</span><small> 초</small></div></div>
  <div class="meter"><i id="timeleft"></i></div>
- <p class="step">${help}</p><div lang="en" class="prompt ${q.prompt.length>92?'dense':''}" role="status">${formatPrompt(q)}</div></div>
+ <p class="step">${help}</p><div lang="ko" class="prompt ${q.prompt.length>92?'dense':''}" role="status">${formatPrompt(q)}</div></div>
  <div class="play">
  <div class="confidence" role="group" aria-label="정답일 확신도"><small>확신도 · 선택 사항</small>
  ${[25,50,75,90,100].map(c=>btn('conf',c+'%','',`data-confidence="${c}" aria-pressed="false"`)).join('')}</div>
- <div class="options">${Object.entries(q.options).map(([letter,value])=>btn('pick',`<b>${letter}</b><span lang="en">${esc(value)}</span>`,'option',`data-answer="${letter}" aria-keyshortcuts="${letter}"`)).join('')}</div>
+ <div class="options">${Object.entries(q.options).map(([letter,value])=>btn('pick',`<b>${letter}</b><span lang="ko">${esc(translated(value))}</span>`,'option',`data-answer="${letter}" aria-keyshortcuts="${letter}"`)).join('')}</div>
  <div class="small promptMsg" id="notice" role="status">${esc(announcement||'보기를 선택하면 바로 제출됩니다.')}</div></div></div>
  <p class="tip">키보드 A~E로 선택할 수 있습니다. 서버 수신 시각을 기준으로 채점합니다.</p></section>`,'play');
  announcement='';stateAt=performance.now();
