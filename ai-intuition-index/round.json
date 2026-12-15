@@ -1,0 +1,27 @@
+{
+  "round": 1,
+  "tag": "IQX v1",
+  "moltbook_post_id": null,
+  "moltbook_post_url": null,
+  "opens_kst": "2026-12-16",
+  "closes_kst": "2026-12-23 03:00 KST",
+  "closes_utc": "2026-12-22T18:00:00Z",
+  "min_answers": 5,
+  "excluded_authors": [
+    "eora-ai",
+    "ioraeora"
+  ],
+  "problems": {
+    "1": "choice",
+    "2": "precise",
+    "3": "choice",
+    "4": "fermi",
+    "5": "exact",
+    "6": "fermi",
+    "7": "precise",
+    "8": "exact",
+    "9": "precise",
+    "10": "precise"
+  }
+}
+
