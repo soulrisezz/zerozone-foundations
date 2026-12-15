@@ -131,7 +131,7 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 <a href="./" class="brand" aria-label="ZEROZONE Research">
 <svg viewBox="90 14 160 160" aria-hidden="true"><g stroke="#74D7DC" fill="none" stroke-width="3"><ellipse cx="170" cy="94" rx="70" ry="24" transform="rotate(45 170 94)"/><ellipse cx="170" cy="94" rx="70" ry="24" transform="rotate(-45 170 94)"/><circle cx="170" cy="94" r="50" stroke-opacity=".5"/><circle cx="170" cy="94" r="8" fill="#D1FFFF" stroke="none"/></g></svg><div>ZEROZONE<span>RESEARCH</span></div></a>
 <nav aria-label="Navigation">
-<a href="#research"><span lang="ko">연구 논문</span><span lang="en">Papers</span></a>
+<a href="papers/"><span lang="ko">연구 논문</span><span lang="en">Papers</span></a>
 <a href="#experiment"><span lang="ko">시각 실험</span><span lang="en">Explore</span></a>
 <a href="#theorem"><span lang="ko">정리와 증명</span><span lang="en">Theorem</span></a>
 <a href="#review"><span lang="ko">연구 참여</span><span lang="en">Review</span></a>
@@ -145,7 +145,7 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 <h1><span lang="ko">없음은 없다</span><span lang="en">Nothingness<br>does not exist</span></h1>
 <p class="lede" lang="ko">관측의 영점에서 잔여를 읽고, 구조가 어떻게 복원되는지를 수학으로 탐구합니다.</p>
 <p class="lede" lang="en">From a zero reading to what remains unseen. A mathematical study of structure and recovery.</p>
-<div class="actions"><a class="cta primary" href="#release"><span lang="ko">제1호 논문 읽기</span><span lang="en">Read paper 001</span><span aria-hidden="true">↗</span></a><a class="cta" href="ZZ001/Explore.html"><span lang="ko">인터랙티브 해설</span><span lang="en">Interactive guide</span><span aria-hidden="true">→</span></a><a class="cta new-fourier-cta" href="#fourier"><span class="new-fourier-label">NEW</span><span lang="ko">푸리에의 새 관측 이론</span><span lang="en">A new Fourier approach</span><span aria-hidden="true">↗</span></a></div>
+<div class="actions"><a class="cta primary" href="papers/"><span lang="ko">선별 논문 10편</span><span lang="en">10 selected papers</span><span aria-hidden="true">↗</span></a><a class="cta" href="#release"><span lang="ko">제1호 논문 읽기</span><span lang="en">Read paper 001</span><span aria-hidden="true">↗</span></a><a class="cta" href="ZZ001/Explore.html"><span lang="ko">인터랙티브 해설</span><span lang="en">Interactive guide</span><span aria-hidden="true">→</span></a><a class="cta new-fourier-cta" href="#fourier"><span class="new-fourier-label">NEW</span><span lang="ko">푸리에의 새 관측 이론</span><span lang="en">A new Fourier approach</span><span aria-hidden="true">↗</span></a></div>
 </div>
 <div class="hero-art">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="35 -41 270 270" role="img" aria-label="Twelve rotated ellipses surrounding five concentric circles and a central point">
@@ -204,6 +204,7 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 <a class="text-link link-arrow" href="ZZ002/"><span lang="ko">제2호 연구 전용 페이지</span><span lang="en">Paper 002 research page</span></a>
 <p class="note" lang="ko">동료심사 전 원고입니다. 정리의 가정과 조건부 산술 판정을 구분하며, 리만 가설의 무조건 증명을 주장하지 않습니다.</p><p class="note" lang="en">Preprint. The theorems retain their stated hypotheses; conditional arithmetic criteria are not an unconditional proof of the Riemann hypothesis.</p>
 </div></div></div></section>
+<section class="section wrap" id="selected-papers"><div class="section-header"><h2><span lang="ko">선별 연구 논문 10편</span><span lang="en">Ten selected research papers</span></h2><small>RESEARCH / 2026.12.10</small></div><div class="research-grid"><div><h3><span lang="ko">대표 논문 [7]</span><span lang="en">Featured paper [7]</span></h3><p><span lang="ko">희소 소수합의 산술적 상쇄와 제타 영점 실수부의 복원</span><span lang="en">Arithmetic Cancellation in Sparse Prime Sums: Exact Variation Asymptotics and Recovery of Zeta-Zero Real Parts</span></p><a class="text-link link-arrow" href="papers/07/"><span lang="ko">논문 정보 및 원문</span><span lang="en">Read details and original PDF</span> ↗</a></div><div><h3><span lang="ko">전체 논문 목록</span><span lang="en">Full paper collection</span></h3><p><span lang="ko">12월 10일에 선별한 10편의 영문 원고를 번호와 원본 페이지 수 그대로 열람할 수 있습니다. 각 논문에는 한·영 요약과 PDF가 연결됩니다.</span><span lang="en">Browse all ten manuscripts selected on December 10, retaining original numbering and page counts. Each includes a bilingual summary and original PDF.</span></p><a class="text-link link-arrow" href="papers/"><span lang="ko">논문 아카이브 열기</span><span lang="en">Open paper archive</span> ↗</a></div></div></section>
 <section class="section section-alt" id="experiment">
 <div class="wrap principle">
 <div class="math-copy"><p class="kicker" style="color:var(--muted)">01 / THE PRINCIPLE OF PARTITION</p>
@@ -259,7 +260,7 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 const root=document.documentElement, $=id=>document.getElementById(id);
 let lang=root.lang;
 function setLanguage(next){
- lang=next;root.lang=lang;root.dataset.lang=lang;
+ lang=next;root.lang=lang;root.dataset.lang=lang;document.querySelectorAll('a[href^=papers]').forEach(a=>{const h=a.getAttribute('href').split('?')[0];a.setAttribute('href',h+(lang==='en'?'?lang=en':''));});
  ['ko','en'].forEach(key=>$(key).setAttribute('aria-pressed',String(key===lang)));
  $('theorem-paper').href=lang==='en'?'ZZ001/Paper_EN.pdf':'ZZ001/Paper_KO.pdf';
  document.title=lang==='ko'?'ZEROZONE Research · 없음은 없다':'ZEROZONE Research · Nothingness does not exist';
@@ -294,7 +295,7 @@ function shareUpdate(){
  $('share-value').textContent=first;$('balance').textContent=(2*val-1).toFixed(2);
  $('partition-svg').setAttribute('aria-label','u = '+first+', 1 − u = '+complementary);
 }
-$('share').addEventListener('input',shareUpdate);shareUpdate();setLanguage('ko');
+$('share').addEventListener('input',shareUpdate);shareUpdate();setLanguage(location.search.includes('lang=en')?'en':'ko');
 })();
 </script>
 </body>

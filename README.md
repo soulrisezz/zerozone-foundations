@@ -31,6 +31,25 @@
 
 This manuscript concerns exact optimal observation and recovery in a boundary-coupled Fourier model, with conditional arithmetic applications. It does not claim an unconditional proof of the Riemann hypothesis.
 
+## Selected research papers — 2026-12-10
+
+[논문 아카이브 / Paper collection](https://soulrisezz.github.io/zerozone-foundations/papers/) · 10 English author manuscripts, 187 pages.
+
+| No. | Paper | PDF |
+|---|---|---|
+| [07] | [Arithmetic Cancellation in Sparse Prime Sums: Exact Variation Asymptotics and Recovery of Zeta-Zero Real Parts](https://soulrisezz.github.io/zerozone-foundations/papers/07/) | [PDF · 20 pp.](docs/papers/07/Prime_Arithmetic_Chain_EN.pdf) |
+| [02] | [Bernoulli Boundary Cancellation and Explicit Bounds for Smoothed Prime Sums](https://soulrisezz.github.io/zerozone-foundations/papers/02/) | [PDF · 14 pp.](docs/papers/02/Prime_Residuals_EN.pdf) |
+| [03] | [Odd-Prime Reflection Differences and Quantitative Mellin Criteria for Zeta Zeros](https://soulrisezz.github.io/zerozone-foundations/papers/03/) | [PDF · 9 pp.](docs/papers/03/Prime_Residues_and_Mellin_Poles_EN.pdf) |
+| [04] | [Central Reflection Residuals and Quantitative Criteria for Riemann Zeros](https://soulrisezz.github.io/zerozone-foundations/papers/04/) | [PDF · 29 pp.](docs/papers/04/RH_Central_Reflection_EN.pdf) |
+| [05] | [Prime Generation, One-Sided Arithmetic Remainders, and Polylogarithmic Criteria for the Riemann Hypothesis](https://soulrisezz.github.io/zerozone-foundations/papers/05/) | [PDF · 18 pp.](docs/papers/05/Prime_Generation_RH_EN.pdf) |
+| [06] | [Möbius Correlations and Logarithmic Energy of Smoothed Prime Sums: A Critical-Line Criterion](https://soulrisezz.github.io/zerozone-foundations/papers/06/) | [PDF · 18 pp.](docs/papers/06/Prime_Energy_Submission_EN.pdf) |
+| [08] | [One-Sided Prime Remainders with Subpower Losses: Sparse Congruence Data and Mellin Criteria for Zeta Zeros](https://soulrisezz.github.io/zerozone-foundations/papers/08/) | [PDF · 36 pp.](docs/papers/08/Riemann_Subpower_Mellin_EN.pdf) |
+| [09] | [Prime Congruence Structures, Signed Möbius Remainders, and Mellin Zero Detection](https://soulrisezz.github.io/zerozone-foundations/papers/09/) | [PDF · 15 pp.](docs/papers/09/Prime_Congruence_Mellin_20261210_EN.pdf) |
+| [최종] | [Prime Generation and Central Balance of Arithmetic Residuals](https://soulrisezz.github.io/zerozone-foundations/papers/final/) | [PDF · 13 pp.](docs/papers/final/Prime_Genesis_Central_Balance_EN.pdf) |
+| [물리학] | [Congruence Sieving, Folded Lattice Graphs, and Critical Arithmetic Volume Growth](https://soulrisezz.github.io/zerozone-foundations/papers/physics/) | [PDF · 15 pp.](docs/papers/physics/Prime_Generator_Dimension_EN.pdf) |
+
+[SHA-256](docs/papers/SHA256SUMS.txt). The source manuscripts and their assumptions are preserved; this is not a claim of independent peer review or journal acceptance.
+
 The open research project includes mathematical foundations, reproducible finite calculations, and accessible visual explanations.
 
 Publication on GitHub does not imply independent peer review or journal acceptance. See each manuscript for assumptions, proof, attribution, and research status.

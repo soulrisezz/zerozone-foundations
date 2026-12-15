@@ -1,0 +1,127 @@
+{
+  "collection_date": "2026-12-10",
+  "author": "Yun Jong Seok",
+  "status": "Author manuscripts; not independently peer reviewed",
+  "papers": [
+    {
+      "id": "07",
+      "label": "[07]",
+      "title_ko": "희소 소수합의 산술적 상쇄와 제타 영점 실수부의 복원",
+      "title_en": "Arithmetic Cancellation in Sparse Prime Sums: Exact Variation Asymptotics and Recovery of Zeta-Zero Real Parts",
+      "summary_ko": "서로소 약수 비율별 교차합의 총변동에 대한 정확한 양의 주항과 양·음 질량의 일치, 그리고 영점 실수부 상한을 복원하는 상대 상쇄율을 다룬다. 정리 11.2가 대표 결과이며 영점 위치를 이용하는 후속 결론은 원문 가정을 따른다.",
+      "summary_en": "Derives an exact positive leading constant for the total variation of coprime-ratio cross terms and equal leading masses for both signs. Theorem 11.2 is the focal result; subsequent zero-location deductions retain their stated inputs.",
+      "pages": 20,
+      "sha256": "b09a60bbd02c994836ff778b3c081d0820c1b3567e114ba2364a38510194c029",
+      "pdf": "07/Prime_Arithmetic_Chain_EN.pdf",
+      "file": "Prime_Arithmetic_Chain_EN.pdf"
+    },
+    {
+      "id": "02",
+      "label": "[02]",
+      "title_ko": "베르누이 경계 상쇄와 평활 소수합의 명시적 경계",
+      "title_en": "Bernoulli Boundary Cancellation and Explicit Bounds for Smoothed Prime Sums",
+      "summary_ko": "스털링 나머지와 주기적 베르누이 적분의 정확한 상쇄를 이용해 약수 절단 오차, 인증된 유한 구간의 부호 및 희소 표본에서의 부호별 성장 지수를 분석한다.",
+      "summary_en": "Combines exact cancellation of the Stirling remainder and a periodic Bernoulli integral with divisor truncation, finite-range sign certificates, and growth exponents under sparse sampling.",
+      "pages": 14,
+      "sha256": "7e511e87f53b5879c61e7a8d62526d244dd47e95dd4e9ed555f8e9a486a0a6f7",
+      "pdf": "02/Prime_Residuals_EN.pdf",
+      "file": "Prime_Residuals_EN.pdf"
+    },
+    {
+      "id": "03",
+      "label": "[03]",
+      "title_ko": "홀수 소수 반사 차이와 정량적 멜린 영점 판정",
+      "title_en": "Odd-Prime Reflection Differences and Quantitative Mellin Criteria for Zeta Zeros",
+      "summary_ko": "홀수 소수 제타 반사 차이의 최적 선형 분리, 비실수 극에 대한 양의 부분 멜린 부등식 및 적분 판정 조건을 전개한다. 영점 결론은 명시된 외부 산술 추정과 비틀림 선택에 의존한다.",
+      "summary_en": "Develops sharp linear separation for odd-prime reflection differences, a positive-part Mellin inequality at nonreal poles, and an integral criterion. The zero-location deduction uses the stated arithmetic and twist-selection inputs.",
+      "pages": 9,
+      "sha256": "85e328501dba6fd139ae0d27f5677b46cdbe3edf324716adcdbc4c96744d7db9",
+      "pdf": "03/Prime_Residues_and_Mellin_Poles_EN.pdf",
+      "file": "Prime_Residues_and_Mellin_Poles_EN.pdf"
+    },
+    {
+      "id": "04",
+      "label": "[04]",
+      "title_ko": "중앙 반사 잔여와 리만 영점의 정량 판정",
+      "title_en": "Central Reflection Residuals and Quantitative Criteria for Riemann Zeros",
+      "summary_ko": "중앙 반사 잔여와 푸아송 결손을 연결하고, 세 가중 메르텐스 모멘트로 유리수 구간 인증과 산술 절단을 구성한다. 전역 부호 및 영점 결론에는 인용된 전문 입력을 구분한다.",
+      "summary_en": "Relates central reflection residuals to Poisson defects and develops rational interval certificates using three weighted Mertens moments. Global sign and zero-location conclusions use specified cited inputs.",
+      "pages": 29,
+      "sha256": "84230e315a4e6d7aba831d06c215659629f423ed53f183d87560fcf06dbb1f3d",
+      "pdf": "04/RH_Central_Reflection_EN.pdf",
+      "file": "RH_Central_Reflection_EN.pdf"
+    },
+    {
+      "id": "05",
+      "label": "[05]",
+      "title_ko": "소수 발생과 단측 산술 잔차 및 다중로그 판정",
+      "title_en": "Prime Generation, One-Sided Arithmetic Remainders, and Polylogarithmic Criteria for the Riemann Hypothesis",
+      "summary_ko": "반복 로그 깊이에 따른 평활 핵과 다중로그 개수의 양의 가중 정수 표본, 멜린 극 보존 및 부호 누적 판정을 다룬다. 영점 위치 연역의 출발 산술 추정은 원문에 명시된다.",
+      "summary_en": "Constructs iterated-logarithm smooth kernels, polylogarithmic positive-weight integer samples, Mellin pole preservation, and signed cumulative criteria. The analytic deduction starts from the cited one-sided arithmetic estimate.",
+      "pages": 18,
+      "sha256": "ae5fe455f3526d3c34d8cc86a43cdd631abd4d2ecfe38910c9ce11209365c8b5",
+      "pdf": "05/Prime_Generation_RH_EN.pdf",
+      "file": "Prime_Generation_RH_EN.pdf"
+    },
+    {
+      "id": "06",
+      "label": "[06]",
+      "title_ko": "뫼비우스 상관과 평활 소수합의 로그 에너지",
+      "title_en": "Möbius Correlations and Logarithmic Energy of Smoothed Prime Sums: A Critical-Line Criterion",
+      "summary_ko": "대각 주항·기약비율·장거리 상관을 분해하고 로그 창의 에너지 성장 지수와 임계선 판정 조건을 분석한다. 명시적 전역 제곱근 경계는 인용된 단측 산술 입력을 사용한다.",
+      "summary_en": "Decomposes logarithmic energy into diagonal, reduced-ratio and long-range terms, and derives growth exponents and a critical-line criterion. The explicit global square-root estimates rely on specified cited inputs.",
+      "pages": 18,
+      "sha256": "9d0207dbd817c128fadb7124393d36976736c6526265f7e2df45750e89e64e55",
+      "pdf": "06/Prime_Energy_Submission_EN.pdf",
+      "file": "Prime_Energy_Submission_EN.pdf"
+    },
+    {
+      "id": "08",
+      "label": "[08]",
+      "title_ko": "아거듭제곱 손실을 갖는 단측 소수 잔차와 멜린 판정",
+      "title_en": "One-Sided Prime Remainders with Subpower Losses: Sparse Congruence Data and Mellin Criteria for Zeta Zeros",
+      "summary_ko": "적응형 보조 척도, 고정 소인수 법의 아거듭제곱 손실, 누적 소수량의 중심과 모멘트, 약수 투영 에너지를 다룬다. 원문은 공개 형식 개발의 산술 형식 추정을 이용한다.",
+      "summary_en": "Examines adaptive auxiliary scales, subpower losses for fixed prime support, centered ordinary-prime cumulants and divisor-projection energies. Its arithmetic-form estimates are drawn from the cited formal development.",
+      "pages": 36,
+      "sha256": "ee6265b81794d258a6ca175922c7e9540b79a25dce5b229b7418854cb85357fb",
+      "pdf": "08/Riemann_Subpower_Mellin_EN.pdf",
+      "file": "Riemann_Subpower_Mellin_EN.pdf"
+    },
+    {
+      "id": "09",
+      "label": "[09]",
+      "title_ko": "소수 합동 구조와 부호 뫼비우스 잔차 및 멜린 영점 검출",
+      "title_en": "Prime Congruence Structures, Signed Möbius Remainders, and Mellin Zero Detection",
+      "summary_ko": "고정 평활 핵으로 멜린 극을 보존하고 큰 약수 절단, 부호별 성장률 및 단측 제곱근 판정 조건을 전개한다. 전역 추정 및 영점 결론은 원문에 인용된 합동류 산술 입력을 사용한다.",
+      "summary_en": "Uses a fixed smooth kernel preserving Mellin poles, with large-divisor truncation, signed growth exponents and one-sided square-root criteria. The global estimate and zero-location deduction use cited progression estimates.",
+      "pages": 15,
+      "sha256": "70f3fd45e433ccc91b8981f0e3aecac369687949e12467627308840f14ca306f",
+      "pdf": "09/Prime_Congruence_Mellin_20261210_EN.pdf",
+      "file": "Prime_Congruence_Mellin_20261210_EN.pdf"
+    },
+    {
+      "id": "final",
+      "label": "[최종]",
+      "title_ko": "소수 발생과 산술 잔여의 중앙 균형",
+      "title_en": "Prime Generation and Central Balance of Arithmetic Residuals",
+      "summary_ko": "정확한 소수 판정과 뫼비우스 추출, 소수 제타 차이의 최적 선형·삼차 하계 및 교대 가중 적분 표현을 전개한다. 임계선 결론은 명시된 산술 추정과 비틀림 선택을 사용한다.",
+      "summary_en": "Develops exact prime indicators, Möbius extraction, sharp linear and cubic lower bounds for prime-zeta differences, and an alternating weighted integral representation. The critical-line deduction retains its cited arithmetic and twist-selection inputs.",
+      "pages": 13,
+      "sha256": "e786dc2da3e8f1efe29c0464e734af3525364f4bedb3dafe182d5325506b237c",
+      "pdf": "final/Prime_Genesis_Central_Balance_EN.pdf",
+      "file": "Prime_Genesis_Central_Balance_EN.pdf"
+    },
+    {
+      "id": "physics",
+      "label": "[물리학]",
+      "title_ko": "합동 체와 접힌 격자 그래프 및 임계 산술 부피 성장",
+      "title_en": "Congruence Sieving, Folded Lattice Graphs, and Critical Arithmetic Volume Growth",
+      "summary_ko": "소수 2, 3, 5의 곱셈 관계로 만든 격자의 접힘과 국소 차원, 체비쇼프 차분으로 정한 높이와 부피 성장 지수를 분석한다. 수학적 모형의 결과이며 실제 자연계 공간의 생성에 대한 실험 증명이 아니다.",
+      "summary_en": "Studies folding and local dimension in a lattice from multiplicative relations of 2, 3 and 5, and height and volume growth in a Chebyshev-based model. These are mathematical results, not experimental proof of physical space generation.",
+      "pages": 15,
+      "sha256": "198bc6a28b8c4e7c6da15a63c0c6a602efe0341f52ab5cefd5c4c15a3c2d143d",
+      "pdf": "physics/Prime_Generator_Dimension_EN.pdf",
+      "file": "Prime_Generator_Dimension_EN.pdf"
+    }
+  ]
+}
