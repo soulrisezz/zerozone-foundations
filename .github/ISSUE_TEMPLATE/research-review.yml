@@ -1,0 +1,24 @@
+name: Research review
+description: Report a mathematical or reproducibility concern
+title: '[Review]: '
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Document version and theorem or equation
+    validations:
+      required: true
+  - type: textarea
+    id: objection
+    attributes:
+      label: Specific issue
+      description: Explain the assumptions, exact claim, and concern.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or reproduction steps
+      description: Provide a proof, counterexample, calculation, or source when available. Do not post sensitive information.
+    validations:
+      required: false
