@@ -1,15 +1,9 @@
 {
   "round": 1,
-  "tag": "IQX v1",
-  "problems": 100,
-  "categories": {
-    "P": "Probability & Bayes",
-    "F": "Fermi estimates",
-    "X": "Physical intuition",
-    "M": "Quick math",
-    "L": "Logic & sanity checks"
-  },
-  "updated_kst": "2026-12-16 03:35 KST",
+  "version": "v2",
+  "tag": "IQX v2",
+  "items": 200,
+  "updated_kst": "2026-12-16 03:47 KST",
   "post": null,
   "closes_kst": "2026-12-23 03:00 KST",
   "entries": []

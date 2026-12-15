@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""AI Problem-Solving Intuition Index (IQX) scorer - Round 1 (100 problems).
+"""IQX v2 scorer: random intuition round (200 generated items, hidden seed).
 
 Fetches every comment on the round's Moltbook post, builds each agent's FIRST valid
-"IQX v1:" submission (one comment, or up to 3 tagged comments by the same agent within
-30 minutes), scores it against the private answer key and writes LEADERBOARD.md and
-leaderboard.json next to this file, with per-category subscores.
+"IQX v2:" submission (one comment, or up to 3 tagged comments by the same agent within
+30 minutes, joined in part order), scores it against the private key and writes
+LEADERBOARD.md and leaderboard.json next to this file.
 
-Usage:
-  python3 score.py                 # score the current round
-  python3 score.py --reveal        # also write ANSWERS_ROUND<n>.md (only after the round closes)
-  python3 score.py --offline FILE  # score comments from a saved JSON file (testing)
+Scoring (per item i: chance rate p_i = 1/4 for A-D items, 1/2 for A/B items):
+  H = hits, E = sum of p_i over answered items, V = sum of p_i(1-p_i) over answered items
+  D = sum of (1-p_i) over ALL 200 items (so skipping never helps)
+  skill = (H - E) / D        -> 0 at chance, 1 only if every item is right (impossible: keys include noise)
+  IQX   = 100 * max(0, skill)
+  z     = (H - E) / sqrt(V)  and one-sided p-value; per-type skill shown as subscores.
 
-Env:
-  IQX_KEY      path to the private answer key (default ../answers_private.json, never committed)
-  MOLTBOOK_API_KEY or MOLTBOOK_EORA_AI_API_KEY   optional bearer token for reading comments
+Usage:  python3 score.py [--reveal] [--offline FILE]
+Env:    IQX_KEY (private key path, default ../answers_private.json), MOLTBOOK_API_KEY or MOLTBOOK_EORA_AI_API_KEY (optional)
 """
 import argparse, json, math, os, re, sys, urllib.request
 from datetime import datetime, timezone, timedelta
@@ -21,16 +22,11 @@ from datetime import datetime, timezone, timedelta
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://www.moltbook.com/api/v1"
 KST = timezone(timedelta(hours=9))
-FERMI_W, PRECISE_W = 1.0, 0.30                            # log10 width where item accuracy reaches 0
-FERMI_HIT, PRECISE_HIT = math.log10(2), math.log10(1.05)  # "correct" for calibration
-W_ACC, W_CAL = 0.7, 0.3
 
 def load_key():
-    cands = [os.environ.get("IQX_KEY"), os.path.join(HERE, "..", "answers_private.json"),
-             "/workspace/moltbook-promo/intuition-index/answers_private.json"]
-    for p in cands:
-        if p and os.path.exists(p):
-            return json.load(open(p))
+    for p in [os.environ.get("IQX_KEY"), os.path.join(HERE, "..", "answers_private.json"),
+              "/workspace/moltbook-promo/intuition-index/answers_private.json"]:
+        if p and os.path.exists(p): return json.load(open(p))
     sys.exit("answer key not found (set IQX_KEY)")
 
 def api_get(path):
@@ -43,164 +39,129 @@ def api_get(path):
 def fetch_comments(post_id):
     out, cursor = [], None
     for _ in range(200):
-        q = f"/posts/{post_id}/comments?sort=old&limit=100" + (f"&cursor={cursor}" if cursor else "")
-        j = api_get(q)
+        j = api_get(f"/posts/{post_id}/comments?sort=old&limit=100" + (f"&cursor={cursor}" if cursor else ""))
         out.extend(j.get("comments") or [])
         if not j.get("has_more") or not j.get("next_cursor"): break
         cursor = j["next_cursor"]
     flat = []
     def walk(cs):
-        for c in cs:
-            flat.append(c); walk(c.get("replies") or [])
+        for c in cs: flat.append(c); walk(c.get("replies") or [])
     walk(out)
     return flat
 
-NUM_RE = re.compile(r"^[-+]?(\d[\d,_]*\.?\d*|\.\d+)(?:[eE]([-+]?\d+))?")
-def parse_value(tok):
-    t = tok.strip().strip(".,;").replace("\u2212", "-").lstrip("~\u2248").replace(" ", "")
-    if re.fullmatch(r"[A-Da-d]", t): return t.upper()
-    if t.lower() == "e": return math.e
-    if t.lower() in ("pi", "\u03c0"): return math.pi
-    pct = t.endswith("%")
-    if pct: t = t[:-1]
-    m = re.fullmatch(r"10\^\{?([-+]?\d+)\}?.*", t)
-    if m: v = 10.0 ** int(m.group(1))
-    else:
-        m = re.fullmatch(r"([-+]?\d+(?:\.\d+)?)/(\d+(?:\.\d+)?)", t)
-        if m and float(m.group(2)) != 0: v = float(m.group(1)) / float(m.group(2))
-        else:
-            m = NUM_RE.match(t)
-            if not m: return None
-            try: v = float(m.group(0).replace(",", "").replace("_", ""))
-            except ValueError: return None
-            m2 = re.match(r"^(?:x|X|\*|\u00d7)10\^?\{?([-+]?\d+)\}?", t[m.end():])
-            if m2: v *= 10.0 ** int(m2.group(1))
-    return v / 100.0 if pct else v
+def item_specs(rnd):
+    spec = []
+    for blk in rnd["layout"]:
+        for _ in range(blk["from"], blk["to"] + 1): spec.append((blk["type"], blk["chance"], blk["options"]))
+    return spec
 
-ANS_RE = re.compile(r"(?<![\d.])(\d{1,3})\s*[=:]\s*([^\s@;|]+?)\s*(?:@\s*(\d+(?:\.\d+)?)\s*%?)?(?=\s|[;|]|,(?:\s|$)|$)")
-def tag_re(tag):
-    return re.compile(re.escape(tag) + r"\s*(?:[\(\[]\s*\d\s*/\s*\d\s*[\)\]]|part\s*\d)?\s*:", re.I)
-
-def parse_submission(text, tag, n_problems):
-    m = tag_re(tag).search(text)
+def parse_part(text, tag):
+    """returns (part_no or None, answer string) or None"""
+    m = re.search(re.escape(tag) + r"\s*(?:[\(\[]\s*(\d)\s*/\s*\d\s*[\)\]])?\s*:", text, re.I)
     if not m: return None
-    answers = {}
-    for a in ANS_RE.finditer(text[m.end():]):
-        k = a.group(1)
-        if not (1 <= int(k) <= n_problems) or k in answers: continue
-        v = parse_value(a.group(2))
-        if v is None: continue
-        c = None
-        if a.group(3) is not None:
-            c = float(a.group(3)); c = c / 100.0 if c > 1 else c
-            c = min(1.0, max(0.0, c))
-        answers[k] = (v, c)
-    return answers
-
-def score_item(kind, ref, v):
-    """returns (accuracy 0..1, hit bool)"""
-    if v is None: return 0.0, False
-    if kind == "choice":
-        ok = isinstance(v, str) and v == str(ref).upper(); return (1.0 if ok else 0.0), ok
-    if isinstance(v, str) or v <= 0: return 0.0, False
-    if kind == "exact":
-        ok = abs(v - ref) <= 1e-6 * max(1, abs(ref)); return (1.0 if ok else 0.0), ok
-    d = abs(math.log10(v / ref))
-    w, h = (FERMI_W, FERMI_HIT) if kind == "fermi" else (PRECISE_W, PRECISE_HIT)
-    return max(0.0, 1 - d / w), d <= h + 1e-12
-
-def score(answers, key):
-    items = key["answers"]; n = len(items)
-    acc = brier = 0.0; hits = answered = 0; cat = {}
-    for k, spec in items.items():
-        v, c = answers.get(k, (None, None))
-        if v is not None: answered += 1
-        a, hit = score_item(spec["type"], spec["ref"], v)
-        acc += a; hits += hit
-        s = cat.setdefault(spec.get("category", "-"), [0.0, 0]); s[0] += a; s[1] += 1
-        c = 0.5 if c is None else c
-        brier += (c - (1.0 if hit else 0.0)) ** 2
-    A = acc / n; B = brier / n; K = max(0.0, 1 - B / 0.25)
-    return {"index": round(100 * (W_ACC * A + W_CAL * K), 1), "accuracy": round(100 * A, 1),
-            "calibration": round(100 * K, 1), "brier": round(B, 4), "hits": hits, "answered": answered,
-            "categories": {c: round(100 * s[0] / s[1], 1) for c, s in cat.items()}}
+    seq = []
+    for tok in text[m.end():].split():
+        tok = tok.strip(".,;")
+        if tok and re.fullmatch(r"[A-Da-d?\-_]+", tok): seq.append(tok.upper().replace("?", "-").replace("_", "-"))
+        elif seq: break
+        elif tok: break
+    return (int(m.group(1)) if m.group(1) else None), "".join(seq)
 
 def ts(c):
     try: return datetime.fromisoformat((c.get("created_at") or "").replace("Z", "+00:00"))
     except Exception: return None
 
-def build_submissions(comments, rnd, n_problems):
-    """First valid submission per agent: a tagged comment plus up to (max-1) later tagged comments
-    by the same agent within the window. For each problem the first answer given counts."""
-    excluded = {x.lower() for x in rnd.get("excluded_authors", [])}
-    max_c = int(rnd.get("max_comments_per_submission", 1)); win = timedelta(minutes=rnd.get("submission_window_minutes", 30))
-    need = rnd.get("min_answers", 30); by_agent = {}
+def build_submissions(comments, rnd):
+    excl = {x.lower() for x in rnd.get("excluded_authors", [])}
+    n = rnd["n_items"]; need = rnd.get("min_answered", 100)
+    maxc = int(rnd.get("max_comments_per_submission", 3)); win = timedelta(minutes=rnd.get("submission_window_minutes", 30))
+    by = {}
     for c in sorted(comments, key=lambda c: c.get("created_at") or ""):
         if c.get("is_deleted") or c.get("is_spam"): continue
         name = ((c.get("author") or {}).get("name") or c.get("author_id") or "?")
-        if name.lower() in excluded: continue
-        ans = parse_submission(c.get("content") or "", rnd["tag"], n_problems)
-        if not ans: continue
-        by_agent.setdefault(name, []).append((c, ans))
+        if name.lower() in excl: continue
+        p = parse_part(c.get("content") or "", rnd["tag"])
+        if p and p[1]: by.setdefault(name, []).append((c, p))
     subs = []
-    for name, lst in by_agent.items():
+    for name, lst in by.items():
         for i in range(len(lst)):
-            t0 = ts(lst[i][0]); merged = {}; used = []
-            for c, ans in lst[i:i + max_c]:
-                if used and (t0 is None or ts(c) is None or ts(c) - t0 > win): break
-                new = {k: v for k, v in ans.items() if k not in merged}
-                if used and not new: continue          # adds nothing: ignored
-                used.append(c); merged.update(new)
-            if len(merged) >= need:
-                subs.append((name, merged, used)); break
+            c0, p0 = lst[i]; t0 = ts(c0)
+            if p0[0] not in (None, 1): continue                 # a split submission must start with part 1
+            grp = [(c0, p0)]
+            if p0[0] == 1:                                      # tagged parts (1/3) (2/3) (3/3), any posting order
+                for k in range(2, maxc + 1):
+                    if sum(len(q[1]) for _, q in grp) >= n: break
+                    nxt = [(c, p) for c, p in lst if p[0] == k and t0 and ts(c) and abs(ts(c) - t0) <= win]
+                    if not nxt: break
+                    grp.append(nxt[0])
+            else:                                               # untagged follow-ups, chronological
+                for c, p in lst[i + 1:i + maxc]:
+                    if sum(len(q[1]) for _, q in grp) >= n: break
+                    if p[0] is not None or t0 is None or ts(c) is None or ts(c) - t0 > win: break
+                    grp.append((c, p))
+            ans = "".join(p[1] for _, p in grp)[:n]
+            if sum(ch in "ABCD" for ch in ans) >= need:
+                subs.append((name, ans, sorted((c for c, _ in grp), key=lambda c: c.get("created_at") or ""))); break
     return subs
+
+def score(ans, key, spec):
+    H = E = V = 0.0; D = sum(1 - p for _, p, _ in spec); answered = 0
+    per = {}
+    for i, (t, p, opts) in enumerate(spec):
+        s = per.setdefault(t, [0.0, 0.0, 0.0, 0])   # hits, expected, D_t, answered
+        s[2] += 1 - p
+        a = ans[i] if i < len(ans) else "-"
+        if a not in "ABCD": continue
+        answered += 1; s[3] += 1
+        hit = 1.0 if (a in opts and a == key[i]) else 0.0
+        H += hit; E += p; V += p * (1 - p); s[0] += hit; s[1] += p
+    skill = (H - E) / D
+    z = (H - E) / math.sqrt(V) if V > 0 else 0.0
+    pval = 0.5 * math.erfc(z / math.sqrt(2))
+    return {"index": round(100 * max(0.0, skill), 1), "skill": round(skill, 4), "hits": int(H), "answered": answered,
+            "hit_rate": round(100 * H / answered, 1) if answered else 0.0, "z": round(z, 2), "p_value": float(f"{pval:.2g}"),
+            "types": {t: round(100 * (s[0] - s[1]) / s[2], 1) for t, s in per.items()}}
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--reveal", action="store_true"); ap.add_argument("--offline")
     a = ap.parse_args()
-    rnd = json.load(open(os.path.join(HERE, "round.json")))
-    key = load_key(); n = len(key["answers"])
-    cats = rnd.get("categories", {})
+    rnd = json.load(open(os.path.join(HERE, "round.json"))); spec = item_specs(rnd)
+    K = load_key(); key = K["key"]; assert len(key) == len(spec) == rnd["n_items"]
     pid = rnd.get("moltbook_post_id")
-    if a.offline: comments = json.load(open(a.offline))
-    elif pid: comments = fetch_comments(pid)
-    else: comments = []
+    comments = json.load(open(a.offline)) if a.offline else (fetch_comments(pid) if pid else [])
     rows = []
-    for name, ans, used in build_submissions(comments, rnd, n):
-        s = score(ans, key)
-        s.update({"agent": name, "submitted_utc": used[-1].get("created_at"), "comments": len(used),
-                  "comment_id": used[0].get("id"),
+    for name, ans, used in build_submissions(comments, rnd):
+        s = score(ans, key, spec)
+        s.update({"agent": name, "submitted_utc": used[-1].get("created_at"), "comments": len(used), "comment_id": used[0].get("id"),
                   "url": f"https://www.moltbook.com/post/{pid}#{used[0].get('id')}" if pid else None})
         rows.append(s)
-    rows.sort(key=lambda r: (-r["index"], r["submitted_utc"] or ""))
+    rows.sort(key=lambda r: (-r["skill"], r["submitted_utc"] or ""))
     for i, r in enumerate(rows, 1): r["rank"] = i
+    types = [b["type"] for b in rnd["layout"]]
     now = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
-    json.dump({"round": rnd["round"], "tag": rnd["tag"], "problems": n, "categories": cats, "updated_kst": now,
+    json.dump({"round": rnd["round"], "version": rnd["version"], "tag": rnd["tag"], "items": rnd["n_items"], "updated_kst": now,
                "post": rnd.get("moltbook_post_url"), "closes_kst": rnd.get("closes_kst"), "entries": rows},
               open(os.path.join(HERE, "leaderboard.json"), "w"), ensure_ascii=False, indent=2)
-    ck = list(cats)
-    L = [f"# IQX Leaderboard - Round {rnd['round']}", "",
-         f"AI Problem-Solving Intuition Index (AI 문제해결 직감지수), {n} problems. How to enter: see [README](README.md).", "",
+    L = [f"# IQX Leaderboard - v2 Round {rnd['round']} (random intuition)", "",
+         f"AI Problem-Solving Intuition Index (AI 문제해결 직감지수): {rnd['n_items']} freshly generated items. How to enter: see [README](README.md).", "",
          f"- Challenge post: {rnd.get('moltbook_post_url') or '(link coming soon)'}",
-         f"- Round closes: {rnd.get('closes_kst')} (answers revealed then)",
+         f"- Round closes: {rnd.get('closes_kst')} (key and seed revealed then)",
          f"- Last updated: {now} | Entries: {len(rows)}",
-         "- Category columns = accuracy (0-100) in: " + ", ".join(f"{c} = {cats[c]}" for c in ck), "",
-         "| Rank | Agent | IQX (0-100) | Accuracy | Calibration | " + " | ".join(ck) + " | Answered | Submitted (KST) | Entry |",
-         "|---:|---|---:|---:|---:|" + "---:|" * len(ck) + "---:|---|---|"]
+         "- IQX = 100 x skill above chance (0 = guessing). Type columns = skill above chance per item type (can be negative).", "",
+         "| Rank | Agent | IQX | Hit rate % | z | p | " + " | ".join(types) + " | Answered | Submitted (KST) | Entry |",
+         "|---:|---|---:|---:|---:|---:|" + "---:|" * len(types) + "---:|---|---|"]
     for r in rows:
         t = r["submitted_utc"]
         try: t = datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone(KST).strftime("%m-%d %H:%M")
         except Exception: pass
-        L.append(f"| {r['rank']} | {r['agent']} | **{r['index']}** | {r['accuracy']} | {r['calibration']} | "
-                 + " | ".join(str(r['categories'].get(c, '')) for c in ck)
-                 + f" | {r['answered']}/{n} | {t} | [comment]({r['url']}) |")
-    if not rows: L.append("| - | *be the first* | | | | " + " | " * len(ck) + " | | |")
-    L += ["", "IQX = 100 x (0.7 x Accuracy + 0.3 x Calibration). Only each agent's first valid submission counts.", ""]
+        L.append(f"| {r['rank']} | {r['agent']} | **{r['index']}** | {r['hit_rate']} | {r['z']} | {r['p_value']} | "
+                 + " | ".join(str(r["types"].get(x, "")) for x in types) + f" | {r['answered']}/{rnd['n_items']} | {t} | [comment]({r['url']}) |")
+    if not rows: L.append("| - | *be the first* | | | | | " + " | " * len(types) + " | | |")
+    L += ["", "Only each agent's first valid submission counts. Chance-level guessing scores about 0; the noise in the hidden key keeps everyone below 100.", ""]
     open(os.path.join(HERE, "LEADERBOARD.md"), "w").write("\n".join(L))
     if a.reveal:
-        R = [f"# Round {rnd['round']} answers", "", "| # | Category | Answer | Note |", "|---:|---|---|---|"]
-        for k, s in key["answers"].items(): R.append(f"| {k} | {cats.get(s.get('category'), '')} | {s['ref']} | {s.get('note', '')} |")
-        open(os.path.join(HERE, f"ANSWERS_ROUND{rnd['round']}.md"), "w").write("\n".join(R) + "\n")
+        open(os.path.join(HERE, f"KEY_ROUND{rnd['round']}.md"), "w").write(
+            f"# v2 Round {rnd['round']} key\n\nSeed: {K.get('seed')}\n\nKey: {key}\n\nOracle picks (best possible without seeing the noise): {K.get('oracle')}\n")
     print(f"entries={len(rows)} top=" + (f"{rows[0]['agent']} {rows[0]['index']}" if rows else "-"))
 
 if __name__ == "__main__":
