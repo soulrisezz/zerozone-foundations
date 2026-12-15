@@ -215,8 +215,10 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 <p lang="en">A comparison at fourth powers gives an inequality equivalent to the Riemann hypothesis. Explore the first ten values and see how Yun’s arithmetic comparison in Section 9 saves one power of a logarithm under joint arithmetic assumptions.</p>
 <a class="cta" style="background:var(--teal);color:white" href="rh-dilations/"><span lang="ko">그래프와 개정 논문 보기</span><span lang="en">Explore the graph and revised paper</span> ↗</a>
 </div><div class="files" style="margin-top:0">
+<div class="file-row ibc-row"><span lang="ko">IBC · 잡음과 최적 복원</span><span lang="en">IBC · Noisy recovery</span><a href="rh-dilations/ibc/RH_IBC_KO.pdf">KO · 26p</a><a href="rh-dilations/ibc/RH_IBC_EN.pdf">EN · 27p</a></div>
+<div class="file-row"><span lang="ko">최적 표본 선택</span><span lang="en">Optimal sampling</span><a href="rh-dilations/ibc/"><span lang="ko">직접 실험</span><span lang="en">Demo</span> ↗</a><a download href="rh-dilations/ibc/RH_IBC.zip">ZIP</a></div>
 <div class="file-row"><span lang="ko">논문 PDF</span><span lang="en">Paper PDF</span><a href="rh-dilations/RH_KO.pdf">KO · 19p</a><a href="rh-dilations/RH_EN.pdf">EN · 20p</a></div>
-<div class="file-row ibc-row"><span lang="ko"> IBC 확장판</span><span lang="en"> IBC edition</span><a href="ibc/editions/Dilations_KO.pdf">한국어 PDF ↗</a><a href="ibc/editions/Dilations_EN.pdf">English PDF ↗</a></div>
+<div class="file-row ibc-row"><span lang="ko">IBC · 배율 간 공유 관측</span><span lang="en">IBC · Shared samples</span><a href="ibc/editions/Dilations_KO.pdf">한국어 PDF ↗</a><a href="ibc/editions/Dilations_EN.pdf">English PDF ↗</a></div>
 <div class="file-row"><span lang="ko">시각 해설 HTML</span><span lang="en">Interactive guide</span><a href="rh-dilations/RH_Guide_KO.html">KO</a><a href="rh-dilations/RH_Guide_EN.html">EN</a></div>
 <div class="file-row"><span lang="ko">해설서 PDF</span><span lang="en">Guide PDF</span><a href="rh-dilations/RH_Guide_KO.pdf">KO · 10p</a><a href="rh-dilations/RH_Guide_EN.pdf">EN · 10p</a></div>
 <div class="file-row"><span lang="ko">논문·해설·원본·검산</span><span lang="en">Papers, guides, sources &amp; checks</span><a download href="rh-dilations/RH_Public_20261216.zip">ZIP</a></div>
@@ -360,7 +362,7 @@ footer .brand-mini{color:var(--teal);font-weight:750;letter-spacing:.13em}
 const root=document.documentElement, $=id=>document.getElementById(id);
 let lang=root.lang;
 function setLanguage(next){
- lang=next;root.lang=lang;root.dataset.lang=lang;document.querySelectorAll('a[href^=papers],a[href="ibc/"],a[href^="ibc/?"],a[href="rh-dilations/"],a[href^="rh-dilations/?"],a[href="rh-formal/"],a[href^="rh-formal/?"],a[href="rh-final/"],a[href^="rh-final/?"]').forEach(a=>{const h=a.getAttribute('href').split('?')[0];a.setAttribute('href',h+(lang==='en'?'?lang=en':h==='rh-formal/'?'?lang=ko':''));});
+ lang=next;root.lang=lang;root.dataset.lang=lang;document.querySelectorAll('a[href^=papers],a[href="ibc/"],a[href^="ibc/?"],a[href="rh-dilations/ibc/"],a[href^="rh-dilations/ibc/?"],a[href="rh-dilations/"],a[href^="rh-dilations/?"],a[href="rh-formal/"],a[href^="rh-formal/?"],a[href="rh-final/"],a[href^="rh-final/?"]').forEach(a=>{const h=a.getAttribute('href').split('?')[0];a.setAttribute('href',h+(lang==='en'?'?lang=en':h==='rh-formal/'?'?lang=ko':''));});
  ['ko','en'].forEach(key=>$(key).setAttribute('aria-pressed',String(key===lang)));
  $('theorem-paper').href=lang==='en'?'ZZ001/Paper_EN.pdf':'ZZ001/Paper_KO.pdf';
  document.title=lang==='ko'?'ZEROZONE Research · 없음은 없다':'ZEROZONE Research · Nothingness does not exist';

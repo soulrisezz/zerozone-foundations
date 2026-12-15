@@ -19,6 +19,14 @@
 
 [한글 안내](https://soulrisezz.github.io/zerozone-foundations/rh-dilations/?lang=ko) · [English overview](https://soulrisezz.github.io/zerozone-foundations/rh-dilations/?lang=en) · [한국어 논문](docs/rh-dilations/RH_KO.pdf) · [English manuscript](docs/rh-dilations/RH_EN.pdf) · [전체 공개 자료 / Public ZIP](docs/rh-dilations/RH_Public_20261216.zip)
 
+**단측 합의 최적 복원과 소수 나머지의 희소 표본화 · Optimal recovery of one-sided sums and sparse sampling of prime remainders**
+
+[IBC 표본 실험](https://soulrisezz.github.io/zerozone-foundations/rh-dilations/ibc/?lang=ko) · [Sampling demo](https://soulrisezz.github.io/zerozone-foundations/rh-dilations/ibc/?lang=en) · [통합본 26쪽](docs/rh-dilations/ibc/RH_IBC_KO.pdf) · [English edition, 27 pp.](docs/rh-dilations/ibc/RH_IBC_EN.pdf) · [원본과 검산 / Source and checks](docs/rh-dilations/ibc/)
+
+보완 논문은 관측 오차가 제한된 단측 합의 최적 복원을 다룬다. 독립적으로 변하는 자료에 대한 최소오차와 실제 소수 자료의 이진 구간 상극한을 구분한다. 통합본의 첫 7쪽이 보완 논문이며 이후에는 공개 원문이 이어진다.
+
+The supplement determines the minimum error for one-sided sums under bounded observation error. Its lower bounds concern specified input classes. A separate dyadic limit superior concerns the actual prime data. The first seven pages of each combined PDF are the supplement, followed by the original paper.
+
 제9절은 같은 산술 자료에서 모멘트와 국소 정수성, 높이와 공부피 비교를 가정해 잔차 상계의 로그 지수를 5에서 4로 낮춘다. 따름정리 9.4는 충분히 큰 모든 정수 척도에서 이 가정이 실현된다는 조건을 둔다. 따름정리 9.5는 이 유도와 선행 단측 정리의 적용을 분리한다.
 
 Under joint arithmetic assumptions, Section 9 saves one power of a logarithm. Corollary 9.4 requires realization at every sufficiently large integral scale. Corollary 9.5 distinguishes this derivation from an application of the existing one-sided theorem. The revised manuscript has not been formally verified.

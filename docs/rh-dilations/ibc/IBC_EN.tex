@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=25mm,headsep=8mm]{geometry}
+\usepackage[no-math]{fontspec}
+\setmainfont{DejaVu Serif}[SmallCapsFont={DejaVu Serif}]
+\usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+\linespread{1.055}
+\newtheoremstyle{plainbody}{7pt}{6pt}{\normalfont}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{plainbody}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ept}{e_m^{\mathrm{pt}}}
+\newcommand{\elin}{e_m^{\mathrm{lin}}}
+\newcommand{\rad}{\mathcal R}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength{\emergencystretch}{2.5em}
+\widowpenalty=10000 \clubpenalty=10000
+\title[Optimal recovery of prime remainder statistics]{Optimal recovery of one-sided sums\\and sparse sampling of prime remainders}
+\author{Yun Jong Seok}
+\date{16 December 2026}
+\subjclass[2020]{Primary 65Y20, 11M26, Secondary 41A55, 11N05}
+\keywords{information-based complexity, optimal recovery, deterministic noise, prime remainders, zeta zeros}
+\hypersetup{pdfauthor={Yun Jong Seok},pdftitle={Optimal recovery of one-sided sums and sparse sampling of prime remainders}}
+\begin{document}
+\begin{abstract}
+We determine the minimum worst-case error for a weighted sum of positive parts and its logarithm from noisy coordinate values. A single ordering of the coordinates is optimal for both targets, even among adaptive methods. For equal contributions we also compute the exact error for arbitrary noiseless linear measurements. We then treat shared prime data and quantify the sensitivity of a fourth-power statistic to missing samples. For the arithmetic sequence itself we give a Mellin proof of a dyadic limit superior on every fixed power grid. These results separate finite observation error from the passage to a zero exponent.
+\end{abstract}
+\maketitle
+
+\section{Two recovery questions}
+If only some entries of a table of prime remainders can be read, which ones should be read first? A different question is how sparse the table can be while still encoding the horizontal distribution of zeta zeros. The first question requires a class of possible tables. The second exploits the arithmetic relations between the entries.
+
+For an integer $n\ge1$ use the notation of \cite{yun}, with $\gamma_E$ denoting Euler's constant and $\kappa=2+\zeta(1/2)$. Set
+\begin{align}
+ A(n)&=\sum_{p\le n}\bigl(1-\{n/p\}\bigr)\log p,\qquad
+ D(n)=\gamma_E n-A(n)-\kappa\sqrt n,\label{A}\\
+ H(n)&=A(16n)-16A(n),\qquad B(n)=15A(n)-6A(16n)+A(81n).\notag
+\end{align}
+Here $p$ runs over primes and braces denote the fractional part. Write $\pos{t}=\max(t,0)$. On a finite grid $n_1<\cdots<n_N$, let $x_j=\eta V(n_j)/\sqrt{n_j}$ with $V\in\{D,H,B\}$ and $\eta\in\{-1,1\}$. For known $a_j>0$ and $L>0$, consider
+\begin{equation}\label{targets}
+ S(x)=\sum_{j=1}^N a_j\pos{x_j},\qquad
+ T_L(x)=\tfrac12+\frac{\log(1+S(x))}{L}.
+\end{equation}
+All logarithms are natural. On $Y\le n_j\le Y^\lambda$, $Y>1$, $\lambda>1$, use $a_j=\log(n_{j+1}/n_j)$, taking the successor in the full grid, and $L=\lambda\log Y$. This is the statistic in \cite[Theorem 1.2]{yun} at $b=1/2$, rescaled to estimate $\Theta=\sup_{\zeta(\rho)=0,\ 0<\Re\rho<1}\Re\rho$. For fixed integer $r\ge1$ and $X>1$, on $X\le k^r<2X$ we instead use $a_k=1/k$ and $L=\log X$. In particular $r=4$ gives $S=\sum k^{-3}\pos{\eta V(k^4)}$ on that block.
+
+The classical finite summation problem concerns a linear target \cite{hn}. Here the sign truncation is part of the target, after observation. We use deterministic noise as in the general framework of \cite{knpu}, allowing a separate tolerance for each coordinate. Costs count readings. Finding primes, computing a reading and carrying out the reconstruction are separate computational tasks.
+
+\section{Optimal readings with bounded errors}
+First allow every $x$ in $F=\prod_{j=1}^N[-M_j,M_j]$, with finite $M_j\ge0$. Reading coordinate $j$ returns any real $y$ with $|y-x_j|\le\delta_j$, for known $\delta_j\ge0$. The choice of the next index and the stopping rule may depend on previous replies. Repeated readings count separately, with no probabilistic assumption. For $U=S,T_L$ define
+\[
+ \ept(U)=\inf_{\mathcal A}\ \sup_{x\in F}\ \sup_{\boldsymbol y\ {\rm admissible}}
+       |U(x)-\mathcal A(\boldsymbol y)|.
+\]
+The infimum runs over deterministic procedures using at most $m$ readings and an arbitrary real-valued reconstruction. Let
+\begin{equation}\label{gain}
+  g_j=a_j\pos{M_j-2\delta_j},\qquad
+  \Delta_m=\sum_j a_jM_j-\sum_{i=1}^{\min(m,N)}g_{(i)},
+  \qquad g_{(1)}\ge\cdots\ge g_{(N)}.
+\end{equation}
+\begin{theorem}[Exact radii]\label{point}
+For each integer $m\ge0$,
+\begin{equation}\label{radius}
+ \boxed{\displaystyle \ept(S)=\frac{\Delta_m}{2},\qquad
+ \ept(T_L)=\frac{\log(1+\Delta_m)}{2L}.}
+\end{equation}
+Reading the coordinates with largest $g_j$ once each is optimal for both targets.
+\end{theorem}
+\begin{proof}
+Intersect each prior interval with all reply intervals $[y-\delta_j,y+\delta_j]$ for that coordinate. Calling the resulting endpoints $\ell_j,h_j$, the extreme values of $S$ are $s_-=\sum a_j\pos{\ell_j}$ and $s_+=\sum a_j\pos{h_j}$, attained simultaneously at the corresponding corners. For the set $Q$ of distinct readings,
+\[
+ s_+-s_-\le\sum_{j\notin Q}a_jM_j+
+ \sum_{j\in Q}a_j\min(M_j,2\delta_j)=\sum_j a_jM_j-\sum_{j\in Q}g_j.
+\]
+This uses the range and the Lipschitz constant of the positive part. The logarithmic width before division by $L$ is at most $\log(1+s_+-s_-)$ since $s_-\ge0$. Take the midpoint of the two endpoints in the requested scale. In particular the estimator of $T_L$ is
+\[
+ \widehat T_L=\tfrac12+\frac{\log(1+s_-)+\log(1+s_+)}{2L}.
+\]
+Choosing the largest gains proves both upper bounds.
+
+For any adaptive procedure answer every query at $j$ by $d_j/2$, where $d_j=\min(M_j,2\delta_j)$. The resulting transcript is consistent with $x=0$ and also with the vector equal to $d_j$ on $Q$ and to $M_j$ elsewhere. Both inputs induce the same choices and stopping time. Their sums differ by at least $\Delta_m$, starting from zero. The two outputs required of a common answer are therefore separated by at least the corresponding double radius in \eqref{radius}.
+\end{proof}
+
+For $\varepsilon\ge0$ the information complexity of $T_L$ is exactly
+\begin{equation}\label{complexity}
+ n(\varepsilon,T_L)=\min\{0\le m\le N:\Delta_m\le e^{2L\varepsilon}-1\},
+ \qquad \min\varnothing=\infty .
+\end{equation}
+For $S$ replace the threshold by $2\varepsilon$. Ties can be resolved arbitrarily. For $a_j=1$, $M=(8,5,3,2)$ and $\delta=(3,0,1,0)$ the gains are $(2,5,1,2)$. Thus the second entry is read first. Even all four readings leave error $4$ for $S$.
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+$m$&0&1&2&3&4\\\midrule
+$\Delta_m$&18&13&11&9&8\\
+$\ept(S)$&9&$13/2$&$11/2$&$9/2$&4\\\bottomrule
+\end{tabular}
+\end{center}
+
+
+\section{What a linear measurement can save}
+Now each reading may be any real linear functional of the signed vector $x$, chosen adaptively and returned exactly. Let $\elin$ denote the resulting minimal error. Assume $M_j>0$, put $z_j=x_j/M_j$, $b_j=a_jM_j$ and define $\rad_S(t)=t/2$, $\rad_{T_L}(t)=\log(1+t)/(2L)$ for $t\ge0$.
+
+\begin{theorem}[Equal masses and one weighted measurement]\label{linear}
+For $U\in\{S,T_L\}$, if $b_j=b$ for every $j$ and $1\le m\le N$, then
+\begin{equation}
+ \elin(U)=\rad_U\!\left(b\left\lceil\frac{N-m}{2}\right\rceil\right),
+ \qquad e_m^{\mathrm{pt}}(U)\big|_{\delta=0}=\rad_U(b(N-m)).
+\end{equation}
+For arbitrary $b_j>0$ let $b(I)=\sum_{j\in I}b_j$. Then
+\begin{equation}
+ e_1^{\mathrm{lin}}(U)=\rad_U\!\left(\max_{I\subseteq\{1,\ldots,N\}}
+                 \min(b(I),b(I^c))\right).
+\end{equation}
+Both models have error $\rad_U(\sum_j b_j)$ with no readings.
+\end{theorem}
+\begin{proof}
+Read $m-1$ coordinates and the signed mass $P-Q$ on the remaining $N-m+1$ entries, where $P=\sum b_j\pos{z_j}$ and $Q=\sum b_j\pos{-z_j}$ on this tail. The unknown contribution is $P=\pos{P-Q}+\min(P,Q)$. If all masses equal $b$, one sign occurs at most $\lfloor(N-m+1)/2\rfloor$ times. Thus the unknown summand $\min(P,Q)$ lies between zero and $b\lceil(N-m)/2\rceil$. The interval midpoint in the target scale proves the upper bound.
+
+Follow the responses of the zero input. The common kernel in $z$-coordinates has dimension at least $N-m$. At any vertex of its intersection with the unit cube $[-1,1]^N$, at least $N-m$ coordinates have modulus one. Otherwise there is a nonzero kernel direction vanishing on all saturated coordinates, allowing a small move in either direction. After changing the sign of the vertex if needed, at least $\lceil(N-m)/2\rceil$ coordinates equal one. This vector and zero have the same transcript, giving the lower bound. The point formula follows from Theorem~\ref{point}.
+
+For one weighted measurement use the signed sum over the whole vector. The positive support and its complement bound $\min(P,Q)$ by the displayed maximum. For the reverse inequality take a maximizing partition with two nonempty parts when $N\ge2$. The two-dimensional space of vectors constant on each part contains a nonzero vector in the measurement kernel. Scale and orient it so one part equals one and the other has modulus at most one. Its positive sum is at least the smaller part mass. Compare with zero. For $N=1$ the reading is exact.
+\end{proof}
+For example, $N=10$, $b=1$ and $m=4$ give errors $3$ and $3/2$ for $S$ with points and linear measurements, respectively. If the instrument could first clip all entries and then sum them, one reading would give $S$ directly. That instrument is nonlinear in the signed data.
+
+\section{Shared prime data}
+The same prime contributes to many remainders. We now read the underlying entries $u_p\in[\ell_p,h_p]$, indexed by a finite set of primes, once per unit cost with error at most $\epsilon_p\ge0$ per reading. Suppose
+\[
+ x_j=t_j+\sum_p c_{jp}u_p,\qquad
+ U_j=t_j+\sum_p\max(c_{jp}\ell_p,c_{jp}h_p).
+\]
+For each fixed $p$ require all nonzero $c_{jp}$ to have the same sign. For a set $Q$ of queried primes write $r_p(Q)=h_p-\ell_p$ outside $Q$ and $r_p(Q)=\min(h_p-\ell_p,2\epsilon_p)$ inside $Q$.
+\begin{theorem}[Shared columns]\label{columns}
+Over the full product of prime intervals the minimal worst-case error for $S$ is
+\begin{equation}\label{primes}
+ \frac12\min_{|Q|\le m}\sum_j a_j\min\left\{\pos{U_j},
+                             \sum_p |c_{jp}|r_p(Q)\right\}.
+\end{equation}
+Adaptive choice gives no improvement.
+\end{theorem}
+\begin{proof}
+After the readings, the range of $\pos{x_j}$ has length at most each of the two quantities in braces. Query a minimizing set and use the midpoint of the feasible sum range. To see sharpness, let $u^+$ be the common maximizing corner, choosing either endpoint of a zero column. On each queried column answer halfway from that endpoint to the point $\min(h_p-\ell_p,2\epsilon_p)$ inward. At termination move every coordinate of $u^+$ inward by $r_p(Q)$ to obtain $u^-$. Both are feasible. Each row falls from $U_j$ by exactly $\sum_p|c_{jp}|r_p(Q)$. Clipping attains each row bound for this $Q$. The resulting sum of widths is at least the minimum over all allowed sets.
+\end{proof}
+
+For $D$ include all primes $p\le\max_j n_j$ and take $t_j=\eta(\gamma_E\sqrt{n_j}-\kappa)$ and
+\[
+ c_{jp}=-\eta\,\mathbf1_{p\le n_j}(1-\{n_j/p\})/\sqrt{n_j}.
+\]
+With intervals containing $\log p$, the upper bound covers the true data. The lower bound permits independent changes to the entries. It does not measure the cost of computing known logarithms. For mixed signs in a column, as can occur for $H$ or $B$, the upper estimate remains valid but the common corner argument need not apply.
+
+\section{The cost of a missing entry}
+Fix an integer $r\ge1$ and $X>1$. On $K_X=\{k\in\mathbb N:X\le k^r<2X\}$ let $N_X=|K_X|$, $a_k=1/k$, $L=\log X$ and
+\[
+ M_X=\sqrt{2X}\bigl(\log(2X)+|\gamma_E|+|\kappa|\bigr).
+\]
+The box $|x_k|\le M_X$ contains $x_k=\eta D(k^r)/k^{r/2}$, since $0\le A(n)\le n\log n$. It retains no dependence among entries.
+\begin{prop}[A sharp threshold for the enclosing box]\label{threshold}
+Suppose $0\le\delta_k\le C$ uniformly. If $q=X^{\alpha+o(1)}$ with $1\le q\le N_X$ entries are omitted, then as $X\to\infty$
+\[
+ e_{N_X-q}^{\mathrm{pt}}(T_{\log X})
+ \ \longrightarrow\ \tfrac12\pos{\alpha+\tfrac12-\tfrac1r}.
+\]
+With every entry read the error is $O_{r,C}(1/\log X)$. In particular, at $r=4$ even one missing value has limiting minimax error $1/8$.
+\end{prop}
+\begin{proof}
+For any $q$ omitted indices each missing term costs between $M_X/(2X)^{1/r}$ and $M_X/X^{1/r}$ in the diameter. Observed terms together cost at most $2C\sum_{k\in K_X}1/k=O_{r,C}(1)$ by integral comparison. Hence
+\[
+ qM_X(2X)^{-1/r}\le\Delta_{N_X-q}
+ \le qM_XX^{-1/r}+O_{r,C}(1).
+\]
+Apply \eqref{radius} with $M_X\asymp \sqrt X\log X$, including the zero-exponent case.
+\end{proof}
+For $r=4$ and any fixed $0<\varepsilon<1/8$, this gives $n(\varepsilon,T_{\log X})=N_X$ for all sufficiently large $X$ in this model. This threshold depends on the envelope. Replacing it by a smaller certified class can reduce the radius.
+
+
+\section{The arithmetic sequence on power grids}
+We now fix the actual sequence in \eqref{A}. For a fixed positive integer $r$, a fixed sign $\eta$ and $X>1$, set
+\[
+ S_r(X)=\sum_{X\le k^r<2X}\frac{1}{k}
+           \pos{\frac{\eta V(k^r)}{k^{r/2}}},\qquad
+ T_r^*(X)=\tfrac12+\frac{\log(1+S_r(X))}{\log X}.
+\]
+\begin{theorem}[Dyadic recovery]\label{arith}
+For $V=D,H,B$, with either sign,
+\begin{equation}\label{lim}
+    \limsup_{X\to\infty} T_r^*(X)=\Theta .
+\end{equation}
+The same holds if each normalized reading is perturbed by at most a fixed $C$. The number of readings per block is $(2^{1/r}-1)X^{1/r}+O(1)$.
+\end{theorem}
+This statement also follows by comparing the power windows in \cite[Theorem 1.2]{yun} to sums of dyadic blocks. We give a direct proof using only the smoothed explicit formula from that paper. The proof does not use its one-sided arithmetic hypotheses.
+\begin{proof}
+\textit{Continuous model.} For $t\ge1$ put
+\[
+ G(t)=\sum_{n\le t}\Lambda(n)(t/n-1)-t\log t+(1+\gamma_E)t ,
+\]
+where $\Lambda$ is the von Mangoldt function. The identity $\log(n!)=\sum_{d\le n}\Lambda(d)\lfloor n/d\rfloor$ gives
+\[
+ A(n)=\gamma_E n-G(n)-\!\!\sum_{\substack{p^a\le n\\a\ge2}}\!\!
+ (1-\{n/p^a\})\log p+\log(n!)-n\log n+n .
+\]
+The sum over higher powers is $O(\sqrt n)$ by the Chebyshev bound for squares and $O(n^{1/3}\log^2(2n))$ for the remaining powers. The factorial remainder is $O(\log(2n))$ by integral comparison. Hence $V(n)=F(n)+O(\sqrt n)$, where
+\begin{align*}
+ F_D(t)&=G(t),\qquad F_H(t)=16G(t)-G(16t),\\
+ F_B(t)&=6G(16t)-15G(t)-G(81t).
+\end{align*}
+Write $F=F_V$. The explicit formula \cite[Lemma 2.1]{yun}, with the classical zero count \cite{titch}, gives
+\begin{align}
+ F(t)&=\sum_\rho c_\rho P_V(\rho)t^\rho+O(1),
+ & c_\rho&=\frac{m_\rho}{\rho(1-\rho)},\label{series}\\
+ P_D(s)&=1,\quad P_H(s)=16-16^s,
+ & P_B(s)&=6\cdot16^s-15-81^s .\notag
+\end{align}
+The sum runs over distinct nontrivial zeros with multiplicity $m_\rho$. Indeed the terms discarded from $G$ are $\log(2\pi)-\sum_{a\ge1}t^{-2a}/(2a(2a+1))$. For $R\ge2$ the coefficients in $R\le|\Im\rho|<2R$ have total absolute value $O(\log(2R)/R)$, since $P_V$ is bounded on the strip. In particular $F(t)=O(t^\Theta)$.
+
+Thus $\mathcal M F(s)=\int_1^\infty F(t)t^{-s-1}\dd t$ continues meromorphically to $\Re s>0$. The bounded remainder is holomorphic there after integration. The series of fractions $c_\rho P_V(\rho)/(s-\rho)$ is obtained by absolute integration for $\Re s>1$ and converges locally normally off the zeros. There are no poles on the positive real axis, since $\zeta$ has no real zeros in $(0,1)$ by its alternating series. Every zero with $1/2<\Re\rho<1$ gives a pole. For $H$ this follows by modulus. For $B$ the strictly convex function $15\cdot16^{-\sigma}+(81/16)^\sigma$ equals 6 at both endpoints $1/2,1$ and is strictly smaller between them, so cancellation is impossible.
+
+\textit{Sampling error.} Put $\beta=\Theta-1/2$ and $\alpha=\limsup_{X\to\infty}\log(1+S_r(X))/\log X$. Zero symmetry gives $1/2\le\Theta\le1$. Since $\sum_{k\in K_X}1/k=O_r(1)$, we have $0\le\alpha\le\beta$. For the series part of $e^{-\Theta u}F(e^u)$ a shift by $0<h\le1/2$ on $u\ge0$ changes each exponential by at most $\min(2,h|\rho-\Theta|)$. Summing the preceding dyadic bound below and above height $1/h$ gives $O(h\log^2(2/h))$ for the change of the series.
+
+Intersect $[X,2X)$ with the cells $[k^r,(k+1)^r)$. For large $X$ their left endpoints lie in $[X/2,2X)$ and each logarithmic width is at most $r/k\ll_r X^{-1/r}$. Multiplication by $e^{\beta u}$ adds a variation $O_r(X^\beta h)$ on such a cell. Restoring the bounded remainder in \eqref{series} and using $V(k^r)-F(k^r)=O(k^{r/2})$, we obtain uniformly on the cell
+\[
+ \left|\frac{F(t)}{\sqrt t}-\frac{V(k^r)}{k^{r/2}}\right|
+ \ll_r 1+X^{\beta-1/r}\log^2 X .
+\]
+Apply the positive part and integrate with $\dd t/t$ over total length $\log 2$. This gives
+\begin{equation}\label{cell}
+ \int_X^{2X}\pos{\eta F(t)}\,t^{-3/2}\dd t
+ \ll_r S_r(X/2)+S_r(X)+1+X^{\beta-1/r}\log^2 X .
+\end{equation}
+
+\textit{One sign.} If $\alpha<\beta$, let $c=1/2+\max(\alpha,\beta-1/r)<\Theta$. Summing \eqref{cell} on dyadic intervals shows that the Mellin integral of $\pos{\eta F}$ converges absolutely for $\Re s>c$. Indeed for $\sigma>c$ choose $0<\epsilon<\sigma-c$. Each block contributes $O(X^{c+\epsilon-\sigma})$ by the definition of the limit superior. The transform of $\pos{-\eta F}$ therefore has a meromorphic continuation there, by subtracting $\eta\mathcal M F$, regular at every real $s>c$.
+
+For completeness, a nonnegative integrand cannot have finite real abscissa of convergence $a>c$ in this situation. A holomorphic disk about $a$ permits a Taylor expansion at $a+h$ reaching $a-h$ for small $h>0$. Differentiation under the integral at $a+h$ is justified by convergence at $a+h/2$. At $a-h$ the resulting terms under the integral are the nonnegative terms of $\exp(2h\log t)$ times the original integrand at $a+h$. Monotone convergence gives a finite integral at $a-h$, a contradiction. Hence both transforms converge in $\Re s>c$ and are holomorphic there by local domination. Their difference cannot have a pole, whereas some zero has real part greater than $c$ by the definition of $\Theta$. This proves \eqref{lim}.
+
+Finally, a perturbation as stated changes $S_r$ by at most $C\sum_{k\in K_X}1/k=O_{r,C}(1)$ and $T_r^*$ by $O_{r,C}(1/\log X)$. The observation count follows by counting integers in $[X^{1/r},(2X)^{1/r})$.
+\end{proof}
+
+\section{What the limits say about information}
+For every prescribed $\tau>0$, choose a fixed $r$ divisible by four with $1/r\le\tau$. Theorem~\ref{arith} then uses a subset of the fourth powers, with $O_r(X^\tau)$ readings per dyadic block and weights $1/k$ indexed on the new grid. The recovered quantity is a limit superior. The statement supplies neither a rate to $\Theta$ nor an algorithm that decides the Riemann hypothesis in finite time.
+
+There is a separate ordinary-limit statement for power windows. On $n_j=j^r$ the weights $w_j=r\log(1+1/j)$ satisfy $\sum_{X\le n_j<2X} w_j^2\ll_r X^{-1/r}$ by comparison with $\sum_{j\ge X^{1/r}}r^2/j^2$. Taking \cite[Theorem 1.2]{yun} as input yields $T_{\lambda\log Y}\to\Theta$ for the long window in Section 1. The same conclusion holds for a reconstruction from Theorem~\ref{point} whenever the true input lies in the stated box and $\log(1+\Delta_m)=o(\log Y)$. For instance with all readings and bounded $\delta_j$, telescoping gives $\sum w_j\le(\lambda-1)\log Y+O_r(1)$, hence reconstruction error $O_{r,\lambda,C}(\log\log Y/\log Y)$. This bounds the error relative to the finite statistic only.
+
+\newpage
+\begin{prop}[Finite observations of unrestricted tails]
+Allow all sequences $0\le x_k\le k^{r/2}$. Replace the normalized readings in $S_r$ by $x_k$. For the target $\limsup T_r^*(X)$ the worst-case optimal error after any finite number of exact coordinate queries is $1/4$.
+\end{prop}
+\begin{proof}
+The target lies in $[1/2,1]$, so the constant $3/4$ suffices. Answer zero to every query. On the finitely many queried indices keep zero, and elsewhere set $x_k=k^{ra}$ for any $0\le a\le1/2$. On large blocks the sum is between $X^a$ and $(2X)^a$ times $\sum_{k\in K_X}1/k\to (\log 2)/r$. The limit is $1/2+a$. The two endpoints force error $1/4$. These continuations are free sequences, with no assertion that they are prime remainders.
+\end{proof}
+
+
+\section{Finite arithmetic checks}
+A short check of the normalizations uses $k=2,3,4$ with $V=H$ and positive sign. This example combines three sample locations, without imposing dyadic endpoints. With outward rounding we obtain
+\[
+  7.9184859264\ \le\ \sum_{k=2}^4 \frac{\pos{H(k^4)}}{k^3}
+      \le\ 7.9184859265 .
+\]
+\begin{center}
+\begin{tabular}{crr}\toprule
+$k$ & Lower bound for $H(k^4)/k^2$ & Upper bound for $H(k^4)/k^2$\\
+\midrule
+2 & 3.9942651085 & 3.9942651086\\
+3 & 9.3384127611 & 9.3384127612\\
+4 & 11.2341964739 & 11.2341964740\\\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{verify\_ibc.py} sieves the 564 primes up to $16\cdot4^4=4096$. For $2^e\le p<2^{e+1}$ write $\log p=e\log 2+\log((1+z)/(1-z))$, with $z=(p-2^e)/(p+2^e)$. For $\log 2$ use $z=1/3$. The positive series gives the rational enclosure
+\[
+ 0\le\log\frac{1+z}{1-z}-2\sum_{\nu=0}^{31}\frac{z^{2\nu+1}}{2\nu+1}
+      \le \frac{2z^{65}}{65(1-z^2)} \qquad (0\le z\le1/3).
+\]
+Each omitted denominator is at least 65. At scale $10^{28}$ the program rounds both ways, reversing endpoints for subtraction. It tests \eqref{radius} on finite reply sets and checks the signed-tail construction of Theorem~\ref{linear} on a five-point grid. The proofs above cover arbitrary real data.
+
+\smallskip\noindent\textbf{Disclosure.} OpenAI ChatGPT and Codex assisted with the mathematical arguments, bilingual drafting and verification code. This supplement has not been formally verified.
+\begin{thebibliography}{9}
+\bibitem{hn} S. Heinrich and E. Novak, \emph{Optimal summation and integration by deterministic, randomized, and quantum algorithms}, Monte Carlo and Quasi-Monte Carlo Methods 2000, Springer, 2002, 50--62. \href{https://doi.org/10.1007/978-3-642-56046-0_4}{doi:10.1007/978-3-642-56046-0\_4}.
+\bibitem{knpu} D. Krieg, E. Novak, L. Plaskota and M. Ullrich, \emph{Noisy nonlinear information and entropy numbers}, J. Fourier Anal. Appl. \textbf{32} (2026), article 36. \href{https://doi.org/10.1007/s00041-026-10249-z}{doi:10.1007/s00041-026-10249-z}.
+\bibitem{titch} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-function}, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986.
+\bibitem{yun} Yun Jong Seok, \emph{Sharp dilation inequalities for prime remainders and the recovery of zeta zeros on sparse grids}, author manuscript, 16 December 2026, Theorem 1.2 and Lemma 2.1. \href{https://soulrisezz.github.io/zerozone-foundations/rh-dilations/RH_EN.pdf}{English text}.
+\end{thebibliography}
+
+\end{document}
