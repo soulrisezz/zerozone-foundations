@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "seed": 20261215,
+  "exact_assertions": 4792,
+  "groups": {
+    "cost_budget": 240,
+    "ratio_and_value": 240,
+    "allocation_KKT": 955,
+    "allocation_competitor": 720,
+    "gain_budget": 240,
+    "gain_root": 240,
+    "gain_AMGM": 955,
+    "slice_dual_attainment": 160,
+    "slice_square_identity": 640,
+    "pair_aggregation": 320,
+    "complex_gap_witness": 1,
+    "real_gap_identity": 80,
+    "gap_incompatible_polynomials": 1
+  },
+  "numeric_cases": 20,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "limitations": "Numerical crossover diagnostics are float64; all other assertions are exact rational. Not a proof of an asymptotic or RH."
+}
+
+
+{'regime': 'dense limit', 'M': 1048576, 'tau': 16383.999999999989, 'K': 8192.000000000004, 'eta': 1.0, 'g': 1.0, 'a': 0.03124999999999998, 'count': 919162, 'prediction': 919150.490635786, 'ratio': 1.0000125217408153, 'fraction': 0.8765811920166016}
+{'regime': 'fixed fraction', 'M': 1048576, 'tau': 1048576.0, 'K': 1024.0, 'eta': 1.0, 'g': 1.0, 'a': 2.0, 'count': 53043, 'prediction': 53009.77295974392, 'ratio': 1.0006268097069821, 'fraction': 0.05058574676513672}
+{'regime': 'sparse quadratic', 'M': 1048576, 'tau': 33554432.0, 'K': 181.01933598375615, 'eta': 1.0, 'g': 1.0, 'a': 64.0, 'count': 1666, 'prediction': 1660.0462727960619, 'ratio': 1.0035864826791305, 'fraction': 0.0015888214111328125}
+{'regime': 'intermediate reference', 'M': 1048576, 'tau': 4194304.000000006, 'K': 511.99999999999966, 'eta': 1.0, 'g': 8.876555776542757, 'a': 39.50622310617108, 'count': 2752, 'prediction': 2689.2715401678647, 'ratio': 1.023325446647987, 'fraction': 0.00262451171875}

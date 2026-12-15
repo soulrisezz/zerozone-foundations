@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "seed": 20261215,
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0"
+  },
+  "exact_assertions_by_group": {
+    "rank_constraint": 720,
+    "trace_budget": 720,
+    "Loewner_diagonal": 720,
+    "breakpoint_optimum": 720,
+    "independent_LP_vertices": 720,
+    "diagonal_competitor": 2160,
+    "inverse_cost_attainment": 519,
+    "strictly_lower_cost_fails": 519,
+    "energy_dual_attainment": 240,
+    "energy_denominator_positive": 240,
+    "phase_alignment_negative": 1080,
+    "phase_alignment_imaginary": 1080,
+    "degenerate_exact_no_data": 1,
+    "zero_target": 1,
+    "path_inverse_exact": 8555,
+    "path_trace_exact": 29,
+    "local_resolvent_attainment": 90,
+    "local_resolvent_competitor": 270,
+    "local_vs_global": 37,
+    "cyclic_M4_spectrum": 1,
+    "coordinate_null_witness": 3,
+    "strict_mixed_advantage": 1
+  },
+  "exact_assertions_total": 18426,
+  "rational_design_cases": 720,
+  "diagonal_signed_endpoint_witnesses": 240,
+  "local_resolvent_witnesses": 90,
+  "numeric": {
+    "transform_and_decoder_cases": 132,
+    "maximum_relative_spectral_error": 2.6003076876650982e-15,
+    "maximum_relative_reconstruction_error": 3.110698561911191e-15,
+    "maximum_normalized_decoder_excess": 1.5543122344752192e-15,
+    "comparison_rows": 18,
+    "scale_rows": 15
+  },
+  "limitations": [
+    "numeric diagnostics are floating point",
+    "no physical sensor benchmark",
+    "no formal proof kernel replay",
+    "no unconditional RH or actual zero-residual identity proved"
+  ]
+}

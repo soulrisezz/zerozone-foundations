@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "seed": 20261215,
+  "arithmetic": "fractions.Fraction; Gaussian rational pairs",
+  "models": 80,
+  "signed_dual_certificates": 160,
+  "null_models": 100,
+  "checks": {
+    "positive Schur diagonals and complement": 160,
+    "arrowhead inverse contraction": 160,
+    "exact extremizer and dual value": 160,
+    "exact completing-square gap": 480,
+    "null threshold attained": 100,
+    "null threshold lower bound": 500,
+    "energy projection onto null": 100,
+    "projection noise amplification bound": 100,
+    "joint-budget example minimum": 1,
+    "joint-budget example maximum": 1,
+    "strict disk relaxation": 1,
+    "empty regime": 1,
+    "nonzero regime": 1,
+    "null-feasible regime": 1
+  },
+  "total_assertions": 1766,
+  "python": "3.12.16",
+  "notes": "Finite exact regression tests, not a substitute for the theorem proofs. No numerical SDP solver was invoked."
+}

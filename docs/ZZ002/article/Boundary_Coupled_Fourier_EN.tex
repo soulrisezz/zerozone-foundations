@@ -1,0 +1,1177 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,array,hyperref,geometry,xcolor}
+\usepackage[no-math]{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf,SmallCapsFont=lmromancaps10-regular.otf]
+\geometry{left=29mm,right=29mm,top=27mm,bottom=29mm}
+
+\title[Boundary-Coupled Fourier Observation]{Optimal Design, Energy Recovery, and Noise Stability for Boundary-Coupled Fourier Observations}
+\author{Jong Seok Yun}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{example}[theorem]{Example}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\N}{\mathbb N}
+\newcommand{\abs}[1]{\left|#1\right|}\newcommand{\norm}[1]{\left\|#1\right\|}
+\DeclareMathOperator{\Var}{Var}\DeclareMathOperator{\Rea}{Re}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]\setlength{\parindent}{1em}\setlength{\parskip}{3pt}\emergencystretch=2em
+\hypersetup{pdftitle={Optimal Design, Energy Recovery, and Noise Stability for Boundary-Coupled Fourier Observations},pdfauthor={Jong Seok Yun},colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black}
+\date{15 December 2026}
+\subjclass[2020]{Primary 42A38, 15A42; Secondary 11M26, 11N05, 41A65.}
+\keywords{discrete Fourier transform, boundary correction, optimal observation, energy recovery, prime sums}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\Feas}{\mathcal F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\pmin}{p_{-}}
+\newcommand{\pmax}{p_{+}}
+\newcommand{\one}{\mathbf 1}
+
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\begin{document}
+\begin{abstract}
+We study observation and recovery of Fourier energies with a common boundary reference arising from cyclic differences of finite cumulative sums. A scalar equation determines the sharp unseen-energy comparison constant, yielding minimal observation counts, transitions governed by reference weights and noise precision, and quantitative rigidity of selections. We derive exact attainable energy endpoints under joint energy and noise budgets, prove a conjugacy-preserving slicing reduction for real signals, and exhibit a strict gap in complex relaxation. For fixed linear mixed measurements, an eigenvalue threshold law minimizes the worst-case recovery error under rank and squared-row-norm budgets. Sine and cosine modes of path differences then yield exact channel counts, precision allocations, and data-dependent energy intervals. Sharp bounds for individual residual coordinates and sparse observation criteria for smoothed prime sums extend the framework. The arithmetic applications give all-scale conditions equivalent to the Riemann hypothesis and an explicit conditional annihilation criterion, without establishing these conditions or the hypothesis unconditionally.
+\end{abstract}
+\maketitle
+\section{Introduction and contributions}
+The first cyclic difference of a finite cumulative sum incorporates a boundary discontinuity. The defect enters every nonzero Fourier coordinate through a common reference coefficient. Retaining this coefficient enables quantitative energy certification and measurement design without reconstructing the entire signal. We distinguish the null spaces of the observation and its target and formulate their relation using standard linear algebra, analysis, and convex optimization.
+Parseval's identity and arrowhead eigensystems \cite{oleary} are standard. Graph vertex sampling \cite{anis} and determinant maximization \cite{althani} have different objectives. Trust regions \cite{more}, complex rank reduction \cite{HZ}, and ellipsoidal optimal recovery \cite{EF,foucart} provide background. We also consider Foucart's recent work on quadratic estimation \cite{foucartQ} and the study of separable quadratic programs by Ardizzoni et al. \cite{ACL}. General SDP, KKT theory and the Fourier transform itself are not new. Our specific contribution is to derive the following results in a single common-boundary model.
+\begin{enumerate}
+\item Optimal sets, least counts, reference-weight transitions and swap rigidity.
+\item Optimal allocation under heterogeneous costs, minimum noise gain, and count transitions from sparse to dense observation.
+\item Exact real and complex recovery under joint budgets and low-dimensional certification.
+\item Explicit transfer and sparse Fourier zero criteria for a fixed smoothed prime sum.
+\item Joint rank--precision optimization over arbitrary fixed linear measurements, exact cost inversion and recovery in real eigenmodes.
+\item A local residual criterion using sharp bounds for individual coordinates rather than the smallest eigenvalue of the entire analysis matrix.
+\end{enumerate}
+Optimality is relative to the stated information model, not a universal improvement in FFT speed or raw-data acquisition. The central optimization theorems do not assume the Riemann hypothesis.
+\section{Observation and stable recovery}
+The guiding principle is to distinguish states identified by an observation from the quantities that can be recovered stably from it. In finite-dimensional Hilbert spaces this is expressed precisely by the following proposition for linear observation $A$ and target $T$.
+\begin{proposition}[Stability on the observation quotient]
+\[
+ \ker A\subseteq\ker T\quad\Longleftrightarrow\quad T=RA\quad\Longleftrightarrow\quad
+ \exists c<\infty:\ \|Tx\|^2\le c\|Ax\|^2\quad(\forall x).
+\]
+The least coefficient is $\|TA^\dagger\|_{\rm op}^2$. The factor $R$ is unique on $\operatorname{ran}A$.
+\end{proposition}
+\begin{proof}
+Under kernel inclusion, $R(Ax)=Tx$ is well defined and bounded in finite dimension. Applying the inequality on the kernel proves the converse. Since $T=TA^\dagger A$ and $A^\dagger$ vanishes on the orthogonal complement of the range, the displayed operator norm is sharp.
+\end{proof}
+This is standard linear algebra. We combine it with a common reference and quadratic energy budgets below. Full reconstruction and optimal certification of energy are different problems. Throughout, $u_+=\max(u,0)$ for real $u$, and a dagger denotes the Moore--Penrose inverse. Kernel inclusion alone does not imply bounded recovery in infinite dimensions.
+\section{Boundary defect and exact Fourier reconstruction}
+Fix an integer $M\ge2$, $a_0,\ldots,a_{M-1}\in\C$, and an initial value $s\in\C$. Define the unnormalized DFT and cumulative values by
+\begin{equation}\label{eq:dft}
+ y_r=s+\sum_{t=0}^r a_t,\quad
+ B_j=\sum_{r=0}^{M-1}a_r e^{-2\pi ijr/M},\quad
+ Y_j=\sum_{r=0}^{M-1}y_r e^{-2\pi ijr/M},\quad c=M^{-1}\sum_r y_r.
+\end{equation}
+\begin{theorem}[Boundary-corrected Parseval identity]\label{thm:boundary}
+For every $1\le j<M$,
+\begin{equation}\label{eq:diff}
+ (1-e^{-2\pi ij/M})Y_j=B_j-B_0.
+\end{equation}
+Consequently, with $w_j=(4\sin^2(\pi j/M))^{-1}$,
+\begin{align}
+ y_r-c&=\frac1M\sum_{j=1}^{M-1}\frac{B_j-B_0}{1-e^{-2\pi ij/M}}e^{2\pi ijr/M},\label{eq:recon}\\
+ \mathcal P_M&:=\sum_{j=1}^{M-1}w_j\abs{B_j-B_0}^2
+ = M\sum_{r=0}^{M-1}\abs{y_r-c}^2.\label{eq:energy}
+\end{align}
+\end{theorem}
+\begin{proof}
+The cyclic difference $Dy_r=y_r-y_{r-1\pmod M}$ equals $a_r$ for $r>0$ and $a_0-B_0$ for $r=0$. The Fourier multiplier for the difference and the transform of the boundary delta give \eqref{eq:diff}. The geometric sum $\sum_{r=0}^{M-1}e^{2\pi ijr/M}=M\mathbf1_{M\mid j}$ yields inversion and Parseval. Retaining the nonzero frequencies and dividing by the squared multiplier $4\sin^2(\pi j/M)$ proves both identities.
+\end{proof}
+For example, $a_r=1$ gives $B_j=0$ for $j\ne0$ but $B_0=M$, and the centered cumulative squared norm is $M(M^2-1)/12$. This is not a defect of the DFT; it shows the loss caused by omitting the boundary delta when differencing nonperiodic data cyclically.
+
+\section{Optimal frequency selection and minimal observation count}
+Use $n\ge1$ arbitrary positive weights $w_j$. Let $S$ be the observed index set and $H=\{1,\dots,n\}\setminus S$ its complement. Fix $\lambda>0,\eta>0$ and set
+\begin{equation}\label{eq:model}
+ L_S=\sum_{j\in S}w_j\abs{B_j-B_0}^2,\quad
+ H_S=\sum_{j\in H}w_j\abs{B_j-B_0}^2,\quad E_\eta=\eta\abs{B_0}^2+\sum_{j=1}^n\abs{B_j}^2.
+\end{equation}
+Let $C_\eta(S;\lambda)$ be the least coefficient $C$ for which $H_S\le\lambda L_S+CE_\eta$ for every $B\in\C^{n+1}$.
+\begin{theorem}[Exact criterion and optimal selection]\label{thm:optimal}
+If $H=\varnothing$, $C_\eta=0$. Otherwise $C_\eta>\max_{j\in H}w_j$ and is the unique root of
+\begin{equation}\label{eq:secular}
+ \sum_{j\in H}\frac{w_j}{C-w_j}-\sum_{j\in S}\frac{\lambda w_j}{C+\lambda w_j}=\eta.
+\end{equation}
+If $H\ne\varnothing$, then for a threshold $\tau>0$, feasibility is equivalent to $\tau>\max_H w_j$ and the left side of \eqref{eq:secular} at $C=\tau$ being at most $\eta$. For a prescribed cardinality $m$, the minimizing sets are precisely the sets of the $m$ largest weights, with nonuniqueness only at ties.
+\end{theorem}
+\begin{proof}
+Put $\alpha_j=w_j$ on $H$ and $\alpha_j=-\lambda w_j$ on $S$. Completing squares for $C>\max_H w_j$ gives
+\begin{align}
+ CE_\eta-H_S+\lambda L_S
+ &=\sum_j(C-\alpha_j)\left|B_j+\frac{\alpha_j}{C-\alpha_j}B_0\right|^2
+ +F(C)|B_0|^2,\label{eq:squares}\\
+ F(C)&=\eta C-\sum_j\alpha_j-\sum_j\frac{\alpha_j^2}{C-\alpha_j}.
+\end{align}
+We have $F'(C)=\eta+\sum_j\alpha_j^2/(C-\alpha_j)^2>0$ and limits $-\infty,+\infty$ at the two ends. At the unique root a nonzero vector makes all square terms vanish, proving sharpness. Values $C<\max_Hw_j$ are excluded by a vector supported on a maximizing unseen coordinate; equality at this threshold is excluded by its nonzero cross term with $B_0$. The identity $F(C)=C(\eta-\sum_j\alpha_j/(C-\alpha_j))$ gives the criterion. If $H=\varnothing$, zero is feasible and a nonzero constant vector excludes negative $C$.
+Suppose an observed weight $a$ is smaller than an unseen weight $b$. At the old optimal root $C>b$, swapping them changes the left side of \eqref{eq:secular} by $r_C(a)-r_C(b)$, where
+\[
+ r_C(w)=\frac{w}{C-w}+\frac{\lambda w}{C+\lambda w}.
+\]
+Since $r_C'(w)>0$ on $0<w<C$, the new $F(C)>0$, so the new root is strictly smaller. Finite exchanges prove the assertion.
+\end{proof}
+Sorting the weights and testing finite sums at a threshold therefore determines the least observation count. One need not compute eigenvalues for all subsets. The root itself is obtainable by bisection of the increasing scalar function $F$.
+\begin{corollary}[Optimal correction for a fixed number of swaps]
+Order the weights nonincreasingly and put $T_m=\{1,\ldots,m\}$. If exactly $k$ indices must lie outside $T_m$, with $0\le k\le\min(m,n-m)$, one minimizing set is
+\[
+ T_{m-k}\cup(T_{m+k}\setminus T_m).
+\]
+Swaps of equal weights preserve the value.
+\end{corollary}
+\begin{proof}The counts inside $T_m$ and its complement are fixed. Apply the exchange argument separately within each region.\end{proof}
+
+\begin{theorem}[Asymptotic budget for cyclic weights]\label{thm:asymp}
+Let $n=M-1$, $w_j=(4\sin^2(\pi j/M))^{-1}$, and fix $\lambda,\eta>0$. If $m\to\infty$, $m/M\to0$, the best coefficient $C_m$ satisfies
+\begin{equation}\label{eq:asympC}
+ C_m\sim\kappa_\lambda^2\frac{M^2}{m^2},\quad \kappa_\lambda=\frac{a_\lambda}{\pi},\qquad
+ \log\frac{a_\lambda+1}{a_\lambda-1}=2\sqrt\lambda\arctan\frac{a_\lambda}{\sqrt\lambda},\quad a_\lambda>1.
+\end{equation}
+Consequently, for $\tau_M\to\infty$, $\tau_M=o(M^2)$, the least count is
+\begin{equation}\label{eq:asympm}
+ m_{\min}(\tau_M)\sim\kappa_\lambda M/\sqrt{\tau_M}.
+\end{equation}
+Requiring conjugate-paired selection increases the minimal index count by at most one.
+\end{theorem}
+\begin{proof}
+First take $m=2K$, $K\to\infty$, $K/M\to0$, observing frequencies with cyclic distance $\min(j,M-j)\le K$. At $C=cM^2/K^2$, $c>1/(4\pi^2)$, the left side of \eqref{eq:secular}, divided by $K$, converges by Riemann sums to
+\[
+ 2\int_1^\infty\frac{dt}{4\pi^2ct^2-1}-2\int_0^1\frac{\lambda\,dt}{4\pi^2ct^2+\lambda}
+ =\frac1a\left(\log\frac{a+1}{a-1}-2\sqrt\lambda\arctan\frac a{\sqrt\lambda}\right),\quad a=2\pi\sqrt c.
+\]
+On a finite range this follows from uniform convergence of $\sin(\pi Kt/M)/(\pi Kt/M)$ to one. The inequality $\sin(\pi j/M)\ge2j/M$ for $j\le M/2$ bounds the tail beyond $T$ by $O_c(T^{-1})$, after which $T\to\infty$. The single middle index for even $M$ vanishes under $K^{-1}$ normalization. The bracket is strictly decreasing on $a>1$, with limits $+\infty$ and $-\pi\sqrt\lambda$. Its unique root is bracketed by opposite signs. Since $\eta/K\to0$ and $F$ is increasing, the normalized finite root is bracketed as well. This proves $C_{2K}\sim a_\lambda^2 M^2/(4\pi^2K^2)$. Odd counts are squeezed by adjacent even counts. For \eqref{eq:asympm}, insert rounded counts $(1\pm\epsilon)\kappa_\lambda M/\sqrt{\tau_M}$ and let $\epsilon\downarrow0$. Conjugate partners have equal weights, so adding the single missing partner suffices, also at the full-observation endpoint.
+\end{proof}
+For example, $\kappa_\lambda=0.392999946\ldots$ when $\lambda=\pi^2/2$. This constant is the same for any fixed $\eta$. The count concerns nonzero frequency indices, not time-domain samples of the original data.
+
+\section{Weighted reference and quantitative rigidity}
+Allow the reference cost $\eta$ to vary with scale. For cyclic weights let $K=M/\sqrt{\tau}$, with $\tau\to\infty$ and $\tau=o(M^2)$, and set
+\[
+ \Phi(z)=2\int_z^\infty\frac{dt}{4\pi^2t^2-1}
+ -2\int_0^z\frac{\lambda\,dt}{4\pi^2t^2+\lambda},\quad z>c_0=1/(2\pi).
+\]
+\begin{theorem}[Reference-weight transition and convergence rate]\label{thm:weighted}
+If $\eta/K\to r_0\in[0,\infty]$, then $m_{\min}/K\to 2z_*$. For finite $r_0$, $z_*$ is the unique root $\Phi(z_*)=r_0$; for $r_0=\infty$, set $z_*=c_0$. For fixed $\eta,\lambda>0$ and observation of cyclic distances at most $J$, the optimal coefficient satisfies, as $J\to\infty$, $J/M\to0$,
+\[
+ \frac{J^2}{M^2}C_\eta=\frac{a_\lambda^2}{4\pi^2}+O_{\eta,\lambda}(J^{-1}+(J/M)^2).
+\]
+\end{theorem}
+\begin{proof}
+At cutoff $\lfloor zK\rfloor$ the criterion divided by $K$ tends to $\Phi(z)$ by the preceding Riemann-sum argument. This function decreases strictly, with endpoint limits $+\infty,-\sqrt\lambda/2$. Bracket the root for finite $r_0$. For the infinite endpoint, weights $w_j\ge\tau$ must be observed, giving a normalized lower count $2c_0$. Every fixed $z>c_0$ eventually satisfies the threshold.
+For the rate set $C=bM^2/J^2$, $\delta=J/M$, and restrict $b$ to a compact neighborhood of the limiting root above $1/(4\pi^2)$. Monotonicity bounds the normalized sum-integral errors by $O(J^{-1})$. With $v=\tan(\pi\delta t)/\delta$ the integral difference is exactly
+\[
+ \frac2\pi\int_{v_0}^\infty\frac{dv}{(4b-\delta^2)v^2-1}
+ -\frac2\pi\int_0^{v_0}\frac{\lambda\,dv}{(4b+\lambda\delta^2)v^2+\lambda},\quad
+ v_0=\tan(\pi\delta)/\delta.
+\]
+Since $v_0=\pi+O(\delta^2)$ and the denominators stay away from poles, the integral difference changes by $O(\delta^2)$ (the differentiated tails are also $O(v^{-2})$). The limiting function has a simple root, and the finite threshold is $\eta/J$. The stated rate follows.
+\end{proof}
+\begin{theorem}[Finite swap profile and square-root rigidity]\label{thm:rigidity}
+Order $w_1\ge\cdots\ge w_n>0$, put $T_m=\{1,\dots,m\}$ and $r_\tau(w)=w/(\tau-w)+\lambda w/(\tau+\lambda w)$. The optimal set at $k$ swaps is $A_{m,k}=T_{m-k}\cup(T_{m+k}\setminus T_m)$. For $k\ge1$, when the relevant weights are below $\tau$, its exact criterion loss is
+\[
+ \Delta_{m,k}=\sum_{i=1}^k[r_\tau(w_{m-i+1})-r_\tau(w_{m+i})],\qquad
+ k^2\gamma\le\Delta_{m,k}\le k^2\Gamma,
+\]
+where $\gamma,\Gamma$ are the minimum and maximum adjacent differences in that range. For $k=0$, the loss is zero. For cyclic weights, select whole conjugate pairs. If $J/K\to z>z_*$ and $\eta/K\to r_0<\infty$, the maximal allowable number of swapped pairs divided by $K$ tends to $h(z)$, the unique solution on $0<h<z-c_0$ of
+\[
+ \Phi(z-h)+\Phi(z+h)-\Phi(z)=r_0.
+\]
+Writing $R(z)=-\Phi'(z)/2>0$, as $z\downarrow z_*$ one has $h(z)=\sqrt{R(z_*)/(-R'(z_*))}\sqrt{z-z_*}+O((z-z_*)^{3/2})$. For $r_0=\infty$ the limiting profile is $z-c_0$.
+\end{theorem}
+\begin{proof}
+The exchange rule inside each region gives $A_{m,k}$. Subtracting omitted and added terms gives the loss. Each difference consists of $2i-1$ adjacent differences; summing gives $k^2$. A set leaving a weight at or above the threshold is infeasible. Let $q(J)$ denote the left side of \eqref{eq:secular} at $C=\tau$ for selecting all conjugate pairs at distances at most $J$. For $L$ boundary swaps of whole pairs, the criterion is exactly $q(J-L)+q(J+L)-q(J)$. Divide by $K$ and apply the preceding limit. Since $\Phi'<0,\Phi''>0$, the left side increases in $h$ to infinity as $h\uparrow z-c_0$, giving a unique root and bracketing. Symmetric Taylor expansion gives
+\[
+ 0=\Phi'(z_*)(z-z_*)+\Phi''(z_*)h^2+O((z-z_*)^2+(z-z_*)h^2+h^4).
+\]
+First $h\to0$ and $h^2=O(z-z_*)$, then substitution gives the coefficient. Here $R'=-\Phi''/2<0$. At the infinite endpoint the compulsory pairs give the upper bound; each fixed $h<z-c_0$ has criterion $O(K)$ and yields the lower bound. The order is the scale limit followed by $z\downarrow z_*$.
+\end{proof}
+\section{Exact energy interval from observed values}
+The preceding section gives a universal comparison constant. Actual observed values and an input-energy budget allow a finer question. Suppose $B_0$ and $B_j$ on $S$ are known, together with $E_\eta\le E_0$. Define
+\begin{equation}\label{eq:residual}
+ b=|B_0|,\qquad R=E_0-\eta b^2-\sum_{j\in S}|B_j|^2\ge0,\qquad h=|H|.
+\end{equation}
+Here $R$ bounds the squared norm of the unseen original coefficients; equality is not assumed.
+\begin{theorem}[Sharp conditional energy interval]\label{thm:interval}
+For $h>0$, $b>0$, $R>0$, the maximum of unseen target energy $H_S$ is
+\begin{equation}\label{eq:upper}
+ U=tR+b^2\sum_{j\in H}\frac{tw_j}{t-w_j},\qquad
+ b^2\sum_{j\in H}\frac{w_j^2}{(t-w_j)^2}=R,\quad t>\max_Hw_j.
+\end{equation}
+The parameter $t$ is unique. The minimum $D$ is zero if $R\ge hb^2$; if $0<R<hb^2$, it is
+\begin{equation}\label{eq:lower}
+ D=b^2\sum_{j\in H}\frac{qw_j}{q+w_j}-qR,\qquad
+ b^2\sum_{j\in H}\frac{w_j^2}{(q+w_j)^2}=R,\quad q>0.
+\end{equation}
+In the degenerate cases, $U=D=0$ for $h=0$, $U=D=b^2\sum_Hw_j$ for $R=0$, and $U=R\max_Hw_j$, $D=0$ for $b=0$ and $h>0$. The set of attainable values is exactly $[D,U]$. For real $B_0$ and conjugate-symmetric selection, weights, and observed values, the same statements hold for DFTs of real signals.
+\end{theorem}
+\begin{proof}
+After a common phase rotation assume $B_0=b>0$. Denote the unseen vector by $z$. For $t>\max_H w_j$,
+\[
+ \sum_H w_j|z_j-b|^2
+ = t\norm{z}^2+b^2\sum_H\frac{tw_j}{t-w_j}
+ -\sum_H(t-w_j)\left|z_j+\frac{w_jb}{t-w_j}\right|^2.
+\]
+Discard the last squares and use $\norm z^2\le R$. The root function is continuous and strictly decreasing, with endpoint limits $+\infty,0$. At its unique root, $z_j=-w_jb/(t-w_j)$ saturates both the budget and all square inequalities.
+For the lower bound, use $q\ge0$ and
+\[
+ \sum_H w_j|z_j-b|^2
+ =\sum_H(w_j+q)\left|z_j-\frac{w_jb}{w_j+q}\right|^2
+ +b^2\sum_H\frac{qw_j}{w_j+q}-q\norm z^2.
+\]
+For $R<hb^2$, the root function in $q>0$ decreases strictly from $hb^2$ to zero, giving the unique root and attaining positive vector. For $R\ge hb^2$ take $z_j=b$. The other cases follow directly. A finite-dimensional closed ball is compact and connected, and the objective is continuous, so every intermediate value is attained. Equal weights within conjugate pairs make the extremizing vectors conjugate symmetric. For $b=0$, distribute the norm on a maximizing conjugate pair or concentrate it on a maximizing self-conjugate real coordinate.
+\end{proof}
+\begin{corollary}[Minimax absolute-error estimator]
+Using only the information in \eqref{eq:residual}, the minimax absolute error for $L_S+H_S$ is $(U-D)/2$, attained at $L_S+(D+U)/2$. A certified upper bound is also
+\begin{equation}\label{eq:hybrid}
+ L_S+H_S\le \min\{L_S+U,\ (1+\lambda)L_S+C_\eta(S;\lambda)E_0\}.
+\end{equation}
+\end{corollary}
+\begin{proof}Both endpoints are attainable, so no estimate can have worst error less than half their separation. The midpoint attains this lower bound. The minimum of the two upper bounds follows from Theorems \ref{thm:optimal} and \ref{thm:interval}.\end{proof}
+Unlike the universal comparison, this result uses the actual observed values. For fixed $b,R$ and cardinality, observing the largest weights minimizes the unseen maximum, by coordinate symmetry of the ball and monotonicity in each weight. The diagonal trust-region calculation specializes classical quadratic optimization \cite{more}. This does not assert optimality over adaptive designs in which $R$ depends on observed values.
+With one unseen coordinate, $U=w(b+\sqrt R)^2$ and $D=w(b-\sqrt R)_+^2$. In general only two scalar roots are required, not reconstruction of every feasible original signal.
+
+For example, with one unseen weight $w=4$, $b=2$, and $R=1$, the endpoints are $D=4$, $U=36$. If $L_S=3$, the exact full-energy interval is $[7,39]$, with minimax estimate $23$ and error $16$.
+
+\section{Joint-budget model}
+Henceforth allow arbitrary positive weights $w_j$, including those in \eqref{eq:energy}. Let $B=(B_0,\ldots,B_n)^T$ and $\eta>0$. Define $D_\eta=\diag(\eta,1,\ldots,1)$. For the standard basis $e_j$, set
+\begin{equation}\label{eq:p}
+ K=\sum_{j=1}^n w_j(e_j-e_0)(e_j-e_0)^*,\qquad
+ p(B)=B^*KB=\sum_{j=1}^n w_j|B_j-B_0|^2.
+\end{equation}
+Let $A$ restrict the coordinates to the observed set $I=\{0\}\cup S$, and let $Q=\diag(q_i:i\in I)>0$ be the observation weights. Given data $y\in\C^{|I|}$, an energy budget $E\ge0$, and a noise radius $\delta\ge0$, define
+\begin{equation}\label{eq:F}
+ \Feas=\{B\in\C^{n+1}:B^*D_\eta B\le E,
+        \ (AB-y)^*Q(AB-y)\le\delta^2\}.
+\end{equation}
+Both quadratic constraints concern the same vector $B$. We assume no noise distribution or statistical independence. DFTs of real signals have additional conjugate-symmetry constraints. Our complex model, without these constraints, always gives an enclosing interval for such a restricted real problem, but we do not assert sharpness under those extra constraints.
+
+\section{Feasibility and an exact null-space test}
+Write $d_0^{(D)}=\eta$, $d_i^{(D)}=1$ for $i>0$, and let the least attainable mismatch be
+\[
+ \Delta_{\mathrm{all}}^2=\min_{B^*D_\eta B\le E}\norm{AB-y}_Q^2,
+ \qquad \norm{x}_Q^2=x^*Qx.
+\]
+\begin{theorem}[Two feasibility tests]\label{thm:null}
+(i) The set $\Feas$ is nonempty if and only if $\delta^2\ge\Delta_{\mathrm{all}}^2$. If $E=0$, then $\Delta_{\mathrm{all}}^2=y^*Qy$; if $E\ge\sum_{i\in I}d_i^{(D)}|y_i|^2$, then $\Delta_{\mathrm{all}}^2=0$. In the remaining case there is a unique $\lambda>0$ determined by
+\begin{equation}\label{eq:lambda}
+ \sum_{i\in I}d_i^{(D)}\left|\frac{q_i y_i}{q_i+\lambda d_i^{(D)}}\right|^2=E,
+\end{equation}
+and
+\begin{equation}\label{eq:all}
+ \Delta_{\mathrm{all}}^2=\sum_{i\in I}q_i
+ \left|\frac{\lambda d_i^{(D)}y_i}{q_i+\lambda d_i^{(D)}}\right|^2.
+\end{equation}
+(ii) Define
+\begin{equation}\label{eq:variance}
+ Q_\Sigma=\sum_{i\in I}q_i,\quad
+ y_* = Q_\Sigma^{-1}\sum_{i\in I}q_i y_i,\quad
+ V_q=\sum_{i\in I}q_i|y_i-y_*|^2,\quad
+ r_E=\sqrt{\frac{E}{\eta+n}}.
+\end{equation}
+There exists a feasible vector with $p(B)=0$ if and only if
+\begin{equation}\label{eq:null}
+ \boxed{\delta^2\ge\Delta_0^2:=V_q+Q_\Sigma(|y_*|-r_E)_+^2},\qquad x_+=\max\{x,0\}.
+\end{equation}
+In particular, if $\Delta_{\mathrm{all}}\le\delta<\Delta_0$, the data are consistent but every compatible signal has strictly positive target energy.
+\end{theorem}
+\begin{proof}
+(i) Setting unobserved coefficients to zero preserves mismatch and cannot increase energy. For $\lambda>0$, complete the square on each observed coordinate:
+\[
+ q_i|b-y_i|^2+\lambda d_i^{(D)}|b|^2
+ =(q_i+\lambda d_i^{(D)})
+ \left|b-\frac{q_i y_i}{q_i+\lambda d_i^{(D)}}\right|^2
+ +\frac{q_i\lambda d_i^{(D)}}{q_i+\lambda d_i^{(D)}}|y_i|^2.
+\]
+The left side of \eqref{eq:lambda} decreases continuously and strictly from its value at $\lambda=0$ to zero when $y\ne0$. Thus the interior-budget case has a unique solution. The corresponding vector saturates the energy budget and minimizes the completed-square expression, hence minimizes the mismatch globally. The endpoint budgets are handled by the zero vector or by reproducing the data exactly.
+
+(ii) Positivity of the weights implies that $p(B)=0$ precisely when all coordinates equal one complex number $b$. The energy constraint is then $|b|\le r_E$. Weighted mean decomposition gives
+\[
+ \sum_{i\in I}q_i|y_i-b|^2=V_q+Q_\Sigma|b-y_*|^2.
+\]
+Projecting $y_*$ onto the disk $|b|\le r_E$ attains \eqref{eq:null}. Combining the two feasibility conditions proves the final assertion.
+\end{proof}
+
+Equation \eqref{eq:null} tests whether zero target energy is possible. Compatibility with zero does not imply that the actual signal has zero energy. To conclude that every compatible signal has zero energy requires the upper endpoint $p_+=0$ from the next section.
+
+\begin{proposition}[Quantitative separation from the null space]\label{prop:margin}
+Set $W=\diag(w_1,\ldots,w_n)$, $v_j=B_j-B_0$, $s_v=(\sum_{j=1}^n v_j)/(\eta+n)$, and define
+\[
+ Rv=(-s_v,v_1-s_v,\ldots,v_n-s_v)^T,\qquad
+ \Gamma=\norm{Q^{1/2}ARW^{-1/2}}_{\op}.
+\]
+Then every $B\in\Feas$ satisfies
+\begin{equation}\label{eq:margin}
+ p(B)\ge \frac{(\Delta_0-\delta)_+^2}{\Gamma^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $Z$ be the $D_\eta$-orthogonal projection onto the constant vectors. Then $B-ZB=Rv$ and $(ZB)^*D_\eta ZB\le E$. The reference is observed with $q_0>0$, so $\Gamma>0$. By definition and the triangle inequality,
+\[
+ \Delta_0\le\norm{AZB-y}_Q\le\delta+\norm{ARv}_Q
+ \le\delta+\Gamma\sqrt{p(B)}.
+\]
+Rearranging proves the claim. The constant $\Gamma$ is sharp for the last norm comparison over all $v$, but this does not assert that \eqref{eq:margin} is always the optimal data-dependent lower bound.
+\end{proof}
+
+\section{Exact recovery of the energy interval}
+Assume $\Feas$ is nonempty. The exact attainable endpoints are
+\begin{equation}\label{eq:endpoints}
+ p_-=\min_{B\in\Feas}p(B),\qquad p_+=\max_{B\in\Feas}p(B).
+\end{equation}
+The rank-reduction step below is a special case of known complex SDP theory\cite{HZ}. We give a direct proof using the three constraints needed here.
+\begin{theorem}[Exactness with two coupled budgets]\label{thm:sdp}
+For $\sigma\in\{-1,1\}$ define
+\[
+ D^{\#}=\begin{pmatrix}D_\eta&0\\0&0\end{pmatrix},\quad
+ K^{\#}=\begin{pmatrix}K&0\\0&0\end{pmatrix},\quad J=\diag(0,\ldots,0,1),
+\]
+\[
+ d=A^*Qy,\quad c=y^*Qy,\quad
+ N^{\#}=\begin{pmatrix}A^*QA&-d\\-d^*&c\end{pmatrix}.
+\]
+Then $m_\sigma=\max_{B\in\Feas}\sigma p(B)$ equals exactly the optimal value of the complex Hermitian SDP
+\begin{equation}\label{eq:sdp}
+ \begin{aligned}
+ &\max_{X\succeq0}\ \tr(\sigma K^{\#}X),\\
+ &\tr(D^{\#}X)\le E,\quad \tr(N^{\#}X)\le\delta^2,\quad \tr(JX)=1.
+ \end{aligned}
+\end{equation}
+A rank-one optimizer exists and yields an actual feasible vector. The attainable energies form exactly the closed interval $[p_-,p_+]$, with $p_+=m_1$ and $p_-=-m_{-1}$.
+\end{theorem}
+\begin{proof}
+Every feasible vector lifts to $X=(B,1)(B,1)^*$, so the SDP value is at least the original maximum. Conversely, the SDP feasible set is compact. Since $D_\eta>0$, the trace of the upper principal block is bounded; the last diagonal entry is one, and positive semidefiniteness gives $|X_{ij}|^2\le X_{ii}X_{jj}$. Thus an extreme point $X_*$ of the feasible set maximizes the objective.
+
+Write $X_*=UU^*$ with $U$ of full column rank $r$. If $r\ge2$, the real dimension $r^2$ of the space of $r\times r$ Hermitian matrices exceeds three. There is a nonzero Hermitian matrix $T$ satisfying the three homogeneous real linear equations
+\[
+ \tr(D^{\#}UTU^*)=\tr(N^{\#}UTU^*)=\tr(JUTU^*)=0.
+\]
+For sufficiently small $\epsilon>0$, both $I\pm\epsilon T\succeq0$. Hence $U(I\pm\epsilon T)U^*$ are distinct feasible matrices whose average is $X_*$, contradicting extremality. Therefore $r=1$. The generating vector has last coordinate of modulus one and can be phase-normalized to $(B,1)$. This $B$ satisfies the original constraints and attains the SDP value. Finally $\Feas$ is compact and convex, hence connected, and its continuous image under $p$ is a closed interval.
+\end{proof}
+
+\begin{corollary}[Minimax estimate and guaranteed error]\label{cor:minimax}
+Under absolute loss, the minimax estimate is $(p_-+p_+)/2$, with exact worst-case error $(p_+-p_-)/2$.
+\end{corollary}
+\begin{proof}
+Both endpoints are attained. The maximum distance from any estimate to the endpoints is at least half the interval length, with equality at the midpoint.
+\end{proof}
+
+\subsection{A two-parameter dual formula}
+\begin{theorem}[Arrowhead dual evaluation]\label{thm:dual}
+For $\mu,\nu\ge0$ and $\sigma\in\{-1,1\}$ set
+\[
+ G_\sigma=\mu D_\eta+\nu A^*QA-\sigma K.
+\]
+The exact endpoint value is
+\begin{equation}\label{eq:dual}
+ \boxed{m_\sigma=\inf_{\substack{\mu,\nu\ge0\\G_\sigma\succ0}}
+ \left\{\mu E+\nu(\delta^2-c)+\nu^2d^*G_\sigma^{-1}d\right\}.}
+\end{equation}
+Extend $q_i,d_i$ by zero on the unobserved coordinates, and write
+\begin{equation}\label{eq:schur}
+ \begin{aligned}
+ g_j&=\mu+\nu q_j-\sigma w_j\quad(j\ge1),\\
+ h&=\mu\eta+\nu q_0-\sigma\sum_{j=1}^n w_j
+                -\sum_{j=1}^n\frac{w_j^2}{g_j}.
+ \end{aligned}
+\end{equation}
+Positive definiteness is equivalent to $g_j>0$ for all $j$ and $h>0$. In that case
+\begin{equation}\label{eq:contraction}
+ d^*G_\sigma^{-1}d=\sum_{j=1}^n\frac{|d_j|^2}{g_j}
+ +\frac{\left|d_0-\displaystyle\sum_{j=1}^n\frac{\sigma w_j d_j}{g_j}\right|^2}{h}.
+\end{equation}
+Thus one dual evaluation requires $O(n)$ arithmetic operations.
+\end{theorem}
+\begin{proof}
+The dual of \eqref{eq:sdp} minimizes $\mu E+\nu\delta^2+t$ subject to $\mu,\nu\ge0$ and
+\[
+ \mu D^{\#}+\nu N^{\#}+tJ-\sigma K^{\#}
+ =\begin{pmatrix}G_\sigma&-\nu d\\-\nu d^*&t+\nu c\end{pmatrix}\succeq0.
+\]
+Sufficiently large positive $\mu,t$, with positive $\nu$, give strict dual feasibility. Standard SDP strong duality\cite{BV} yields equality of the primal and dual values. Even if the upper block of a feasible dual matrix is singular, replacing $\mu$ by $\mu+\varepsilon$ preserves positive semidefiniteness of the whole matrix, makes the upper block positive definite, and increases the objective by only $\varepsilon E$. Thus restricting to positive definite upper blocks does not change the infimum. Minimization over $t$ by the Schur complement gives \eqref{eq:dual}. The off-diagonal entries of $G_\sigma$ are confined to the first row and column, with $(G_\sigma)_{0j}=\sigma w_j$. A second Schur complement relative to $\diag(g_j)$ yields \eqref{eq:schur} and \eqref{eq:contraction}.
+\end{proof}
+
+Every admissible dual point supplies a certified upper bound on $m_\sigma$. The following identity also verifies this directly:
+\begin{align*}
+ &\mu B^*D_\eta B+\nu\norm{AB-y}_Q^2-\sigma p(B)\\
+ &\qquad=\norm{G_\sigma^{1/2}(B-\nu G_\sigma^{-1}d)}^2
+     +\nu c-\nu^2d^*G_\sigma^{-1}d.
+\end{align*}
+Thus solver termination itself need not be used as a proof. With rational data, exact verification of the definiteness tests and of the dual expression yields safe enclosures. A vector $B=\nu G_\sigma^{-1}d$ saturating both budgets certifies equality for that dual point. Equation \eqref{eq:dual} does not assert attainment of the infimum in every degenerate case; $O(n)$ is the cost of one evaluation, not a complexity claim for the complete optimization or the FFT.
+
+\begin{example}[Strict loss in a decoupled relaxation]\label{ex:gap}
+Take $n=1$, $\eta=w_1=q_0=q_1=1$, $y=(1,1)$ and $E=\delta^2=1$. Under $u=(B_0+B_1)/\sqrt2$ and $v=(B_1-B_0)/\sqrt2$ the constraints are
+\[
+ |u|^2+|v|^2\le1,\qquad |u-\sqrt2|^2+|v|^2\le1.
+\]
+Averaging yields $|u-1/\sqrt2|^2+|v|^2\le1/2$, so $p=2|v|^2\le1$. The vectors $(0,1)$ and $(1/2,1/2)$ attain the upper and lower endpoints, giving $[0,1]$. If the joint noise constraint is relaxed to the two disks $|B_i-1|\le1$, retaining the same energy budget, then $B_0=(1+i\sqrt7)/4$ and $B_1=(1-i\sqrt7)/4$ become admissible and give $p=7/4$. The relaxed upper endpoint exceeds the exact one by at least $3/4$.
+\end{example}
+
+\section{Exact joint-budget recovery for real signals}\label{sec:real}
+The DFT of real input satisfies $B_{M-j}=\overline{B_j}$, with $B_0$ and (for even length) the Nyquist coordinate $B_{M/2}$ real. An optimizer in the unrestricted complex model need not respect this constraint. The following example shows a strict gap for the actual joint budgets.
+\begin{example}[Strict gap of complex relaxation]
+Take $M=2$, $\eta=w_1=1$, $q_0=2,q_1=1/2$, $y=(1,2)$, $E=\delta^2=6$. The complex vector $B=(1+i,-2i)$ saturates both budgets and gives $p(B)=10$. For all complex $u,v$,
+\[
+ |u|^2+|v|^2+2|u-1|^2+\tfrac12|v-2|^2-|v-u|^2
+ =2|u+v/2-1|^2+2.
+\]
+Hence the complex maximum is 10. Equality over the reals requires $u=1+s,v=-2s$, $s\in\R$, and saturation of both budgets. This requires $5s^2+2s-5=0$ and $s^2+s-1=0$. Elimination gives $s=0$, which satisfies neither. The real feasible set is compact and contains $(1,0)$; its maximum is strictly below 10.
+\end{example}
+Assign $q_i=0$ to unobserved indices. Choose one representative per conjugate pair, conjugating the partner's measurement into the same orientation. Put $q=q_j+q_{M-j}$, $a=w_j+w_{M-j}$, $d=2$. For $q>0$, let $y=(q_jy_j+q_{M-j}\overline{y_{M-j}})/q$ and $k=q_j|y_j-y|^2+q_{M-j}|\overline{y_{M-j}}-y|^2$; otherwise let $y=k=0$. The original mismatch on the pair equals $q|z-y|^2+k$ exactly. This permits asymmetric observation and weights.
+Fix the real reference $b=B_0$ and, at even length, the real Nyquist value $c=B_{M/2}$. Subtract the energy and mismatch costs of these fixed coordinates and the pair constants $k$ from the original budgets to obtain $E',D'$, respectively. The fixed target contribution is $p_0=w_{M/2}|c-b|^2$ at even length and zero at odd length. Omit every $c$-term at odd length. The remaining independent complex variables $z_j$ satisfy
+\begin{equation}\label{eq:real_slice}
+ \sum_j d_j|z_j|^2\le E',\qquad \sum_j q_j|z_j-y_j|^2\le D',\qquad
+ p=p_0+\sum_j a_j|z_j-b|^2.
+\end{equation}
+Indices now enumerate pairs. Negative $E'$ or $D'$ makes the slice infeasible. Otherwise the same one-parameter square completion as in the feasibility test, with energy weights $d_j$, determines slice feasibility exactly. Set coordinates with $q_j=0$ to zero when minimizing mismatch.
+\begin{theorem}[Exact low-dimensional reduction for real signals]\label{thm:real}
+Suppose the original real-signal feasible set is nonempty. On each feasible slice and for $\sigma=\pm1$, set $g_j=\mu d_j+\nu q_j-\sigma a_j$. The exact slice maximum of $\sigma p$ is
+\begin{equation}\label{eq:slicedual}
+ \inf_{\substack{\mu,\nu\ge0\\g_j>0\ (\forall j)}}
+ \left[\sigma p_0+\mu E'+\nu D'+\sum_j\left(\sigma a_j b^2-\nu q_j|y_j|^2+
+ \frac{|\nu q_j y_j-\sigma a_j b|^2}{g_j}\right)\right].
+\end{equation}
+If there are no pairs the sum is empty and the slice value is $\sigma p_0$. The full maximum is the maximum of the feasible-slice values. Thus the nonconvex outer search has one real variable at odd length and two at even length. Each inner dual evaluation uses two nonnegative parameters and $O(M)$ arithmetic operations.
+\end{theorem}
+\begin{proof}
+Each pair is an independent complex variable representing the real input exactly. Removing the fixed-coordinate contributions leaves only two quadratic inequalities in \eqref{eq:real_slice}. The Hermitian SDP lifted by $(z,1)(z,1)^*$ has three linear constraints including its last diagonal entry. Positive energy weights give compactness and the preceding rank argument yields a rank-one optimizer. A large positive $\mu$ and final diagonal scalar give strict dual feasibility; a small positive increase of $\mu$ handles singular top blocks. Coordinatewise completion of squares evaluates this dual as \eqref{eq:slicedual}. This is not removal of conjugate symmetry: each complex variable represents its entire pair, so attainment holds in the real slice. Existence of a maximizing outer slice follows from compactness of the original real feasible set.
+\end{proof}
+The zero-energy compatibility test also changes exactly. If $p=0$ all $B_j=b\in\R$ and $|b|\le\sqrt{E/(\eta+n)}$. Using the weighted mean $y_*$ and variance $V_q$ of the original observations, the least necessary squared mismatch is
+\[
+ V_q+Q_\Sigma\left[(\Im y_*)^2+
+ (|\Rea y_*|-\sqrt{E/(\eta+n)})_+^2\right].
+\]
+This is the exact projection of the complex mean onto the admissible real interval. Compatibility with zero is distinct from zero energy for every feasible signal.
+
+\begin{proposition}[Grid certification of global real recovery]\label{thm:realgrid}
+Let $d_{\min},d_{\max}$ be the extreme eigenvalues of $D_\eta$, $q_{\max}$ the largest observation weight, and $L_K\ge\|K\|_{\rm op}$ a bound, e.g. $2\sum_j w_j$. Take a closed box containing every possible fixed-coordinate vector and a Euclidean $h$-net of that box. At each grid point enlarge the original full budgets to
+\[
+ E_h=(\sqrt E+\sqrt{d_{\max}}h)^2,\qquad
+ D_h=(\delta+\sqrt{q_{\max}}h)^2.
+\]
+If $l_h,u_h$ are the minimum and maximum of the feasible grid-slice target values, the true real endpoints satisfy
+\[
+ p_-\ge \max(0,l_h-e_h),\quad p_+\le u_h+e_h,\qquad
+ e_h=L_K(2\sqrt{E/d_{\min}}+h)h.
+\]
+As $h\downarrow0$, the two certified bounds converge to the exact endpoints.
+\end{proposition}
+\begin{proof}
+Take any originally feasible real DFT and move only its fixed coordinates to a nearest grid point. The change in norm is at most $h$; the triangle inequalities for the square roots of energy and mismatch imply the enlarged budgets. The quadratic form changes by at most $L_K\|B'-B\|(\|B'\|+\|B\|)\le e_h$. Thus every original signal lies within the certified bounds. Conversely, optimizing grid vectors under enlarged budgets are uniformly bounded for $h\le1$. Any convergent subsequence as $h\downarrow0$ has a limit in the original feasible set by continuity of the budgets. Continuity of the objective and the proved bounds give convergence. Certification requires exact slice endpoints or safe dual enclosures, not merely termination of a floating-point optimizer.
+\end{proof}
+\section{Universal observation and precision allocation}
+Unlike data-conditioned energy recovery, the following inequality is uniform over all signals and all noise vectors. Put $H=\{1,\ldots,n\}\setminus S$, $\varepsilon_i=y_i-B_i$, and define
+\[
+ P_H=\sum_{j\in H}w_j|B_j-B_0|^2,\quad
+ \widetilde L_S=\sum_{j\in S}w_j|y_j-y_0|^2,\quad
+ N_q=\sum_{i\in I}q_i|\varepsilon_i|^2.
+\]
+\begin{theorem}[Exact universal inequality]\label{thm:selection}
+For $H\ne\varnothing$ and $\lambda,C,D>0$, the inequality
+\begin{equation}\label{eq:universal}
+ P_H\le\lambda\widetilde L_S+CB^*D_\eta B+DN_q
+\end{equation}
+holds for all $B,\varepsilon$ if and only if (i) $C>\max_{j\in H}w_j$ and (ii) the following condition holds:
+\begin{equation}\label{eq:criterion}
+ U\le\eta+\frac{gT}{g+T},\quad
+ U=\sum_{j\in H}\frac{w_j}{C-w_j},\quad
+ g=\frac{Dq_0}{C},\quad
+ T=\sum_{j\in S}\left(1+\frac{C}{Dq_j}+\frac{C}{\lambda w_j}\right)^{-1}.
+\end{equation}
+When $H=\varnothing$ the target on the left is zero and \eqref{eq:universal} is automatic.
+\end{theorem}
+\begin{proof}
+Minimize the difference between the right and left sides. With $b=B_0$ fixed, an unobserved term $C|B_j|^2-w_j|B_j-b|^2$ has minimum $-Cw_j|b|^2/(C-w_j)$. If $C<w_j$ the quadratic term is negative; if $C=w_j$, a nonzero $b$ gives an unbounded linear term. Thus (i) is necessary. For an observed coordinate, with $z=b+\varepsilon_0$ fixed, the minimum of $C|B_j|^2+Dq_j|\varepsilon_j|^2+\lambda w_j|B_j+\varepsilon_j-z|^2$ is
+\[
+ \frac{C|z|^2}{1+C/(Dq_j)+C/(\lambda w_j)}.
+\]
+This follows by weighted Cauchy--Schwarz or completion of squares and is attained. After summation, minimizing $CT|b+\varepsilon_0|^2+Dq_0|\varepsilon_0|^2$ gives $C gT|b|^2/(g+T)$. The total minimum is $C(\eta-U+gT/(g+T))|b|^2$. Nonnegativity for every $b$ is exactly \eqref{eq:criterion}; attainment in each minimization proves necessity as well as sufficiency.
+\end{proof}
+\begin{corollary}[Selection with uniform observation precision]
+Keep the reference observed and let the nonzero-frequency weights $q_j$ be identical. For a fixed number of observed nonzero frequencies, observing the largest $w_j$ first maximizes feasibility of \eqref{eq:universal}. For cyclic differences these are the lowest cyclic frequencies.
+\end{corollary}
+\begin{proof}
+Exchanging a smaller observed weight with a larger unobserved weight decreases $U$ and increases $T$ at every admissible $C$. The condition on the largest unobserved weight is not worsened. Iterating proves the result.
+\end{proof}
+\begin{corollary}[Optimal allocation of a linear precision budget]\label{cor:alloc}
+Let $S\ne\varnothing$, fix $C,D,\lambda>0$ and $\mathcal Q>0$, and impose $q_0+\sum_{j\in S}q_j=\mathcal Q$ with all $q_i>0$. Put
+\[
+ r=D/C,\qquad a_j=1+C/(\lambda w_j),\qquad s=\sum_{j\in S}a_j^{-1}.
+\]
+The maximum of $gT/(g+T)$ and an attaining allocation are
+\begin{equation}\label{eq:alloc}
+ G_{\max}=\left(\frac1s+\frac4{r\mathcal Q}\right)^{-1},\qquad
+ q_0=\frac{\mathcal Q}{2},\quad q_j=\frac{\mathcal Q}{2s a_j}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Let $Q_1=\sum_{j\in S}q_j$. Jensen's inequality for the concave function $x/(1+x)$ with weights $a_j^{-1}/s$ yields
+\[
+ T=\sum_{j\in S}\frac1{a_j}\frac{ra_j q_j}{1+ra_j q_j}
+ \le\frac{s rQ_1}{s+rQ_1}.
+\]
+Consequently $1/g+1/T\ge1/s+r^{-1}(1/q_0+1/Q_1)\ge1/s+4/(r\mathcal Q)$. Equality holds when $q_0=Q_1=\mathcal Q/2$ and all $a_jq_j$ are equal.
+\end{proof}
+The allocation is specific to the displayed linear precision-cost model. It assumes no further conclusion about sensor costs, noise statistics, or acquisition time. After observation, Theorem \ref{thm:dual} uses the actual data and the joint budgets.
+
+\begin{corollary}[Sharp comparison at fixed noise cost]
+For fixed $D>0$, $q_i>0$ and nonempty $H$, the sharp $C$ is the unique root of the following increasing function on $C>\max_Hw_j$:
+\[
+ F(C)=\eta C-\sum_H\frac{Cw_j}{C-w_j}+\frac{Dq_0 h(C)}{Dq_0+h(C)},\qquad
+ h(C)=\sum_S(C^{-1}+(Dq_j)^{-1}+(\lambda w_j)^{-1})^{-1}.
+\]
+\end{corollary}
+\begin{proof}
+This is the coefficient from the preceding minimization. The first term increases strictly, and each negative summand has derivative $w_j^2/(C-w_j)^2>0$. Both $h$ and the harmonic-combination term are nondecreasing. The endpoint limits are $-\infty,+\infty$. At $F(C)=0$ all minimizing steps attain equality, proving sharpness.
+\end{proof}
+For conjugate-symmetric precisions, weights and sets, the attaining minimizers can be chosen with real $B_0,\varepsilon_0$ and equal real values on each pair. Thus the sharp universal comparison persists for real signals. This conclusion does not automatically extend to joint budgets with fixed actual data.
+\section{Optimal design with heterogeneous precision costs}
+In the universal noisy model fix $C,D,\lambda>0$ and nonempty $S$. Set $r=D/C$, $a_j=1+C/(\lambda w_j)$, $g=rq_0$, $T=\sum_{j\in S}rq_j/(1+a_jrq_j)$. Precision weight $q_i$ has cost $c_iq_i$, where $c_i>0$. Zero $q_j$ is the limiting model of an observed coordinate with no error control.
+\begin{theorem}[Exact precision allocation under heterogeneous costs]\label{thm:cost}
+Maximize $G=gT/(g+T)$ subject to $c_0q_0+\sum_S c_jq_j=Q>0$. With $h_j=\sqrt{c_j/c_0}$, the unique root $z>\min h_j$ of the monotone piecewise-linear equation
+\begin{equation}\label{eq:costroot}
+ \sum_{j\in S}\frac{(1+h_j)(z-h_j)_+}{a_j}=\frac{rQ}{c_0}
+\end{equation}
+gives the exact optimizer
+\begin{equation}\label{eq:costalloc}
+ q_0=\frac1r\sum_S\frac{(z-h_j)_+}{a_j},\quad
+ q_j=\frac{(z/h_j-1)_+}{ra_j},\quad
+ G_{\max}=\frac{1}{1+z}\sum_S\frac{(z-h_j)_+}{a_j}.
+\end{equation}
+Equal costs $c$ reduce this to $q_0=Q/(2c)$ and $q_j=Q/(2c a_j\sum a_k^{-1})$.
+\end{theorem}
+\begin{proof}
+The function $T$ is strictly concave in the individual $q_j$, and the harmonic combination $G$ is increasing and concave on the nonnegative quadrant. Thus the objective is concave in the allocation. For a strictly positive budget a positive value is achievable, so an optimizer has $g,T>0$. Marginal gains per unit cost are
+\[
+ \frac r{c_0}\left(\frac{T}{g+T}\right)^2,
+ \qquad\frac r{c_j}\left(\frac{g}{g+T}\right)^2(1+a_jrq_j)^{-2}.
+\]
+Equate these on active coordinates and require no larger marginal gain at inactive coordinates. Writing $z=g/T$ yields the displayed $q_j$. Substitution gives $g=\sum(z-h_j)_+/a_j$ and the cost equation. Its left side increases strictly beyond the smallest $h_j$ to infinity, giving a unique root. The computed allocation satisfies KKT and hence is globally optimal by concavity. Every optimizer satisfies the same equation and is identical. If only strictly positive precisions are allowed and a coordinate is inactive, the value is a supremum approached by positive allocations.
+\end{proof}
+For required correction $\Delta=\sum_H w_j/(C-w_j)-\eta>0$ and $C>\max_Hw_j$, test $G_{\max}\ge\Delta$. As a function of $z$, the optimal correction increases continuously to $s=\sum_S1/a_j$; finite cost is impossible for $\Delta\ge s$. If $0<\Delta<s$, invert on each active set $I$: writing $A=\sum_I1/a_j$, $B=\sum_Ih_j/a_j$ gives $z=(\Delta+B)/(A-\Delta)$ with the active-set conditions $h_j<z$. Sorting costs suffices to locate the interval. This is a fixed-set theorem, not a largest-weight selection claim for heterogeneous costs.
+
+\begin{theorem}[Sharp noise gain and its optimal cost]\label{thm:noisegain}
+For nonempty $S$ and strictly positive precisions, the least coefficient in $\sum_Sw_j|e_j-e_0|^2\le\Gamma(q_0|e_0|^2+\sum_Sq_j|e_j|^2)$ for all errors is determined by
+\begin{equation}\label{eq:gain}
+ \Gamma>\max_S w_j/q_j,\qquad \sum_{j\in S}\frac{w_j}{\Gamma-w_j/q_j}=q_0.
+\end{equation}
+Under the cost constraint $c_0q_0+\sum c_jq_j=Q$, the smallest attainable gain over all allocations is
+\begin{equation}\label{eq:gainopt}
+ \Gamma_{\min}=\frac{\sum_S w_j(\sqrt{c_j}+\sqrt{c_0})^2}{Q}.
+\end{equation}
+The attaining allocation is $q_j=(w_j/\Gamma_{\min})(1+\sqrt{c_0/c_j})$, $q_0=\sum_S(w_j/\Gamma_{\min})(1+\sqrt{c_j/c_0})$. An exact reference gives $\max_S w_j/q_j$, and an empty set gives zero.
+\end{theorem}
+\begin{proof}
+Completing squares in the observed errors leaves the reference coefficient $\Gamma(q_0-\sum_S w_j/(\Gamma-w_j/q_j))$. Values at or below the threshold are excluded by a single coordinate or its nonzero cross term. Equality at the unique root is attained by $e_j=-w_j e_0/(\Gamma q_j-w_j)$. At target $\Gamma>0$, put $x_j=\Gamma q_j/w_j>1$. The required cost is at least
+\[
+ \frac1\Gamma\sum_S w_j\left(c_jx_j+c_0\frac{x_j}{x_j-1}\right)
+ \ge\frac1\Gamma\sum_S w_j(\sqrt{c_j}+\sqrt{c_0})^2.
+\]
+The last step is $c_jt+c_0/t\ge2\sqrt{c_jc_0}$ for $t=x_j-1>0$. All equality choices and the least reference cost can be realized simultaneously, proving sharpness. This optimizes a different objective from the universal-comparison correction.
+\end{proof}
+
+\section{Full-scale transition with reference noise}
+Use cyclic weights, $C=\tau$, $D=r\tau$, $q_j=1$ ($j>0$), and fixed $\lambda,r,\eta>0$. Let $\tau\to\infty$, $\tau=o(M^2)$, $K=M/\sqrt\tau$, $g=rq_0$. Denote the smallest nonzero-frequency count satisfying the universal noisy inequality by $m_\tau$. The reference is additional and its precision may vary with scale.
+\begin{theorem}[Sparse, intermediate, and dense observation regimes]\label{thm:phase}
+(i) If $g/K\to\gamma\in(0,\infty]$, then $m_\tau/K\to a_*>1/\pi$, the unique solution of
+\begin{align}
+ U_*(a)&=\frac1{2\pi}\log\frac{\pi a+1}{\pi a-1},\quad
+ T_*(a)=\frac{\sqrt\lambda}{\pi\sqrt{1+1/r}}\arctan\frac{\pi a}{\sqrt{\lambda(1+1/r)}},\notag\\
+ U_*(a_*)&=\frac{\gamma T_*(a_*)}{\gamma+T_*(a_*)}.\label{eq:phase1}
+\end{align}
+For $\gamma=\infty$, interpret the right side as $T_*$. (ii) If $g=o(K)$, put $A_M=(\eta+g)\tau/M$. If $A_M\to\infty$, then
+\begin{equation}\label{eq:phase2}
+ m_\tau\sim\frac{M^2}{\pi^2\tau(\eta+g)}.
+\end{equation}
+(iii) With the same $g=o(K)$, if $A_M\to A\in[0,\infty)$, then
+\begin{equation}\label{eq:phase3}
+ \boxed{\frac{m_\tau}{M}\longrightarrow\frac2\pi\operatorname{arccot}(2\pi A)},\quad \operatorname{arccot}(0)=\pi/2.
+\end{equation}
+In all three regimes conjugate-paired selection increases the index count by at most one.
+\end{theorem}
+\begin{proof}
+By the exchange rule for uniform $q_j$, observe the largest weights. The first unseen weight must lie below $\tau$. For $m=\lfloor aK\rfloor$ with $a>1/\pi$, the quantities $U/K$ and $T/K$ tend to
+\[
+ 2\int_{a/2}^\infty\frac{dx}{4\pi^2x^2-1},\qquad
+ 2\int_0^{a/2}\frac{dx}{1+1/r+4\pi^2x^2/\lambda}.
+\]
+The tail bound and boundedness near zero justify the Riemann sums. These integrals equal $U_*,T_*$. The former decreases from infinity to zero, the latter is positive and increases. Divide the criterion by $K$ and bracket the unique root to prove (i).
+For (ii)--(iii) use trial cutoffs with $m/K\to\infty$. There is a constant $c>0$ with $T\ge cK$: all distances between $K$ and $2K$ are observed and each contributes a bounded positive amount. Thus
+\[
+ \eta+\frac{gT}{g+T}=(\eta+g)(1+o(1)),
+\]
+because $g=o(K)$. In (ii) take $m=\lfloor b K^2/(\eta+g)\rfloor$ for $b>0$. Then $m/K\to\infty$, $m/M\to0$. The first unseen $w_j/\tau=o(1)$, and summing the two inverse-square tails gives $U\sim K^2/(\pi^2m)$. Indeed for $m/2\le d\le\epsilon M$ the weight is $M^2(1+O(\epsilon^2))/(4\pi^2d^2)$, while the remainder $O_\epsilon(M)$ is negligible relative to $M^2/m$. Let $\epsilon\downarrow0$ and bracket $b$ around $1/\pi^2$.
+In (iii) try $m=\lfloor fM\rfloor$ for $0<f<1$. The first unseen weight is bounded, and
+\[
+ \frac\tau M U\to 2\int_{f/2}^{1/2}\frac{dx}{4\sin^2(\pi x)}
+ =\frac1{2\pi}\cot(\pi f/2).
+\]
+The right side multiplied by $\tau/M$ tends to $A$. For $A>0$ bracket the unique solution. For $A=0$ every fixed $f<1$ eventually fails while full observation is feasible, so the limit is one. Completing a partially observed conjugate pair costs at most one index.
+\end{proof}
+In (ii), fixed $g$ and $M=o(\tau)$ give a count proportional to $M^2/\tau$. For $\tau=M$ and $\eta=g=1$, the limit fraction in (iii) is $(2/\pi)\arctan(1/(4\pi))$. Fixed reference precision with $\tau=o(M)$ requires almost all indices.
+\begin{corollary}[Direct centered-signal reconstruction error]\label{thm:stable}
+For cyclic difference weights, use $y_j-y_0$ on $S$ and zero on other nonzero frequencies in the inverse formula \eqref{eq:recon}, obtaining $\widehat v$. For the original centered cumulative signal $v$,
+\[
+ M\|\widehat v-v\|^2=H_S+\sum_{j\in S}w_j|\varepsilon_j-\varepsilon_0|^2\le H_S+\Gamma N_q,
+\quad |\sqrt{\widetilde L_S}-\sqrt{L_S}|\le\sqrt{\Gamma N_q}.
+\]
+Here $\Gamma$ is the noise gain in Theorem \ref{thm:noisegain}, or zero for empty $S$. Consequently,
+\[
+ M\|\widehat v-v\|^2\le\lambda\widetilde L_S+CE_\eta+(D+\Gamma)N_q.
+\]
+\end{corollary}
+\begin{proof}
+Orthogonality of disjoint observed and unseen Fourier components and Parseval give the identity. The reverse triangle inequality for the weighted vectors gives the second estimate. Apply \eqref{eq:universal}. The separate gains are sharp for their own objectives; their sum is not asserted to be jointly sharp for this reconstruction error.
+\end{proof}
+\begin{proposition}[Exact recovery under independent disk bounds]
+If $B_0=b$ is exact, every $B_j$ satisfies $|B_j-y_j|\le d_j$, and there is no additional coupled energy constraint, the exact endpoints of $p(B)$ are
+\[
+ \sum_jw_j(|y_j-b|-d_j)_+^2,\qquad \sum_jw_j(|y_j-b|+d_j)^2.
+\]
+\end{proposition}
+\begin{proof}
+The displayed distances are attained on each disk. The product of disks permits simultaneous attainment. With additional coupled budgets the endpoints need not be attained; one must instead use the joint recovery results.
+\end{proof}
+\section{Optimal design of linear mixed observations}\label{sec:mixed}
+We extend selection of prescribed coordinates to the design of arbitrary fixed linear measurements. In a finite-dimensional real or complex Hilbert space let $D_0$ be the positive definite input-energy matrix and put $z=D_0^{1/2}B$ for the original signal $B$. Let $T$ be the target operator in these coordinates and write $K_T=T^*T$. The data are $y^{\rm obs}=Az+e$. The information and cost model is
+\begin{equation}\label{eq:mx:model}
+ \|z\|^2\le E,\quad \|e\|^2\le\delta^2,\quad
+ \operatorname{rank}A\le m,\quad \tr(A^*A)\le Q.
+\end{equation}
+Fix $E,Q,\delta>0$ first. Cost is the sum of squared measurement-row norms in whitened input coordinates; no identification with physical equipment cost is assumed. The target is recovery of $Tz$ itself. Write $\lambda_1\ge\cdots\ge\lambda_d\ge0$ for the eigenvalues of $K_T$, with $\lambda_{d+1}=0$. Here $d$ denotes the input dimension.
+\[
+ \mathcal R(A)=\inf_{\mathcal D}\sup_{\|z\|^2\le E,\ \|e\|\le\delta}
+       \|Tz-\mathcal D(Az+e)\|.
+\]
+The infimum is over all deterministic decoders. The measurement $A$ is fixed before acquisition; adaptive observation is a different model.
+\begin{proposition}[Information economy by null-space removal]\label{prop:mx:quotient}
+Let $P$ be the orthogonal projection onto $(\ker T)^\perp$. Replacing $A$ by $AP$ cannot increase rank, squared-norm cost, or the optimal worst-case recovery error. Thus an optimal mixed design need not observe directions annihilated by the target.
+\end{proposition}
+\begin{proof}
+We have $TP=T$, $\|Pz\|\le\|z\|$ and $\tr(PA^*AP)\le\tr(A^*A)$. Apply any decoder for $A$ unchanged to $APz+e$. This is its use on admissible input $Pz$ and the same error, with target $TPz=Tz$. Taking the worst-case bound and then the infimum over decoders proves the claim.
+\end{proof}
+This turns the observation quotient into a concrete measurement-economy statement. The following fixed-observation recovery principle belongs to the known theory of two centered hyperellipsoids and exact S-procedures \cite{foucart}. We give the finite-dimensional derivation needed for channel design.
+The work of Plaskota and Siedlecki\cite{PS2023} on noisy information cost and worst-case tractability is closely related. In contrast to their formulation with individual evaluation precisions and cost functions, we specify fixed nonadaptive linear measurements, a joint Euclidean noise bound, and simultaneous rank and trace constraints in whitened coordinates. We obtain an exact finite-dimensional value in this particular model, without claiming to settle the broader tractability problem.
+\begin{lemma}[Exact worst-case error for fixed observation]\label{lem:mx:fixed}
+Put $G=A^*A$. The least worst-case squared error over all decoders, linear or nonlinear, equals both of the following quantities:
+\begin{align}
+ \mathcal R(A)^2&=\sup_{\|z\|^2\le E,\ \|Az\|^2\le\delta^2}z^*K_Tz,\label{eq:mx:radius}\\
+ &=\min_{\alpha,\beta\ge0}\{\alpha E+\beta\delta^2:
+ K_T\preceq\alpha I+\beta G\}.\label{eq:mx:dual}
+\end{align}
+At an optimal pair $\alpha,\beta$ an optimal linear decoder is
+\begin{equation}\label{eq:mx:decoder}
+ \widehat t(y^{\rm obs})=T(\alpha I+\beta G)^\dagger\beta A^* y^{\rm obs}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At data zero the two states $z,-z$ can both occur, using errors $-Az,Az$. By the triangle inequality any decoder has error at least $\|Tz\|$ for one of them. This proves the lower bound in \eqref{eq:mx:radius}. In that maximization relax $zz^*$ to $X\succeq0$ with $\tr X\le E$ and $\tr(GX)\le\delta^2$. The feasible set is compact and a linear objective has an extreme optimizer. For an extreme point of rank $r\ge2$, the real symmetric dimension $r(r+1)/2$ or complex Hermitian dimension $r^2$ exceeds the two constraints. A nonzero symmetric or Hermitian perturbation preserving both traces contradicts extremality. Thus a rank-one or rank-zero optimizer exists and the relaxation is exact. Since $E,\delta>0$, a sufficiently small positive multiple of the identity is strictly feasible. SDP strong duality \cite{BV} yields \eqref{eq:mx:dual} and attainment.
+Set $H=\alpha I+\beta G$ and $\widehat z=H^\dagger\beta A^*y^{\rm obs}$. The normal equation holds, also when $\alpha=0$, $\beta>0$, because $\operatorname{ran}A^*=\operatorname{ran}G$. The case $\alpha=\beta=0$ has $T=0$ and is trivial. Completing the square gives
+\[
+ \|T(z-\widehat z)\|^2\le(z-\widehat z)^*H(z-\widehat z)
+ \le\alpha\|z\|^2+\beta\|Az-y^{\rm obs}\|^2
+ \le\alpha E+\beta\delta^2.
+\]
+The middle inequality drops the nonnegative minimum of the quadratic objective. This upper bound equals the previous lower bound, completing the proof.
+\end{proof}
+\begin{theorem}[Optimal mixed channels and precision threshold law]\label{thm:mx:design}
+For $0\le m\le d$, the optimum squared error over all linear observations satisfying \eqref{eq:mx:model} and all decoders is
+\begin{equation}\label{eq:mx:design}
+ \boxed{\mathcal R_m^2=\min_{a\ge\lambda_{m+1}}
+ \left\{Ea+\frac{\delta^2}{Q}\sum_{i=1}^d(\lambda_i-a)_+\right\}.}
+\end{equation}
+Specifically, one may take $t=EQ/\delta^2$, $\ell=\min\{m,\lfloor t\rfloor\}$ and $a_*=\lambda_{\ell+1}$, obtaining
+\begin{equation}\label{eq:mx:value}
+ \mathcal R_m^2=Ea_*+\frac{\delta^2}{Q}\sum_{i\le\ell}(\lambda_i-a_*).
+\end{equation}
+When $s_*:=\sum_i(\lambda_i-a_*)_+>0$, an optimal design observes orthonormal eigenvectors $v_i$ of $K_T$ with precisions
+\begin{equation}\label{eq:mx:allocation}
+ \boxed{q_i=\frac{Q(\lambda_i-a_*)_+}{s_*},\qquad
+ (Az)_i=\sqrt{q_i}\,v_i^*z\quad(q_i>0).}
+\end{equation}
+If $s_*=0$, no observation and the zero decoder are optimal. Tied eigenvalues can leave fewer than $\ell$ positive-precision channels; uniqueness is not asserted.
+\end{theorem}
+\begin{proof}
+Write $a=\alpha$ in the fixed-design dual. If $a<\lambda_{m+1}$, a nonzero vector in the span of the first $m+1$ eigenvectors lies in $\ker A$. Testing the matrix inequality on it is a contradiction; hence $a\ge\lambda_{m+1}$ is necessary. Let $P_a$ project onto the eigenspaces with $\lambda_i>a$. Taking the trace of the compressed inequality gives
+\[
+ s(a)=\sum_i(\lambda_i-a)_+\le\beta\tr(P_aG)\le\beta Q.
+\]
+This gives the claimed lower bound for every observation. Conversely, for $s(a)>0$ set
+\[
+ G=\frac Q{s(a)}(K_T-aI)_+,\qquad \beta=s(a)/Q.
+\]
+This matrix has rank at most $m$, trace $Q$, and $K_T\preceq aI+\beta G$. Realizing its spectral factors as measurement rows attains the lower bound. If $s(a)=0$, use $G=0$ and $\beta=0$. Finally, the objective is convex piecewise linear, with slope $E-(\delta^2/Q)\#\{i:\lambda_i>a\}$ away from eigenvalues. Comparing signs with the lower constraint yields $a_*=\lambda_{\ell+1}$. Integral $t$ can give a flat interval; the indicated endpoint is still optimal.
+\end{proof}
+This optimizes rank and cost jointly across the admissible measurements, not just regularization for a fixed measurement. With $\alpha=a_*$ and $\beta=s_*/Q$, the decoder uses a scalar shrinkage $\beta\sqrt{q_i}/(a_*+\beta q_i)$ on active coordinates. For $Q=0$ the radius squared is $E\lambda_1$, and for $E=0$ it is zero. Exact measurements ($\delta=0$, $Q>0$) give $E\lambda_{m+1}$ via projection onto the leading $m$ directions, with the reverse inequality from the same null-space dimension argument.
+\begin{corollary}[Exact minimum cost for a target error]\label{cor:mx:inverse}
+For a desired squared error $E\lambda_{m+1}<R<E\lambda_1$, the minimum cost is
+\begin{equation}\label{eq:mx:inverse}
+ Q_{\min}(R,m)=\delta^2\min_{\substack{a\in\{\lambda_{m+1},\lambda_1,\ldots,\lambda_d\}\\\lambda_{m+1}\le a<R/E}}
+ \frac{\sum_i(\lambda_i-a)_+}{R-Ea}.
+\end{equation}
+Zero cost suffices for $R\ge E\lambda_1$, whereas $R\le E\lambda_{m+1}<E\lambda_1$ is unattainable at finite cost with positive noise.
+\end{corollary}
+\begin{proof}
+For a candidate in Theorem \ref{thm:mx:design}, solve the inequality for $Q$ with $R-Ea>0$. Between successive eigenvalues the numerator and denominator are affine, so the derivative has constant sign. At the excluded upper endpoint $a\uparrow R/E$ the numerator remains positive and the ratio diverges. Hence a finite candidate endpoint attains the minimum. The other cases follow directly from the radius formula.
+\end{proof}
+
+\section{Spectral observation and scale laws for boundary-coupled Fourier data}\label{sec:mx:fourier}
+Fix a length $M\ge2$ cumulative sum $y_r=s+\sum_{t=0}^r a_t$ and the unnormalized DFT $B_j=\sum_r a_r e^{-2\pi ijr/M}$. Retaining the boundary defect of cyclic differencing, with mean $c=M^{-1}\sum_r y_r$, gives
+\begin{equation}\label{eq:mx:p}
+ p(B)=\sum_{j=1}^{M-1}w_j|B_j-B_0|^2=M\sum_{r=0}^{M-1}|y_r-c|^2,
+ \qquad w_j=(4\sin^2(\pi j/M))^{-1}.
+\end{equation}
+This is the identity of Theorem \ref{thm:boundary}. Now allow general positive weights $w_j$ and $D_\eta=\operatorname{diag}(\eta,1,\ldots,1)$, $\eta>0$. In coordinates $z=D_\eta^{1/2}B$, use target $Tz=(\sqrt{w_j}(B_j-B_0))_{j=1}^{M-1}$.
+\begin{proposition}[Spectrum of the weighted boundary coupling]\label{prop:mx:spectrum}
+The null space is $\operatorname{span}(\sqrt\eta,1,\ldots,1)$, and the nonzero eigenvalues of $T^*T$ are those of
+\begin{equation}\label{eq:mx:rankone}
+ TT^*=W+\eta^{-1}vv^*,\qquad W=\operatorname{diag}(w_j),\quad v_j=\sqrt{w_j}.
+\end{equation}
+For distinct weights $u_1>\cdots>u_b>0$ of multiplicities $d_i$, each $u_i$ contributes $d_i-1$ eigenvalues. The remaining $b$ eigenvalues solve
+\begin{equation}\label{eq:mx:secular}
+ 1=\eta^{-1}\sum_{i=1}^b\frac{d_i u_i}{\lambda-u_i}.
+\end{equation}
+There is one root above $u_1$ and one in each gap between distinct successive weights.
+\end{proposition}
+\begin{proof}
+The rows of the target are $\sqrt{w_j}(e_j-\eta^{-1/2}e_0)^*$, yielding the product and null space directly. Split each equal-weight block into its zero-sum part and constant part. On the block-constant subspace the determinant lemma gives \eqref{eq:mx:secular}. The right side is strictly decreasing between poles, with endpoint limits giving exactly the stated roots. Below the smallest weight it is negative.
+\end{proof}
+In particular, for $\eta=1$ and cyclic weights the boundary coupling corresponds exactly to the classical sine and cosine eigenbases of nonperiodic path differences \cite{strangDCT}. We derive the correspondence below.
+\begin{theorem}[Optimal path modes and exact noiseless count]\label{thm:mx:path}
+For $\eta=1$ and cyclic weights $w_j=(4\sin^2(\pi j/M))^{-1}$, the $M-1$ positive eigenvalues of $T^*T$ are
+\begin{equation}\label{eq:mx:pathspec}
+ \lambda_k=\frac{1}{4\sin^2(\pi k/(2M))},\quad 1\le k<M,
+ \qquad \sum_{k=1}^{M-1}\lambda_k=\frac{M^2-1}{6}.
+\end{equation}
+In time coordinates $x=\sqrt M(a_0,\ldots,a_{M-1})^T$, the input modes are
+\begin{equation}\label{eq:mx:sine}
+ u_k(0)=0,\qquad u_k(r)=\sqrt{2/M}\sin(\pi kr/M),\quad 1\le r<M.
+\end{equation}
+The corresponding output modes of $\sqrt M(y-c\mathbf1)$ are $c_k(r)=\sqrt{2/M}\cos(\pi k(r+1/2)/M)$ with coefficient $-\sqrt{\lambda_k}\langle u_k,x\rangle$. For $0\le m\le M-1$ and any rank-$m$ orthogonal target projection $\Pi$, let $L=\|\Pi Tz\|^2$, $H=\|(I-\Pi)Tz\|^2$. At fixed $\lambda\ge0$, the least possible coefficient in $H\le\lambda L+C\|z\|^2$ for all inputs is exactly $\lambda_{m+1}$. Thus the least mixed count at target coefficient $\tau\ge0$ is
+\begin{equation}\label{eq:mx:noiselesscount}
+ m_{\rm mix}(\tau)=\#\{k:1\le k<M,\ \lambda_k>\tau\}.
+\end{equation}
+If $\tau\to\infty$ and $\tau=o(M^2)$, then $m_{\rm mix}(\tau)\sim M/(\pi\sqrt\tau)$.
+\end{theorem}
+\begin{proof}
+Let $D$ be the nonperiodic path difference $Dv=(v_r-v_{r-1})_{r=1}^{M-1}$. The centered output $v=\sqrt M(y-c\mathbf1)$ is the unique mean-zero solution of $Dv=x_{1:M-1}$; hence $v=D^\dagger x_{1:M-1}$. The matrix $DD^*$ has diagonal 2 and adjacent entries $-1$. Substitution of zero-boundary sine vectors gives eigenvalues $4\sin^2(\pi k/(2M))$. Distinct eigenvalues and the sine-square sum $M/2$ give orthonormality. Applying $D$ to a cosine mode gives the corresponding sine mode times $-2\sin(\pi k/(2M))$, determining the output coefficient. The unitary DFT $F$ satisfies $B=Fx$; the target norm in \eqref{eq:mx:p} equals the squared norm of this path integral and hence has the same eigenvalues.
+The inverse has entries $(DD^*)^{-1}_{ij}=\min(i,j)(M-\max(i,j))/M$ for $1\le i,j<M$. Each column is piecewise linear, vanishing at both endpoints, with a unit downward slope jump at $i=j$; multiplication by the tridiagonal matrix verifies the formula. The diagonal sum $\sum_i i(M-i)/M=(M^2-1)/6$ gives the trace.
+For the lower bound on $C$, find a nonzero null vector of $\Pi T$ within the leading $m+1$ input eigenvectors. It has $L=0$ and $H\ge\lambda_{m+1}\|z\|^2$. Projection onto the leading output singular vectors yields $H\le\lambda_{m+1}\|z\|^2$ for every input and attains the bound. At $m=M-1$ the target is fully observed and $C=0$. The count and limit follow by solving the eigenvalue inequality.
+\end{proof}
+The basis is the classical DCT and DST. In the boundary-coupled model, target-projection optimality in Theorem \ref{thm:mx:path} combines with the noise-cost law of Theorem \ref{thm:mx:design}. The coordinate-selection coefficient in Theorem \ref{thm:asymp} at $\lambda=\pi^2/2$ is $0.392999946\ldots$; the mixed coefficient is $1/\pi=0.318309886\ldots$. For the same noiseless comparison coefficient this reduces the asymptotic target-component count by about 19.0 percent, but mixed measurements constitute a different acquisition model and we do not equate reference or raw-data access costs.
+\begin{example}[Strict gain from one mixed channel]
+In the complex Fourier-coordinate model with $M=4$, $\eta=1$, the weights are $w=(1/2,1/4,1/2)$. With $E=1$, $Q=4$, $\delta^2=1$ and $m=1$, Theorem \ref{thm:mx:design} gives the optimal squared error
+\[
+ \mathcal R_1^2=\frac{5+\sqrt2}{8}=0.8017766\ldots .
+\]
+For any single coordinate difference $B_j-B_0$, the following zero-data witnesses work at every precision. Normalize $(-2,-2,1,3)$ for $j=1$, $(-2,3,1,-2)$ for $j=3$, and $(-1,1,-1,1)$ for $j=2$ to unit norm. Their energies are respectively $59/72$, $59/72$, and 1. Even exact observation of one coordinate difference therefore has worst squared error at least $59/72>(5+\sqrt2)/8$. This is a strict comparison under the same prior and channel count in the complex model, not a comparison counting one complex coordinate as one real channel.
+\end{example}
+\begin{corollary}[Transition between channel count and precision]\label{cor:mx:scales}
+For sequences with $M\to\infty$, $t=EQ/\delta^2\to\infty$, $m\to\infty$ and $m\le M-1$, the following laws hold. In the first case additionally assume $m=o(M)$.
+\begin{equation}\label{eq:mx:scales}
+ \mathcal R_m^2\sim
+ \begin{cases}
+ EM^2/(\pi^2m^2), & m/\sqrt t\to0,\\
+ (EM^2/t)(1/(\pi^2b^2)+1/6), & m/\sqrt t\to b\in(0,\infty),\quad m=o(M),\\
+ EM^2/(6t), & m/\sqrt t\to\infty.
+ \end{cases}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Here $\ell=\min(m,\lfloor t\rfloor)$ and $\lambda_M=0$. The exact formula is $\mathcal R_m^2/E=(1-\ell/t)\lambda_{\ell+1}+t^{-1}\sum_{k\le\ell}\lambda_k$. In all cases $\ell\to\infty$. Since $\sin(\pi k/(2M))\ge k/M$, we have $\lambda_k\le M^2/(4k^2)$. The trace and tail bound $O(M^2/\ell)$ give the partial sum $M^2(1/6+o(1))$. In the first two cases $\ell=m=o(M)$, so $\lambda_{m+1}\sim M^2/(\pi^2m^2)$ and $m/t\to0$. In the last case $\ell/\sqrt t\to\infty$, and $0\le(1-\ell/t)\lambda_{\ell+1}=o(M^2/t)$, proving the law.
+\end{proof}
+Increasing the number of channels alone cannot eliminate the precision-limited error. Once $m\gg\sqrt t$, the cost term determines the leading behavior. This is an optimal-recovery law for a different objective from the shared-reference-noise transition of coordinate selection.
+
+\section{Real and complex energy recovery in spectral observations}\label{sec:mx:energy}
+Data-conditioned energy extrema differ from the global recovery radius. We now use actual data with joint budgets in the spectral design. Let $z_i$ be input coefficients in an eigenbasis, $q_i\ge0$, and let $d_i$ be data only for positive $q_i$, setting $d_i=0$ on unobserved zero-precision coordinates.
+\begin{theorem}[Exact real and complex joint-budget recovery in eigenmodes]\label{thm:mx:interval}
+Assume that the constraints $\sum_i|z_i|^2\le E$, $\sum_i|\sqrt{q_i}z_i-d_i|^2\le\delta^2$ are feasible. The attainable energies $p=\sum_i\lambda_i|z_i|^2$ are exactly the image of a linear objective on the following convex feasible set:
+\begin{equation}\label{eq:mx:energyset}
+ x_i\ge0,\quad\sum_i x_i\le E,\quad
+ \sum_i(\sqrt{q_i x_i}-|d_i|)^2\le\delta^2,
+ \qquad p=\sum_i\lambda_i x_i.
+\end{equation}
+Consequently the real and complex extrema coincide when the eigenbasis and data are real. For $\sigma=\pm1$, the maximum of $\sigma p$ equals the following exact two-real-parameter dual infimum:
+\begin{equation}\label{eq:mx:energydual}
+ \inf_{\alpha,\beta\ge0}
+ \left\{\alpha E+\beta(\delta^2-\|d\|^2)+
+ \sum_i\frac{\beta^2 q_i|d_i|^2}{\alpha+\beta q_i-\sigma\lambda_i}\right\}.
+\end{equation}
+A negative denominator gives value $+\infty$; a zero denominator contributes zero only when its numerator vanishes and otherwise gives $+\infty$. These conventions include zero budgets and singular boundaries.
+\end{theorem}
+\begin{proof}
+For fixed $x_i=|z_i|^2$, mismatch is minimized by aligning the phase of $z_i$ with $d_i$, or choosing arbitrary phase when $d_i=0$. This follows from the reverse triangle inequality, and real data permit equality by a sign choice alone. Thus \eqref{eq:mx:energyset} is necessary and sufficient. Each cost is $q_i x_i+|d_i|^2-2\sqrt{q_i}|d_i|\sqrt{x_i}$ and hence convex. The feasible set is compact and convex, so its energy image is a closed interval.
+Attach multipliers $\alpha,\beta\ge0$ to the two budgets and set $x_i=s_i^2$, $s_i\ge0$ when taking each Lagrangian supremum. The quadratic is $-(\alpha+\beta q_i-\sigma\lambda_i)s_i^2+2\beta\sqrt{q_i}|d_i|s_i$; completing the square yields \eqref{eq:mx:energydual}. Slater's condition gives exactness at strict feasibility. For general feasible budgets increase both by $\epsilon>0$; a small positive perturbation of every $x_i$ yields a strict feasible point. By compactness and continuity the relaxed extrema converge to the original extrema as $\epsilon\downarrow0$. The original dual infimum is no smaller than the original optimum by weak duality, and no larger than each enlarged dual optimum. This proves equality.
+\end{proof}
+For the earlier joint budgets in raw Fourier coordinates, self-conjugate components could produce a strict gap of complex relaxation. This theorem removes that gap in the new spectral acquisition model through separability. It is not a claim of exactness for all original nondiagonal measurements. The midpoint of the attainable energy interval minimizes worst absolute error and its half-width is the exact error. Alternatively the global linear-target radius $\mathcal R_m$ yields
+\[
+ (\|\widehat t\|-\mathcal R_m)_+^2\le p\le(\|\widehat t\|+\mathcal R_m)^2,
+\]
+an immediate certificate, without claiming that this latter interval is data-wise sharp.
+
+\section{Joining multiple intervals in one Fourier energy}
+Let $A(t)$ be a right-continuous real step function jumping only at integers and $e(t)=A(t)-t$. For integers $a,M$ with $M\ge2$, take $y_r=e(a+r)$ and $a_r=A(a+r)-A(a+r-1)-1$. Set $d_I=M^{-1}\int_I e(t)dt$.
+\begin{theorem}[Exact equivalence of a long block and its subblocks]\label{thm:join}
+On $I=[a,a+M]$ and for any partition into consecutive integer-ended subintervals $I_i$ of lengths $M_i\ge2$,
+\begin{align}
+ V_I:=\int_I|e(t)-d_I|^2dt&=\frac{\mathcal P_M}{M}+\frac M{12},\label{eq:long}\\
+ \frac{\mathcal P_M}{M}&=\sum_i\left(\frac{\mathcal P_{M_i}}{M_i}+M_i|d_{I_i}-d_I|^2\right).\label{eq:join}
+\end{align}
+Each $\mathcal P_{M_i}$ is computed by its own boundary-corrected DFT.
+\end{theorem}
+\begin{proof}
+On each unit cell, $e(a+r+u)=y_r-u$ for $0\le u<1$, hence $d_I=c-1/2$. Use $\int_0^1(u-1/2)du=0$ and $\int_0^1(u-1/2)^2du=1/12$ in the squared integral. Theorem \ref{thm:boundary} yields \eqref{eq:long}. The cross term of centered error and mean difference vanishes on each block, so
+\[
+ V_I=\sum_i\{V_{I_i}+M_i|d_{I_i}-d_I|^2\}.
+\]
+Apply \eqref{eq:long} to all blocks and cancel $\sum_i M_i=M$.
+\end{proof}
+For dyadic $Y=2^m\ge8$, choose $I_Y=[Y/4,4Y]$, $M=15Y/4$, and four consecutive blocks of lengths $Y/4,Y/2,Y,2Y$. Identity \eqref{eq:join} absorbs their mean mismatch exactly into one long DFT. It does not assume the mismatches vanish. For arbitrary signals, small within-block energies alone do not control these mismatches.
+
+\section{Transfer to smoothed arithmetic sums and critical criteria}
+Let $\Lambda$ be the von Mangoldt function and put $\psi(t)=\sum_{n\le t}\Lambda(n)$, $\vartheta(t)=\sum_{p\le t}\log p$. Write $V_Y^\psi,V_Y^\vartheta$ for their respective centered energies on the long interval. Fix the following kernel and actual sums:
+\begin{equation}\label{eq:kernel}
+\begin{aligned}
+ w(u)&=\begin{cases}8u-2&1/4\le u\le1/2,\\5-6u&1/2\le u\le1,\\u-2&1\le u\le2,\\0&\text{otherwise},\end{cases}\\
+ S(X)&=\sum_n\Lambda(n)w(n/X),\quad P(X)=\sum_p(\log p)w(p/X).
+\end{aligned}
+\end{equation}
+Write $J_Y(F)=\int_Y^{2Y}(F(X))_+dX$, $(v)_+=\max(v,0)$, and $\mathcal E_Y=\int_Y^{2Y}X^2|S(X)|^2dX$. Direct integration gives $\int w=0$, $\int w'=0$, $\int|w'|^2=35$.
+\begin{theorem}[Explicit direct transfer]\label{thm:transfer}
+For every dyadic $Y\ge8$ and both signs,
+\begin{align}
+ J_Y(\pm S)&\le c_w\sqrt{Y V_Y^\psi},\qquad
+ J_Y(\pm P)\le c_w\sqrt{Y V_Y^\vartheta},\label{eq:transfer}\\
+ \mathcal E_Y&\le\frac{105}{2}Y^2 V_Y^\psi,\qquad c_w=2(\sqrt2-1)\sqrt{35}.
+ \label{eq:quadtransfer}
+\end{align}
+\end{theorem}
+\begin{proof}
+Stieltjes integration by parts, the zero endpoint values and $\int w=0$ give, for every constant $d$,
+\[
+ S(X)=-\int_{1/4}^2(\psi(Xu)-Xu-d)w'(u)du.
+\]
+Take $d=d_{I_Y}$. For $X\in[Y,2Y]$, $[X/4,2X]\subset I_Y$. Cauchy--Schwarz and $t=Xu$ give
+\[
+ |S(X)|^2\le35\int_{1/4}^2|\psi(Xu)-Xu-d|^2du\le35 V_Y^\psi/X.
+\]
+Integrating $X^{-1/2}$ yields \eqref{eq:transfer}, and integrating $35V_Y^\psi X$ yields \eqref{eq:quadtransfer}. The argument for $P$ uses $\vartheta$.
+\end{proof}
+The coefficient $c_w=4.901040964\ldots$ improves the absolute-integral transfer coefficient $2+4\sqrt2=7.656854249\ldots$ obtained from $\int|w'|u^{-1/2}du$. It is not asserted to be the exact operator norm. Using $\psi$ directly also avoids a separate prime-power correction in this transfer.
+\begin{lemma}[Elementary arithmetic budgets]\label{lem:budget}
+For $t\ge1$, $0\le\psi(t)-\vartheta(t)\le12\sqrt t$. For dyadic $Y\ge8$ the long-block input energy $E_1$ for either function satisfies
+\begin{equation}\label{eq:budget}
+ \frac{E_1}{M}\le M+8(\log2)Y\log(4Y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every prime power $p^j\in(n,2n]$ contributes to the logarithm of the central binomial coefficient, and the other differences are nonnegative. Thus $\psi(2n)-\psi(n)\le2n\log2$. Dyadic summation gives $\psi(2^k)\le2(2^k-1)\log2$, and monotonicity gives $\psi(t)\le4t\log2$. For $t\ge4$,
+\[
+ \psi(t)-\vartheta(t)=\sum_{j\ge2}\vartheta(t^{1/j})
+ \le4\log2\sqrt t+4t^{1/3}\log t
+ \le(4\log2+24/e)\sqrt t<12\sqrt t.
+\]
+The difference is zero below four. Write the increments on the long block as $l_r\ge0$. Then $a_r=l_r-1$ and $l_r^2\le\log(4Y)l_r$. Parseval gives $E_1/M=\sum_r(l_r-1)^2\le M+\log(4Y)\psi(4Y)$; the dyadic bound gives \eqref{eq:budget}.
+\end{proof}
+Orthogonal projection off constants yields $|\sqrt{V_Y^\psi}-\sqrt{V_Y^\vartheta}|\le\norm{\psi-\vartheta}_{L^2(I_Y)}=O(Y)$. The two centered energies thus have the same critical order.
+\begin{lemma}[Mellin poles and one-sided integral criterion]\label{lem:mellin}
+For fixed $\alpha\in[1/2,1]$, the assertion that all nontrivial zeta zeros satisfy $\Rea\rho\le\alpha$ is equivalent to $J_Y(\pm S)=O(Y^{1+\alpha}\log^A(2Y))$ for either sign, all sufficiently large dyadic $Y$, and fixed $A\ge0$. Moreover, writing $\Theta=\sup_\rho\Rea\rho$,
+\begin{align}
+ \limsup_{m\to\infty}\frac{\log(1+J_{2^m}(\pm S))}{m\log2}&=1+\Theta,\label{eq:growJ}\\
+ \limsup_{m\to\infty}\frac{\log(1+\mathcal E_{2^m})}{m\log2}&=3+2\Theta.\label{eq:growE}
+\end{align}
+\end{lemma}
+\begin{proof}
+Integrating the three pieces gives the entire function
+\begin{equation}\label{eq:mellin}
+ W(s)=\int w(u)u^{s-1}du=-\frac{(2^s-2)(2^{s+1}-1)(2^s-1)}{2^{2s}s(s+1)}.
+\end{equation}
+The displayed singularities are removable, $W(1)=0$, and $W$ is nonvanishing on $0<\Rea s<1$. The absolutely convergent logarithmic derivative of the Euler product and $u=n/X$ give, for $\Rea s>1$,
+\[
+ \int_1^\infty S(X)X^{-s-1}dX=-W(s)\frac{\zeta'(s)}{\zeta(s)}.
+\]
+Here $\Lambda(1)=0$, and for $n\ge2$ the entire kernel support lies inside the substituted range. Use classical continuation, functional equation, and zero count $O(T\log(2+T))$ \cite{titchmarsh}. The alternating zeta series is positive on real $0<s<1$, so $\zeta(s)\ne0$ there. The right side is regular on the positive real axis and has a nonzero residue at every zero in the open critical strip.
+The following forward argument applies for every $\alpha>0$. Under the one-sided bound, the corresponding nonnegative Mellin part converges locally uniformly and absolutely for $\Rea s>\alpha$. The opposite part converges initially for $\Rea s>1$. If its abscissa were $b>\alpha$, a nonnegative Mellin integral must have a real singularity at $b$. Indeed, analytic continuation near $b$ would permit a Taylor expansion from a sufficiently close $s_0>b$ to a point left of $b$. The sign-adjusted derivatives are nonnegative integral moments; Tonelli then forces convergence at that point, a contradiction. But the difference of the two Mellin parts is the displayed meromorphic function and is regular at real $b$. Hence $b\le\alpha$, their difference is holomorphic for $\Rea s>\alpha$, and nonzero residues exclude all zeros there.
+For the reverse direction use the smoothed explicit formula for this same kernel. For $X\ge16$,
+\begin{equation}\label{eq:explicit}
+ S(X)=-\sum_\rho W(\rho)X^\rho-\sum_{k\ge1}W(-2k)X^{-2k}.
+\end{equation}
+Specifically, put $\Psi_1(x)=\sum_{n\le x}\Lambda(n)(x-n)$. For $c>1$,
+\[
+\Psi_1(x)=-\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}
+ \frac{\zeta'(s)}{\zeta(s)}\frac{x^{s+1}}{s(s+1)}\,ds.
+\]
+Quadratic decay of the Perron kernel permits the initial interchange absolutely. On horizontal heights separated from zero ordinates by $\gg1/\log T$, use the classical logarithmic-derivative bound $O(\log^2 T)$. On the left odd line $\Rea s=-2K-1$, the functional equation and Stirling bounds give $O(x^{-2K}\log(K+2)/(K+1))$ for the integral. Summing residues for $x>1$ gives
+\begin{align*}
+\Psi_1(x)={}&\frac{x^2}{2}-\sum_\rho\frac{x^{\rho+1}}{\rho(\rho+1)}-x\log(2\pi)
+ +\frac{\zeta'(-1)}{\zeta(-1)}\\
+ &-\sum_{k\ge1}\frac{x^{1-2k}}{(-2k)(1-2k)}.
+\end{align*}
+Substitute the four kernel endpoints into
+\[
+ S(X)=X^{-1}\{8\Psi_1(X/4)-14\Psi_1(X/2)+7\Psi_1(X)-\Psi_1(2X)\}.
+\]
+The main, linear and constant terms cancel, giving \eqref{eq:explicit}. The zero sum converges absolutely by $W(\rho)=O((1+|\Im\rho|)^{-2})$ and the zero count. The trivial-zero part is $O(X^{-2})$. Hence $|S(X)|\ll X^\Theta$, proving the reverse implication and the upper bound in \eqref{eq:growJ}. A smaller growth exponent permits the one-sided criterion with $\alpha<\Theta$, a contradiction. At $\Theta=1/2$ the same argument with $0<\alpha<1/2$ contradicts existence and symmetry of nontrivial zeros.
+Finally, \eqref{eq:explicit} yields $\mathcal E_Y=O(Y^{3+2\Theta})$. Cauchy--Schwarz gives $J_Y(\pm S)\le Y^{-1/2}\sqrt{\mathcal E_Y}$. Together with the lower exponent in \eqref{eq:growJ}, this proves \eqref{eq:growE}.
+\end{proof}
+
+\section{Sparse Fourier zero criteria}
+Use Theorems \ref{thm:optimal} and \ref{thm:asymp} with $\eta=1$ and fixed $\lambda>0$. On each dyadic $Y\ge8$, use the long-block DFT of length $M=15Y/4$. For any fixed $A\ge0$, set
+\begin{equation}\label{eq:tau}
+ \tau_Y=Y(\log(4Y))^{A-1}.
+\end{equation}
+Choose $S_Y$ as a smallest observation set meeting this threshold, and let $L_Y^\psi,L_Y^\vartheta$ be the observed weighted energies for the two actual arithmetic inputs.
+\begin{theorem}[Sparse observation with logarithmic allowance and RH]\label{thm:main}
+The observation count satisfies
+\begin{equation}\label{eq:countmain}
+ |S_Y|\sim\frac{15}{4}\kappa_\lambda\sqrt{Y}\,(\log(4Y))^{(1-A)/2}.
+\end{equation}
+The following are equivalent; the implied constants are uniform over all sufficiently large dyadic $Y$.
+\begin{enumerate}
+\item The Riemann hypothesis.
+\item $L_Y^\psi=O(Y^3(\log(4Y))^A)$.
+\item $L_Y^\vartheta=O(Y^3(\log(4Y))^A)$.
+\item $V_Y^\psi=O(Y^2(\log(4Y))^A)$.
+\item $V_Y^\vartheta=O(Y^2(\log(4Y))^A)$.
+\item $J_Y(S)=O(Y^{3/2})$.
+\item $\mathcal E_Y=O(Y^4)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since $\tau_Y\to\infty$ and $\tau_Y=o(M^2)$, \eqref{eq:asympm} gives \eqref{eq:countmain}. For either arithmetic input, combine \eqref{eq:long}, Theorem \ref{thm:optimal}, and Lemma \ref{lem:budget}:
+\begin{align}
+ V_Y&\le \frac{1+\lambda}{M}L_Y +\tau_Y\bigl(M+8(\log2)Y\log(4Y)\bigr)+M/12\notag\\
+ &=\frac{1+\lambda}{M}L_Y+O(Y^2(\log(4Y))^A).\label{eq:maintransfer}
+\end{align}
+Conversely, $L_Y\le MV_Y$ follows from \eqref{eq:long}. The comparison following Lemma \ref{lem:budget} equates the two centered-energy conditions. Theorem \ref{thm:transfer} gives $J_Y(S)=O(Y^{3/2}(\log(4Y))^{A/2})$, and Lemma \ref{lem:mellin} gives RH. Conversely, sum the classical mean-square bound under RH, $\int_N^{2N}|\psi(t)-t|^2dt=O(N^2)$ \cite{brent}, over the four blocks; the optimal constant centering gives $V_Y^\psi=O(Y^2)$. This establishes all preceding conditions and, by transfer, $J_Y(S)=O(Y^{3/2})$ and $\mathcal E_Y=O(Y^4)$. The remaining implications follow from Lemma \ref{lem:mellin} or Cauchy--Schwarz.
+\end{proof}
+For $\lambda=\pi^2/2$, the leading coefficient $(15/4)\kappa_\lambda=1.473749798\ldots$. The case $A=0$ corresponds to $\asymp\sqrt{Y\log Y}$ indices for a direct log-free energy bound, whereas $A=4$ corresponds to $\asymp\sqrt Y/(\log Y)^{3/2}$ indices with a fourth-power logarithmic allowance. This is the least budget for the stipulated universal comparison, not a claim that actual prime cancellation cannot permit fewer observations.
+
+\begin{theorem}[Noisy sparse arithmetic criterion]\label{thm:noisyRH}
+For the actual long-block prime DFT fix $A\ge0$, $C_Y=Y(\log(4Y))^{A-1}$, $\eta=1$ and fixed $\lambda>0$. Select sets, $D_Y>0$, and positive precisions satisfying \eqref{eq:universal}. Suppose actual errors satisfy $N_q\le\delta_Y^2$ and, for all sufficiently large dyadic $Y$,
+\[
+ (D_Y+\Gamma_Y)\delta_Y^2=O(Y^3(\log(4Y))^A),
+\]
+where $\Gamma_Y$ is the sharp noise gain. Then RH is equivalent to $\widetilde L_{S_Y}=O(Y^3(\log(4Y))^A)$.
+\end{theorem}
+\begin{proof}
+Stability gives $L_S\le2\widetilde L_S+2\Gamma_Y\delta_Y^2$, and the universal inequality gives $H_S\le\lambda\widetilde L_S+C_YE_1+D_Y\delta_Y^2$. Lemma \ref{lem:budget} with $M=15Y/4$ bounds target energy by $O(Y^3(\log(4Y))^A)$. The long-block identity, smoothed transfer and Mellin criterion yield RH. Conversely, the classical mean-square bound under RH gives $L_S=O(Y^3)$; use $\sqrt{\widetilde L_S}\le\sqrt{L_S}+\sqrt{\Gamma_Y}\delta_Y$.
+\end{proof}
+The theorem does not establish the all-scale observation bound for actual primes. That arithmetic input remains necessary; the main optimal-observation theory is independent of its truth.
+\subsection{Arithmetic criteria for mixed observations}
+\begin{corollary}[Critical criterion using mixed observations of a long prime block]\label{cor:mx:prime}
+For dyadic $Y\ge8$, put $M=15Y/4$, fix $A_0\ge0$, and apply \eqref{eq:mx:p} to the actual prime or prime-power cumulative error on $[Y/4,4Y]$. Let $\tau_Y=Y(\log(4Y))^{A_0-1}$ and $m=m_{\rm mix}(\tau_Y)$. With leading-mode energy $L_Y=\sum_{k\le m}\lambda_k|\langle u_k,x\rangle|^2$,
+\begin{equation}\label{eq:mx:primecount}
+ m\sim\frac{15}{4\pi}\sqrt Y(\log(4Y))^{(1-A_0)/2},\qquad
+ \mathrm{RH}\ \Longleftrightarrow\ L_Y=O(Y^3(\log(4Y))^{A_0}).
+\end{equation}
+The big-O statement is over all sufficiently large dyadic $Y$. For noisy data take $E_Y=O(Y^2\log(4Y))$ as a valid bound on actual $\|x\|^2$, impose $\delta_Y^2/Q_Y=O(Y(\log(4Y))^{A_0})$, and use the optimal design and decoder in Theorem \ref{thm:mx:design}. The condition $\|\widehat t_Y\|^2=O(Y^3(\log(4Y))^{A_0})$ is then also equivalent to RH.
+\end{corollary}
+\begin{proof}
+Lemma \ref{lem:budget} proves that the actual increments $a_r=l_r-1$ satisfy $0\le l_r\le\log(4Y)$ and $\sum l_r\le\psi(4Y)\le8Y\log2$. Hence $\|x\|^2=M\sum_r a_r^2\le M(M+8Y\log2\log(4Y))$. Theorem \ref{thm:join} gives the continuous long-block energy $V_Y=p/M+M/12$. Theorem \ref{thm:mx:path} gives $0\le p-L_Y\le\tau_Y\|x\|^2=O(Y^3(\log(4Y))^{A_0})$. The observation-energy condition is equivalent to $V_Y=O(Y^2(\log(4Y))^{A_0})$. The latter follows under RH by the classical mean-square estimate \cite{brent} and a finite partition of the block. The difference $\psi-\vartheta=O(\sqrt{x})$ preserves the critical order of centered energy.
+Conversely, by the comparison following Lemma \ref{lem:budget}, the centered energies for the two arithmetic inputs have the same critical order. Theorem \ref{thm:transfer} for the kernel \eqref{eq:kernel} gives $J_Y(\pm S)=O(Y^{3/2}(\log(4Y))^{A_0/2})$. The Mellin transform \eqref{eq:mellin}, as shown in the proof of Lemma \ref{lem:mellin}, is nonvanishing in the open critical strip and so cannot cancel the zero poles of the logarithmic derivative of zeta. The one-sided integral criterion at $\alpha=1/2$ then yields RH. The asymptotic count follows from \eqref{eq:mx:noiselesscount}.
+In the noisy case $a=\tau_Y$ is admissible in \eqref{eq:mx:design}. The trace bound yields
+\[
+ \mathcal R_m^2\le\tau_Y E_Y+(\delta_Y^2/Q_Y)(M^2-1)/6
+ =O(Y^3(\log(4Y))^{A_0}).
+\]
+The reverse triangle inequality $|\|Tz\|-\|\widehat t_Y\||\le\mathcal R_m$ makes the two squared-norm conditions equivalent.
+\end{proof}
+This criterion applies when prime increments can be observed through the new modes. It asserts neither a reduction in raw-data acquisition time nor an unconditional proof of the requisite arithmetic bound.
+
+\section{Optimal annihilation criterion for individual residual coordinates}\label{sec:mx:residual}
+Stability of an entire state and stability of a particular coordinate are distinct. We can compute the sharp bound for a given coordinate without estimating the global smallest eigenvalue of the analysis matrix. In the final corollary the subscript $T$ denotes a height cutoff, not the target operator used above.
+\begin{theorem}[Exact coordinate-resolved residual bound]\label{thm:mx:local}
+For any finite-dimensional vector $c$, analysis matrix $A$, $G=A^*A$, and target vector $v$, suppose $\|c\|^2\le E$ and $\|Ac\|\le\epsilon$. The sharp bound on $|v^*c|^2$ is
+\begin{equation}\label{eq:mx:local}
+ \boxed{\inf_{t\ge0}(E+t\epsilon^2)\,v^*(I+tG)^{-1}v.}
+\end{equation}
+For positive $E,\epsilon$ the bound holds as written; for $\epsilon=0$ it has the limiting value $E\|P_{\ker A}v\|^2$. The zero-energy case is zero. In particular $v=e_j$ uses a diagonal resolvent rather than the possibly much larger inverse of the global smallest Gram eigenvalue.
+\end{theorem}
+\begin{proof}
+Cauchy--Schwarz in the positive definite form $I+tG$ gives
+\[
+ |v^*c|^2\le(v^*(I+tG)^{-1}v)c^*(I+tG)c
+ \le(E+t\epsilon^2)v^*(I+tG)^{-1}v.
+\]
+For sharpness apply the zero-data maximization and dual formula of Lemma \ref{lem:mx:fixed} to $vv^*$. If $\alpha>0$ and $t=\beta/\alpha$, the condition $vv^*\preceq\alpha(I+tG)$ is equivalent to $\alpha\ge v^*(I+tG)^{-1}v$, by congruence with the inverse square root and the rank-one eigenvalue. A feasible pair with $\alpha=0$ is approachable by positive $\alpha$, so the infima agree. If $\epsilon=0$, maximize directly over $\ker A$.
+\end{proof}
+\begin{proposition}[Direct residual detection after eliminating nuisance coordinates]\label{prop:mx:column}
+Write $a_i$ for the columns of $A$ and $d_j=\operatorname{dist}(a_j,\operatorname{span}\{a_i:i\ne j\})$. For $d_j>0$,
+\begin{equation}\label{eq:mx:column}
+ |c_j|\le \|Ac\|/d_j.
+\end{equation}
+The coefficient, without an energy prior, is sharp. If $G$ is invertible then $d_j^2=1/(G^{-1})_{jj}$. If $d_j=0$, no finite coefficient can bound that coordinate from the residual alone.
+\end{proposition}
+\begin{proof}
+Project $Ac$ orthogonally off the span of the other columns; only $c_j$ times the residual column remains. Choose $c_j=1$ and the other coefficients to cancel the projection of $a_j$ to attain equality. The inverse-Gram formula is the Schur complement from minimizing over the other coordinates. When $d_j=0$ this produces a null vector with $c_j=1$, ruling out a finite coefficient.
+\end{proof}
+For example, on dimension $T\ge2$ take $A_T=\operatorname{diag}(1,\ldots,1,T^{-2})$ and $\epsilon_T=T^{-1}$. The global ratio $\epsilon_T^2/\lambda_{\min}(A_T^*A_T)=T^2$ diverges, whereas each fixed coordinate $j<T$ obeys $|c_{T,j}|\le T^{-1}$ by \eqref{eq:mx:column}. Thus all fixed coordinates can vanish even when the global smallest-eigenvalue condition fails. This example separates two sufficient conditions; it does not specify an analysis matrix for zeta zeros.
+\begin{corollary}[Conditional local annihilation of actual zeta residuals]\label{cor:mx:zeros}
+For a fixed prime $p$ and actual nontrivial zeros $\rho=1/2+h_\rho+i\gamma_\rho$, define
+\[
+ r_p(h)=p^{-2-2h}-p^{-2+2h},\qquad c_T=(r_p(h_\rho))_{|\gamma_\rho|\le T}.
+\]
+Retain multiplicities and identify each fixed zero's coordinate as the cutoff grows. If $N_T$ is the number of coordinates, unconditionally $\|c_T\|^2\le E_T=N_T(p^{-1}-p^{-3})^2$. Suppose the actual explicit-formula analysis identity $A_Tc_T=\eta_T$ and total residual estimate $\|\eta_T\|\le\epsilon_T$ hold. If for every fixed zero with coordinate $j(T)$ one has
+\begin{equation}\label{eq:mx:localclosure}
+ \inf_{t\ge0}(E_T+t\epsilon_T^2)
+ \big[(I+tA_T^*A_T)^{-1}\big]_{j(T),j(T)}\longrightarrow0,
+\end{equation}
+then RH follows. At a finite cutoff a certified bound on $|h_\rho|$ is $p^2/(4\log p)$ times the square root of the left side of \eqref{eq:mx:localclosure}.
+\end{corollary}
+\begin{proof}
+The strip $|h_\rho|<1/2$ gives $|r_p(h_\rho)|\le p^{-1}-p^{-3}$ and hence the prior energy. Also $|r_p(h)|=2p^{-2}|\sinh(2h\log p)|\ge4p^{-2}\log p\,|h|$. Apply Theorem \ref{thm:mx:local} to the corresponding coordinate of the same actual vector. This yields the finite bound and vanishing of the fixed coordinate. Since $h_\rho$ itself is independent of cutoff, a zero limiting bound forces $h_\rho=0$.
+\end{proof}
+The global Gram lower bound $A_T^*A_T\succeq m_TI$ ($m_T>0$), together with $\epsilon_T^2/m_T\to0$, implies \eqref{eq:mx:localclosure} by taking $t\to\infty$. The reverse implication fails for general families of analysis matrices, as the diagonal example shows. Application to actual zeros requires deriving the analysis identity and residual bound at each cutoff from an explicit formula, controlling the high-zero tails and corrections, and proving \eqref{eq:mx:localclosure}. These arithmetic inputs are not established here.
+
+
+\section{Computational verification and scope}
+The theorems are established by the algebraic and analytic proofs. Finite computations check normalizations, edge cases, implementation, and numerical certificates. The Python programs for coordinate observation and precision allocation check 4,792 exact rational assertions and those for joint budgets check 1,766 assertions. Twenty cyclic-scale diagnostics use double-precision arithmetic.
+For finite count certification we use 96-bit fixed-point outward rounding. Machin's formula encloses $\pi$ and the sine Taylor remainder on $|x|<2$ is bounded by $2^{40}/40!$. We certify compulsory indices, the denominator signs, the first passing integer and its predecessor. Counts in the table exclude the common reference.
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+$M$ & No noise & Exact ref. & $q_0=1$ & $q_0=1,\ \tau=M$\\\midrule
+256 & 2 & 3 & 4 & 14\\
+4096 & 8 & 10 & 27 & 210\\
+65536 & 25 & 32 & 210 & 3322\\\bottomrule
+\end{tabular}
+\end{center}
+The first three count columns use $\tau=M^{5/4}$; throughout, $\lambda=\pi^2/2$ and $\eta=1$, with $D=\tau$, $q_j=1$ in the noisy cases. The last two count sequences illustrate different regimes of Theorem \ref{thm:phase}. For the real-signal counterexample, an integer grid with enlarged budgets and an outward error bound yields $9.37890625\le p_+\le1235011/131072<10$. This independently certifies the strict gap from the complex relaxation value 10.
+Numerical checks on 18 actual prime blocks and the integer-interval certificates for the three zero disks in the appendix were also reproduced. Programs and outputs are provided as reproducibility material. Finite computation does not replace a proof of an all-scale arithmetic bound or a physical benchmark of acquisition or an end-to-end FFT system.
+The central conclusion is a quantitative relation between the precision of a common boundary reference and other observations. Retaining the distinction between complex and real optimization and stating both energy certificates and observation costs provides a mathematically specified model for certifiable signal analysis.
+The mixed-observation verification includes 720 rational designs compared with independent finite LP vertex enumeration, 240 rational witnesses for real and complex energy endpoints, 90 coordinate-resolvent witnesses, and exact path Green-matrix multiplication for lengths 2--30. In total, it checks 18,426 exact assertions. For 132 numerical real and complex reconstruction cases, any positive excess above the theoretical radius was at the rounding level, and the maximum normalized reconstruction error was below $3.12\times10^{-15}$. Separate floating-point diagnostics compare worst-case errors of coordinate-difference and mixed observations under the same trace budget.
+\subsection*{Research integrity and reproducibility}
+The reproducibility material contains source code, input-generation rules, and outputs for rational and integer-interval checks and numerical examples. Generative AI assisted mathematical development, translation, editing, coding, and verification.
+\appendix
+\section{Certification of simple zeros in complex disks}
+This section gives finite certificates without assuming the all-scale bound in Theorem \ref{thm:noisyRH}. Enclosures of a Fourier cosine integral and its derivative establish uniqueness of a zero in a complex disk.
+
+\subsection{General local certificate}
+\begin{lemma}[Residual and derivative certificate]\label{lem:rouche}
+Suppose $f$ is holomorphic near $|z-t|\le r$, with $t\in\R$, $r>0$, and $f(\overline z)=\overline{f(z)}$. If certified quantities $a,b,M_2\ge0$ satisfy
+\begin{equation}\label{eq:rouche}
+ |f(t)|\le a,\quad |f'(t)|\ge b,\quad
+ \sup_{|z-t|\le r}|f''(z)|\le M_2,\qquad a+M_2r^2/2<br,
+\end{equation}
+then there is exactly one zero, counted with multiplicity, inside the disk. It is real and simple.
+\end{lemma}
+\begin{proof}
+Taylor's formula with integral remainder on the line segment gives $|f(z)-f'(t)(z-t)|\le a+M_2r^2/2<|f'(t)(z-t)|$ on the boundary. Rouch\'e's theorem gives the same zero count as the linear function. Conjugation symmetry would pair a nonreal zero with a distinct conjugate zero, so the unique zero is real. Its multiplicity is one.
+\end{proof}
+
+\subsection{Cosine integral of the completed zeta function}
+Put $\theta(x)=\sum_{k\in\mathbb Z}e^{-\pi k^2x}$, $\phi(x)=(\theta(x)-1)/2$, and
+\[
+ \xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),\qquad
+ \Xi(z)=\xi(\tfrac12+iz).
+\]
+Poisson summation gives $\theta(x)=x^{-1/2}\theta(1/x)$. Splitting the Mellin integral at $x=1$ on $\Re s>1$ and applying this identity gives
+\[
+ \pi^{-s/2}\Gamma(s/2)\zeta(s)=\frac1{s(s-1)}
+ +\int_1^\infty\phi(x)(x^{s/2}+x^{(1-s)/2})\frac{dx}{x}.
+\]
+Absolute convergence justifies the initial interchange on $\Re s>1$; the integral on the right converges locally uniformly by exponential decay. Analytic continuation and substitution $x=e^{2u}$ give
+\begin{equation}\label{eq:xi}
+ \boxed{\Xi(z)=\frac12-2(z^2+1/4)\int_0^\infty f_\theta(u)\cos(zu)\,du},\qquad
+ f_\theta(u)=e^{u/2}\sum_{k\ge1} e^{-\pi k^2e^{2u}}.
+\end{equation}
+The real, positive kernel $f_\theta$ decays superexponentially. Thus $\Xi$ is entire and satisfies $\Xi(\bar z)=\overline{\Xi(z)}$. This is a classical cosine-integral representation obtained without an assumption about the zero locations.
+
+\subsection{Rigorous quadrature and tail errors}
+For a real center $t\in[0,26)$ write
+\[
+ I_0(t)=\int_0^\infty f_\theta(u)\cos(tu)du,\quad
+ I_1(t)=\int_0^\infty u f_\theta(u)\sin(tu)du.
+\]
+Differentiating \eqref{eq:xi} gives
+\begin{equation}\label{eq:derivative}
+ \Xi'(t)=-4tI_0(t)+2(t^2+1/4)I_1(t).
+\end{equation}
+Use the following explicit truncation and interpolation rule: retain $u\in[0,2]$ and $k=1,\ldots,4$ in the theta sum; divide into 128 panels of length $h=1/64$, with 24 equally spaced nodes per panel. Integrate the degree-23 Lagrange interpolant using exact rational weights.
+
+\begin{lemma}[Interpolation and truncation errors]\label{lem:quadrature}
+For the resulting quadrature values $Q_0,Q_1$ with exact node evaluation,
+\begin{equation}\label{eq:qerror}
+ |I_0-Q_0|\le64\cdot8^{-24}+2^{-68},\qquad
+ |I_1-Q_1|\le192\cdot8^{-24}+2^{-68}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $f_4$ denote the four-term kernel. In a complex disk of radius $1/8$ centered anywhere on $[0,2]$, $\Re z\ge-1/8$ and $|\Im z|\le1/8$. Hence
+\[
+ \Re(\pi k^2e^{2z})\ge\pi k^2 e^{-1/4}\cos(1/4)>2k^2.
+\]
+Since $e^{17/16}<3$ and $\sum_{k\ge1}e^{-2k^2}<1/3$, we have $|f_4(z)|<1$. Also $|\cos(tz)|,|\sin(tz)|\le e^{26/8}<32$ and $|z|<3$. The two integrands are thus bounded by 32 and 96. Cauchy's estimate bounds their 24th derivatives by $24!\,8^{24}$ times the respective constants. The real Lagrange interpolation remainder gives pointwise bounds $32(8h)^{24}$ and $96(8h)^{24}$, and integration over length two yields the asserted interpolation errors.
+
+For the truncation, the $k\ge5$ tail on $[0,2]$ is bounded by $3e^{-75}/(1-e^{-3})<6\cdot2^{-75}$. Its contribution to each integral is less than $12\cdot2^{-75}$. For $u=2+v$, $v\ge0$, use $\pi e^{2u}>150(1+2v)$ to obtain
+\[
+ f_\theta(2+v)\le6\cdot2^{-150}e^{-(300-1/2)v}.
+\]
+The tail integrals with factors $1$ or $2+v$ are each less than $2^{-145}$. Combining the tails proves the common bound $2^{-68}$. The elementary exponential inequalities used above are also checked in the supplied rational interval code.
+\end{proof}
+
+For a separate complex derivative bound, $\pi e^{2u}>3(1+2u)$ and $k^2\ge k$ imply for $u\ge0$ that
+\[
+ f_\theta(u)<\tfrac17 e^{-11u/2}.
+\]
+Let $a=11/2-10^{-4}$. Twice differentiate \eqref{eq:xi}. The elementary exponential moments then give, for $|z|<26$ and $|\Im z|\le10^{-4}$,
+\begin{equation}\label{eq:second}
+ |\Xi''(z)|\le\frac4{7a}+\frac{8\cdot26}{7a^2}
+             +\frac{2(26^2+1/4)}7\frac{2}{a^3}<4.
+\end{equation}
+The final inequality is a rational comparison with positive denominators.
+
+\subsection{Reproducible certification in three disks}
+\begin{theorem}[Three certified simple zeta zeros]\label{thm:three}
+For the three real centers
+\[
+ t_1=14.13472514,\qquad t_2=21.02203964,\qquad t_3=25.01085758,
+\]
+each disk $|z-t_j|<10^{-8}$ contains exactly one zero of $\Xi$, counted with multiplicity. All three are real and simple. The corresponding $\rho_j=1/2+iz_j$ are therefore distinct simple nontrivial zeros of zeta.
+\end{theorem}
+\begin{proof}
+In addition to the error in \eqref{eq:qerror}, enclose every node evaluation using integer intervals on the grid $2^{-160}\mathbb Z$. Convert rationals by directed rounding and preserve inclusion at each arithmetic operation. Enclose $\pi$ via Machin's identity $16\arctan(1/5)-4\arctan(1/239)$, using the first 80 terms of each alternating series and its first omitted term. For the exponential, repeatedly halve the argument to modulus at most $1/2$, use the degree-48 Taylor polynomial and remainder $2(1/2)^{49}/49!<2^{-160}$, and then square to restore the scale. Sufficiently negative arguments are handled by $0\le e^x<2^{-160}$. For trigonometric functions subtract an integer multiple of $2\pi$, verify the reduced modulus is at most 4, and use the degree-96 cosine and degree-97 sine Taylor polynomials with their remainder bounds. Node evaluation, interpolation weights, integration error, and \eqref{eq:derivative} use no floating-point decisions.
+
+The exact quadrature weights on the unit panel are
+\[
+ \omega_j=\int_0^1\prod_{\substack{0\le l\le23\\l\ne j}}\frac{x-x_l}{x_j-x_l}\,dx,
+ \qquad x_j=j/23.
+\]
+Polynomial coefficients and these integrals are rational; the moment identities $\sum_j\omega_j x_j^m=1/(m+1)$ for $0\le m\le23$ were checked exactly. Reusing shared endpoints gives 2,945 distinct nodes. The computed intervals imply the following slightly relaxed, outward bounds.
+\begin{center}
+\small
+\begin{tabular}{@{}rcc@{}}
+\toprule
+Center $t_j$ & $|\Xi(t_j)|$ upper bound & $|\Xi'(t_j)|$ lower bound\\
+\midrule
+14.13472514 & $2.399\cdot10^{-12}$ & $1.3827\cdot10^{-3}$\\
+21.02203964 & $2.182\cdot10^{-14}$ & $1.7749\cdot10^{-5}$\\
+25.01085758 & $2.056\cdot10^{-16}$ & $1.2652\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each disk satisfies \eqref{eq:second}. With $r=10^{-8}$ and $M_2=4$, all three rows satisfy $a+2\cdot10^{-16}<br$ in Lemma \ref{lem:rouche}. The conclusion follows. The disks are disjoint and the gamma and polynomial factors at the corresponding $s$ are nonzero, so the simple zeros of $\Xi$ are simple nontrivial zeros of $\zeta$.
+\end{proof}
+These are independent reproducible certificates for known low-lying zeros. We do not certify absence of other zeros outside the disks or their ordering as the first three zeros. Establishing reality of every zero requires a global argument beyond these finite certificates; the all-scale condition in Theorem \ref{thm:noisyRH} remains to be established.
+
+
+\begin{thebibliography}{99}
+\bibitem{oleary} D. P. O'Leary and G. W. Stewart, Computing the eigenvalues and eigenvectors of symmetric arrowhead matrices, \emph{J. Comput. Phys.} \textbf{90} (1990), 497--505. \href{https://doi.org/10.1016/0021-9991(90)90177-3}{doi:10.1016/0021-9991(90)90177-3}.
+\bibitem{anis} A. Anis, A. Gadde and A. Ortega, Efficient sampling set selection for bandlimited graph signals using graph spectral proxies, \emph{IEEE Trans. Signal Process.} \textbf{64} (2016), 3775--3789. \href{https://doi.org/10.1109/TSP.2016.2546233}{doi:10.1109/TSP.2016.2546233}.
+\bibitem{althani} H. Al-Thani and J. Lee, Tridiagonal maximum-entropy sampling and tridiagonal masks, arXiv:2112.12814; \emph{Discrete Appl. Math.} (2023). \href{https://arxiv.org/abs/2112.12814}{arXiv:2112.12814}.
+\bibitem{foucart} S. Foucart and C. Liao, Radius of information for two intersected centered hyperellipsoids and implications in optimal recovery from inaccurate data, \emph{J. Complexity} (2024), 101841. \href{https://doi.org/10.1016/j.jco.2024.101841}{doi:10.1016/j.jco.2024.101841}.
+\bibitem{more} J. J. Mor\'e and D. C. Sorensen, Computing a trust region step, \emph{SIAM J. Sci. Stat. Comput.} \textbf{4} (1983), 553--572. \href{https://doi.org/10.1137/0904038}{doi:10.1137/0904038}.
+\bibitem{brent} R. P. Brent, D. J. Platt and T. S. Trudgian, The mean square of the error term in the prime number theorem, \emph{J. Number Theory} \textbf{238} (2022), 740--762. \href{https://doi.org/10.1016/j.jnt.2021.09.016}{doi:10.1016/j.jnt.2021.09.016}.
+\bibitem{titchmarsh} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986.
+\bibitem{HZ} Y. Huang and S. Zhang, Complex matrix decomposition and quadratic programming, \emph{Math. Oper. Res.} \textbf{32} (2007), 758--768. \doi{10.1287/moor.1070.0268}
+\bibitem{EF} M. Ettehad and S. Foucart, Instances of computational optimal recovery: dealing with observation errors, \emph{SIAM/ASA J. Uncertain. Quantif.} \textbf{9} (2021), 1438--1456. \doi{10.1137/20M1328476}
+\bibitem{BV} S. Boyd and L. Vandenberghe, \emph{Convex Optimization}, Cambridge University Press, 2004.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, Chapter 25, \S25.2 and \S25.4, \url{https://dlmf.nist.gov/25.4}.
+\bibitem{foucartQ} S. Foucart, Worst-case-optimal estimation of a quadratic form by quadratic functionals of its linear observations, author manuscript, \url{https://foucart.github.io/publi/OR_QuadraticQ_v3.pdf}.
+\bibitem{ACL} S. Ardizzoni, L. Consolini and M. Locatelli, Exactness conditions for the dual Lagrangian bound of separable quadratically constrained quadratic programming problems, \emph{J. Global Optim.} \textbf{95} (2026), 359--381. \doi{10.1007/s10898-026-01616-7}
+\bibitem{strangDCT} G. Strang, The discrete cosine transform, \emph{SIAM Review} \textbf{41} (1999), 135--147. \doi{10.1137/S0036144598336745}
+\bibitem{PS2023} L. Plaskota and P. Siedlecki, Worst case tractability of linear problems in the presence of noise: Linear information, \emph{J. Complexity} \textbf{79} (2023), 101782. \doi{10.1016/j.jco.2023.101782}
+\end{thebibliography}
+\end{document}

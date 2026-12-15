@@ -1,0 +1,48 @@
+{
+  "python": "3.12.16",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sympy": "1.14.0"
+  },
+  "tests": [
+    {
+      "script": "verify_unified_fourier.py",
+      "exit_code": 0,
+      "elapsed_seconds": 2.682,
+      "log": "current_replay/verify_unified_fourier.log"
+    },
+    {
+      "script": "verify_joint_energy.py",
+      "exit_code": 0,
+      "elapsed_seconds": 0.291,
+      "log": "current_replay/verify_joint_energy.log"
+    },
+    {
+      "script": "verify_extensions.py",
+      "exit_code": 0,
+      "elapsed_seconds": 1.159,
+      "log": "current_replay/verify_extensions.log"
+    },
+    {
+      "script": "verify_mixed.py",
+      "exit_code": 0,
+      "elapsed_seconds": 1.701,
+      "log": "current_replay/verify_mixed.log"
+    },
+    {
+      "script": "certify_finite_design.py",
+      "exit_code": 0,
+      "elapsed_seconds": 16.506,
+      "log": "current_replay/certify_finite_design.log"
+    },
+    {
+      "script": "certify_xi_multiple.py",
+      "exit_code": 0,
+      "elapsed_seconds": 11.017,
+      "log": "current_replay/certify_xi_multiple.log"
+    }
+  ],
+  "status": "PASS",
+  "interpretation": "Finite reproducibility and interval certificates only; no global RH proof."
+}
