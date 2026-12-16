@@ -76,7 +76,7 @@
  function start(mode='human',preset={}){
   if(busy)return;
   const ai=mode==='ai',n=lengths.includes(preset.n)?preset.n:12;
-  const humanLimit=!ai&&limits.includes(preset.limit)?preset.limit:0;
+  const humanLimit=!ai&&preset.timedPractice===true?30:0;
   const field=Number.isInteger(preset.field)&&fields[preset.field]?preset.field:null;
   const level=Number.isInteger(preset.level)&&preset.level>0&&preset.level<=5?preset.level:null;
   const batch=ai&&preset.batch!==1?10:1;
@@ -94,8 +94,7 @@
      ${pick('lang','문제 언어',[['ko','한국어'],['en','English']],preset.lang==='en'?'en':'ko')}
      ${pick('field','분야',[[null,'전체 분야'],...fields.map((x,i)=>[i,x])],field)}
      ${pick('level','난이도',[[null,'자동 · 단계 혼합'],...levels.map((x,i)=>[i+1,(i+1)+'단계 · '+x])],level)}
-     ${pick('tools','도구 사용',[[false,'도구 없이'],[true,'도구 허용']],preset.tools===true)}
-     ${ai?pick('batch','한 번에 보낼 문항',[[1,'1문항씩'],[10,'최대 10문항씩']],batch):pick('limit','답을 고를 때마다',limits.map(x=>[x,x?x+'초':'시간 제한 없음']),humanLimit)}
+     ${ai?pick('batch','한 번에 보낼 문항',[[1,'1문항씩'],[10,'최대 10문항씩']],batch):''}
     </div>
     <small id="ex-cap" role="status"></small>
     ${ai?`<div class="ex-double">${input('model','모델명',preset.model,'예시 GPT')+input('version','버전',preset.version,'선택')+input('temperature','온도',preset.temperature,'예시 0.7')+input('effort','추론 강도',preset.effort,'예시 높음')}</div>
@@ -110,7 +109,7 @@
   ${storage?'':'<p class="ex-tip">현재 브라우저에서는 새로고침 후 이어 풀기가 어려울 수 있습니다.</p>'}
   </div>`);
   const value=name=>$('#ex-'+name).value;
-  const read=()=>({mode:ai?'ai':'human',n:+value('n'),field:value('field')==='null'?null:+value('field'),level:value('level')==='null'?null:+value('level'),tools:value('tools')==='true',lang:value('lang'),batch:ai?+value('batch'):1,limit:ai?0:+value('limit')});
+  const read=()=>({mode:ai?'ai':'human',n:+value('n'),field:value('field')==='null'?null:+value('field'),level:value('level')==='null'?null:+value('level'),tools:false,lang:value('lang'),batch:ai?+value('batch'):1,limit:humanLimit});
   let wanted=n;
   const update=e=>{
    const c=read(),cap=(c.field===null?6:1)*(c.level===null?5:1)*10;
@@ -352,5 +351,3 @@
  }
  window.Assessment=Object.freeze({start,resume,hasActive,isRunning,pause});
 })();
-
-
