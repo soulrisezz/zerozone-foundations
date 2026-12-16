@@ -1,4 +1,4 @@
-/*! SPARK Q 4.0 · © 2026 윤종석 · ZEROZONE · 개인 비상업적 이용. 무단 재배포 금지. */
+/*! SPARK Q 4.4 · © 2026 윤종석 · ZEROZONE · 개인 비상업적 이용. 무단 재배포 금지. */
 (() => {
  'use strict';
  const endpoint='https://iqx-weekly.sooasim.chatgpt.site/exam/',key='spark.exam.v4';
@@ -81,7 +81,7 @@
   const level=Number.isInteger(preset.level)&&preset.level>0&&preset.level<=5?preset.level:null;
   const batch=ai&&preset.batch!==1?10:1;
   page(`<div class="ex-sheet ex-setup">
-  <div class="ex-head"><div><span class="ex-kicker">SPARK Q　/　${ai?'AI 측정':'직접 풀기'}</span><h1>통합 검사</h1></div>${btn('home','‹ 처음으로','ex-quiet')}</div>
+  <div class="ex-head"><div><span class="ex-kicker">SPARK Q　/　${ai?'AI 측정':'글로 추론하기'}</span><h1>통합 검사</h1></div>${btn('home','‹ 처음으로','ex-quiet')}</div>
   <form class="ex-box ex-stack" id="seed" autocomplete="off">
    ${current?`<div class="ex-tip" id="ex-old"><b>이 탭에 진행 중인 검사가 있습니다.</b>${btn('resume','이어서 풀기')} ${btn('discard','진행 기록 지우기','ex-quiet')}</div>`:''}
    <div class="ex-sum" id="ex-summary" aria-live="polite"></div>
@@ -98,9 +98,9 @@
     </div>
     <small id="ex-cap" role="status"></small>
     ${ai?`<div class="ex-double">${input('model','모델명',preset.model,'예시 GPT')+input('version','버전',preset.version,'선택')+input('temperature','온도',preset.temperature,'예시 0.7')+input('effort','추론 강도',preset.effort,'예시 높음')}</div>
-    <small>모델 정보는 비워도 됩니다. 기록 비교에 필요한 값만 적으세요. 이름·이메일·API 키를 입력하지 마세요. AI에 보낸 문제는 해당 서비스의 데이터 처리 정책을 따릅니다.</small>`:'<small>시간을 정하면 통신 시간도 포함됩니다. 도구는 계산기·검색·AI 등을 말합니다.</small>'}
+    <small>모델 정보는 비워도 됩니다. 기록 비교에 필요한 값만 적으세요. 이름·이메일·API 키를 입력하지 마세요. AI에 보낸 문제는 해당 서비스의 데이터 처리 정책을 따릅니다.</small>`:'<small>일반 검사는 시간제한 없이 외부 도구를 쓰지 않고 풉니다.</small>'}
     <div class="ex-rule"></div>
-    <small>이 주소의 같은 브라우저에서 ${ai?'AI 측정':'직접 풀기'}로 본 문제의 식별 코드만 기억해 새 문제부터 보여 줍니다. 범위 안의 문제를 다 보면 먼저 본 문제부터 다시 나올 수 있습니다.</small>
+    <small>이 주소의 같은 브라우저에서 ${ai?'AI 측정':'글로 추론하기'}로 본 문제의 식별 코드만 기억해 새 문제부터 보여 줍니다. 범위 안의 문제를 다 보면 먼저 본 문제부터 다시 나올 수 있습니다.</small>
     <div>${btn('clear','본 문제 목록 지우기','ex-quiet')} <small id="ex-seen" role="status"></small></div>
     </div>
    </details>

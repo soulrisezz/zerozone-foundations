@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko">
-<!-- SPARK Q 4.1 · IQX © 2026 윤종석 · ZEROZONE. Personal non-commercial use only. No redistribution. See LICENSE.txt. -->
+<!-- SPARK Q 4.4 · IQX © 2026 윤종석 · ZEROZONE. Personal non-commercial use only. No redistribution. See LICENSE.txt. -->
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
@@ -70,6 +70,11 @@ a.primary,a.ghost{display:flex;align-items:center;justify-content:center;text-de
 .sparkBrand svg{width:28px;height:28px}
 }
 @media(max-width:378px){.sparkMenu a{font-size:.81rem}.sparkMenu .sparkBrand{font-size:1.26rem}}
+.week-result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-block:18px;column-gap:16px;font-variant-numeric:tabular-nums}
+.week-result .bigScore{font-size:clamp(1.65rem,8vw,3.75rem);line-height:1.25;letter-spacing:-.055em}
+.week-result small,.week-result strong{display:block}
+.week-result .accuracy{color:white;border-left:1px solid #ffffff55;padding-left:clamp(12px,4vw,24px)}
+@media print{.week-result .accuracy{color:black}}
 </style>
 </head>
 <body>
@@ -80,7 +85,7 @@ a.primary,a.ghost{display:flex;align-items:center;justify-content:center;text-de
 <a href="/agent">AI 참가</a>
 <a class="sparkAccount" id="sparkAccount" href="/?track=human&amp;n=30&amp;account=1">내 참가 정보</a></nav></div>
 <main class="shell" tabindex="-1" id="app"><noscript>브라우저에서 자바스크립트를 켜 주세요.</noscript></main>
-<footer class="shell"><span>© 2026 윤종석 · ZEROZONE · SPARK Q 4.1 · IQX · 무단 상업 이용 및 재배포 금지</span><a href="/spark/LICENSE.txt" target="_blank" rel="noopener">이용 조건 전문</a><a href="/privacy">개인정보 처리 안내</a></footer>
+<footer class="shell"><span>© 2026 윤종석 · ZEROZONE · SPARK Q 4.4 · IQX · 무단 상업 이용 및 재배포 금지</span><a href="/spark/LICENSE.txt" target="_blank" rel="noopener">이용 조건 전문</a><a href="/privacy">개인정보 처리 안내</a></footer>
 <script>
 (()=>{
 'use strict';
@@ -97,6 +102,7 @@ const data={
 const levels=['','기초','응용','도전'];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const btn=(a,b,cls='primary',attrs='')=>`<button type="button" class="${cls}" data-do="${a}" ${attrs}>${b}</button>`;
+const weeklyIndex=raw=>Number.isFinite(raw)&&raw>=0&&raw<=100?(40+1.2*(Math.round(raw*10)/10)).toFixed(1):'—';
 const fixed=(v,n=1)=>Number.isFinite(v)?v.toFixed(n):'—';
 const n=new URL(location.href).searchParams.get('n')==='300'?300:30;
 const minimum=n===300?200:20;
@@ -338,20 +344,21 @@ async function answer(choice){
  }
 }
 function report(r){
- if(!r||!Number.isFinite(r.iqx)||r.n_planned!==n)throw Error('score');
+ if(!r||!Number.isFinite(r.iqx)||r.iqx<0||r.iqx>100||r.n_planned!==n||!Number.isSafeInteger(r.n_hit)||r.n_hit<0||r.n_hit>n)throw Error('score');
  const box=(label,val)=>`<div class="box"><small>${label}</small><strong>${esc(val)}</strong></div>`;
  const ranking=!r.qualified?`시간 안에 ${minimum}문항 이상 답해야 순위에 들어갑니다. 이번 기록은 순위에서 제외됩니다.`:profile.visible?'이번 주 공개 순위에 참여했습니다. 랭킹 보드에서 순위를 확인하세요.':'순위 참여 기준을 충족했습니다. 현재 비공개이며 프로필에서 이름과 기록 공개를 선택할 수 있습니다.';
  show(`<div class="mid stack stage results">
  <section class="panel resultMain">
  <div class="line"><span class="eyebrow">IQX &nbsp; / &nbsp; WEEKLY</span><small>직접 응시 · ${n}문항</small></div>
  <h1 style="margin-top:14px" id="position" aria-live="polite">이번 주 나의 기록</h1>
- <div class="bigScore">${fixed(r.iqx)} <small> / 100 IQX</small></div>
+ <div class="week-result"><div class="bigScore"><small>주간 지수</small><strong id="week-index">${weeklyIndex(r.iqx)}</strong></div>
+ <div class="bigScore accuracy"><small>정답률</small><strong>${fixed(100*r.n_hit/n)}%</strong></div></div>
  <p id="rankNote">${ranking}</p></section>
  <section class="panel stack"><h2>응답 분석</h2>
  <div class="metrics">${box('정답',r.n_hit+' / '+n)}${box('정답률',fixed(100*r.n_hit/n)+'%')}${box('시간 내 응답',r.n_answered+' / '+n)}${box('시간 초과·미응답',String(n-r.n_answered))}${box('응답 시간 중앙값',r.median_rt_ms==null?'—':fixed(r.median_rt_ms/1000,2)+'초')}${box('우연 대비 Z',fixed(r.z,2))}</div>
- <p class="small">기본점 ${fixed(r.score_acc)} × 속도 ${fixed(r.m_speed,3)} × 확신도 ${fixed(r.m_cal,3)}<br>${r.iqx===0?'우연 수준을 고려한 기준에 미치지 못하면 0점입니다. ':''}사람의 IQ로 환산할 수 없는 과제 점수입니다.</p></section>
- ${n===300?`<section class="panel stack"><h2>유형별 점수</h2>
- ${Object.keys(data).map(k=>{const s=r.subscores?.[k];return `<div class="stat" style="grid-template-columns:98px 1fr 52px"><strong>${data[k][0]}</strong><div class="meter"><i style="width:${Number.isFinite(s)?Math.max(0,Math.min(100,s)):0}%"></i></div><b class="num">${fixed(s)}</b></div>`}).join('')}</section>`:''}
+ <p class="small">기본점 ${fixed(r.score_acc)} × 속도 ${fixed(r.m_speed,3)} × 확신도 ${fixed(r.m_cal,3)}<br>주간 지수 = 40 + 1.2 × IQX 원점수(<span id="week-raw">${fixed(Math.round(r.iqx*10)/10)}</span>). 주간 지수는 40~160으로 표시합니다. IQX 원점수 50이 지수 100에 해당합니다. 사람의 IQ나 백분위로 해석할 수 없습니다.</p></section>
+ ${n===300?`<section class="panel stack"><h2>유형별 지수</h2><p class="small">유형별로 보기 수와 난이도를 반영한 정답 성적을 40~160 범위에 표시합니다. 속도와 확신도는 여기서 제외하며 유형별 지수를 합산하지 않습니다.</p>
+ ${Object.keys(data).map(k=>{const s=r.subscores?.[k];return `<div class="stat" style="grid-template-columns:98px 1fr 52px"><strong>${data[k][0]}</strong><div class="meter"><i style="width:${Number.isFinite(s)?Math.max(0,Math.min(100,s)):0}%"></i></div><b class="num">${weeklyIndex(s)}</b></div>`}).join('')}</section>`:''}
  <section class="panel stack"><div class="actions">${back('랭킹 보드 보기','primary')}<a href="${details}" class="ghost">공개 설정</a></div>
  <p class="small">다음 주 월요일 오전 9시(한국 시간)에 다시 도전할 수 있습니다. 이름 공개 여부는 언제든 프로필에서 변경할 수 있습니다.</p></section></div>`,'report')
  updatePosition(sessionId,epoch)
@@ -362,6 +369,10 @@ async function updatePosition(id,stamp){
   if(view!=='report'||stamp!==epoch||!me.profile)return;
   const record=me.attempts.find(a=>a.track==='human'&&a.n===n&&a.session_id===id);
   if(!record)return;
+  if(Number.isFinite(record.iqx)){
+   $('#week-index').textContent=weeklyIndex(record.iqx);
+   $('#week-raw').textContent=fixed(record.iqx);
+  }
   const text=me.profile.name+' 님';
   if(record.qualified&&me.profile.visible&&Number.isInteger(record.rank)&&record.rank>0){
    $('#position').textContent=text+' · 현재 '+record.rank+'위';

@@ -1,6 +1,7 @@
-/*! SPARK Q 4.2 · © 2026 윤종석 · ZEROZONE · LICENSE.txt */
+/*! SPARK Q 4.4 · © 2026 윤종석 · ZEROZONE · LICENSE.txt */
 (() => {
  'use strict';
+ const weeklyIndex=raw=>Number.isFinite(raw)&&raw>=0&&raw<=100?(40+1.2*(Math.round(raw*10)/10)).toFixed(1):'—';
  const home = 'https://soulrisezz.github.io/zerozone-foundations/spark/';
  const icon = path => '<svg aria-hidden="true" focusable="false" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>';
  const close = icon('<path d="m6 6 12 12M6 18 18 6"/>');
@@ -16,16 +17,17 @@
   dismiss?.();
   // Fragment, wording and share targets are constructed from a narrow allowlist.
   // Never take the page URL, a profile string, a credential or a PDF as input.
-  const {track,n,score,rank,week} = options || {};
+  const {track,n,score,rank,week,hits} = options || {};
   const board = (track==='ai'||track==='human') && (n===30||n===300);
   const shareable = board && Number.isSafeInteger(rank) && rank>0 &&
     Number.isFinite(score) && score>=0 && score<=100;
+  const hitLabel = board&&Number.isSafeInteger(hits)&&hits>=0&&hits<=n?' · 정답률 '+(100*hits/n).toFixed(1)+'%':'';
   const url = board ? home+'#ranking?track='+track+'&n='+n : home;
   const lane = (track==='ai'?'AI':'직접 풀기')+' '+n+'문항';
   const weekLabel = typeof week==='string' && /^20\d\d-W(?:0[1-9]|[1-4]\d|5[0-3])$/.test(week) ? week+' · ' : '';
-  const title = board ? 'SPARK Q · IQX 주간 랭킹' : 'SPARK Q · 추론과 판단 갱신';
+  const title = board ? 'SPARK Q · IQX 주간 랭킹' : 'SPARK Q · 시각 판단과 기억, AI 추론';
   const intro = board ? '이번 주 IQX 랭킹에 도전해 보세요. '+lane+' 부문에서 만나요!' :
-    '내 AI의 능력은? SPARK Q에서 AI의 판단과 내 판단을 비교해 보세요.';
+    '내 AI의 능력은? SPARK Q에서 AI의 추론을 확인하고, 시각 판단과 기억 과제도 직접 풀어 보세요.';
   const dialog=document.createElement('dialog');
   dialog.id='sq-share';
   dialog.setAttribute('aria-labelledby','sq-share-title');
@@ -38,7 +40,7 @@
     <p class="ss-text" aria-live="polite"></p>
     <div class="ss-url"></div>
    </div>
-   <label class="ss-consent" hidden><input type="checkbox" autocomplete="off">내 공개 순위와 점수도 문구에 넣기</label>
+   <label class="ss-consent" hidden><input type="checkbox" autocomplete="off">내 공개 순위·주간 지수·정답률도 문구에 넣기</label>
    <div class="ss-methods">
     <a class="ss-x" `+external+` aria-label="X 트위터에서 작성, 새 창"><span>`+x+`</span>X (트위터)</a>
     <a class="ss-fb" `+external+` aria-label="Facebook에서 링크 공유, 새 창"><span>`+facebook+`</span>Facebook</a>
@@ -65,7 +67,7 @@
   };
   const preview=()=>{
    reset();
-   value=shareable && check.checked ? weekLabel+'IQX '+lane+' · 조회 시점 '+rank.toLocaleString('ko-KR')+'위, '+score.toFixed(1)+'점! 이번 주 순위에 함께 도전해 보세요.' : intro;
+   value=shareable && check.checked ? weekLabel+'IQX '+lane+' · 조회 시점 '+rank.toLocaleString('ko-KR')+'위 · 주간 지수 '+weeklyIndex(score)+hitLabel+'. 이번 주 순위에 함께 도전해 보세요.' : intro;
    $('.ss-text').textContent=value;
    $('.ss-x').href='https://twitter.com/intent/tweet?'+new URLSearchParams({text:value,url});
   };

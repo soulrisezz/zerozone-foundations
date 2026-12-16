@@ -23,6 +23,7 @@
   return v;
  }
  function config(x){
+  if(x?.mode==='pulse'){check(x.n===30&&x.edition===44);return {mode:'pulse',n:30,edition:44}}
   const r={mode:one(x.mode,['human','ai']),n:one(x.n,[6,10,12,18,30,50,60,150,300]),
    field:x.field===null?null:int(x.field,5),level:x.level===null?null:int(x.level,5,1),
    lang:one(x.lang,['ko','en']),tools:one(x.tools,[true,false]),limit:one(x.limit,[0,15,30,60,120]),batch:one(x.batch,[1,10])};
@@ -59,12 +60,52 @@
    return {kind,n:count,eligible,success,errors:x.errors,rate:eligible?success/eligible:null};
   });
   check(evidence.reduce((a,b)=>a+b.n,0)===n);
-  return {n,first,second,fields,levels,evidence};
+  return {n,first,second,fields,levels,evidence,score:indexOfRate(second.rate),firstScore:indexOfRate(first.rate)};
  }
+ const categories={flash:'모양 기억',change:'변화 찾기',rotate:'도형 회전',path:'위치 순서',digits:'숫자 순서'};
+ const indexOfRate=rate=>Number((40+120*rate).toFixed(1));
+ const headline=(rate,count,n,title)=>`<div class="rp-duo"><div><small>${title} 지수</small><strong>${indexOfRate(rate)}</strong></div><div><small>정답률</small><strong>${percent(rate)}</strong></div></div>
+   <h2>${n}문항 중 ${count}개를 맞혔어요.</h2>
+   <div class="rp-indexmeter" aria-hidden="true"><i style="left:${rate*100}%"></i></div><div class="rp-ticks"><span>40</span><span>기준점 100</span><span>160</span></div>
+   <p>정답률 50%를 지수 100으로 표시합니다. 연령별 IQ와 인구 백분위는 산출하지 않습니다.</p>`;
+ function checkedPulse(r){
+  check(r.n===30&&Array.isArray(r.groups)&&r.groups.length===5);
+  const hit=int(r.hit,30),rate=hit/30;
+  const groups=r.groups.map((g,i)=>{
+   check(g.kind===Object.keys(categories)[i]&&g.n===6);
+   const h=int(g.hit,6),skipped=int(g.skipped,6-h);
+   return {kind:g.kind,n:6,hit:h,skipped,medianMs:nullable(g.medianMs,3600000)};
+  });
+  check(groups.reduce((a,b)=>a+b.hit,0)===hit&&r.score===indexOfRate(rate)&&Math.abs(number(r.rate)-rate)<1e-8);
+  return {n:30,hit,rate,score:indexOfRate(rate),resets:int(r.resets,60),groups};
+ }
+ const finalRate=rec=>rec.settings.mode==='pulse'?rec.result.rate:rec.result.second.rate;
+ function pulseResult(rec,list,warning){
+  const r=rec.result,skipped=r.groups.reduce((n,g)=>n+g.skipped,0);
+  const prior=list.find(a=>!rec.imported&&!a.imported&&a.settings.mode==='pulse'&&a.at<rec.at);
+  mount(`<div class="rp-header"><div class="rp-eyebrow">SPARK Q　/　4.4</div><h1>시각·기억 결과</h1>
+   <p>${when(rec.at)} · ${rec.imported?'불러온 기록 · 미검증':'직접 풀기'} · 5개 과제</p></div>
+   <section class="rp-lead">${headline(r.rate,r.hit,30,'시각·기억')}</section>
+   ${warning?`<p class="rp-warning" role="alert">${esc(warning)}</p>`:''}
+   <section class="rp-section"><h2>어떤 과제에서 잘 기억했나요?</h2>
+   <div class="p-report">${r.groups.map(g=>`<div><div class="p-row"><b>${categories[g.kind]}</b><span>${g.hit}/6　<strong>${percent(g.hit/6)}</strong></span></div><div class="p-tally" aria-hidden="true">${Array.from({length:6},(_,i)=>'<i class="'+(i<g.hit?'p-good':'')+'"></i>').join('')}</div><small>응답 시간 중앙값 ${tm(g.medianMs)}${g.skipped?' · 건너뛴 문제 '+g.skipped+'개':''}</small></div>`).join('')}</div>
+   <p>위치와 숫자는 순서 전체가 맞으면 한 문제를 맞힌 것으로 셉니다. 건너뛴 ${skipped}개는 오답에 포함됩니다. 중단으로 바꾼 문제는 ${r.resets}개입니다.</p>
+   <p>시간은 답을 입력할 수 있게 된 순간부터 선택 또는 제출까지입니다. 점수에는 반영하지 않습니다. 과제마다 선택지 수와 입력 방식이 다르므로 시간이나 정답률만으로 강점과 약점을 단정하기 어렵습니다.</p>
+   ${prior?`<p>이 기기의 직전 시각·기억 검사　지수 ${prior.result.score} · 정답률 ${percent(prior.result.rate)}. 다른 문제와 연습 효과가 차이에 영향을 줄 수 있습니다.</p>`:''}</section>
+   <details class="rp-reason"><summary>내 점수 계산과 해석</summary>
+    <p>한 문제마다 4점씩 더합니다. 40 + 4 × ${r.hit} = ${r.score}입니다. 5개 과제에 각각 같은 수의 문항을 두었습니다. 과제당 6문항이라 한 문제만 달라도 해당 정답률이 약 16.7%포인트 달라집니다.</p>
+    <p>이 과제는 짧은 시각 기억, 도형 비교, 순서 재현을 살펴봅니다. 직감 전체를 설명하거나 뇌의 한쪽이 우세한지 판정할 수 없습니다. <a href="./guide.html#research">논문과 해석 범위 보기</a></p>
+   </details>${tools()}`,(act,note)=>{
+    if(act==='repeat')return window.Pulse.start();
+    if(act==='export')try{download('SPARK-Visual-'+rec.at,rec)}catch{note('다운로드 설정을 확인하세요.')}
+   });
+ }
+
+
  function clean(entry){
   check(entry?.schema===TYPE&&typeof entry.imported==='boolean');
   const settings=config(entry.settings);
-  const result=safeResult(entry.result,settings.n);
+  const result=settings.mode==='pulse'?checkedPulse(entry.result):safeResult(entry.result,settings.n);
   return {schema:TYPE,at:int(entry.at,8640000000000000),settings,result,imported:entry.imported};
  }
  const toKey=t=>JSON.stringify(t.settings);
@@ -86,9 +127,10 @@
   a.href=url;a.download=name+'.json';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
  }
- const label=s=>s.mode==='ai'?'AI · '+esc(s.model)+' '+esc(s.version):'직접 풀기';
+ const label=s=>s.mode==='pulse'?'시각·기억':s.mode==='ai'?'AI · '+esc(s.model)+' '+esc(s.version):'글로 추론하기';
  function conditions(s){
-  return [s.edition===43?'4.3 통합 검사':'이전 검사',s.n+'문항',s.field===null?'전체 분야':names[s.field],s.level===null?'단계 혼합':s.level+'단계',
+  if(s.mode==='pulse')return '4.4 · 30문항 · 5개 과제';
+  return [s.edition===43?'통합 추론':'이전 검사',s.n+'문항',s.field===null?'전체 분야':names[s.field],s.level===null?'단계 혼합':s.level+'단계',
    s.lang==='ko'?'한국어':'영어',s.tools?'도구 허용':'도구 없이',s.limit?'판단당 '+s.limit+'초':'시간 제한 없음',
    ...(s.mode==='ai'?['요청당 '+s.batch+'문항','온도 '+esc(s.temperature),'추론 강도 '+esc(s.effort)]:[])].join(' · ');
  }
@@ -177,6 +219,7 @@
  }
  const tools=(record=true)=>`<div class="rp-actions">${button('repeat','같은 설정으로 다시 풀기','rp-action')}${button('history','기록 보기')}${record?button('export','요약 JSON 저장')+button('print','인쇄'):''}</div>`;
  function render(rec,list,warning=''){
+  if(rec.settings.mode==='pulse')return pulseResult(rec,list,warning);
   const {result:r,settings:s,at,imported}=rec;
   const ceiling=Math.max(r.first.rate,r.second.rate)>=.95;
   const msg=ceiling?'정답률이 상한에 가깝습니다. 이번 결과만으로는 높은 수준의 수행 차이를 구분하기 어렵습니다.':'문항 수가 적으면 몇 문제만 달라도 정답률이 크게 달라집니다. 작은 점수 차이로 우열을 가리지 마세요.';
@@ -184,12 +227,13 @@
     <div class="rp-eyebrow">SPARK Q &nbsp; / &nbsp; 04 &nbsp; · &nbsp; ${imported?'불러온 기록 · 원본 미검증':'추론·계산 결과'}</div>
     <h1>${label(s)}</h1><p>${when(at)} &nbsp; · &nbsp; ${conditions(s)}</p>
    </div>
-   <section class="rp-lead"><h2>최종 정답률 ${percent(r.second.rate)}<br>${r.n}문항 중 ${r.second.hit}개를 맞혔어요.</h2>
+   <section class="rp-lead">${headline(r.second.rate,r.second.hit,r.n,'최종 추론')}
     <div class="rp-pair">${interval(r.first,r.n,1)}${interval(r.second,r.n,2)}</div>
     <p>${msg}</p></section>
    ${warning?`<p role="alert" class="rp-warning">${warning} 이 결과를 보관하려면 지금 요약 JSON을 저장해 주세요.</p>`:''}
    <p class="rp-fine">연령별 IQ 규준은 없습니다. 첫 판단과 단서 후 판단은 같은 문항에서 나왔습니다. 두 번의 정답률을 합산하지 않습니다. 시간 초과와 미응답은 오답에 포함됩니다.</p>
-   <details class="rp-reason"><summary>우연 기준과 95% 구간의 의미</summary>
+   <details class="rp-reason"><summary>지수 계산과 95% 구간의 의미</summary>
+    <p>첫 판단 지수는 ${indexOfRate(r.first.rate)}, 단서 후 최종 지수는 ${indexOfRate(r.second.rate)}입니다. 정답률(%)에 1.2를 곱하고 40을 더한 뒤 소수 첫째 자리로 반올림합니다. 저장된 예전 기록에도 같은 계산을 적용합니다. 과제와 문항 구성이 다른 결과끼리는 직접 비교할 수 없습니다.</p>
     <p>보기가 네 개일 때 무작위로 한 답을 고르면 예상 정답률은 25%입니다. 정답률에서 25%를 뺀 차이를 퍼센트포인트(%p)로 표시했습니다. 응답하지 않은 문항에도 같은 기준을 적용합니다.</p>
     <p>95% 윌슨 구간은 성공 확률이 같은 독립적인 시행을 가정한 참고 범위입니다. 반복 유형과 묶음 요청의 의존성, 난이도 차이와 모델 변경, 도구 사용의 영향은 담지 못합니다. 개인 지능이나 모델 순위를 추정할 수 없습니다.</p>
    </details>
@@ -217,11 +261,11 @@
    <h1>나의 측정 기록</h1><p>이 브라우저에 저장된 요약입니다. 다른 사이트 주소나 기기로 옮길 때 요약 JSON을 이용하세요.</p></div>
    <div class="rp-actions">${button('home','검사 시작','rp-action')}${button('load','요약 JSON 불러오기')}<input hidden type="file" accept=".json,application/json" aria-label="SPARK 요약 파일"></div>
    <p role="status" class="rp-msg">${esc(notice)}</p>
-   ${!entries?`<p class="rp-warning">${noStore}</p>`:!entries.length?'<section class="rp-section"><h2>아직 저장된 결과가 없습니다</h2><p>두 번의 판단을 마치면 정답률과 단서별 오류율을 이곳에서 다시 볼 수 있어요.</p></section>':
-    `<p class="rp-fine">최근 순으로 표시한 ${entries.length}개 기록입니다. 각 결과에서 같은 조건의 반복 측정 통계를 확인할 수 있습니다.</p>
+   ${!entries?`<p class="rp-warning">${noStore}</p>`:!entries.length?'<section class="rp-section"><h2>아직 저장된 결과가 없습니다</h2><p>개인 검사를 마치면 지수와 정답률을 이곳에서 다시 볼 수 있어요.</p></section>':
+    `<p class="rp-fine">최근 순으로 표시한 ${entries.length}개 기록입니다. 검사 종류마다 과제가 달라 같은 종류의 기록끼리 비교하세요.</p>
     <ol class="rp-history">${entries.map((rec,i)=>`<li>
      <div><small>${when(rec.at)} · ${rec.imported?'불러옴 · 미검증':'이 기기'}</small><h2>${label(rec.settings)}</h2><p>${conditions(rec.settings)}</p></div>
-     <div class="rp-headscore"><span>첫 판단<br><b>${percent(rec.result.first.rate)}</b></span><span>단서 후<br><b>${percent(rec.result.second.rate)}</b></span></div>
+     <div class="rp-headscore"><span>지수<br><b>${indexOfRate(finalRate(rec))}</b></span><span>정답률<br><b>${percent(finalRate(rec))}</b></span></div>
      <div class="rp-actions">${button('open-'+i,'결과 보기')}${button('delete-'+i,'삭제','rp-danger')}</div></li>`).join('')}</ol>`}
    ${old.length?`<section class="rp-section"><h2>이전판 기록 보관</h2><p>2.0 기록은 현재 결과와 합산하지 않습니다. 원본 파일에는 이름과 답안이 있을 수 있으니 개인 보관용으로만 사용하세요.</p><div class="rp-actions">${old.map((a,i)=>button('old-'+i,a[1]+' 백업')).join('')}</div></section>`:''}`,(act)=>{
     const msg=t=>{root.querySelector('.rp-msg').textContent=t};

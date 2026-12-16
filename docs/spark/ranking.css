@@ -1,4 +1,4 @@
-/*! SPARK Q 4.2 · IQX · © 2026 윤종석 · ZEROZONE · 개인 비상업적 사용, 무단 재배포 금지. LICENSE.txt */
+/*! SPARK Q 4.4 · IQX · © 2026 윤종석 · ZEROZONE · 개인 비상업적 사용, 무단 재배포 금지. LICENSE.txt */
 @media(max-width:560px){
  .top.shell{display:grid;grid-template-columns:1fr auto;grid-template-rows:46px 44px;height:auto;gap:0;width:92%;align-items:center}
  .top .brand{justify-self:start;font-size:1.16rem;min-height:44px}
@@ -163,7 +163,18 @@
 #my-score{line-height:1.22;margin:12px 0 6px;letter-spacing:-.065em;font-size:clamp(1.35rem,2.4vw,1.9rem);color:#122358}
 #my-score strong{font-weight:850}
 #my-score .rank-focus{color:#233fdb;font-size:1.38em;font-variant-numeric:tabular-nums}
-.mine-points{letter-spacing:-.025em;color:#132965;font-size:.73em;padding-top:5px;font-weight:740}
+.mine-points,.mine-rate{display:inline-flex;white-space:nowrap;border-radius:10px;padding:7px 10px;font-size:clamp(.92rem,1.6vw,1.08rem);line-height:1.35;font-weight:760;letter-spacing:-.032em;font-variant-numeric:tabular-nums}
+.mine-points{background:#263fc3;color:#fff}
+.mine-rate{background:#fff;color:#14295c;box-shadow:inset 0 0 0 1px #c9d4fd}
+#rk-results :is(th,td):nth-child(3),#rk-results :is(th,td):nth-child(4){font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:420px){
+ #my-score{gap:6px}
+ #my-score strong{flex-basis:100%}
+ #rk-results th:nth-child(2){width:35%}
+ #rk-results th:nth-child(3){width:25%}
+ #rk-results th:nth-child(4){width:25%}
+}
+@media print{.mine-points{background:#fff;color:#122358}}
 #my-note{line-height:1.62;font-size:.92rem;overflow-wrap:anywhere;word-break:keep-all;color:#4c5d7f}
 .mine-actions{margin-top:16px}
 #weekly #my-action,#weekly #rk-share{border-radius:12px;font-size:.92rem;padding:8px 15px}

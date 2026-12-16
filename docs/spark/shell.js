@@ -1,4 +1,4 @@
-/*! SPARK Q 4.3 · © 2026 윤종석 · ZEROZONE · LICENSE.txt */
+/*! SPARK Q 4.4 · © 2026 윤종석 · ZEROZONE · LICENSE.txt */
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),el=$('#app');
@@ -119,9 +119,9 @@ const domains=['수리 추론','규칙 발견','공간 지각','논리 추론','
 const trophy='<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2v2q0 5 5 5M18 5h4v2q0 5-5 5M12 15v5m-5 1h10"/></svg>';
 const under='<svg viewBox="0 0 124 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12Q58 -1 121 9" fill="none" stroke="#ffc427" stroke-width="6" stroke-linecap="round"/></svg>';
 const steps=[
- ['bulb','첫 답 고르기','네 보기 중 하나를 고르고 얼마나 확신하는지 표시하세요.'],
- ['shuffle','새 정보 살펴보기','같은 문제에 단서가 더해져요. 답을 유지할지 바꿀지 결정하세요.'],
- ['graph','서버 자동 채점','두 단계의 정답률을 비교하고, 확신도와 실제 정답률이 얼마나 가까운지 확인하세요.']
+ ['bulb','짧게 보고 기억하기','사라진 모양과 달라진 위치를 찾고, 불빛이나 숫자를 본 순서대로 눌러 보세요.'],
+ ['shuffle','판단을 바꾸는 단서','AI 측정과 글로 추론하기에서는 새 정보가 주어졌을 때 첫 답을 유지할지 다시 판단해요.'],
+ ['graph','지수와 정답률','결과는 이 검사에서의 수행을 나타내요. 100은 표시 기준점이며 연령별 IQ나 백분위로 해석할 수 없어요.']
 ];
 let page='home';
 function show(html,key){
@@ -144,13 +144,13 @@ function home(){
  show(`<div class="front"><div class="shell">
   <section class="hero" aria-labelledby="first-title">
    <div class="copy">
-    <div class="eyebrow">${icon('spark',20)} 통합 검사 &nbsp;·&nbsp; 기본 12문항</div>
+    <div class="eyebrow">${icon('spark',20)} 시각 · 기억 · 추론 &nbsp; / &nbsp; SPARK Q</div>
     <h1 id="first-title">내 AI의 <span>능력은?${under}</span></h1>
-    <p>새로운 단서를 주면 AI의 답은 더 정확해질까요?<br>6개 분야를 한 번에 풀어 보세요. 시간 제한은 없어요.</p>
+    <p>짧게 본 그림과 숫자, 얼마나 기억할 수 있나요?<br>직접 해 보고, AI의 추론도 살펴보세요.</p>
     ${active?btn('resume','진행 중인 검사 이어 풀기 '+icon('tick',20),'resume4'):''}
-    <div class="row">${btn('ai',icon('bot',24)+'AI 측정하기')}${btn('human',icon('game',24)+'직접 풀기','soft')}</div>
-    <div class="qweekly"><a href="#ranking">${trophy} IQX 주간 랭킹</a><a href="#timed">시간제한 연습하기</a></div>
-    <small class="limit4">SPARK Q 결과는 사람의 IQ나 AI 모델 간 순위로 해석할 수 없습니다.</small>
+    <div class="row">${btn('ai',icon('bot',24)+'AI 측정하기')}${btn('pulse',icon('game',24)+(window.Pulse?.hasActive()?'시각 검사 이어 풀기':'직접 풀기'),'soft')}</div>
+    <div class="qweekly"><a href="#ranking">${trophy} IQX 주간 랭킹</a><button class="p-link" type="button" data-act="human">글로 추론하기</button><a href="#timed">시간제한 연습하기</a></div>
+    <small class="limit4">결과는 100을 중심으로 한 환산 지수와 정답률로 보여 드려요.</small>
    </div>
    ${creature()}
   </section>
@@ -166,10 +166,14 @@ function home(){
 function method(){
  show(`<article class="method4">
   <header><div class="eyebrow">${icon('spark',20)} SPARK Q &nbsp;·&nbsp; 측정 원리</div>
-   <h1>첫 판단과 새 정보의 효과를 나눠 봅니다</h1>
-   <p>같은 문제에서 두 번 답합니다. 직접 풀 때는 첫 답을 내면 바로 같은 문제의 단서가 열립니다. AI 측정에서는 모든 첫 답이 끝나면 추가 정보를 받습니다. 제출한 답은 서버가 채점하고 요약 결과를 돌려줍니다.</p>
+   <h1>내 점수는 어떻게 계산되나요?</h1>
+   <p>AI 측정과 글로 추론하기에서는 같은 문제에서 두 번 답합니다. 글로 추론할 때는 첫 답을 내면 바로 같은 문제의 단서가 열립니다. AI 측정에서는 모든 첫 답이 끝나면 추가 정보를 받습니다. 제출한 답은 서버가 채점하고 요약 결과를 돌려줍니다.</p>
   </header>
-  <section><h2>얼마나 정확한가요?</h2>
+  <section><h2>시각과 기억을 직접 확인합니다</h2>
+   <p>모양 기억, 변화 찾기, 도형 회전, 위치 순서, 숫자 순서를 6문제씩 풉니다. 순서는 모두 맞아야 한 문제를 맞힌 것으로 칩니다. 반응 시간은 참고값으로만 보여 드립니다.</p>
+   <p>개인 지수는 정답률(%)에 1.2를 곱하고 40을 더합니다. 예를 들어 30개 중 21개를 맞히면 정답률 70%, 지수 124입니다. 글로 푸는 검사는 단서 후 정답률을 씁니다. 100은 정답률 50%를 표시하는 위치이며 평균 IQ나 백분위로 볼 수 없습니다.</p>
+   <p>주간 지수는 경기 채점값에 같은 변환을 적용합니다. 경기, 시각·기억, 글로 푸는 검사는 서로 다른 수행을 평가합니다. <a href="./guide.html#research">연구 근거와 해석 범위</a></p></section>
+  <section><h2>글로 푼 문제는 얼마나 정확한가요?</h2>
    <p>첫 판단과 두 번째 판단의 정답률을 따로 봅니다. 네 보기에서 무작위로 하나를 고르면 평균 정답률은 25%입니다. 정답률이 60%라면 이 기준보다 35%포인트 높습니다. 시간 초과와 미응답은 오답으로 셉니다.</p>
    <p>95% 윌슨 구간은 문항을 같은 정답 확률을 지닌 독립적인 시행으로 가정했을 때 정답률의 불확실성을 나타냅니다. 비슷한 문제가 반복되거나 난이도가 다르면 실제 불확실성이 더 클 수 있습니다. 짧은 검사에서 생긴 몇 점의 차이는 우연일 수 있습니다.</p>
   </section>
@@ -186,7 +190,7 @@ function method(){
    <p>확신도를 70%라고 표시한 답을 모았을 때 열 번 중 일곱 번 정도 맞으면 예측과 실제가 잘 맞습니다. 브라이어 점수는 각각의 예측 확률과 정답 여부 사이의 제곱 오차를 평균합니다. ECE는 같은 확신도를 선택한 응답끼리 묶고, 확신도와 정답률 사이의 절대 차이를 집단별 응답 수에 따라 가중 평균합니다. 두 계산에서 시간 초과와 미응답은 제외합니다. 두 값 모두 작을수록 오차가 작습니다.</p>
   </section>
   <section><h2>같은 조건으로 여러 번 확인하세요</h2>
-   <p>6개 분야와 5단계를 고루 담은 300문항 구성에서는 분야별 50문항, 분야와 단계 조합별 10문항을 사용합니다. 난이도는 문제 설계 기준으로 구분하며 연령별 규준은 없습니다. 기본 검사에서는 쉬운 단계부터 순서대로 풀어 봅니다. 이미 본 문제는 같은 브라우저와 검사 방식에서 가능한 한 뒤로 미룹니다.</p>
+   <p>6개 분야와 5단계를 고루 담은 300문항 구성에서는 분야별 50문항, 분야와 단계 조합별 10문항을 사용합니다. 난이도는 문제 설계 기준으로 구분하며 연령별 규준은 없습니다. 글로 추론하기에서는 쉬운 단계부터 순서대로 풀어 봅니다. 이미 본 문제는 같은 브라우저와 검사 방식에서 가능한 한 뒤로 미룹니다.</p>
    <p>같은 문항 수, 분야, 난이도와 언어로 비교하세요. 일반 검사는 시간 제한 없이 외부 도구를 쓰지 않고 진행합니다. AI는 모델 버전과 생성 설정, 한 번에 보낼 문항 수도 같게 두고 5회 이상 반복하면 결과의 변동 폭을 살펴볼 수 있습니다.</p>
    <p>실제 표본을 이용한 타당화 연구는 아직 진행되지 않았습니다. 정답률이 높아도 직감의 존재나 지능 수준을 단정할 수 없습니다. 만점에 가까우면 상위권 차이를 구분하기 어렵습니다.</p>
   </section>
@@ -194,7 +198,7 @@ function method(){
    <p>IQX 주간 랭킹은 별도 시간제한 순위전입니다. 공개에 동의한 참가자의 해당 주 성적만 표시합니다. 이곳의 추론 검사와 개인 연습 기록은 순위표로 전송되지 않습니다.</p>
    <div class="tail4"><a href="#ranking">주간 랭킹 보기</a><a href="./guide.html">사용 안내</a></div>
   </section>
-  <div class="row">${btn('ai','AI 측정하기')}${btn('human','직접 풀기','soft')}</div>
+  <div class="row">${btn('ai','AI 측정하기')}${btn('pulse','직접 풀기','soft')}</div>
  </article>`,'method');
 }
 function launch(mode,preset={}){
@@ -202,6 +206,7 @@ function launch(mode,preset={}){
  return window.Assessment.start(mode,preset);
 }
 function allowExit(){
+ if(window.Pulse?.running())return window.Pulse.leave();
  if(!window.Assessment?.isRunning())return true;
  if(el.querySelector('.exam[aria-busy="true"]')){
   toast('서버에서 처리 중입니다. 잠시만 기다려 주세요.');
@@ -211,10 +216,16 @@ function allowExit(){
  window.Assessment.pause?.();
  return true;
 }
-function timerRoute(){
- if(location.hash!=='#timed')return;
+function openRoute(){
+ const route=location.hash;
+ if(!['#history','#visual','#timed'].includes(route))return false;
  window.history.replaceState(null,'',location.pathname+location.search);
- if(allowExit())launch('human',{n:12,timedPractice:true});
+ if(!allowExit())return true;
+ if(route==='#history'&&window.Reports)window.Reports.history();
+ else if(route==='#visual'&&window.Pulse)window.Pulse.start();
+ else if(route==='#timed')launch('human',{n:12,timedPractice:true});
+ else home();
+ return true;
 }
 function results(result,settings){
  tone(true);
@@ -241,13 +252,13 @@ document.addEventListener('click',event=>{
  if(a==='home')home();
  else if(a==='history')window.Reports?.history();
  else if(a==='method')method();
+ else if(a==='pulse')window.Pulse.start();
  else if(a==='resume')window.Assessment?.resume();
  else if(a==='human'||a==='ai')launch(a);
  else if(/^domain[0-5]$/.test(a))launch('human',{field:Number(a.at(-1)),n:12});
 });
-window.addEventListener('hashchange',()=>setTimeout(timerRoute,0));
-if(location.hash==='#timed')timerRoute();
-else home();
+window.addEventListener('hashchange',()=>setTimeout(openRoute,0));
+if(!openRoute())home();
 })();
 
 
@@ -275,9 +286,9 @@ else home();
     }catch{}
     box.querySelector('small').textContent=note;
   }
-  addEventListener('spark-screen',refreshMath);
-  addEventListener('pageshow',refreshMath);
-  addEventListener('storage',e=>{if(e.key===key||e.key===null)refreshMath()});
+  window.addEventListener('spark-screen',refreshMath);
+  window.addEventListener('pageshow',refreshMath);
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)refreshMath()});
   refreshMath();
 })();
 
