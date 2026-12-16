@@ -187,7 +187,7 @@ function method(){
   </section>
   <section><h2>같은 조건으로 여러 번 확인하세요</h2>
    <p>6개 분야와 5단계를 고루 담은 300문항 구성에서는 분야별 50문항, 분야와 단계 조합별 10문항을 사용합니다. 난이도는 문제 설계 기준으로 구분하며 연령별 규준은 없습니다. 기본 검사에서는 쉬운 단계부터 순서대로 풀어 봅니다. 이미 본 문제는 같은 브라우저와 검사 방식에서 가능한 한 뒤로 미룹니다.</p>
-   <p>검사 길이, 분야, 난이도, 언어, 시간 제한과 도구 사용 여부를 맞추세요. AI는 모델 버전과 생성 설정, 한 번에 보낼 문항 수도 같게 두고 5회 이상 반복하면 결과의 변동 폭을 살펴볼 수 있습니다.</p>
+   <p>같은 문항 수, 분야, 난이도와 언어로 비교하세요. 일반 검사는 시간 제한 없이 외부 도구를 쓰지 않고 진행합니다. AI는 모델 버전과 생성 설정, 한 번에 보낼 문항 수도 같게 두고 5회 이상 반복하면 결과의 변동 폭을 살펴볼 수 있습니다.</p>
    <p>실제 표본을 이용한 타당화 연구는 아직 진행되지 않았습니다. 정답률이 높아도 직감의 존재나 지능 수준을 단정할 수 없습니다. 만점에 가까우면 상위권 차이를 구분하기 어렵습니다.</p>
   </section>
   <section><h2>주간 순위와 어떻게 다른가요?</h2>
@@ -214,7 +214,7 @@ function allowExit(){
 function timerRoute(){
  if(location.hash!=='#timed')return;
  window.history.replaceState(null,'',location.pathname+location.search);
- if(allowExit())launch('human',{n:12,limit:30});
+ if(allowExit())launch('human',{n:12,timedPractice:true});
 }
 function results(result,settings){
  tone(true);
@@ -248,5 +248,36 @@ document.addEventListener('click',event=>{
 window.addEventListener('hashchange',()=>setTimeout(timerRoute,0));
 if(location.hash==='#timed')timerRoute();
 else home();
+})();
+
+
+/* MathSense × SPARK Q. Only local summaries are shared. */
+(()=>{
+  const key='spark.ms2.summary.v1';
+  function refreshMath(){
+    const after=document.querySelector('.front .copy .qweekly');
+    if(!after)return;
+    let box=document.getElementById('ms-entry');
+    if(!box){
+      box=document.createElement('a');box.id='ms-entry';box.href='./math/';
+      box.innerHTML=`<svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40" stroke="currentColor" stroke-width="2.9" fill="none"><ellipse cx="20" cy="20" rx="8" ry="17"/><ellipse cx="20" cy="20" rx="8" ry="17" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="8" ry="17" transform="rotate(120 20 20)"/></svg><span><b>수학 감각지수</b><small></small></span><strong aria-hidden="true">→</strong>`;
+      after.insertAdjacentElement('afterend',box);
+    }
+    let note='30가지 능력 · 300문항 · 이어 풀기';
+    try{
+      const s=JSON.parse(localStorage.getItem(key)), a=s?.active,r=s?.last;
+      const valid=x=>x&&[0,1,2].includes(x.form)&&['ai','human'].includes(x.track);
+      const label=x=>(x.track==='ai'?'AI':'직접 응시')+' · '+'ABC'[x.form]+'형';
+      if(valid(a)&&Number.isInteger(a.n)&&a.n>=0&&a.n<=300)note=label(a)+' · '+a.n+'/300 이어서 하기';
+      else if(valid(r)&&Number.isInteger(r.raw)&&r.raw>=0&&r.raw<=300){
+        note='최근 '+label(r)+' · '+(r.track==='human'&&Number.isFinite(r.index)?'지수 '+r.index.toFixed(1):Math.round(r.raw/3)+'% 정답');
+      }
+    }catch{}
+    box.querySelector('small').textContent=note;
+  }
+  addEventListener('spark-screen',refreshMath);
+  addEventListener('pageshow',refreshMath);
+  addEventListener('storage',e=>{if(e.key===key||e.key===null)refreshMath()});
+  refreshMath();
 })();
 

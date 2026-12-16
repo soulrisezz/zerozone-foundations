@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8faff">
+<title>수학 감각지수 · MathSense × SPARK Q</title>
+<meta name="description" content="30가지 수학적 사고 과정을 살펴보세요. A·B·C형 300문항을 30개씩 이어서 측정합니다.">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{color-scheme:light;--fg:#112342;--text:#425570;--mute:#546881;--blue:#3056df;--line:#dce3ee;--mist:#f2f6fc;--teal:#007b76;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Pretendard","Noto Sans CJK KR","Malgun Gothic",sans-serif;font-size:16px;color:var(--fg);background:#f8faff;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}main{flex:1;outline:none}button,select,input{font:inherit;letter-spacing:inherit;color:inherit}button{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:none;cursor:pointer;user-select:none;border:none;padding:0;min-height:44px;font-weight:600;transition:background .17s,color .17s,border-color .17s,box-shadow .17s,transform .17s}button:not(:disabled):active{transform:scale(.98)}button:disabled{cursor:default;opacity:.46}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #06837f;outline-offset:4px}svg{flex-shrink:0;vertical-align:middle}header,footer{background:#fff}header{border-bottom:1px solid var(--line);position:relative;z-index:2}footer{border-top:1px solid var(--line);color:var(--mute);font-size:.875rem}.wrap{max-width:1192px;width:90%;margin:auto}.bar,.ft,.row,.meta,.ctas,.actions,.conf,.footnote{display:flex;align-items:center}.row,.bar,.actions{justify-content:space-between;gap:12px}.bar{height:78px}.brand{font:750 1.46rem/1 Arial,sans-serif;letter-spacing:-.055em;color:#10213e;gap:7px}.brand svg{color:var(--blue);width:39px;height:39px}nav{display:flex;gap:36px;margin-right:6%}nav button,.history{font-size:.94rem;color:#4c5f78}nav button[aria-current],.history[aria-current],.link,.eyebrow,.period{color:var(--blue)}nav button[aria-current]{box-shadow:0 2px var(--blue)}.history{border:1px solid var(--line);padding:0 18px;border-radius:28px;font-size:.91rem;color:var(--fg)}.ft{justify-content:space-between;min-height:80px;gap:14px}.ft span{color:#91a2ba;margin:0 5px}.skip{position:fixed;z-index:5;left:8px;top:-100px;padding:16px;background:white}.skip:focus{top:8px}
+h1,h2,h3{letter-spacing:-.055em;line-height:1.35}h1{font-size:clamp(2rem,3.2vw,2.6rem);font-weight:750}h2{font-size:1.48rem}h3{font-size:1.18rem}p{font-size:1rem;line-height:1.72;color:var(--text);margin:.7em 0}small,.small,.footnote{font-size:.86rem;line-height:1.65;color:var(--mute)}small{display:block}strong,b{font-weight:700}.link,.soft{font-size:.91rem;font-weight:650}.soft{padding:0 14px;background:#edf3ff;color:#264bbd;border-radius:11px}.primary,.outline{min-height:51px;border-radius:12px;padding:0 24px;font-weight:700}.primary{background:var(--blue);color:#fff;box-shadow:0 4px 11px #3459dc24}.outline,.round{background:#ffffffd9;border:1px solid #ccd7ea}.round{border-radius:50%;min-width:44px;padding:10px}.wide{width:100%}.danger{color:#b33822}.ctas{gap:12px;flex-wrap:wrap}.mobile{display:none}
+.hero{overflow:hidden;position:relative;background:radial-gradient(ellipse 55% 123% at 81% 70%,#dbeaff 0%,#ebf3ff88 62%,transparent),linear-gradient(105deg,#fcfdff 13%,#f1f6ff 80%);border-bottom:1px solid #dae4f4}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#88a5dc75 .9px,transparent .98px);background-size:19px 19px;mask-image:linear-gradient(to right,transparent 25%,#000 80%);opacity:.87}
+.heroIn{position:relative;display:flex;align-items:center;min-height:clamp(465px,37vw,537px);padding:50px 0}.intro{position:relative;z-index:1;pointer-events:none}.intro button{pointer-events:auto}.eyebrow{display:flex;align-items:center;gap:10px;font:700 .79rem/1.6 Arial,sans-serif;letter-spacing:.135em;margin-bottom:14px}.tick{height:2px;width:28px;background:var(--blue)}
+.intro h1{font-size:clamp(3.25rem,5.2vw,4.85rem);letter-spacing:-.073em;font-weight:800;line-height:1.23;margin-left:-.046em}.intro p{margin:20px 0 21px;font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.7;letter-spacing:-.042em}.meta{gap:0;color:#435675;font-size:.92rem;font-weight:500}.meta span{display:flex;align-items:center;gap:7px;line-height:1}.meta span+span{margin-left:15px;padding-left:15px;border-left:1px solid #c9d5e7}.meta svg{color:#526eaa}.intro .ctas{margin-top:32px}.intro .primary,.intro .outline{min-height:57px;padding:0 29px;font-size:1.04rem}.intro .outline svg{color:var(--blue)}
+.art{width:49%;height:100%;position:absolute;right:0;top:0;isolation:isolate}.plot{position:absolute;inset:14% 6%;z-index:-1;pointer-events:none;border:1px solid #819ecd30}.plot:after,.plot:before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #7a9fdb6b;transform:rotateZ(-22deg) scale(1.13,.83)}.plot:after{transform:rotateZ(26deg) scale(1.16,.59);border-style:dashed}.plot span{height:13px;width:13px;position:absolute;background:linear-gradient(#688ac6,#688ac6) center/100% 1px no-repeat,linear-gradient(#688ac6,#688ac6) center/1px 100% no-repeat}.plot span:nth-child(1){left:-7px;top:-7px}.plot span:nth-child(2){right:-7px;top:-7px}.plot span:nth-child(3){left:-7px;bottom:-7px}.plot span:nth-child(4){right:-7px;bottom:-7px}#knot{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;filter:drop-shadow(6px 18px 16px #244fbc28)}#knot:active{cursor:grabbing}.art button{position:absolute;right:5px;bottom:28px;min-height:40px;min-width:40px;color:#2b50bc;background:#f7faffb5;border-color:#bdcef2}
+.options{padding:34px 0 36px}.options h2{font-size:1.56rem}.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:15px}.mode,.panel,.paper,dialog,.record{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 3px 12px #1b427605}.mode{align-items:flex-start;text-align:left;flex-direction:column;padding:23px 27px 26px;gap:4px}.mode>div{width:100%;display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}.mode b{font-size:.84rem;color:#3d5bc0;background:#edf3ff;border-radius:7px;padding:5px 10px}.mode:nth-child(2) b{color:#007975;background:#e5f8f4}.mode:nth-child(3) b{color:#6740c1;background:#f3eeff}.mode h3{font-size:1.29rem;font-weight:700}.mode p{margin:0;font-weight:400;color:var(--mute)}.glyph{height:59px;width:59px;margin:-4px 0 0 -4px}.footnote{gap:8px;margin-top:22px}.footnote svg{color:#617998}.pad{padding:50px 0 70px}.pad>.eyebrow{margin:0 0 10px}.pad>p{margin:12px 0 25px}.pad>.ctas{margin-top:22px}.narrow{max-width:790px}.panel{padding:27px 30px;margin:18px 0}.panel h2{font-size:1.25rem}.summary{background:#edf3ff;padding:20px 22px;border-radius:14px;margin:18px 0}.summary p{margin:6px 0 0}.catalogGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}.catalogGrid>.panel{margin:0}.skill,.record{width:100%;justify-content:space-between;text-align:left;min-height:78px;gap:12px}.skill{padding:10px 0;border-top:1px solid var(--line)}.skill small,.record small{font-weight:400;margin-top:4px}.skill b,.skill svg,.record b,#simulate b{color:var(--blue)}.record{display:flex;margin:12px 0;padding:18px 25px}.record span+span{text-align:right}.record b{font-size:1.6rem}.skill span{flex:1}.reading h2:not(:first-child){margin-top:26px}
+dialog{color:var(--fg);width:min(460px,94%);padding:25px 28px 30px;max-height:93dvh}dialog::backdrop{background:#081a3b65;backdrop-filter:blur(4px)}dialog p{margin:13px auto}dialog .summary p{font-size:.93rem}label{font-size:.95rem;font-weight:650}select,input{font-size:1rem;margin-top:8px;display:block;width:100%;min-height:46px;padding:9px 12px;border:1px solid #ced9ea;border-radius:10px;background:white;accent-color:var(--blue)}select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--mute) 50%) calc(100% - 19px) center / 6px 6px no-repeat,linear-gradient(135deg,var(--mute) 50%,transparent 50%) calc(100% - 13px) center / 6px 6px no-repeat}#notice{pointer-events:none;opacity:0;z-index:20;position:fixed;left:50%;transform:translate(-50%,25px);background:var(--fg);color:white;border-radius:18px;bottom:35px;padding:12px 20px;transition:all .2s;max-width:440px;width:max-content}#notice.show{opacity:1;transform:translate(-50%,0)}
+.exam{max-width:804px;width:92%;margin:30px auto 50px}.meter{height:7px;border-radius:9px;overflow:hidden;background:#e6edf8}.meter i{height:100%;background:var(--blue);display:block;border-radius:9px}.summary .meter{width:40%;background:#d7e3fb}.topline{margin:0 0 13px;font-size:.95rem}.topline>span{font-weight:650;color:var(--blue)}.topline strong span{color:var(--mute)}.paper{padding:32px 38px;margin-top:20px;text-align:center}.paper h1{font-size:clamp(1.45rem,2.1vw,1.82rem)}.tag{font-size:.85rem;font-weight:650;color:var(--blue);margin-bottom:10px}.hint{white-space:pre-line;margin:9px auto 20px;max-width:610px}.cue,.pre,.choice>span+span{white-space:pre-wrap;letter-spacing:.005em;word-break:normal;overflow-wrap:anywhere}.cue{display:flex;align-items:center;justify-content:center;font-size:clamp(1.25rem,2.1vw,1.68rem);font-weight:600;line-height:1.68;margin:16px 0 22px;background:#f2f6ff;padding:18px;min-height:110px;border-radius:14px;font-family:"Cambria Math","STIX Two Math","Arial","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif}.drawing{background:#fff;padding:0}.drawing svg{max-width:100%;width:100%;height:202px}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{border:1.5px solid #d6deed;border-radius:13px;padding:13px 15px;display:flex;align-items:center;gap:10px;min-height:67px;justify-content:flex-start;line-height:1.55;font-size:1.12rem;font-weight:500}.choice>span+span{flex:1;text-align:center;margin-right:13px;min-width:0}.number{font-family:Arial,sans-serif;font-size:.9rem;font-weight:600;background:var(--mist);color:var(--mute);border-radius:8px;flex:none;width:28px;height:28px;display:grid;place-items:center}.choice[aria-pressed=true]{border-color:var(--blue);background:#f0f5ff;box-shadow:inset 0 0 0 1px var(--blue)}.choice[aria-pressed=true] .number{color:white;background:var(--blue)}.graphic .choice{padding:8px 13px}.graphic svg{height:87px;width:100%;max-width:164px}.long{grid-template-columns:1fr}.choice.right{border-color:#008677;background:#e7fbf5}.choice.wrong{border-color:#cf6441;background:#fff2eb}.flash .cue{min-height:210px}.flash .meter i{background:var(--teal);transform-origin:0 0}@keyframes countdown{to{transform:scaleX(0)}}.actions{margin-top:23px;padding-top:22px;border-top:1px solid var(--line)}.actions>div{display:flex;align-items:center;gap:13px}.conf{border-radius:10px;background:var(--mist);padding:3px}.conf button{min-width:55px;font-size:.86rem;min-height:39px;color:var(--mute);border-radius:8px}.conf button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 5px #16386820}.ready{text-align:center;padding:45px 18px}.ready svg{color:var(--blue);margin-bottom:10px}.ready p{margin:15px 0 24px}.ready .ctas{justify-content:center}.recall{text-align:left}.recall small{display:inline;font-weight:500}.recall button{width:100%;margin-top:14px}
+.headline{display:grid;grid-template-columns:2fr 3fr;gap:25px;align-items:center;padding:32px 36px}.headline .score{font:bold clamp(3.8rem,6.3vw,5.8rem)/1.05 Arial,sans-serif;letter-spacing:-.075em;color:var(--blue);margin-top:12px}.curve{width:100%;height:auto;margin-bottom:8px}.stat{display:grid;grid-template-columns:minmax(9em,auto) 1fr minmax(67px,auto);gap:10px;align-items:center;margin-top:17px;font-size:.94rem}.stat span{text-align:right;font-variant-numeric:tabular-nums}.stat strong{font-weight:500}.advice .soft{margin-top:8px}summary{font-weight:700;cursor:pointer}.panel p:last-child{margin-bottom:0}
+@media(hover:hover){.mode:hover,.record:hover{transform:translateY(-3px);box-shadow:0 13px 26px #17488d0c;border-color:#9eb6e6}.primary:enabled:hover{background:#2142c8}.outline:hover,.soft:hover,.round:hover,.history:hover{background:#e9f0ff}.skill:hover,.link:hover,nav button:hover{color:#173bc4}button.choice:hover{border-color:#779bfd}}
+@media(max-width:1000px){.heroIn{min-height:430px}.intro p{max-width:420px}.art{width:46%;right:-1%}.intro .ctas{margin-top:25px}.intro .primary,.intro .outline{padding:0 20px}.mode{padding:20px}.mode p{font-size:.91rem}.bar{height:70px}nav{gap:22px;margin:0}.panel{padding:24px}.catalogGrid{gap:13px}.stat{font-size:.87rem}.mobile{display:block}.modes{gap:12px}}
+@media(max-width:760px){.wrap{width:91%}.bar{height:auto;min-height:62px;flex-wrap:wrap;gap:0;padding-top:5px}.brand{font-size:1.27rem;gap:4px}.brand svg{width:34px;height:34px}.history{font-size:.86rem;padding:0 13px;min-height:40px;gap:6px}nav{order:3;width:100%;gap:26px;justify-content:flex-start;margin:3px 0 2px}nav button{font-size:.89rem;min-height:42px}.heroIn{padding:36px 0}.intro p{font-size:1rem;max-width:330px}.intro h1{font-size:2.95rem}.intro .ctas{gap:8px}.intro .primary,.intro .outline{font-size:.97rem;min-height:51px;padding:0 16px}.meta{font-size:.86rem}.meta span+span{margin-left:10px;padding-left:10px}.meta span{gap:5px}.art{width:44%;height:85%;top:8%}.modes,.catalogGrid,.headline{grid-template-columns:1fr}.mode{position:relative;padding:20px 66px 20px 84px}.mode>div{position:absolute;inset:0;align-items:center;padding:0 15px;margin:0}.mode b{font-size:.76rem;padding:4px 7px}.mode h3{font-size:1.12rem}.glyph{width:54px;height:54px;margin:0}.mode p{font-size:.85rem}.options{padding:21px 0}.options h2,h2{font-size:1.28rem}.ft{flex-wrap:wrap;padding:14px 0;gap:8px}.ft #info{order:3;width:100%}.pad{padding:32px 0 45px}.paper{padding:23px 18px}.actions>div{flex-direction:column;gap:5px;align-items:flex-start}.actions{align-items:flex-end}.headline{gap:15px}.panel{padding:20px}.exam{margin:20px auto 28px}.conf button{min-width:48px}.choices{gap:9px}.choice{font-size:1rem;padding:10px;gap:7px}.choice>span+span{margin-right:0}.summary.row{flex-wrap:wrap}.small,small{font-size:.84rem}}
+@media(max-width:620px){.heroIn{display:flex;flex-direction:column;align-items:center;text-align:center;padding:27px 0 0}.hero:before{mask-image:linear-gradient(to bottom,transparent 25%,black 100%)}.intro{width:100%}.intro .eyebrow,.meta,.intro .ctas{justify-content:center}.intro .eyebrow{font-size:.68rem;letter-spacing:.112em;margin-bottom:10px}.tick{display:none}.intro h1{font-size:clamp(2.45rem,10.5vw,3.3rem)}.intro p{margin:14px auto 17px;line-height:1.62;max-width:none;font-size:clamp(.93rem,3.8vw,1rem)}.intro .ctas{margin-top:19px}.intro .primary,.intro .outline{padding:0 17px;flex:auto;max-width:190px}.art{width:100%;height:clamp(180px,57vw,252px);position:relative;right:auto;margin:6px auto 8px;max-width:420px}.plot{inset:14% 12%}.art button{bottom:11px;right:2px}.footnote{align-items:flex-start;font-size:.8rem}.footnote svg{margin-top:3px}.pad h1{font-size:1.86rem}.pad p{font-size:.95rem}.panel .row{flex-wrap:wrap}.stat{grid-template-columns:minmax(8.3em,auto) 1fr 58px;gap:7px}.primary,.outline{padding:0 16px}.exam{width:94%}.paper{padding:21px 13px;border-radius:17px;margin-top:14px}.paper h1{font-size:1.27rem}.hint{font-size:.94rem;margin-bottom:14px}.cue{font-size:clamp(1.04rem,4.7vw,1.35rem);padding:12px 6px;min-height:80px;line-height:1.63;margin:12px 0 15px}.drawing{padding:0}.drawing svg{height:171px}.choices:not(.graphic){grid-template-columns:1fr}.choice{min-height:52px;padding:9px 11px}.graphic .choice{flex-direction:column;gap:0;padding:6px}.graphic .number{align-self:flex-start;width:23px;height:23px}.graphic .choice>span+span{margin-top:-9px;width:85%}.graphic svg{height:78px}.actions{padding-top:13px;margin-top:15px;gap:5px}.actions .primary{min-width:34%;min-height:45px}.conf button{min-width:46px}.topline{font-size:.85rem}.ready{padding:24px 4px}.summary{padding:15px}.panel{border-radius:15px;padding:18px}.row .outline{padding:0 12px;font-size:.89rem}.report .ctas{flex-direction:column;align-items:stretch}.record{padding:13px}.record b{font-size:1.25rem}dialog{padding:17px 20px 23px}#notice{width:90%;text-align:center}}
+@media(max-width:370px){.intro .primary,.intro .outline{padding:0 10px;font-size:.91rem}.mode{padding:16px 60px 16px 63px}.mode>div{padding:0 9px}.glyph{width:43px;height:43px}.actions .primary{font-size:.9rem;padding:0 9px}.conf button{min-width:41px}.stat{font-size:.8rem}.eyebrow{font-size:.71rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+@media print{@page{size:A4;margin:14mm}body{background:white}header,footer,.noPrint,#notice,.skip,dialog{display:none!important}.wrap{width:100%;padding:0}.report:before{content:"ZEROZONE    /    MathSense";font:bold 16px Arial;color:var(--blue)}.panel,.stat{break-inside:avoid;box-shadow:none}.headline{grid-template-columns:2fr 3fr;padding:16px}.report .catalogGrid{grid-template-columns:repeat(2,1fr)}.report .panel{padding:14px}.report h1{font-size:28px}.stat{font-size:12px;margin-top:11px}.panel p{font-size:14px}.report .footnote{font-size:13px}details:not([open]){display:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+.symbols{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.symbols button{min-width:41px;border-radius:8px;background:#eff4fe;color:#2355ba}.indicators{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 24px}.indicators>div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.indicators strong{color:var(--blue)}.indicators>div{break-inside:avoid}.panel:has(.indicators){break-inside:auto}.choice svg{pointer-events:none}#notice{max-width:90vw}
+
+a{color:inherit}.intro>small{margin-top:13px}.sparkLink,.sparkBanner{display:flex;align-items:center;text-decoration:none;transition:transform .2s,background .2s}.sparkLink{padding:0 18px;gap:7px;min-height:44px;border-radius:30px;border:1px solid #cad7f0;color:#173b9c;font:700 .92rem Arial,sans-serif}.sparkLink:hover{background:#ebf1ff}.sparkBanner{background:linear-gradient(112deg,#142a56,#1f3f86);border-radius:18px;padding:24px 30px;justify-content:space-between;color:#fff;margin-top:25px;gap:20px}.sparkBanner b{letter-spacing:.04em;display:block;margin-bottom:6px}.sparkBanner span,.sparkBanner small{color:#dfebff;line-height:1.7;font-size:.91rem}.sparkBanner strong{flex:none;font-size:.96rem}.sparkBanner strong:after{content:' ↗'}.sparkBanner:hover{transform:translateY(-2px);background:#1d3f89}.domainList{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:17px auto;align-items:start}.domainList details{border:1px solid var(--line);border-radius:17px;background:#fff;transition:border-color .2s}.domainList details:hover,.domainList details[open]{border-color:#98b1ee}.domainList summary{padding:19px 16px;display:flex;align-items:center;gap:12px;min-height:95px}.domainList summary:after{content:'+';font:400 1.25rem Arial;margin-left:auto;color:#466689}.domainList details[open] summary:after{content:'−'}.domainList summary::-webkit-details-marker{display:none}.domainList small{font-weight:400;margin-top:3px;line-height:1.45}.domainList p{padding:10px 0;border-top:1px solid var(--line);margin:0 18px;font-size:.89rem}.domainList p b{display:block;color:var(--fg)}
+.sample{display:grid;place-content:center;flex:none;width:44px;height:44px;border-radius:13px;background:#edf3ff;color:#3155c9;font:600 1.45rem Arial,sans-serif}.sample1,.sample5{background:#def6f3;color:#067269}.sample2,.sample3{background:#f0ecff;color:#6344bd}.inline{display:inline;min-height:0;font-size:inherit;text-decoration:underline}.spinner{width:38px;height:38px;border-radius:50%;margin:0 auto 20px;border:4px solid #e0ebff;border-top-color:#3056df;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.confbox summary{font-size:.9rem;color:#455d84;line-height:44px}.confbox small{display:inline;font-weight:400}.confbox button{height:44px}.batch textarea{color:var(--fg);background:#f6f9ff;font:1rem/1.56 ui-monospace,monospace;width:100%;padding:14px;border-radius:12px;border:1px solid #ccd9ee;display:block;resize:vertical;margin:9px 0 16px}.batch textarea:not([readonly]){background:white}.batch label{font-size:1.06rem}.batch h1{font-size:1.7rem}.warning,.warn{background:#fff7ed;color:#963914}.results .panel{break-inside:avoid}.results .stat{grid-template-columns:minmax(10em,1.1fr) 1fr 68px}.results .stat strong{line-height:1.45;overflow-wrap:anywhere}.results .stat span{white-space:nowrap}.topline strong{white-space:nowrap}.ready strong{overflow-wrap:anywhere}.symbol span{display:block}.flash .cue{line-height:1.65}.domainList summary>span:nth-child(2){line-height:1.4}
+@media(max-width:1020px){.domainList{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.domainList{grid-template-columns:1fr;gap:10px}.domainList summary{padding:13px 16px;min-height:74px}.sparkLink{font-size:.82rem;padding:0 10px;gap:4px}.sparkLink svg{width:17px}.sparkBanner{padding:22px;flex-wrap:wrap;gap:10px}.options .row h2{font-size:1.13rem}.options .row button{font-size:.82rem;gap:4px;flex:none}.meta span:last-child svg{display:none}.results .stat{grid-template-columns: minmax(7.5em,1.6fr) 1fr 58px}.footnote .inline{height:30px}.results .stat strong{font-size:.85rem}.ft #info{padding-bottom:6px}}
+@media(max-width:620px){.actions{flex-wrap:wrap}.confbox[open]{width:100%}.confbox[open]+button{width:100%;margin-top:5px}.confbox .conf button{flex:1}.paper .hint{line-height:1.57}.meta span+span{margin-left:7px;padding-left:7px}.meta{font-size:.79rem}.intro .ctas{flex-wrap:nowrap}.intro .ctas button{padding:0 10px}.cue{max-width:100%;min-width:0}.intro>small{font-size:.79rem}.topline{align-items:start;line-height:1.55}}
+@media(max-width:360px){.options .row{flex-wrap:wrap;gap:1px}.brand{font-size:1.1rem}.meta svg{display:none}.topline span{font-size:.78rem}.soft{padding:0 8px}.intro h1{font-size:2.13rem}}
+@media print{.sparkBanner,.noPrint,header,footer{display:none!important}.results .catalogGrid{display:block}.results .panel{margin:10px 0;padding:18px}.stat{margin-top:9px}*{print-color-adjust:exact}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header id="top"></header>
+<main id="main" tabindex="-1"></main>
+<footer><div class="wrap ft"><b>ZEROZONE<span> / </span>MathSense</b><div id="info"></div><button data-act="privacy">데이터 관리</button></div></footer>
+<dialog id="pop" aria-labelledby="dtitle"></dialog>
+<div id="notice" role="status"></div>
+<noscript>검사를 실행하려면 자바스크립트를 허용한 브라우저에서 파일을 열어 주세요.</noscript>
+<script>const LOCAL=false,HASH="4548b86c503df1ba",SKILLS=[["기호식 재인","잠깐 본 식의 부호와 괄호, 기호 순서를 기억해 고릅니다.","식을 잠깐 보고 덮은 다음, 가장 바깥 연산부터 소리 내어 복원해 보세요."],["항등식 연상","식의 모양에서 바로 연결되는 항등식의 반대편을 떠올립니다.","같은 항등식을 전개형과 인수분해형으로 따로 적어 앞뒷면을 번갈아 맞춰 보세요."],["조건별 공식 선택","대상과 주어진 조건을 보고 그 상황에 맞는 공식을 고릅니다.","공식 카드 뒷면에 필요한 조건을 쓰고 비슷한 공식 두 개의 조건을 비교해 보세요."],["기호와 규칙 연결","여러 기호에 붙은 규칙을 기억하고 식에서 기호를 찾아냅니다.","비슷한 식 네 개에 서로 다른 이름을 붙인 뒤, 식만 보고 이름을 떠올려 보세요."],["공식 단서 탐색","기호가 달라진 식에서 부호와 반복 구조가 같은 부분을 찾습니다.","같은 자리에 반복되는 항에 같은 밑줄을 긋고 다른 식에도 같은 무늬가 생기는지 살펴보세요."],["역할 대응","말로 설명한 각 요소를 그 역할을 맡은 수학 기호에 연결합니다.","공식에 숫자를 넣기 전에 글에 나온 양의 이름과 기호를 한 쌍씩 적어 보세요."],["묶음 대입","한 기호를 여러 항으로 바꿀 때 괄호의 범위를 유지합니다.","바꿀 기호 자리에 빈 괄호를 먼저 그려 두고 그 안에 식 전체를 넣어 보세요."],["반복 기호 추적","같은 기호가 여러 번 나와도 빠뜨리거나 다른 기호를 바꾸지 않습니다.","치환할 기호가 나온 자리를 먼저 세고 대입 뒤 바뀐 자리 수와 비교해 보세요."],["대입 역추적","대입 전후의 식을 대조해 특정 자리에 들어간 덩어리를 찾습니다.","대입 전후에 공통으로 남은 기호를 가리고 달라진 부분만 짝지어 보세요."],["동시 치환","여러 기호를 한꺼번에 바꿀 때 원래 기호를 기준으로 각각 대응시킵니다.","원본을 윗줄에 두고 각 기호 바로 아래에 바꿀 기호를 써서 두 번 치환하는 일을 막아 보세요."],["위치 유추","자리 이동의 규칙을 찾아 순서대로 적용하거나 되짚습니다.","바뀐 줄의 첫 도형부터 원래 몇 번째였는지 적고, 다른 줄에서도 그 자리의 도형을 찾아보세요."],["반복 관계","기호의 모양이 달라져도 같은 기호가 반복되는 자리를 알아봅니다.","처음 보는 글자마다 차례로 1, 2, 3을 붙여 두 문자열의 번호 배열을 대조해 보세요."],["조건 발견","통과한 예와 탈락한 예에서 공통 조건을 가려냅니다.","조건에 맞는 자리 쌍을 한 줄씩 표시하고, 틀린 예에도 들어맞는 쌍을 지우세요."],["변환 연결","앞 단계의 결과를 다음 규칙에 정확히 넘깁니다.","여러 변환을 한 번에 처리하기 전, 매 단계의 출발 문자와 도착 문자를 짝지어 읽어 보세요."],["겹침 규칙","두 칸의 상태에 따라 결과가 달라지는 규칙을 추론합니다.","양쪽 모두, 왼쪽만, 오른쪽만, 어느 쪽도 없는 경우로 나눠 결과를 확인하세요."],["심상 회전","도형을 머릿속으로 돌려 기준점과 주변 무늬의 위치를 짚습니다.","한쪽 모서리와 고리를 먼저 돌린 다음 나머지 칸의 위치를 확인해 보세요."],["거울 반사","거울에 비친 기호의 위치와 방향을 함께 예상합니다.","축에서 같은 거리만큼 반대편으로 옮긴 뒤 화살촉과 꼬리도 따로 비춰 보세요."],["조각 조립","이미 놓인 부분을 빼고 남은 공간에 꼭 맞는 조각을 찾습니다.","가장 긴 변과 그 옆의 오목한 부분에 표시하고 두 부분이 함께 맞는지 살펴보세요."],["시점 변환","평면에 표시한 높이를 다른 방향에서 보이는 윤곽으로 바꿉니다.","보는 사람의 왼쪽을 먼저 정하고, 시선과 나란한 각 줄의 가장 높은 부분에 표시해 보세요."],["경로 추적","여러 방향 단서 사이에서 이어지는 경로를 놓치지 않고 따라갑니다.","한 번에 두세 칸씩 따라가다 방향이 바뀌는 지점을 기준점으로 삼아 보세요."],["순서 기억","잠시 본 배열에서 요청한 부분의 순서를 복원합니다.","문자를 두세 개씩 묶고, 가린 뒤 가운데 묶음부터 말해 보세요."],["기호 짝 기억","잠깐 본 짝에서 상대 기호를 한쪽 또는 양쪽 방향으로 찾습니다.","두 기호를 한 묶음으로 읽고, 서로 반대 방향으로도 짝을 떠올려 보세요."],["자리 갱신","기억한 배열을 새 지시에 따라 단계별로 고칩니다.","이동할 때마다 바로 직전의 줄을 기준으로 왼쪽부터 다시 번호를 붙여 보세요."],["방해 자극 억제","서로 비슷한 표식 중에서 필요한 정보만 걸러 기억합니다.","목표 조건과 제외할 조건을 분리해 소리 내어 읽은 뒤 카드를 살펴보세요."],["규칙 전환","표식이 바뀔 때 선택 기준을 바꾸거나 유지합니다.","방금 선택한 글자와 그 글자가 있던 위치를 구분해 보세요."],["조건 결합","여러 제약을 동시에 만족하는 순서를 찾습니다.","조건 하나마다 어긋나는 줄을 지우고, 남은 줄을 모든 조건으로 재검토하세요."],["반례 탐지","전제는 맞지만 결론이 빗나가는 사례를 가려냅니다.","먼저 전제가 맞는 카드만 남기고 그중 결론이 틀린 카드를 찾으세요."],["추론 방향","주어진 규칙을 따르면 반드시 성립하는 관계를 구별합니다.","규칙의 방향을 바꾸려면 앞뒤 조건을 모두 부정해야 하는지 점검해 보세요."],["기호 교정","비슷한 두 기록에서 요청한 종류의 변경만 구별합니다.","대조할 때 문자, 부호, 지수, 아래첨자를 한 종류씩 따로 읽어 보세요."],["변환 오류 검출","각각 다른 지시를 적용한 기록에서 오류를 찾습니다.","잘못된 줄이 다음 줄에 미친 영향과 그 단계에서 새로 생긴 실수를 구분하세요."]],MODEL={"50":[39.8601632139,39.8601632139,39.8601632139,39.8601632139,39.8601632139,39.8601632139,39.8674473271,43.9550292849,47.7885953612,51.3904647559,54.7783364191,57.9672427084,60.970853948,63.8023439863,66.474917785,69.0020576286,71.3975352327,73.6752452709,75.8489278276,77.9318522832,79.9365276513,81.8744853432,83.7561557387,85.5908372727,87.3867413564,89.1510899357,90.8902432006,92.6098398358,94.3149383564,96.0101536725,97.6997873126,99.3879527081,101.0786989752,102.7761381815,104.4845826201,106.2087005747,107.9537019569,109.725569726,111.5313602843,113.3796080182,115.2808893749,117.2486371698,119.30035996,121.4595436551,123.7587598862,126.2450428652,128.9898726646,132.1095090802,135.8120855195,140.5302833048,147.456727558],"300":[39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,39.991663329,40.9366245327,42.1926871943,43.4204974441,44.6199559875,45.7910024568,46.9336196385,48.0478374409,49.1337365001,50.1914513228,51.2211728635,52.2231504395,53.1976928947,54.1451689406,55.0660066179,55.9606918507,56.8297660868,57.6738230516,58.4935046701,59.2894962421,60.0625209822,60.8133340597,61.5427162868,62.2514676182,62.9404006231,63.6103340873,64.2620868911,64.8964722888,65.5142926941,66.1163350489,66.7033668264,67.2761326919,67.835351822,68.3817158602,68.9158874683,69.4384994242,69.9501542026,70.4514239741,70.9428509565,71.4249480523,71.8981997121,72.3630629685,72.8199685913,73.2693223228,73.7115061565,74.1468796318,74.5757811207,74.9985290896,75.4154233225,75.8267460962,76.2327633017,76.6337255072,77.0298689621,77.4214165398,77.8085786224,78.1915539276,78.5705302794,78.9456853275,79.3171872158,79.6851952044,80.0498602472,80.411325529,80.7697269642,81.1251936595,81.4778483441,81.8278077695,82.1751830809,82.520080162,82.8625999565,83.2028387669,83.5408885328,83.8768370901,84.2107684126,84.5427628377,84.8728972768,85.2012454122,85.5278778807,85.8528624456,86.1762641581,86.4981455083,86.8185665663,87.1375851155,87.4552567776,87.7716351295,88.0867718138,88.4007166434,88.7135176986,89.0252214205,89.3358726977,89.6455149492,89.9541902023,90.2619391665,90.568801304,90.8748148954,91.1800171038,91.484444034,91.7881307903,92.0911115304,92.3934195177,92.6950871708,92.9961461107,93.2966272063,93.5965606182,93.89597584,94.1949017384,94.4933665923,94.7913981293,95.0890235623,95.3862696237,95.6831625991,95.97972836,96.2759923953,96.5719798423,96.8677155164,97.1632239407,97.4585293744,97.7536558411,98.0486271564,98.343466955,98.6381987175,98.9328457969,99.2274314447,99.5219788371,99.816511101,100.1110513393,100.4056226572,100.7002481877,100.9949511176,101.2897547137,101.5846823484,101.8797575271,102.1750039144,102.4704453614,102.7661059335,103.0620099385,103.3581819551,103.6546468628,103.9514298715,104.2485565525,104.5460528707,104.8439452168,105.1422604414,105.4410258897,105.7402694381,106.0400195313,106.3403052215,106.641156209,106.9426028842,107.2446763722,107.5474085784,107.8508322371,108.1549809618,108.4598892984,108.7655927809,109.0721279901,109.3795326151,109.6878455187,109.9971068057,110.3073578963,110.6186416021,110.9310022083,111.2444855596,111.5591391524,111.8750122317,112.1921558955,112.5106232053,112.8304693039,113.1517515412,113.4745296097,113.7988656878,114.1248245951,114.4524739574,114.7818843858,115.1131296674,115.4462869722,115.7814370752,116.118664597,116.458058263,116.7997111847,117.1437211647,117.490191027,117.8392289773,118.1909489941,118.5454712561,118.9029226087,119.2634370741,119.6271564112,119.9942307291,120.3648191631,120.7390906184,121.1172245925,121.4994120839,121.8858566005,122.2767752793,122.672400134,123.0729794471,123.4787793289,123.8900854655,124.3072050861,124.7304691829,125.160235023,125.5968890001,126.0408498829,126.4925725273,126.9525521352,127.4213291596,127.8994949758,128.3876984674,128.8866537117,129.397148989,129.9200574013,130.4563494574,131.0071080765,131.5735465915,132.1570304992,132.7591039335,133.3815221467,134.0262917105,134.6957207454,135.3924823344,136.1196954981,136.8810299029,137.6808431564,138.5243636567,139.417938399,140.3693755264,141.3884286592,142.4874997553,143.6826905861,144.9954333987,146.4551319233,148.1036736142,150.0036798635,152.2550032061,155.0321162033,158.6868512092,160.0084604052]};
+/* Parametric trefoil, framed by its local tangent. All geometry is drawn locally. */
+function mountKnot(canvas) {
+  const c=canvas.getContext('2d');
+  if(!c)return;
+  const tau=Math.PI*2, sin=Math.sin, cos=Math.cos;
+  const sub=(a,b)=>a.map((q,i)=>q-b[i]);
+  const unit=a=>a.map(x=>x/Math.hypot(...a));
+  const cross=([x,y,z],[X,Y,Z])=>[y*Z-z*Y,z*X-x*Z,x*Y-y*X];
+  const trefoil=t=>[sin(t)+2*sin(2*t),cos(t)-2*cos(2*t),-1.15*sin(3*t)];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const n=156,m=32;
+  const vertices=[], faces=[];
+  for(let i=0;i<n;i++){
+    const t=i*tau/n,p=trefoil(t),v=unit(sub(trefoil(t+.001),trefoil(t-.001))),u=unit(cross(v,[0,0,1])),w=cross(v,u);
+    for(let j=0;j<m;j++){
+      const a=j*tau/m;
+      const normal=u.map((x,k)=>x*cos(a)+w[k]*sin(a));
+      vertices.push([...p.map((x,k)=>x+.716*normal[k]),...normal]);
+      const next=(i+1)%n*m,after=(j+1)%m;
+      faces.push([i*m+j,next+j,next+after,i*m+after]);
+    }
+  }
+  let angle=-.35,tilt=.41,turn=-.32, last=0, down=null,visible=true, anim=!reduced;
+  const toggle=document.getElementById('motion');
+  function paint(){
+    const W=canvas.clientWidth,H=canvas.clientHeight;
+    if(!W||!H)return;
+    const dpr=Math.min(2,window.devicePixelRatio||1.5);
+    if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){
+      canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr)
+    }
+    c.setTransform(dpr,0,0,dpr,0,0);
+    c.clearRect(0,0,W,H);
+    const ca=cos(angle),sa=sin(angle), ct=cos(tilt),st=sin(tilt), cr=cos(turn), sr=sin(turn);
+    const rot=(x,y,z)=>{
+      const a=x*ca+z*sa,b=z*ca-x*sa,h=y*ct-b*st;
+      return [a*cr-h*sr,a*sr+h*cr,y*st+b*ct]
+    };
+    const points=vertices.map(([x,y,z,a,b,q])=>[...rot(x,y,z),...rot(a,b,q)]);
+    let left=100,right=-100,top=100,bottom=-100;
+    for(const p of points){
+      left=Math.min(left,p[0]);right=Math.max(right,p[0]);
+      top=Math.min(top,p[1]);bottom=Math.max(bottom,p[1]);
+    }
+    const scale=Math.min(.905*W/7.2,.833*H/6.7,.87*H/(bottom-top),.92*W/(right-left));
+    c.translate(W/2-scale*(right+left)/2,H*.49-scale*(top+bottom)/2);
+    const visibleFaces=[];
+    for(let k=0;k<faces.length;k++){
+      const [i,j,h,l]=faces[k],p=points[i],q=points[h];
+      if(p[5]+q[5] < -.16)continue;
+      visibleFaces.push([p[2]+q[2],k]);
+    }
+    visibleFaces.sort((a,b)=>a[0]-b[0]);
+    c.lineJoin='round';
+    const sea=[13,40,139],blue=[31,83,237],light=[101,188,255],snow=[219,248,255];
+    for(const [z,k] of visibleFaces){
+      const [i,j,h,l]=faces[k],p=points[i],q=points[h];
+      const nx=(p[3]+q[3])/2,ny=(p[4]+q[4])/2,nz=(p[5]+q[5])/2;
+      const shading=Math.max(0, Math.min(2.99,1.04+.36*nx-1.09*ny+.63*nz+.135*z));
+      const base=Math.floor(shading), mix=shading-base, pal=[sea,blue,light,snow];
+      const col=pal[base].map((u,i)=>Math.round(u*(1-mix)+pal[base+1][i]*mix));
+      c.fillStyle='rgb('+col.join(',')+')';
+      c.beginPath();
+      c.moveTo(p[0]*scale,p[1]*scale);
+      c.lineTo(points[j][0]*scale,points[j][1]*scale);
+      c.lineTo(q[0]*scale,q[1]*scale);
+      c.lineTo(points[l][0]*scale,points[l][1]*scale);
+      c.closePath();
+      c.fill();c.strokeStyle=c.fillStyle;c.lineWidth=.87;c.stroke();
+      c.strokeStyle='rgba(227,248,255,.58)';c.lineWidth=.56;c.stroke();
+    }
+  }
+  let frame=0;
+  function tick(now){
+    if(!canvas.isConnected)return;
+    if(anim&&visible&&!down&&now-last>50){
+      angle+=Math.min(.065,(now-last)/1000)*.17;last=now;paint()
+    }
+    if(anim&&visible)frame=requestAnimationFrame(tick)
+  }
+  function refresh(){
+    toggle.setAttribute('aria-label',anim?'회전 멈추기':'회전 재생');
+    toggle.innerHTML=icon(anim?'pause':'play',15);
+    cancelAnimationFrame(frame);paint();
+    if(anim&&visible) frame=requestAnimationFrame(tick)
+  }
+  toggle.onclick=()=>{anim=!anim; refresh()};
+  canvas.onpointerdown=e=>{down=[e.clientX,e.clientY,angle,tilt];canvas.setPointerCapture(e.pointerId)};
+  canvas.onpointermove=e=>{if(down){angle=down[2]+.011*(e.clientX-down[0]);tilt=down[3]-.011*(e.clientY-down[1]);paint()}};
+  canvas.onlostpointercapture=()=>{down=null};
+  const resize=new ResizeObserver(paint);
+  const seen=new IntersectionObserver(([e])=>{visible=e.isIntersecting;refresh()});
+  resize.observe(canvas); seen.observe(canvas); refresh();
+  return ()=>{resize.disconnect();seen.disconnect();cancelAnimationFrame(frame)};
+}
+
+
+const D=['공식 인출','대입과 대응','구조와 규칙','공간과 표상','작업기억과 전환','조건과 오류 감지'];
+const domainDesc=['조건을 보고 알맞은 식을 떠올려요.','문자와 괄호의 자리를 추적해요.','겉모양이 달라져도 같은 규칙을 찾아요.','형태를 머릿속에서 돌리고 합쳐요.','정보를 기억하고 새 지시에 맞게 바꿔요.','조건을 점검하고 잘못된 변형을 찾아요.'];
+const $=s=>document.querySelector(s);
+const main=$('#main'), pop=$('#pop'),topbar=$('#top');
+const escapeHTML=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const E=escapeHTML;
+const paths={
+ history:'M3 12a9 9 0 1 0 2-5.6L3 9 M3 4v5h5M12 7v5l3 2',
+ play:'M6 4l13 8-13 8Z',pause:'M8 5v14M16 5v14',check:'M4 12l5 5L20 6',
+ clock:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0',
+ grid:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
+ layers:'M12 3l10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5',
+ x:'M5 5l14 14M5 19 19 5', save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5 M12 7.8v.3',
+ print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6ZM17 11h.3',
+ focus:'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ file:'M5 3h10l4 4v14H5ZM14 3v5h5M9 12h6m-6 4h4'
+};
+function icon(k,s=19){return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`}
+function logo(){return `<button data-act="home" class="brand" aria-label="MathSense 홈"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.3">${[0,60,120].map(r=>`<ellipse cx="20" cy="20" rx="8.4" ry="17" transform="rotate(${r} 20 20)"/>`).join('')}</g></svg>MathSense</button>`}
+const percent=(n,d)=>Math.round(n/d*100)+'%';
+function notice(s){$('#notice').textContent=s;$('#notice').classList.add('show');clearTimeout(savedAt);savedAt=setTimeout(()=>$('#notice').classList.remove('show'),3800)}
+function closePop(){if(pop.open)pop.close()}
+function dialog(title,body){
+  closePop();
+  pop.innerHTML=`<div class="row"><h2 id="dtitle">${title}</h2><button data-act="close" aria-label="닫기" class="round">${icon('x')}</button></div>${body}`;
+  pop.showModal();
+}
+const demo=[
+ {id:'demo1',title:'같은 틀을 찾으세요',skill:4,level:1,cue:'A × (B + C)',hint:'A, B, C를 각각 다른 문자로 바꿉니다. 괄호와 연산의 위치는 유지하세요.',choices:['(x + y) × z','x × (y + z)','x + (y × z)','x × y + z'],key:1,why:'A 자리에 x, 괄호 안 B와 C에 y와 z가 차례로 들어갑니다.'},
+ {id:'demo2',title:'기호의 순서를 기억하세요',skill:20,level:1,cue:'먼저 본 순서는?',hint:'화면에서 사라진 뒤 같은 순서의 기호를 고르세요.',flash:'△　○　◇　□',seconds:4,choices:['△　◇　○　□','△　○　□　◇','△　○　◇　□','○　△　◇　□'],key:2,why:'첫 기호는 삼각형이고 동그라미, 마름모, 네모가 이어졌습니다.'}
+];
+function content(x){
+  if(typeof x!=='string'||!x.startsWith('<svg '))return E(x);
+  let doc=new DOMParser().parseFromString(x,'image/svg+xml'),root=doc.documentElement;
+  if(root.localName!=='svg'||root.namespaceURI!=='http://www.w3.org/2000/svg')return '그림 오류';
+  for(const el of [root,...root.querySelectorAll('*')]){
+    if(!/^(svg|g|path|circle|ellipse|polygon|polyline|line|rect|text|title|desc|tspan)$/.test(el.localName))return '그림 형식 오류';
+    for(const a of [...el.attributes])if(/^on|style|href/i.test(a.name)||/url\s*\(/i.test(a.value))return '그림 속성 오류';
+  }
+  return new XMLSerializer().serializeToString(root);
+}
+function cue(q){return `<div class="cue ${q.svg?'drawing':''}">${content(q.svg||q.cue)}</div>`}
+function bars(rows,names){
+  return rows.map(({j,k,n})=>`<div class="stat"><strong>${E(names[j])}</strong><div class="meter"><i style="width:${k/n*100}%"></i></div><span>${k} / ${n}</span></div>`).join('')
+}
+
+const sparkURL=LOCAL?'https://soulrisezz.github.io/zerozone-foundations/spark/':'../';
+const apiURL=location.hostname==='127.0.0.1' ? '/math/v2/' : 'https://iqx-weekly.sooasim.chatgpt.site/math/v2/';
+const name=t=>t==='ai'?'AI':'직접 응시',formName=n=>'ABC'[n]+'형';
+const fmt=n=>n.toFixed(1),when=t=>new Date(t).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Seoul'});
+const key='MS2.'+(LOCAL?'owner.':'web.')+HASH,bridge='spark.ms2.summary.v1';
+const word=r=>name(r.track)+' · '+formName(r.form);
+let state={},volatile=false,clean=null,clock=0,stamp=0,phase='',savedAt=0,busy=false,view='',training=false,q,choice=-1,elapsed=0,probe=null,confidence=null,lastReport=null;
+const nonce=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
+try{state=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{volatile=true}
+if(!Array.isArray(state.records))state={records:[]};
+if(!state.tally)state.tally={human:0,ai:0};
+function store(){
+  const a=state.active,last=state.records[0];
+  try{
+    localStorage.setItem(key,JSON.stringify(state));
+    if(!LOCAL)localStorage.setItem(bridge,JSON.stringify({hash:HASH,active:a?{form:a.form,track:a.track,n:a.answers.length}:null,last:last?{form:last.form,track:last.track,at:last.at,raw:last.score.raw,index:last.score.index}:null}));
+  }catch{volatile=true}
+  $('#info').textContent=(LOCAL?'소유자용 오프라인 채점':'SPARK 서버 채점')+' · '+(volatile?'이 창에서만 유지':'이 기기에 기록');
+}
+function other(){
+  if(LOCAL)return '';
+  try{
+    const data=JSON.parse(localStorage.getItem('SPARK-40-reports')||'[]');
+    const r=data.find(v=>v.schema==='spark-summary/4'&&!v.imported&&Number.isInteger(v.result?.n)&&v.result.n>0&&v.result.n<=300&&Number.isInteger(v.result.second?.hit)&&v.result.second.hit>=0&&v.result.second.hit<=v.result.n);
+    if(r)return `<small>최근 ${name(r.settings?.mode)} · 두 번째 판단 ${r.result.second.hit} / ${r.result.n} 정답</small>`;
+  }catch{}
+  return '';
+}
+function sparkBanner(){
+  return `<a class="sparkBanner" href="${sparkURL}"><div><b>SPARK Q</b><span>첫 판단과 단서가 주어진 뒤의 판단을 비교해 보세요.</span>${other()}</div><strong>스파크 열기</strong></a>`
+}
+function frame(page,html){
+  if(clean)clean();clean=null;clearTimeout(clock);closePop();view=page;
+  const testing=page==='test'||page==='batch';
+  topbar.innerHTML=`<div class="wrap bar">${logo()}
+    ${testing?`<button class="soft" data-act="pause">${icon('pause',16)} ${training?'연습 마치기':'잠시 멈추기'}</button>`:
+    `<nav>${[['home','검사 홈'],['guide','측정 원리'],['history','내 기록']].map(([a,t])=>`<button data-act="${a}" ${page===a?'aria-current="page"':''}>${t}</button>`).join('')}</nav><a class="sparkLink" href="${sparkURL}"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2v22M2 13h22M5 5l16 16M5 21 21 5"/></svg>SPARK Q</a>`}</div>`;
+  main.className=page;main.innerHTML=html;$('footer').hidden=testing;
+  main.focus({preventScroll:true});window.scrollTo(0,0);
+}
+const nextForm=t=>(state.tally[t]||0)%3;
+function home(){
+  training=false;phase='';
+  const a=state.active;
+  frame('home',`<section class="hero"><div class="wrap heroIn"><div class="intro">
+    <div class="eyebrow"><span class="tick"></span>SPARK Q &nbsp; / &nbsp; MATHSENSE</div>
+    <h1>수학 감각지수<span class="period">.</span></h1>
+    <p>공식이 먼저 떠오르나요, 규칙이 먼저 보이나요?<br>계산하기 전의 30가지 사고 과정을 살펴보세요.</p>
+    <div class="meta"><span>${icon('layers',17)}6개 영역</span><span>${icon('file',17)}300문항</span><span>${icon('history',17)}30개씩 이어 풀기</span></div>
+    ${a?`<div class="ctas"><button class="primary" data-act="resume">${a.answers.length===300?'채점 마치기':'이어서 하기'} · ${a.answers.length}/300</button><button class="outline" data-act="cancel">검사 종료</button></div>
+    <small>${word(a)} · 응시 ${a.attempt}회차 ${a.expires&&!LOCAL?'· '+when(a.expires)+'까지':''}</small>`:
+    `<div class="ctas"><button class="primary" data-act="human">직접 시작</button><button class="outline" data-act="ai">AI로 시작</button></div>
+    <small>A · B · C형 자동 순환 &nbsp;·&nbsp; 응답 시간 제한 없음</small>`}
+    </div><div class="art"><div class="plot"><span></span><span></span><span></span><span></span></div>
+    <canvas id="knot" aria-label="드래그해 돌려 볼 수 있는 세잎매듭" role="img"></canvas><button class="round" id="motion" aria-label="회전 멈추기"></button></div></div></section>
+    <section class="wrap options">
+    ${volatile?'<p class="warn">브라우저 저장소를 쓸 수 없어 창을 닫으면 진행 기록이 사라집니다.</p>':''}
+    <div class="row"><h2>어떤 감각을 살펴볼까요?</h2><button class="link" data-act="practice">${icon('play',16)}연습 2문항</button></div>
+    <div class="domainList">${D.map((d,i)=>`<details><summary><span class="sample sample${i}">${['ƒ','↔','∴','◫','⌘','✓'][i]}</span><span><b>${d}</b><small>${domainDesc[i]}</small></span></summary>${SKILLS.slice(5*i,5*i+5).map(([n,t])=>`<p><b>${E(n)}</b> ${E(t)}</p>`).join('')}</details>`).join('')}</div>
+    <div class="footnote">${icon('info')}<span>${LOCAL?'소유자용 사본은 정답을 포함하며 기기 안에서 채점합니다.':'시작하면 익명 검사 세션이 생성됩니다. 30개씩 응답을 전송하며 7일 안에 이어 풀 수 있습니다.'} 사람의 지수는 평균 100, 표준편차 15의 모형 기준입니다. AI는 정답률로 별도 평가합니다. <button class="link inline" data-act="privacy">보관 안내</button></span></div>
+    ${sparkBanner()}</section>`);
+  clean=mountKnot($('#knot'));
+}
+async function call(op,body){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+  try{
+    const res=await fetch(apiURL+op,{method:'POST',body:JSON.stringify({build:HASH,...body}),credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},signal:controller.signal});
+    const data=await res.json();
+    if(!res.ok)throw Object.assign(Error(data.error||'채점 상태를 확인해 주세요.'),{user:true});
+    return data;
+  }finally{clearTimeout(timer)}
+}
+async function send(){
+  if(busy)return;
+  const a=state.active;if(!a)return home();
+  const initial=a.rev===-1;
+  busy=true;phase='busy';
+  frame('wait',`<section class="wrap pad narrow"><div class="panel ready"><div class="spinner"></div><h2>${initial?'첫 묶음을 준비하고 있습니다':a.answers.length===300?'전체 응답을 채점하고 있습니다':'응답을 저장하고 있습니다'}</h2></div></section>`);
+  try{
+    let result;
+    if(LOCAL){
+      const rev=a.rev+1;
+      const items=LOCALBANK.slice(a.form*300,(a.form+1)*300);
+      result={rev,build:HASH,form:a.form,track:a.track};
+      if(rev===10){
+        const scored=msGrade(items,a.answers,a.track,MODEL);
+        const p={total:0,match:0,seen:0};
+        for(let i=0;i<300;i++)if(a.answers[i].probe!==null){p.total++;p.match+=Number(a.answers[i].probe===items[i].key);p.seen+=Number(a.answers[i].choice===items[i].key)}
+        result.score={...scored,probe:p}
+      }else result.items=items.slice(30*rev,30*rev+30);
+    }else result=initial?await call('start',{token:a.token,track:a.track,form:a.form}):
+      await call('step',{token:a.token,rev:a.rev,answers:a.answers.slice(30*a.rev)});
+    if(result.rev!==a.rev+1||result.build!==HASH||result.form!==a.form||result.track!==a.track)throw Error('revision');
+    if(result.rev===10){
+      if(result.score?.total!==300||!Number.isInteger(result.score.raw))throw Error('results');
+      const r={at:Date.now(),form:a.form,track:a.track,attempt:a.attempt,score:result.score,subject:a.subject,answers:a.answers.map(({id,choice,confidence,ms})=>({id,choice,confidence,ms}))};
+      state.records.unshift(r);state.records=state.records.slice(0,24);delete state.active;store();return report(r);
+    }
+    if(!Array.isArray(result.items)||result.items.length!==30)throw Error('items');
+    a.items=result.items;a.rev=result.rev;a.expires=result.expires;store();
+    if(initial||a.track==='ai')return resume();
+    rest();
+  }catch(err){
+    frame('error',`<section class="wrap pad narrow"><article class="panel"><h2>${initial?'시작을 완료하지 못했습니다':'현재 응답을 보관했습니다'}</h2><p>${err.user?E(err.message):'채점 서버와 연결되지 않았습니다. 연결을 확인한 뒤 같은 기록으로 다시 시도하세요.'}</p><div class="ctas"><button class="primary" data-act="resume">재시도</button><button class="outline" data-act="home">검사 홈</button></div></article></section>`)
+  }finally{busy=false}
+}
+function start(track){
+  if(state.active||busy)return;
+  const form=nextForm(track),attempt=state.tally[track]+1;
+  state.active={form,track,attempt,since:Date.now(),token:nonce(),subject:nonce().slice(0,24),rev:-1,answers:[]};
+  state.tally[track]=attempt;
+  store();return send();
+}
+function rest(){
+  const a=state.active;
+  frame('test',`<section class="exam"><div class="paper ready"><div class="tag">${formName(a.form)} · ${a.rev}/10 묶음</div><h1>${a.answers.length}문항을 마쳤습니다</h1><p>잠시 쉬었다가 다음 30문항을 시작하세요. 전체 검사가 끝나면 결과를 보여 드립니다.</p><div class="ctas"><button class="primary" data-act="resume">다음 30문항</button><button class="outline" data-act="home">저장하고 쉬기</button></div></div></section>`)
+}
+function resume(){
+  training=false;
+  const a=state.active;
+  if(!a)return home();
+  if(a.rev<0||a.answers.length===(a.rev+1)*30)return send();
+  return a.track==='ai'?batch():ask()
+}
+function practice(){training=1;ask()}
+function ask(){
+  const a=state.active;
+  q=training?demo[training-1]:a.items[a.answers.length%30];
+  choice=-1;elapsed=0;probe=null;confidence=null;
+  const pos=training||a.answers.length+1;
+  frame('test',`<section class="exam">
+    <div class="row topline"><span>${training?'연습 · 기록에 포함되지 않습니다':formName(a.form)+' · '+D[Math.floor(q.skill/5)]+' / '+E(SKILLS[q.skill][0])}</span><strong>${pos} <span>/ ${training?2:300}</span></strong></div>
+    <div class="meter"><i style="width:${pos/(training?2:300)*100}%"></i></div><div class="paper">
+    <div class="tag">${training?'사용 방법 익히기':'묶음 '+(a.rev+1)+' · '+(a.answers.length%30+1)+' / 30'}</div>
+    <h1>${E(q.title)}</h1><p class="hint">${E(q.hint)}</p><div id="stage" aria-live="polite"></div></div></section>`);
+  if(q.flash&&(training||a.seen!==q.id)){
+    phase='ready';
+    $('#stage').innerHTML=`<div class="ready">${icon('clock',30)}<h3>${q.seconds}초 동안 기억해 주세요</h3><p>다른 화면으로 이동하면 기억할 내용이 사라집니다.<br>답을 고를 시간은 충분합니다.</p><button class="primary" data-act="flash">준비됐어요</button></div>`;
+  }else if(q.recall&&a.seen!==q.id){
+    phase='recall';
+    $('#stage').innerHTML=`${cue(q)}<div class="recall"><label for="draft">떠오른 식을 먼저 적어 보세요 <small>선택 사항</small></label><input id="draft" maxlength="140" autocomplete="off" placeholder="비워 두고 보기를 열어도 됩니다"><div class="symbols">${['+','−','(',')','/','²','³','√','π','θ','′'].map(x=>`<button data-act="symbol">${x}</button>`).join('')}</div><button class="primary" data-act="reveal">보기 열기</button></div>`;
+  }else{
+    if(!training&&a.seen===q.id)probe=a.probe??null;
+    reveal()
+  }
+}
+function flash(){
+  if(phase!=='ready')return;
+  phase='flash';
+  if(!training){state.active.seen=q.id;store()}
+  $('#stage').innerHTML=`<div class="flash"><div class="cue">${E(q.flash)}</div><div class="meter"><i style="animation:countdown ${q.seconds}s linear forwards"></i></div><p class="small">${q.seconds}초 뒤에 보기가 나타납니다.</p></div>`;
+  clock=setTimeout(reveal,q.seconds*1000);
+}
+function spelling(s){
+  return s.replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/²/g,'^2').replace(/³/g,'^3').replace(/ⁿ⁻¹/g,'^(n-1)').replace(/′/g,"'").replace(/π/g,'pi').replace(/θ/g,'theta').replace(/√/g,'sqrt').replace(/×|·/g,'*');
+}
+function reveal(){
+  clearTimeout(clock);
+  if(q.recall&&$('#draft')){
+    const raw=spelling($('#draft').value);
+    if(raw)probe=q.choices.findIndex(x=>spelling(x)===raw);
+    state.active.seen=q.id;state.active.probe=probe;store();
+  }
+  phase='choose';
+  const art=q.choices[0].startsWith('<svg ');
+  const long=!art&&q.choices.some(t=>t.length>22||t.includes('\n'));
+  $('#stage').innerHTML=`${cue(q)}<div class="choices ${art?'graphic':long?'long':''}" role="group" aria-label="보기">${q.choices.map((o,i)=>`<button class="choice" data-act="choose" data-i="${i}" aria-pressed="false"><span class="number">${i+1}</span><span>${content(o)}</span></button>`).join('')}</div>
+  <div class="actions"><details class="confbox"><summary>확신도 기록 <small>선택</small></summary><div class="conf">${[25,50,75,95].map(t=>`<button aria-pressed="false" data-act="conf" data-i="${t}">${t}%</button>`).join('')}</div></details>
+    <button class="primary" id="next" data-act="next" disabled>${training?'정답 확인':state.active.answers.length===299?'결과 보기':'다음'}</button></div>`;
+  stamp=performance.now();
+  const d=!training&&state.active.pending;
+  if(d&&d.id===q.id){
+    if([25,50,75,95].includes(d.confidence)){
+      confidence=d.confidence;
+      document.querySelectorAll('.conf button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===confidence));
+      const opt=$('.confbox');if(opt)opt.open=true;
+    }
+    if([0,1,2,3].includes(d.choice)){elapsed=d.elapsed;choose(d.choice)}
+  }
+}
+function saveChoice(){
+  if(training||!state.active)return;
+  state.active.pending={id:q.id,choice,elapsed,confidence};store();
+}
+function choose(i){
+  if(phase!=='choose')return;
+  if(!elapsed)elapsed=Math.max(1,Math.min(2147483647,Math.round(performance.now()-stamp)));
+  choice=i;document.querySelectorAll('.choice').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('#next').disabled=false;saveChoice();
+}
+function answer(){
+  if(phase!=='choose'||choice<0||busy)return;
+  phase='saved';
+  if(training){
+    $('#stage').innerHTML=`<div class="ready"><h2>${choice===q.key?'맞았습니다':'정답은 '+(q.key+1)+'번입니다'}</h2>${cue(q)}<strong>${E(q.choices[q.key])}</strong><p>${E(q.why)}</p><button class="primary" data-act="${training===2?'home':'more'}">${training===2?'검사 홈':'다음 연습'}</button></div>`;return
+  }
+  const a=state.active;a.answers.push({id:q.id,choice,confidence,ms:elapsed,probe});
+  delete a.pending;delete a.seen;delete a.probe;
+  store();a.answers.length%30===0?send():ask();
+}
+
+
+function alt(x){
+  if(!x?.startsWith('<svg '))return x;
+  return new DOMParser().parseFromString(x,'image/svg+xml').documentElement.getAttribute('aria-label')
+}
+function promptFor(items){
+  return ['다음 30개 과제는 서로 독립적입니다. 각 문항에서 가장 알맞은 답 하나를 고르세요. 그림은 글로 옮겼으며 행은 위에서 아래로, 열은 왼쪽에서 오른쪽으로 셉니다. 기억 자료는 해당 문항에만 적용됩니다.',
+    '한 줄에 문항 ID, 보기 번호(1~4), 정답일 확신도(25, 50, 75, 95 중 하나)를 공백으로 구분하세요. 설명이나 머리말 없이 30줄을 순서대로 출력하세요.',
+    ...items.map(v=>[v.id+'  '+v.title,v.hint,v.flash?'기억 자료\n'+v.flash:'',alt(v.svg||v.cue),...v.choices.map((x,i)=>(i+1)+') '+alt(x))].filter(Boolean).join('\n'))].join('\n\n');
+}
+function batch(){
+  phase='batch';
+  const a=state.active;
+  frame('batch',`<section class="wrap pad narrow">
+    <div class="row topline"><strong>AI · ${formName(a.form)} · ${a.rev+1} / 10 묶음</strong><span>${a.answers.length} / 300</span></div>
+    <div class="meter"><i style="width:${a.rev*10}%"></i></div>
+    <article class="panel"><h1>AI에게 30문항 보내기</h1><p>문항을 복사해 평가할 AI의 새 대화에 붙여 넣으세요. 같은 모델로 열 묶음을 진행하세요.</p>
+    <label for="prompt">지시문과 문제</label><textarea id="prompt" rows="6" readonly>${E(promptFor(a.items))}</textarea>
+    <button class="primary" data-act="copy">30문항 복사</button></article>
+    <article class="panel"><h2><label for="response">답변 붙여넣기</label></h2><p>문항 순서대로 한 줄에 문항 번호와 보기 번호를 입력하세요. 확신도는 생략해도 됩니다.</p>
+    <textarea id="response" spellcheck="false" rows="7" maxlength="18000" placeholder="${a.items[0].id} 2 75&#10;${a.items[1].id} 4 50&#10;…"></textarea>
+    <p id="problem" role="alert" class="danger"></p><button class="primary" data-act="apply">${a.rev===9?'결과 보기':'저장하고 다음 묶음'}</button></article><small>AI에는 그림 설명과 기억 자료가 함께 전달됩니다. 복사하는 내용에 정답과 응시 기록은 포함되지 않습니다.</small></section>`);
+}
+function parseAI(text,items){
+  const lines=text.trim().replace(/^```[a-z]*\s*\n?/i,'').replace(/\n?```$/,'').trim().split(/\r?\n/).filter(x=>x.trim());
+  if(lines.length!==30)throw Error('30줄이 필요합니다. 현재 '+lines.length+'줄입니다.');
+  return lines.map((x,i)=>{
+    const m=x.trim().match(/^([ABC]\d{3})[\s,:|]+([1-4])(?:[\s,:|]+(25|50|75|95)%?)?$/i);
+    if(!m||m[1].toUpperCase()!==items[i].id)throw Error((i+1)+'번째 줄의 문항 번호('+items[i].id+'), 보기 번호(1~4), 확신도(25·50·75·95)를 확인하세요.');
+    return {id:items[i].id,choice:+m[2]-1,confidence:m[3]?+m[3]:null,ms:0,probe:null};
+  })
+}
+function applyAI(){
+  const a=state.active;
+  try{
+    const answers=parseAI($('#response').value,a.items);
+    a.answers.push(...answers);store();send()
+  }catch(err){$('#problem').textContent=err.message;$('#response').focus()}
+}
+async function copyAI(){
+  const el=$('#prompt');
+  try{await navigator.clipboard.writeText(el.value);notice('문항을 복사했습니다. AI 대화창에 붙여 넣으세요.')}
+  catch{el.focus();el.select();notice('선택된 텍스트를 복사하세요.')}
+}
+function curve(index){
+  const cx=n=>26+4.5*(n-55),cy=n=>138-104*Math.exp(-0.5*((n-100)/15)**2);
+  const coords=Array.from({length:91},(_,k)=>[cx(k+55),cy(k+55)].join(' ')).join(' L');
+  const x=cx(Math.min(145,Math.max(55,index)));
+  return `<svg viewBox="0 0 457 172" class="curve" role="img" aria-label="이론 정규분포에서 지수 ${fmt(index)}의 위치"><path fill="#edf2ff" d="M26 138 L${coords} L431 138Z"/><path fill="none" stroke="#3056df" stroke-width="2.8" d="M${coords}"/>
+    ${[55,70,85,100,115,130,145].map(v=>`<path stroke="#adbad4" stroke-dasharray="3 4" d="M${cx(v)} 138V${cy(v)}"/><text x="${cx(v)}" y="160" fill="#415678" text-anchor="middle" font-size="14">${v}</text>`).join('')}
+    <path stroke="#007b76" stroke-width="2" d="M${x} 26V139"/><circle cx="${x}" cy="26" r="5" fill="#007b76"/><text text-anchor="middle" x="${x}" y="15" font-size="15" font-weight="bold" fill="#007b76">${fmt(index)}</text></svg>`
+}
+const showScore=r=>r.track==='ai'?percent(r.score.raw,300):fmt(r.score.index);
+function report(r){
+  lastReport=r;
+  const s=r.score,h=r.track==='human',pr=s.probe;
+  const low=s.skills.map((v,i)=>[v.raw,i]).sort((a,b)=>a[0]-b[0]).slice(0,3);
+  const asBars=(list,labels)=>bars(list.map((v,j)=>({j,k:v.raw,n:v.total})),labels);
+  frame('results',`<section class="wrap pad">
+    <div class="eyebrow">MATHSENSE / ${word(r)}</div>
+    <div class="row"><h1>나의 검사 결과</h1><button class="outline noPrint" data-act="print">${icon('print')} 인쇄</button></div>
+    <p>${when(r.at)} (한국 시간) · 이 기기에서 응시 ${r.attempt}회차 · 300문항 완료</p>
+    <div class="panel headline"><div><h2>${h?'수학 감각지수 · 연구용':'AI 정답률'}</h2>
+    <div class="score">${showScore(r)}</div><p>${s.raw} / 300 정답 ${h?'· '+percent(s.raw,300):''}</p></div>
+    <div>${h?curve(s.index)+'<small>평균 100, 표준편차 15인 이론 곡선입니다. 실제 응시자 분포, 연령별 순위 및 공인 IQ와 구별해 주세요. 55 미만과 145 초과는 양 끝에 표시합니다.</small>':'<p>그림을 문자로 바꾸고 기억 자료를 공개한 조건입니다. 같은 형식과 같은 제시 방식으로 비교하세요. 사람의 지수와 순위를 공유하지 않습니다.</p>'}
+    <small>정답률의 95% 참고 구간 &nbsp;${s.interval.map(v=>fmt(v*100)+'%').join(' ~ ')} · 독립·동일 성공확률을 가정한 근삿값</small></div></div>
+    ${s.flags.length?`<article class="panel warning"><h2>해석 전 확인해 주세요</h2>${s.flags.map(w=>`<p>${E(w)}</p>`).join('')}</article>`:''}
+    <div class="catalogGrid"><article class="panel"><h2>6개 영역별 정답 수</h2>${asBars(s.domains,D)}<p class="small">${h?'첫 선택까지 걸린 시간의 중앙값은 '+fmt(s.medianMs/1000)+'초입니다. 응답 속도와 확신도는 점수에 반영되지 않습니다.':'AI의 응답 속도는 수집하지 않습니다.'}</p>
+    ${pr?.total?`<p>직접 적은 식 ${pr.total}개 중 정답 표기와 일치한 식은 ${pr.match}개입니다. 같은 문항에서 보기를 보고 맞힌 수는 ${pr.seen}개입니다.</p><small>공백과 일부 기호를 통일한 문자열 비교입니다. 다른 형태의 동치식이 빠질 수 있습니다.</small>`:''}</article>
+    <article class="panel"><h2>설계 난도별 정답 수</h2>${asBars(s.levels,s.levels.map((_,j)=>(j+1)+'단계'))}</article></div>
+    <h2>세부 능력 30가지</h2><p>각 능력은 10문항으로 살펴봤습니다. 한두 문항의 차이로 강점과 약점을 단정하기는 어렵습니다.</p>
+    <div class="catalogGrid">${D.map((d,i)=>`<article class="panel"><h2>${d}</h2>${asBars(s.skills.slice(i*5,i*5+5),SKILLS.slice(i*5,i*5+5).map(x=>x[0]))}</article>`).join('')}</div>
+    ${s.confidenceN?`<article class="panel"><h2>확신도와 실제 정답률</h2><p>${s.confidenceN}건에서 브라이어 점수 ${s.brier.toFixed(3)} · 평균 보정 오차 ${fmt(100*s.ece)}%p · 확신도 75% 이상 오답 ${s.overconfident}건</p>${s.calibration.filter(x=>x.total).map(x=>`<p>확신도 ${x.confidence}% &nbsp;·&nbsp; 정답률 ${percent(x.raw,x.total)} (${x.raw}/${x.total})</p>`).join('')}<small>브라이어 점수는 확신도와 정오의 차이를 제곱한 값의 평균입니다. 0에 가까울수록 일치합니다. 확신도를 입력한 문항에 한정합니다.</small></article>`:''}
+    ${h?`<article class="panel"><h2>${s.raw===300?'다음에 시도해 볼 방법':'다시 연습할 때'}</h2>${low.map(([,i])=>`<p><b>${E(SKILLS[i][0])}</b> &nbsp;${E(SKILLS[i][2])}</p>`).join('')}</article>`:''}
+    <div class="ctas noPrint"><button class="primary" data-act="home">검사 홈</button><button class="outline" data-act="download">${icon('save')} 응답 파일 저장</button><button class="link" data-act="guide">채점 원리</button></div>
+    <p class="small noPrint">응답 파일은 문항별 선택, 선택 시간, 확신도와 무작위 식별자가 든 연구용 JSON입니다. 공유는 선택 사항입니다.</p>${sparkBanner()}</section>`)
+}
+function saveFile(){
+  const {form,track,subject,answers}=lastReport;
+  const v={version:'MS2',build:HASH,form,track,subject,responses:answers};
+  const a=document.createElement('a');a.download='MS2_'+'ABC'[form]+'_'+subject.slice(0,10)+'.json';
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(v)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function records(){
+  frame('records',`<section class="wrap pad narrow"><h1>내 기록</h1><p>이 브라우저에서 완료한 최근 24회를 보관합니다. 시도 횟수는 직접 응시와 AI를 나눠 세며, 중단한 응시도 포함합니다.</p>
+    ${state.active?`<button class="primary" data-act="resume">진행 중인 ${word(state.active)} 이어서 하기</button>`:''}
+    ${state.records.map((r,i)=>`<button class="record" data-act="report" data-i="${i}"><span>${word(r)} · 응시 ${r.attempt}회차<small>${when(r.at)} KST</small></span><span><b>${showScore(r)}</b><small>${r.score.raw} / 300</small></span></button>`).join('')||'<article class="panel">아직 완료한 검사가 없습니다.</article>'}
+    <div class="ctas"><button class="outline" data-act="home">검사 홈</button><button class="link" data-act="privacy">데이터 관리</button></div>${sparkBanner()}</section>`)
+}
+function guide(){
+  frame('guide',`<section class="wrap pad narrow reading"><div class="eyebrow">MATHSENSE / METHOD</div><h1>무엇을 측정하나요?</h1>
+    <p>긴 문제를 끝까지 계산하기 전에 필요한 동작을 나누어 관찰합니다. 예를 들어 새 기호로 쓴 관계를 기억한 뒤, 문자가 바뀌어도 같은 역할을 하는 식을 고릅니다.</p>
+    <article class="panel"><h2>한 번에 한 형식</h2><p>직접 응시와 AI가 각각 A → B → C 순서로 바뀝니다. 한 형식은 30개 능력마다 난도 1~10에서 한 문항씩, 총 300문항입니다. 30문항마다 모든 능력을 한 번씩 살펴봅니다.</p>
+    <h2>제한 시간 없이 진행합니다</h2><p>기억 자료만 정해진 시간 동안 한 번 보여 줍니다. 보기가 나온 뒤에는 원하는 만큼 생각할 수 있습니다. 첫 선택 시간, 확신도, 보기를 열기 전 적은 식은 참고용입니다. 집중이 흐려지면 잠시 멈추고 같은 브라우저에서 이어 가세요.</p>
+    <h2>정답 수를 지수로 바꾸는 방법</h2><p>사람은 네 보기 중 고른 답 한 개당 정답이면 1점입니다. 난도별 정답 확률과 추측 확률 25%를 가정해 총점 분포를 계산했습니다. 내 점수 아래의 모형 확률에 동점 확률의 절반을 더하고, 그 값을 표준정규분포의 위치로 바꿉니다. 여기에 15를 곱하고 100을 더합니다.</p>
+    <p>예를 들어 188개 정답은 ${fmt(MODEL[300][188])}, 240개 정답은 ${fmt(MODEL[300][240])}입니다. 난도 단계는 설계값이며 실제 집단의 평균, 연령별 기준, 세 형식의 점수 동등성은 아직 연구 중입니다. 선발이나 진단에는 사용하지 마세요.</p>
+    <h2>AI는 정답률로 확인합니다</h2><p>문제를 복사해 평가할 AI에 전달하고 응답을 붙여 넣습니다. 과정이 달라서 AI 결과는 사람과 따로 기록합니다. SPARK Q의 순위, 회원 점수에도 합산되지 않습니다.</p></article>
+    <div class="ctas"><button class="primary" data-act="home">검사 홈</button><button class="outline" data-act="practice">두 문항 연습</button></div>${sparkBanner()}</section>`);
+}
+function privacy(){
+  dialog('기록과 보관',`<p>이 브라우저에 진행 중인 검사와 최근 24회 결과, 문항별 응답, 시작 횟수를 보관합니다. 공용 기기에서는 사용 후 지워 주세요.</p>
+    <p>${LOCAL?'오프라인 사본은 서버에 응답을 보내지 않습니다.':'응시를 시작하면 SPARK 채점 서버에 임의 세션 키, 검사 형식과 응시 구분을 전송합니다. 30문항마다 보기 번호, 확신도, 선택 시간과 미리 적은 식에 해당하는 보기 번호를 보냅니다. 식 원문은 보내지 않습니다. 요청량 제한에는 날짜별로 바뀌는 IP 해시를 씁니다.'}</p>
+    ${LOCAL?'':'<p>서버에서 진행 중인 기록은 시작 후 7일, 완료 후에는 요약만 24시간 동안 유효합니다. 만료된 행은 후속 요청 때 순차 삭제됩니다. 같은 브라우저의 SPARK Q 홈에서 진행률과 최근 결과를 확인할 수 있습니다.</p>'}
+    <p>AI에 복사한 문항은 해당 서비스의 정책에 따라 처리됩니다. 응답 파일을 별도로 보내지 않으면 연구용 자료로 제출되지 않습니다.</p>
+    ${state.active?'<button class="link danger" data-act="cancel">진행 중인 검사 종료</button>':'<button class="link danger" data-act="erase">이 기기의 검사 기록 지우기</button>'}`)
+}
+function cancel(){
+  dialog('검사를 종료할까요?',`<p>이번 응시의 답변이 지워지고 시작 횟수는 유지됩니다. 잠시 쉬려면 검사 홈에서 이어서 하기를 이용하세요.</p><div class="ctas"><button class="outline" data-act="close">돌아가기</button><button class="primary" data-act="drop">종료하고 지우기</button></div>`)
+}
+async function drop(local=false){
+  if(busy||!state.active)return;
+  busy=true;
+  try{
+    if(!LOCAL&&!local)await call('end',{token:state.active.token});
+    delete state.active;store();home()
+  }catch{
+    dialog('서버에 연결할 수 없습니다','<p>기기에서만 지우면 서버에 남은 진행 자료는 만료 후 순차 삭제됩니다.</p><button class="outline" data-act="local">이 기기에서만 지우기</button>')
+  }finally{busy=false}
+}
+function go(action,i,el){
+  if(busy)return;
+  switch(action){
+    case 'home': case 'pause': return home();
+    case 'close':return closePop();
+    case 'human':case 'ai':return start(action);
+    case 'resume':return resume();
+    case 'practice':return practice();
+    case 'more':training=2;return ask();
+    case 'symbol':{const input=$('#draft');input.setRangeText(el.textContent,input.selectionStart,input.selectionEnd,'end');input.focus();return}
+    case 'flash':return flash();
+    case 'reveal':return reveal();
+    case 'choose':return choose(i);
+    case 'next':return answer();
+    case 'conf':
+      confidence=confidence===i?null:i;saveChoice();
+      document.querySelectorAll('.conf button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===confidence));return;
+    case 'copy':return copyAI();
+    case 'apply':return applyAI();
+    case 'history':return records();
+    case 'privacy':return privacy();
+    case 'guide':return guide();
+    case 'report':return report(state.records[i]);
+    case 'print':return window.print();
+    case 'download':return saveFile();
+    case 'cancel':return cancel();
+    case 'drop':return drop();
+    case 'local':return drop(true);
+    case 'erase':return dialog('기록을 모두 지울까요?','<p>이 기기의 MathSense 결과와 시도 횟수를 삭제합니다. SPARK Q 기록은 유지됩니다.</p><button class="outline danger" data-act="eraseNow">모두 지우기</button>');
+    case 'eraseNow':state={records:[],tally:{human:0,ai:0}};lastReport=null;store();return home();
+  }
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(b&&!b.disabled)go(b.dataset.act,Number(b.dataset.i),b)});
+document.addEventListener('keydown',e=>{
+  if(view!=='test'||pop.open||e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.closest('input,textarea'))return;
+  if(phase==='choose'&&/^[1-4]$/.test(e.key)){e.preventDefault();choose(Number(e.key)-1);main.focus({preventScroll:true})}
+  if(phase==='choose'&&e.key==='Enter'&&!e.target.closest('button,summary')){e.preventDefault();answer()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&view==='test'&&phase==='flash')reveal()});
+window.addEventListener('storage',e=>{if(e.key===key||e.key===null)location.reload();else if(view==='home'&&e.key==='SPARK-40-reports')home()});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+store();location.hash==='#records'?records():home();
+
+</script>
+</body></html>
