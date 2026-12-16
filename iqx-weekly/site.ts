@@ -1,4 +1,5 @@
 /*! SPARK Q 4.1 · © 2026 윤종석 · ZEROZONE · Personal non-commercial use only · No unauthorized redistribution. */
+import {pulseApi} from './pulse-api'
 import {pinApp} from './pin'
 import {exam,purgeExams} from './exam'
 import {api,housekeeping} from './api'
@@ -14,6 +15,11 @@ export default {
  async fetch(req:Request,env:Bindings,ctx:ExecutionContext){
   const url=new URL(req.url), path=url.pathname
   if(path==='/public-position')return pinApp.fetch(req,env)
+  if(path.startsWith('/pulse/')){
+   const response=await pulseApi.fetch(req,env)
+   if(path==='/pulse/start'&&response.ok)ctx.waitUntil(purgeExams(env).catch(()=>console.warn('Exam maintenance pending')))
+   return response
+  }
   if(path.startsWith('/exam/')){
    const r=await exam.fetch(req,env)
    if(path==='/exam/start'&&r.ok)ctx.waitUntil(purgeExams(env).catch(()=>console.warn('Exam maintenance pending')))

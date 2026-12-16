@@ -1,4 +1,4 @@
-/*! © 2026 윤종석 · ZEROZONE · SPARK Q 4.2 · docs/spark/LICENSE.txt */
+/*! © 2026 윤종석 · ZEROZONE · SPARK Q 4.4 · docs/spark/LICENSE.txt */
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -8,15 +8,17 @@ const load=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8')
 const web=p=>load('docs/spark/'+p)
 const app=web('index.html'),js=web('ranking.js'),shell=web('shell.js'),exam=web('assessment.js')
 const member=load('iqx-weekly/page.html'),timed=web('timed.html')
-const modules=['shell','assessment','results','ranking','share']
+const modules=['shell','assessment','results','ranking','share','pulse']
+const unversioned=html=>html.replace(/\?v=[a-zA-Z0-9._-]+(?=")/g,'')
 test('Native ranking tab, two exam sizes, two tracks and SPARK Q entry points',()=>{
  assert.match(app,/id="rankTab"/)
  assert.match(shell,/href="#ranking"/)
  for(const t of ['human','ai'])assert.ok(app.includes('data-rk-track="'+t+'"'))
  for(const n of [30,300])assert.ok(app.includes('data-rk-n="'+n+'"'))
+ const bareApp=unversioned(app)
  for(const name of modules){
-  assert.ok(app.includes('src="./'+name+'.js"'),name+' script')
-  assert.ok(app.includes('href="./'+name+'.css"'),name+' styles')
+  assert.ok(bareApp.includes('src="./'+name+'.js"'),name+' script')
+  assert.ok(bareApp.includes('href="./'+name+'.css"'),name+' styles')
   assert.ok(web(name+'.css').length>0)
  }
  assert.match(shell,/href="#timed"/)
@@ -32,6 +34,9 @@ test('Member page, practice and agent all return to SPARK',()=>{
 })
 test('Check syntax of every served UI script before release',()=>{
  const pages=[app,member,timed,web('guide.html'),web('classic.html'),...['play','agent','privacy'].map(n=>load('iqx-weekly/'+n+'.html'))]
+ for(const body of [...pages,...modules.flatMap(name=>[web(name+'.js'),web(name+'.css')]),web('member.js'),web('certificate.js')]){
+  assert.doesNotMatch(body,/^(?:<{7}|={7}|>{7})/m)
+ }
  for(const page of pages){
   for(const m of page.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi))new Script(m[1])
  }
@@ -71,7 +76,11 @@ test('Measurement homepage includes member access, the personal card before the 
  assert.match(app,/다음 10명/)
  assert.match(app,/id="member-pass"/)
  for(const item of ['touchend','ArrowLeft','ArrowRight','homePanel','/public-position'])assert.ok(js.includes(item))
- assert.ok(member.includes('data-certificate')&&member.includes('/spark/member.js')&&member.includes('/spark/certificate.js'))
+ assert.ok(member.includes('data-certificate'))
+ for(const name of ['member','certificate']){
+  assert.ok(unversioned(app).includes('src="./'+name+'.js"'))
+  assert.ok(unversioned(member).includes('src="/spark/'+name+'.js"'))
+ }
  assert.match(web('member.js'),/fetch\('\/api\/certificate'/)
  assert.match(web('member.js'),/credentials:'same-origin'/)
  assert.match(web('member.js'),/sample:true/)
@@ -96,7 +105,35 @@ test('Certificate selection has an explicit division and shares no private resul
  for (const k of ['finishedAt','attempts','iqx','qualified']) {
   for (const body of [js,member,web('member.js'),web('certificate.js')])assert.ok(body.includes(k),k)
  }
- for(const k of ['검사 일시','시도 횟수','IQX 점수'])assert.ok(web('certificate.js').includes(k)&&js.includes(k))
+ for(const k of ['검사 일시','시도 횟수','주간 지수'])assert.ok(web('certificate.js').includes(k)&&js.includes(k))
  assert.ok(member.includes('data-record-key=')&&web('member.js').includes('recordKey(record)!==expected'))
  assert.doesNotMatch(web('share.js'),/finishedAt|recordKey|attempts|memberNo/)
 })
+
+test('Weekly display conversion preserves every official tie and every one-decimal score across routes',()=>{
+ const pages=[js,web('share.js'),web('certificate.js'),member,load('iqx-weekly/play.html')]
+ for(const page of pages){
+  const conversion=page.match(/const weeklyIndex=[^\n;]+;/)?.[0]
+  assert.ok(conversion)
+  const value=new Script(conversion+'weeklyIndex').runInNewContext()
+  for(const bad of [null,undefined,'50',-1,101,NaN,Infinity])assert.equal(value(bad),'—')
+  assert.equal(value(0),'40.0')
+  assert.equal(value(50),'100.0')
+  assert.equal(value(100),'160.0')
+  let prev=0
+  for(let tenth=0;tenth<=1000;tenth++){
+   const actual=value(tenth/10)
+   assert.equal(actual,(Math.round((4000+12*tenth)/10)/10).toFixed(1))
+   assert.ok(Number(actual)>prev)
+   if(tenth<1000)assert.equal(value(tenth/10+0.049),actual)
+   prev=Number(actual)
+  }
+ }
+ for(const page of [js,member,web('share.js'),load('iqx-weekly/play.html'),load('iqx-weekly/agent.html')]){
+  assert.ok(page.includes('주간 지수')&&page.includes('정답률'))
+ }
+ assert.ok(app.includes('참가자의 평균을 뜻하지 않습니다'))
+ assert.ok(web('share.js').includes('Number.isSafeInteger(hits)'))
+ assert.ok(web('share.js').includes("weeklyIndex(score)+hitLabel"))
+})
+

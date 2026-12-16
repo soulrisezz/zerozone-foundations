@@ -1,6 +1,7 @@
-/*! SPARK Q 4.2 · IQX · © 2026 윤종석 · ZEROZONE · 개인 비상업적 사용, 무단 재배포 금지. LICENSE.txt */
+/*! SPARK Q 4.4 · IQX · © 2026 윤종석 · ZEROZONE · 개인 비상업적 사용, 무단 재배포 금지. LICENSE.txt */
 (() => {
  'use strict';
+ const weeklyIndex=raw=>Number.isFinite(raw)&&raw>=0&&raw<=100?(40+1.2*(Math.round(raw*10)/10)).toFixed(1):'—';
  const host = 'https://iqx-weekly.sooasim.chatgpt.site';
  const local = location.origin === host;
  const weekly = document.getElementById('weekly'), app = document.getElementById('app');
@@ -23,6 +24,10 @@
  const personal=()=>/^#my-rank(?:\?|$)/.test(location.hash);
  const route = () => /^#ranking(?:\?|$)/.test(location.hash);
  const format = (n, scale = 1, suffix = '') => Number.isFinite(n) ? (n * scale).toFixed(1) + suffix : '—';
+ const rate=(hit,count)=>Number.isSafeInteger(hit)&&hit>=0&&hit<=count?format(hit/count,100,'%'):'—';
+ function addScores(panel,row,count){
+  panel.append(text('span','주간 지수 '+weeklyIndex(row.iqx),'mine-points'),text('span','정답률 '+rate(row.n_hit,count),'mine-rate'));
+ }
  const seconds = n => Number.isFinite(n) ? (n / 1000).toFixed(2) + '초' : '—';
  const podium = `<svg viewBox="0 0 128 76" aria-hidden="true" fill="none">
  <rect x="2" y="35" width="43" height="38" rx="6" fill="#d4dbff"/><rect x="83" y="45" width="43" height="28" rx="6" fill="#d4dbff"/>
@@ -146,7 +151,7 @@
   if(!r.qualified)division.append(text('span','순위 제외','pass-excluded'));
   const stats=text('span','','pass-stats');
   const points=text('span','','pass-points'),tries=text('span','','pass-tries');
-  points.append(text('span','IQX 점수'),text('strong',format(r.iqx)),text('span',' / 100','pass-scale'));
+  points.append(text('span','주간 지수'),text('strong',weeklyIndex(r.iqx)));
   tries.append(text('span','시도 횟수'),text('strong',String(r.attempts)),text('span','회','pass-scale'));
   stats.append(points,tries);
   const kst=new Date(Date.parse(r.finishedAt)+9*3600000).toISOString().slice(0,19).replace('T',' ');
@@ -183,7 +188,7 @@
   score.replaceChildren();
   $('#my-class').textContent=title();
   showCertificate(registered);
-  $('#rk-share').onclick=()=>window.SparkShare.open({track,n,week,...(published?{rank:attempt.rank,score:attempt.iqx}:{})});
+  $('#rk-share').onclick=()=>window.SparkShare.open({track,n,week,...(published?{rank:attempt.rank,score:attempt.iqx,hits:attempt.n_hit}:{})});
   pinBar.hidden=local?!published:!pinned;
   pinAction.textContent=local?'GitHub 메인에 내 공개 순위 고정 ↗':'고정 해제';
   pinNote.textContent=local?'이번 주에 한해 이 기기에 연결합니다. 공용 기기에서는 사용하지 마세요.':'이 기기에 고정된 공개 기록입니다.';
@@ -193,9 +198,10 @@
    action.href=host+'/spark/#my-rank'+params();
    action.textContent='내 정보 · 회원증';
    if(row){
-    score.append(text('strong',row.rank.toLocaleString('ko-KR')+'위','rank-focus'),text('span',format(row.iqx)+' IQX','mine-points'));
+    score.append(text('strong',row.rank.toLocaleString('ko-KR')+'위','rank-focus'));
+    addScores(score,row,n);
     note.textContent=row.name+' 님 · 정답 '+row.n_hit+' / '+n+' · 이번 주 공개 기록';
-    $('#rk-share').onclick=()=>window.SparkShare.open({track,n,week:pinned.week,rank:row.rank,score:row.iqx});
+    $('#rk-share').onclick=()=>window.SparkShare.open({track,n,week:pinned.week,rank:row.rank,score:row.iqx,hits:row.n_hit});
    }else{
     score.append(text('strong',pinFailure?'연결을 확인해 주세요':found?'공개 기록 없음':'내 순위 확인 중'));
     note.textContent=pinFailure?'잠시 후 새로고침해 주세요.':'공개된 이번 주 기록만 표시됩니다.';
@@ -233,7 +239,8 @@
    return;
   }
   const label=published?attempt.rank.toLocaleString('ko-KR')+'위':!attempt.qualified?'순위 제외':!me.profile.visible?'나만 보기':'집계 중';
-  score.append(text('strong',label,published?'rank-focus':''),text('span',format(attempt.iqx)+' IQX','mine-points'));
+  score.append(text('strong',label,published?'rank-focus':''));
+  addScores(score,attempt,n);
   note.textContent=name+' 님 · 정답 '+attempt.n_hit+' / '+n+(published?' · 이번 주 공개 기록':!attempt.qualified?' · 정시 응답 부족':!me.profile.visible?' · 공개 동의 후 순위 표시':'');
  }
  function draw(data) {
@@ -257,7 +264,7 @@
   const table = document.createElement('table');
   table.append(text('caption',title() + ' 주간 순위'));
   const top = table.createTHead().insertRow();
-  for (const label of ['순위','이름','IQX','정답률','응답 시간']) {
+  for (const label of ['순위','이름','주간 지수','정답률','응답 시간']) {
    const th = text('th', label);
    th.scope = 'col';
    top.append(th);
@@ -274,7 +281,7 @@
     name.append(text('span', '나', 'rk-me'));
    }
    name.append(text('span', seconds(record.median_rt_ms), 'rk-time'));
-   tr.insertCell().textContent = format(record.iqx);
+   tr.insertCell().textContent = weeklyIndex(record.iqx);
    tr.insertCell().textContent = format(record.accuracy,100,'%');
    tr.insertCell().textContent = seconds(record.median_rt_ms);
   }

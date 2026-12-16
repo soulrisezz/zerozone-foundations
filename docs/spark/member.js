@@ -1,4 +1,4 @@
-/*! SPARK Q 4.2 · © 2026 윤종석 · ZEROZONE · LICENSE.txt */
+/*! SPARK Q 4.4 · © 2026 윤종석 · ZEROZONE · LICENSE.txt */
 (()=>{
  'use strict';
  const sample={name:'스파크 연구회원',memberNo:'SQ-0000-0000-0000',joined:'2026-11-12',issued:'2026-12-16',serial:'SQ-0000-0000-0000-0000',sample:true};

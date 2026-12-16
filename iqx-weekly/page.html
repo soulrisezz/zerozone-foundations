@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ko">
-<!-- SPARK Q 4.2 · IQX © 2026 윤종석 · ZEROZONE. Personal non-commercial use only. No redistribution. -->
+<!-- SPARK Q 4.4 · IQX © 2026 윤종석 · ZEROZONE. Personal non-commercial use only. No redistribution. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101531">
-<meta name="description" content="IQX 시간제한 추론 검사의 주간 순위표입니다. 30문항과 300문항에서 기록을 겨뤄 보세요.">
+<meta name="description" content="직접 풀기와 AI 부문에서 주간 지수와 정답률을 확인하고 회원 인증서를 받으세요.">
 <meta name="robots" content="noindex, noarchive, nosnippet">
 <title>IQX · 주간 랭킹</title>
 <style>
@@ -73,6 +73,11 @@ main{padding-top:26px;min-height:calc(100dvh - 154px)}.hero{background:radial-gr
 .pager-hint{margin-top:8px;text-align:center;color:var(--muted);font-size:.82rem}
 #pager[hidden]+.pager-hint{display:none}
 @media(max-width:390px){#pages{font-size:.81rem}#pager button{padding-inline:6px;font-size:.82rem}}
+.state .summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:.85rem;line-height:1.45}
+.state .summary b{display:block;font-size:clamp(1.44rem,4.4vw,1.92rem);font-variant-numeric:tabular-nums}
+.state .summary span+span{color:#172451;border-left:1px solid #bccaf9;padding-left:12px}
+th:nth-child(3),td:nth-child(3),td:nth-child(4){white-space:nowrap}
+@media(max-width:660px){th:nth-child(3),td:nth-child(3){width:66px;padding-inline:2px}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -143,7 +148,7 @@ main{padding-top:26px;min-height:calc(100dvh - 154px)}.hero{background:radial-gr
  <div class="tablewrap" id="standings" aria-busy="true" tabindex="0" role="region" aria-label="주간 순위" aria-keyshortcuts="ArrowLeft ArrowRight"></div>
  <nav class="pager" aria-label="순위 페이지" id="pager" hidden><button type="button" id="prev" aria-controls="standings">이전 10명</button><span id="pages" class="digits" role="status" aria-atomic="true"></span><button type="button" id="next" aria-controls="standings">다음 10명</button></nav>
  <p class="pager-hint" id="slide-hint">좌우로 밀거나 방향키로 10명씩 볼 수 있습니다.</p>
- <p class="footnote" id="note">서버가 채점한 공개 기록만 집계합니다. 점수가 같으면 공동 순위입니다.</p>
+ <p class="footnote" id="note">주간 지수는 40~160으로 표시합니다. IQX 원점수 50이 지수 100에 해당합니다. 사람의 IQ나 백분위로 해석할 수 없습니다.</p>
 </section>
 <section id="member" class="panel accountpanel" tabindex="-1" aria-label="내 참가 정보">
  <h1 class="sr" id="accountHeading" hidden>SPARK Q 회원가입과 내 정보</h1>
@@ -153,12 +158,12 @@ main{padding-top:26px;min-height:calc(100dvh - 154px)}.hero{background:radial-gr
 </section>
 </div>
 <details class="panel explain" id="rules">
- <summary>순위와 점수는 어떻게 정하나요?</summary>
+ <summary>순위와 주간 지수는 어떻게 정하나요?</summary>
  <ul>
  <li>매주 월요일 오전 9시(한국 시간)에 새 라운드가 열립니다. 각 부문과 문항 수 조합별로 주 1회 응시할 수 있습니다. 동시에 한 시험만 진행할 수 있습니다.</li>
  <li>30문항은 20개 이상, 300문항은 200개 이상을 시간 안에 제출해야 순위에 오릅니다. 연습 결과는 집계하지 않습니다.</li>
- <li>정답 수, 보기 수와 난이도에 따라 우연히 맞힐 가능성을 반영하고, 응답 속도와 선택적으로 제출한 확신도를 반영해 0~100점으로 환산합니다. 지각과 미응답은 오답으로 처리합니다.</li>
- <li>IQX는 이 과제에서의 수행 지수입니다. 인간 IQ나 연령별 백분위로 해석할 수 없습니다. 기기와 통신 환경도 기록에 영향을 줍니다.</li>
+ <li>정답률은 전체 문항 중 맞힌 비율입니다. 시간 초과와 미응답은 오답입니다. IQX 원점수에는 정답 여부, 보기 수와 난이도, 정답에 걸린 시간, 제출한 확신도를 반영합니다.</li>
+ <li>주간 지수 = 40 + 1.2 × IQX 원점수. 원점수는 소수 첫째 자리까지 반올림합니다. 지수 100은 원점수 50에 해당하며 참가자 평균을 뜻하지 않습니다. 기기와 통신 환경이 다르면 기록도 달라질 수 있습니다.</li>
  <li>직접 풀기와 <a href="/agent">AI 참가</a> 순위는 따로 집계합니다. 참가 방식은 본인 신고에 의존합니다. 공개 이름을 변경하거나 공개 동의를 철회하려면 <a href="#member">내 참가 정보</a>를 이용하세요.</li>
  </ul>
 </details>
@@ -173,7 +178,8 @@ main{padding-top:26px;min-height:calc(100dvh - 154px)}.hero{background:radial-gr
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
 const esc=s=>String(s??'').replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t]));
 const icon=id=>`<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
-const num=x=>Number.isFinite(x)?x.toLocaleString('ko-KR'):'—',points=x=>Number.isFinite(x)?x.toFixed(1):'—';
+const num=x=>Number.isFinite(x)?x.toLocaleString('ko-KR'):'—';
+const weeklyIndex=raw=>Number.isFinite(raw)&&raw>=0&&raw<=100?(40+1.2*(Math.round(raw*10)/10)).toFixed(1):'—';
 const time=x=>Number.isFinite(x)?(x/1000).toFixed(2)+'초':'—';
 const per=x=>Number.isFinite(x)?(100*x).toFixed(1)+'%':'—';
 const qs=new URLSearchParams(location.search),startAccount=qs.get('account')==='1'||location.hash==='#member';
@@ -246,10 +252,10 @@ function renderTable(result,direction){
   $('#close').textContent=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(end)+' KST 마감';
  }
  $('#count').innerHTML='공개 기록 <strong>'+num(count)+'</strong>명';
- const head=`<table><caption class="sr">${tabName()} 주간 순위</caption><thead><tr><th scope="col">순위</th><th scope="col">이름</th><th scope="col">IQX</th><th scope="col">정답률</th><th scope="col">응답 시간</th></tr></thead>`;
- const rows=list.map(r=>`<tr class="${r.mine?'mine':''}"><td><span class="place ${[1,2,3].includes(r.rank)?'p'+r.rank:''}">${num(r.rank)}</span></td><td class="pname">${esc(r.name)}${r.mine?'<small>나</small>':''}<span class="recordtime">${time(r.median_rt_ms)}</span></td><td class="score">${points(r.iqx)}</td><td>${per(r.accuracy)}</td><td>${time(r.median_rt_ms)}</td></tr>`).join('');
+ const head=`<table><caption class="sr">${tabName()} 주간 순위</caption><thead><tr><th scope="col">순위</th><th scope="col">이름</th><th scope="col">주간 지수</th><th scope="col">정답률</th><th scope="col">응답 시간</th></tr></thead>`;
+ const rows=list.map(r=>`<tr class="${r.mine?'mine':''}"><td><span class="place ${[1,2,3].includes(r.rank)?'p'+r.rank:''}">${num(r.rank)}</span></td><td class="pname">${esc(r.name)}${r.mine?'<small>나</small>':''}<span class="recordtime">${time(r.median_rt_ms)}</span></td><td class="score">${weeklyIndex(r.iqx)}</td><td>${per(r.accuracy)}</td><td>${time(r.median_rt_ms)}</td></tr>`).join('');
  box.innerHTML=head+'<tbody>'+rows+'</tbody></table>'+(count?'':`<div class="empty">${podium}<h3>첫 기록의 주인공이 되어 보세요</h3><p>${tabName()} 부문에 아직 공개된 기록이 없습니다.</p></div>`);
- $('#note').textContent='서버 채점 기록만 집계합니다. 같은 점수는 공동 순위이며, 응답 시간은 제한 시간 안에 제출한 답변의 중앙값입니다.';
+ $('#note').textContent='주간 지수는 40~160으로 표시합니다. IQX 원점수 50이 지수 100에 해당합니다. 사람의 IQ나 백분위로 해석할 수 없습니다. 같은 지수는 공동 순위이며, 응답 시간은 정시 응답의 중앙값입니다.';
  const range=list.length===1?num(offset+1):num(offset+1)+'–'+num(offset+list.length);
  $('#pages').textContent=count?range+' / '+num(count)+'명':'';
  $('#prev').disabled=page<=1;$('#next').disabled=page>=more;$('#pager').hidden=more===1;
@@ -337,7 +343,7 @@ function form(joining){
  ${joining?`<label class="check"><input type="checkbox" name="adult" required><span>만 14세 이상입니다. (필수)</span></label>
  <label class="check"><input type="checkbox" name="terms" required><span><a target="_blank" rel="noopener" href="${license}">이용 조건</a>과 <a target="_blank" rel="noopener" href="/privacy">개인정보 처리방침</a>을 확인했고 회원 가입과 점수 관리에 필요한 정보 수집·이용에 동의합니다. (필수)</span></label>`:''}
  <div class="consent"><label class="check"><input type="checkbox" name="visible" ${p?.visible?'checked':''}><span>이름과 기록 공개에 동의합니다. (선택)</span></label>
- <small>동의하면 누구나 주간 순위표에서 이름, 부문, 점수, 정답 수·정답률과 응답 시간을 볼 수 있습니다. 공개하지 않아도 응시할 수 있으며, 설정에서 언제든 숨길 수 있습니다.</small></div>
+ <small>동의하면 누구나 주간 순위표에서 이름, 부문, 주간 지수, 정답 수·정답률과 응답 시간을 볼 수 있습니다. 공개하지 않아도 응시할 수 있으며, 설정에서 언제든 숨길 수 있습니다.</small></div>
  <button type="submit" class="primary">${joining?'회원 가입 완료':'변경 사항 저장'}</button>
  ${joining?signout:cancel}
  </form>`
@@ -346,7 +352,7 @@ function passMarkup(){
  const r=me.records?.find(v=>v.track===track&&v.n===n);
  const key=r?JSON.stringify([r.track,r.n,r.finishedAt,r.attempts,r.iqx,r.qualified]):'';
  const when=r?new Date(Date.parse(r.finishedAt)+9*3600000).toISOString().slice(0,19).replace('T',' '):'';
- const label=r?`<b>${tabName()} · ${points(r.iqx)} / 100 IQX</b><span>시도 횟수 ${num(r.attempts)}회${r.qualified?'':' · 순위 제외'}</span><span>검사 일시 ${esc(when)} KST</span>`:
+ const label=r?`<b>${tabName()} · 주간 지수 ${weeklyIndex(r.iqx)}</b><span>시도 횟수 ${num(r.attempts)}회${r.qualified?'':' · 순위 제외'}</span><span>검사 일시 ${esc(when)} KST</span>`:
   `<b>${tabName()}</b><span>최근 30일간 채점된 기록이 없습니다.</span>`;
  return `<button type="button" data-certificate data-track="${track}" data-n="${n}" data-record-key="${esc(key)}" class="btn secondary">
  <span class="member-data">${label}<strong>회원증 · PDF 내려받기</strong></span></button><div data-cert-status role="status"></div>`;
@@ -355,7 +361,7 @@ function mine(){
  const p=me.profile,a=attempt(),active=running(),ai=track==='ai';
  let summary=`<div class="state"><h3>${tabName()}</h3>`;
  if(a&&a.status!=='active'){
-  summary+=`<div class="summary"><b>${points(a.iqx)}</b> IQX</div><p class="mini">${a.status==='expired'?'시간 종료 · ':''}정답 ${num(a.n_hit)}개 · 정시 응답 ${num(a.n_answered)}개</p><p class="mini">${!a.qualified?'정시 응답 수가 부족해 순위에서 제외됐습니다.':!p.visible?'나만 보는 기록입니다.':a.rank?num(a.rank)+'위':'순위 집계 중'}</p>`
+  summary+=`<div class="summary"><span>주간 지수<b>${weeklyIndex(a.iqx)}</b></span><span>정답률<b>${Number.isSafeInteger(a.n_hit)?per(a.n_hit/n):"—"}</b></span></div><p class="mini">${a.status==='expired'?'시간 종료 · ':''}정답 ${num(a.n_hit)}개 · 정시 응답 ${num(a.n_answered)}개</p><p class="mini">${!a.qualified?'정시 응답 수가 부족해 순위에서 제외됐습니다.':!p.visible?'나만 보는 기록입니다.':a.rank?num(a.rank)+'위':'순위 집계 중'}</p>`
  }else if(a)summary+='<p class="mini">응시 중입니다. 제한 시간이 계속 흐릅니다.</p>';
  else summary+='<p class="mini">이번 주 이 부문에 아직 참여하지 않았습니다.</p>';
  summary+='<a class="ranklink" href="/spark/#my-rank?track='+track+'&amp;n='+n+'">내 순위 보기</a></div>';
@@ -479,7 +485,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted){loadMe();board()}});
 controls();loadMe('',startAccount).then(()=>board());
 })();
 </script>
-<script src="/spark/certificate.js"></script>
-<script src="/spark/member.js"></script>
+<script src="/spark/certificate.js?v=44"></script>
+<script src="/spark/member.js?v=44"></script>
 </body>
 </html>

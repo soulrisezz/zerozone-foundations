@@ -1,6 +1,7 @@
-/*! SPARK Q · © 2026 윤종석 · ZEROZONE · 개인 비상업적 이용. 무단 재배포 금지. */
+/*! SPARK Q 4.4 · © 2026 윤종석 · ZEROZONE · 개인 비상업적 이용. 무단 재배포 금지. */
 (() => {
  'use strict';
+ const weeklyIndex=raw=>Number.isFinite(raw)&&raw>=0&&raw<=100?(40+1.2*(Math.round(raw*10)/10)).toFixed(1):'—';
  const W=841.89,H=595.28,C=W/2,D=H/2,pi=Math.PI,tau=2*pi;
  const navy='#132f50',blue='#21517a',gold='#9b702a',paper='#fffdf4';
  const serif='"Times New Roman",Georgia,"Noto Serif CJK KR","AppleMyungjo","Batang",serif';
@@ -132,9 +133,10 @@
    title(when,232,338,16,mono,navy,700,.25,215);
    title('시도 횟수',431.5,310,11,plain,'#805b25',700,.8);
    title(r.attempts.toLocaleString('ko-KR')+'회',431.5,341,22,plain,navy,700,0,145);
-   title('IQX 점수',620,310,11,plain,'#805b25',700,.8);
-   title(r.iqx.toFixed(1)+' / 100',620,341,22,plain,navy,700,0,190);
-   title('시도 횟수는 가입 후 이 점수를 받기까지 같은 부문·문항 수로 시작한 순위전을 셉니다. 시간 만료도 포함합니다.',C,382,10.5,plain,'#344861',400,0,608);
+   title('주간 지수',620,310,11,plain,'#805b25',700,.8);
+   title(weeklyIndex(r.iqx),620,341,22,plain,navy,700,0,190);
+   title('시도 횟수는 가입 후 이 기록을 얻기까지 같은 부문과 문항 수로 시작한 순위전을 셉니다. 시간 만료도 포함합니다.',C,378,10.5,plain,'#344861',400,0,608);
+   title('주간 지수는 IQX 원점수에 1.2를 곱하고 40을 더한 값입니다. 사람의 IQ나 백분위로 해석할 수 없습니다.',C,394,10.5,plain,'#344861',400,0,608);
   }else{
    title('최근 30일간 채점된 순위전 기록이 없습니다.',C,315,16,serif,navy,700,.5);
    title('회원 자격만 확인합니다.',C,339,12,plain,'#44556a')

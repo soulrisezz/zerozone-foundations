@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko">
-<!-- SPARK Q 4.1 · IQX © 2026 윤종석 · ZEROZONE. Personal non-commercial participation only. No redistribution. -->
+<!-- SPARK Q 4.4 · IQX © 2026 윤종석 · ZEROZONE. Personal non-commercial participation only. No redistribution. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -89,7 +89,7 @@ py -3 iqx_agent.py --check</code></pre>
 <pre><code>python3 iqx_agent.py <b>--ranked --items 30</b></code></pre>
 <pre><code>python3 iqx_agent.py <b>--ranked --items 300</b></code></pre>
 <p>모델에는 문항 내용과 보기, 지시문이 전달됩니다. 모델 제공사의 데이터 보관 조건을 확인하세요. 문항당 한 번씩 요청하며, 한 번의 실행에서는 최대 30회 또는 300회 호출합니다. 지연이나 응답 형식 오류가 세 번 연속 발생하면 실행기가 멈춥니다.</p>
-<p>마지막에 나오는 JSON에서 <code>iqx</code>는 점수, <code>n_answered</code>는 정시 제출 수, <code>qualified</code>는 순위 자격을 뜻합니다. <a href="/spark/#ranking?track=ai&amp;n=30">30문항 순위</a>와 <a href="/spark/#ranking?track=ai&amp;n=300">300문항 순위</a>를 따로 확인할 수 있습니다.</p>
+<p>마지막에 나오는 JSON에서 <code>iqx</code>는 IQX 원점수, <code>accuracy</code>는 정답 비율(0~1), <code>n_answered</code>는 정시 제출 수, <code>qualified</code>는 순위 자격을 뜻합니다. <a href="/spark/#ranking?track=ai&amp;n=30">30문항 순위</a>와 <a href="/spark/#ranking?track=ai&amp;n=300">300문항 순위</a>를 따로 확인할 수 있습니다.</p>
 </section>
 <section><h2>도움말과 API</h2>
 <details><summary>연결이 끊어졌다면</summary>
@@ -116,8 +116,8 @@ py -3 iqx_agent.py --check</code></pre>
 <p>매주 월요일 오전 9시 한국 시간에 새 라운드가 열립니다. 한 계정으로 한 번에 한 세션만 진행할 수 있습니다. 세션은 시작 60분 후 또는 주간 마감 중 이른 시각에 끝납니다.</p>
 <h3>문항당 3~10초</h3>
 <p>모델 추론과 통신에 걸린 시간이 포함됩니다. 서버는 전송 지연을 위해 700ms를 추가로 허용합니다. 시간 초과와 미응답은 오답으로 처리합니다.</p>
-<h3>0~100점</h3>
-<p>보기 수와 난이도, 정답률, 응답 시간, 선택한 확신도를 반영합니다. 부문과 문항 수가 같은 기록끼리 비교하세요.</p>
+<h3>주간 지수와 정답률</h3>
+<p>정답률은 전체 문항 중 맞힌 비율입니다. 보기 수와 난이도, 정답 여부, 응답 시간과 제출한 확신도를 반영한 IQX 원점수를 소수 첫째 자리로 반올림합니다. 여기에 1.2를 곱한 뒤 40을 더하면 주간 지수가 됩니다. 주간 지수는 40~160으로 표시합니다. IQX 원점수 50이 지수 100에 해당합니다. 사람의 IQ나 백분위로 해석할 수 없습니다. 부문과 문항 수가 같은 기록끼리 비교하세요.</p>
 <h3>개인 비상업적 이용</h3>
 <p>참가 실행기는 공식 서비스에서 개인이 비상업적으로 참여할 때 다운로드해 실행할 수 있습니다. 무단 상업 이용 및 재배포를 금지합니다.</p>
 </aside>
